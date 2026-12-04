@@ -2,6 +2,7 @@
 #include "adf/window/complexint.h"
 #include "fft_ifft_dit_1ch_graph.hpp"
 #include "threshold_kernel_better.h"
+#include "threshold_kernel_2d.h"
 #include <adf.h>
 
 using namespace adf;
@@ -27,7 +28,15 @@ public:
   input_plio tempin4;
   input_plio tempin5;
 
+  // Dedicated 16 range x 256 Doppler patch for the per-cell detector.
+  output_plio tempout6;
+  output_plio tempout7;
+
+  input_plio tempin6;
+  input_plio tempin7;
+
   kernel k1;
+  kernel k2;
 
   my_graph() {
     // 1. Create PLIOs
@@ -50,6 +59,13 @@ public:
 
     tempin4 = input_plio::create(plio_32_bits, "data/temp_input4.txt");
     tempin5 = input_plio::create(plio_32_bits, "data/temp_input5.txt");
+
+    // 16 range x 256 Doppler patch streams for the detector
+    tempout6 = output_plio::create(plio_32_bits, "data/temp_output6.txt");
+    tempout7 = output_plio::create(plio_32_bits, "data/temp_output7.txt");
+
+    tempin6 = input_plio::create(plio_32_bits, "data/temp_input6.txt");
+    tempin7 = input_plio::create(plio_32_bits, "data/temp_input7.txt");
 
     // 2. FFT Graph (Requires 2 streams in, 2 streams out)
     dsp::fft_ifft_dit_1ch_graph<cint16, // TT_DATA
@@ -93,24 +109,33 @@ public:
                                 >
         fft_inst_128;
 
-    // 3. Log Kernel
+    // 3. Range-FFT block threshold (one keep flag per 16-bin block).
     k1 = kernel::create_object<threshold_kernel_better>(2048);
     runtime<ratio>(k1) = 0.9;
     source(k1) = "src/threshold_kernel_better.cpp";
 
-    // 4. Connections
-    
+    // 4. Per-cell detector: fixed 16 x 256 = 4096-cell patch.
+    k2 = kernel::create_object<threshold_kernel_2d>();
+    runtime<ratio>(k2) = 0.9;
+    source(k2) = "src/threshold_kernel_2d.cpp";
+
+    // 5. Connections
+
     // Inputs to FFT
     connect<>(tempin0.out[0], fft_inst_range.in[0]);
     connect<>(tempin1.out[0], fft_inst_range.in[1]);
 
-    // FFT Outputs to Log Kernel Inputs
+    // Range FFT through the block threshold, then to PLIOs
     connect<>(fft_inst_range.out[0], k1.in[0]);
     connect<>(fft_inst_range.out[1], k1.in[1]);
-
-    // Log Kernel Outputs to PLIOs
     connect<>(k1.out[0], tempout0.in[0]);
     connect<>(k1.out[1], tempout1.in[0]);
+
+    // 16 x 256 patch to the per-cell detector, mask out to PLIOs
+    connect<>(tempin6.out[0], k2.in[0]);
+    connect<>(tempin7.out[0], k2.in[1]);
+    connect<>(k2.out[0], tempout6.in[0]);
+    connect<>(k2.out[1], tempout7.in[0]);
 
     // 256-point FFT: PLIOs in, PLIOs out
     connect<>(tempin2.out[0], fft_inst_doppler.in[0]);
