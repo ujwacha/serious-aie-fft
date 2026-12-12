@@ -1,0 +1,771 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+% ---------------------------------------------------------------------------
+% Theme and colours
+% ---------------------------------------------------------------------------
+\usetheme{Madrid}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{caption}[numbered]
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{title}{size=\Huge,series=\bfseries}
+\setbeamerfont{subtitle}{size=\large,series=\mdseries}
+\setbeamerfont{block title}{size=\small,series=\bfseries}
+\setbeamerfont{itemize/enumerate body}{size=\small}
+\setbeamerfont{itemize/enumerate subbody}{size=\footnotesize}
+
+\definecolor{navy}{HTML}{11263D}
+\definecolor{teal}{HTML}{0E7C86}
+\definecolor{amber}{HTML}{C47B12}
+\definecolor{crimson}{HTML}{B23A48}
+\definecolor{mist}{HTML}{F1F5F8}
+\definecolor{slate}{HTML}{5B6B7C}
+
+\setbeamercolor{normal text}{fg=navy!92!black,bg=white}
+\setbeamercolor{structure}{fg=teal}
+\setbeamercolor{frametitle}{fg=white,bg=navy}
+\setbeamercolor{title}{fg=white}
+\setbeamercolor{subtitle}{fg=white!85}
+\setbeamercolor{author in head/foot}{fg=white,bg=navy}
+\setbeamercolor{title in head/foot}{fg=navy,bg=mist}
+\setbeamercolor{date in head/foot}{fg=white,bg=navy}
+\setbeamercolor{block title}{fg=white,bg=teal}
+\setbeamercolor{block body}{fg=navy!92!black,bg=mist}
+\setbeamercolor{alerted text}{fg=crimson}
+\setbeamercolor{item}{fg=teal}
+\setbeamercolor{subitem}{fg=slate}
+\setbeamercolor{footnote}{fg=slate}
+
+\setbeamersize{text margin left=0.55cm,text margin right=0.55cm}
+\setlength{\parskip}{0pt}
+\setlength{\leftmargini}{1.15em}
+\setlength{\leftmarginii}{1.0em}
+\setlength{\abovedisplayskip}{2pt}
+\setlength{\belowdisplayskip}{2pt}
+\setlength{\abovedisplayshortskip}{1pt}
+\setlength{\belowdisplayshortskip}{1pt}
+\setlength{\jot}{2pt}
+
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\textwidth,ht=0.82cm,dp=0.18cm,leftskip=0.55cm,rightskip=0.55cm]{frametitle}
+    \usebeamerfont{frametitle}\insertframetitle
+  \end{beamercolorbox}%
+  \vspace{-0.02cm}%
+  {\color{teal}\rule{\textwidth}{1.2pt}}%
+}
+
+\setbeamertemplate{footline}{%
+  \leavevmode
+  \hbox{%
+    \begin{beamercolorbox}[wd=.31\textwidth,ht=2.2ex,dp=1.0ex,leftskip=.55em]{author in head/foot}%
+      \usebeamerfont{author in head/foot}\insertshorttitle
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.52\textwidth,ht=2.2ex,dp=1.0ex,center]{title in head/foot}%
+      \usebeamerfont{title in head/foot}Technical review
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.09\textwidth,ht=2.2ex,dp=1.0ex,rightskip=.55em]{date in head/foot}%
+      \usebeamerfont{date in head/foot}\insertframenumber\,/\,\inserttotalframenumber
+    \end{beamercolorbox}%
+  }%
+  \vskip0pt
+}
+
+% ---------------------------------------------------------------------------
+% Packages and helpers
+% ---------------------------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,fit,backgrounds}
+
+\newcommand{\unit}[1]{\,\mathrm{#1}}
+\newcommand{\key}[1]{\textcolor{teal}{\textbf{#1}}}
+\newcommand{\warn}[1]{\textcolor{crimson}{\textbf{#1}}}
+\newcommand{\code}[1]{\texttt{\footnotesize #1}}
+
+\tikzset{
+  blk/.style={draw=navy!65, fill=blue!4, rounded corners=2pt, align=center,
+              minimum height=0.78cm, text width=2.05cm, font=\scriptsize,
+              inner sep=2pt},
+  blk2/.style={draw=teal!70, fill=teal!6, rounded corners=2pt, align=center,
+               minimum height=0.78cm, text width=2.05cm, font=\scriptsize,
+               inner sep=2pt},
+  io/.style={draw=slate!55, fill=white, rounded corners=2pt, align=center,
+             minimum height=0.68cm, text width=1.75cm, font=\scriptsize,
+             inner sep=2pt},
+  arr/.style={-{Latex[length=1.4mm,width=1.0mm]}, draw=navy!65, thick},
+  darr/.style={-{Latex[length=1.4mm,width=1.0mm]}, draw=crimson!80, thick, dashed},
+  note/.style={font=\scriptsize, text=slate, align=left},
+  big/.style={font=\Large, text=teal, inner sep=0pt},
+  smallish/.style={font=\small}
+}
+
+% ---------------------------------------------------------------------------
+% Metadata
+% ---------------------------------------------------------------------------
+\title[Single slope $\rightarrow$ dual slope]{From one slope to two}
+\subtitle{FMCW lidar range--velocity processing on Versal AIE}
+\author{Project review}
+\institute{Major project}
+\date{6 December 2026}
+
+\begin{document}
+
+% ===========================================================================
+% 1. Title
+% ===========================================================================
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[navy] (current page.north west) rectangle ([yshift=-5.4cm]current page.north east);
+    \fill[teal] ([yshift=-5.4cm]current page.north west) rectangle ([yshift=-5.55cm]current page.north east);
+    \node[anchor=west, text=white, font=\Huge\bfseries, align=left]
+      at ([xshift=0.95cm,yshift=2.15cm]current page.west)
+      {From one slope\\[0.08em]to two};
+    \node[anchor=west, text=white!88, font=\large, align=left, text width=0.80\paperwidth]
+      at ([xshift=0.98cm,yshift=0.45cm]current page.west)
+      {FMCW lidar range--velocity processing on Versal AIE};
+    \node[anchor=west, text=navy, font=\normalsize\bfseries]
+      at ([xshift=0.98cm,yshift=-1.80cm]current page.west)
+      {Technical review};
+    \node[anchor=west, text=navy!75, font=\small]
+      at ([xshift=0.98cm,yshift=-2.30cm]current page.west)
+      {6 December 2026};
+    \node[anchor=north west, text=navy!68, font=\footnotesize, align=left, text width=0.86\paperwidth]
+      at ([xshift=0.98cm,yshift=-2.62cm]current page.west)
+      {Single-slope chain today; dual slope starts immediately after the angle FFT.\\[0.3em]
+       Only work actually run is reported as measured.};
+  \end{tikzpicture}
+\end{frame}
+
+% ===========================================================================
+% 2. Status at a glance
+% ===========================================================================
+\begin{frame}{Status at a glance}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.32\textwidth}
+      \begin{block}{Built and tested}
+        \footnotesize
+        \begin{itemize}
+          \item 2048-pt range FFT + block threshold \code{k1}
+          \item sparse range cube + 256-chirp AND
+          \item 256-pt Doppler FFT + median threshold
+          \item fixed 16\,$\times$\,256 per-cell detector \code{k2}
+          \item power-addition library (URAM sizing)
+        \end{itemize}
+      \end{block}
+
+    \column{0.32\textwidth}
+      \begin{block}{Almost done}
+        \footnotesize
+        \begin{itemize}
+          \item 128-pt angle FFT is in the AIE graph
+          \item \code{angle\_part.cpp} is still a dummy sink
+          \item testbench still uses \code{seq = 0}
+          \item need: wire, test, and emit the detection tuple
+        \end{itemize}
+      \end{block}
+
+    \column{0.32\textwidth}
+      \begin{alertblock}{Next, after angle}
+        \footnotesize
+        \begin{itemize}
+          \item split up/down chirps into two 128-chirp sub-frames
+          \item duplicate range/Doppler path per slope
+          \item PS comb association on \code{(Doppler, azimuth)}
+          \item dense-scene ghost test, then laser/ADC decision
+        \end{itemize}
+      \end{alertblock}
+  \end{columns}
+
+  \vspace{0.05cm}
+  \begin{beamercolorbox}[wd=\textwidth,sep=0.22em,rounded=true]{block body}
+    \centering\footnotesize
+    Single slope is the bring-up vehicle, \warn{not the final automotive waveform}.
+  \end{beamercolorbox}
+\end{frame}
+
+% ===========================================================================
+% 3. Requirements and fixed constraints
+% ===========================================================================
+\begin{frame}{Requirement and fixed constraints}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.57\textwidth}
+      \renewcommand{\arraystretch}{1.22}
+      \footnotesize
+      \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{4.3cm}@{}}
+        \toprule
+        \textbf{Requirement} & \textbf{Why it matters} \\
+        \midrule
+        100 m unambiguous & range window, not just detection \\
+        $\sim$5 cm resolution & separates cars, kerbs, poles \\
+        better than $\pm0.281$ m/s & current single-slope span is the starting point \\
+        30 m/s at 100 m & automotive closing speed \\
+        dense scene & hundreds of targets; association must stay cheap \\
+        correct range bias & velocity must remove the Doppler range shift \\
+        \bottomrule
+      \end{tabular}
+
+    \column{0.40\textwidth}
+      \begin{block}{Fixed digital chain}
+        \footnotesize
+        \begin{itemize}
+          \item 2048-pt range FFT
+          \item 256-pt Doppler FFT
+          \item 128-pt angle FFT across the array
+          \item \code{cint16} data, three 256 MiB cubes
+          \item 16-bin sparse write granularity
+        \end{itemize}
+      \end{block}
+      \vspace{0.12cm}
+      \begin{beamercolorbox}[wd=\textwidth,sep=0.3em,rounded=true]{block body}
+        \footnotesize
+        \centering
+        Dual slope changes \emph{how chirps are grouped}, not the FFT sizes.
+      \end{beamercolorbox}
+  \end{columns}
+
+  \vspace{0.2cm}
+  \footnotesize
+  \textcolor{slate}{Measured chain: 1153 nm, 1.0 GHz, 2 GS/s, 256 chirps.
+  Newer work assumes 1550 nm; freeze the wavelength before the waveform
+  numbers are final.}
+\end{frame}
+
+% ===========================================================================
+% 4. The single-slope coupling problem
+% ===========================================================================
+\begin{frame}{One slope gives one equation, two unknowns}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.52\textwidth}
+      \small
+      \begin{align*}
+        f_b &= f_R \pm f_D \\[0.12em]
+        f_R &= \frac{2BR}{cT}, \qquad f_D=\frac{2v}{\lambda} \\[0.3em]
+        f_b &= \frac{2B}{cT}\left(R + kv\right),
+        \qquad k=\frac{cT}{\lambda B}
+      \end{align*}
+
+      \begin{beamercolorbox}[wd=\textwidth,sep=0.35em,rounded=true]{block body}
+        \footnotesize
+        At 1550 nm, $B=2.88$ GHz, $T=2.09\,\mu$s:
+        $k\approx0.14$ m per m/s.\\
+        At 30 m/s the range peak moves by \key{$\sim$4.1 m ($\sim$81 bins)}.
+        At 1153 nm it is 5.61 m.
+      \end{beamercolorbox}
+
+    \column{0.45\textwidth}
+      \begin{alertblock}{Why bandwidth does not fix it}
+        \footnotesize
+        The chirp-to-chirp phase gives
+        \[
+          v_{\rm unamb}=\frac{\lambda}{4T}=\frac{\lambda f_s}{4N_{\rm range}}.
+        \]
+        Bandwidth is absent. With $N_{\rm range}=2048$ fixed, the only lever is
+        $f_s$. Reaching 30 m/s this way needs
+        \warn{$f_s\approx213$ GS/s}.
+      \end{alertblock}
+
+      \vspace{0.12cm}
+      \begin{beamercolorbox}[wd=\textwidth,sep=0.32em,rounded=true]{block body}
+        \footnotesize
+        \centering
+        A second slope is not a tuning trick.\\
+        It is the \key{second independent equation}.
+      \end{beamercolorbox}
+  \end{columns}
+\end{frame}
+
+% ===========================================================================
+% 5. Current single-slope chain
+% ===========================================================================
+\begin{frame}{The current single-slope chain}
+  \begin{center}
+  \begin{tikzpicture}[node distance=0.32cm and 0.28cm]
+    \node[io]  (adc)   {ADC +\\Q15 Hamming};
+    \node[blk, right=of adc]  (rfft)  {2048-pt\\range FFT};
+    \node[blk2,right=of rfft] (k1)    {\code{k1}\\block threshold};
+    \node[blk, right=of k1]   (rcube) {sparse range\\cube in DRAM};
+    \node[blk, right=of rcube](and)   {AND\\over 256 chirps};
+
+    \node[blk, below=0.52cm of and]   (dfft)  {256-pt\\Doppler FFT};
+    \node[blk, left=of dfft]          (med)   {median\\threshold};
+    \node[blk, left=of med]           (dcube) {sparse Doppler\\cube in DRAM};
+    \node[blk2,left=of dcube]         (angle) {128-pt\\angle FFT};
+
+    \draw[arr] (adc) -- (rfft);
+    \draw[arr] (rfft) -- (k1);
+    \draw[arr] (k1) -- (rcube);
+    \draw[arr] (rcube) -- (and);
+    \draw[arr] (and) -- (dfft);
+    \draw[arr] (dfft) -- (med);
+    \draw[arr] (med) -- (dcube);
+    \draw[arr] (dcube) -- (angle);
+
+    \node[draw=crimson!70, dashed, rounded corners=3pt, fit=(angle), inner sep=3pt,
+          label={[font=\scriptsize,text=crimson!85]below:azimuth: wiring + test pending}] {};
+  \end{tikzpicture}
+  \end{center}
+
+  \vspace{-0.02cm}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.49\textwidth}
+      \footnotesize
+      \begin{itemize}
+        \item HLS front end: Q15 Hamming, even/odd split, two \code{cint16} streams per beat.
+        \item Range FFT \code{TP\_SHIFT = 11}; Doppler \code{TP\_SHIFT = 4}; angle \code{TP\_SHIFT = 7}.
+        \item Sparse writes are \key{16-word bursts}; a block is the unit of storage and traffic.
+      \end{itemize}
+
+    \column{0.49\textwidth}
+      \footnotesize
+      \begin{itemize}
+        \item \code{k2} is a \emph{separate} path: dedicated \code{tempin6/7} $\rightarrow$ \code{k2} $\rightarrow$ \code{tempout6/7}.
+        \item Current testbench: 1 sequence, 256 chirps, single slope.
+        \item The angle output is the hand-off point to dual slope.
+      \end{itemize}
+  \end{columns}
+\end{frame}
+
+% ===========================================================================
+% 6. k1: range block threshold
+% ===========================================================================
+\begin{frame}{\code{k1}: 16-bin block threshold}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.52\textwidth}
+      \footnotesize
+      \begin{enumerate}
+        \item Buffer the 2048-bin frame; form \key{128 block means} of 16 bins.
+        \item Histogram the block means over $[0,4\bar{x}]$, find the coarse median.
+        \item Re-histogram over $[0,4\,\tilde{x}]$ for a tighter estimate.
+        \item Use the Gamma(16) mode, convert to a mean ($\times16/15$), and scale by
+              $10^{8.393/10}=6.9072$.
+        \item Keep a block if \emph{any} of its 16 bins is above threshold.
+      \end{enumerate}
+
+      \vspace{0.08cm}
+      \begin{beamercolorbox}[wd=\textwidth,sep=0.3em,rounded=true]{block body}
+        \footnotesize
+        Output: 64 mask words (128 bits) plus the payload of only the kept blocks.
+        A rejected block is never written, so DRAM keeps its old contents.
+      \end{beamercolorbox}
+
+    \column{0.45\textwidth}
+      \begin{block}{Why it is deliberately loose}
+        \footnotesize
+        Per-chirp keep rate is 6--14\,\%. Persistence across 256 chirps is what
+        rejects noise: the AND keeps 4--13\,\%.
+      \end{block}
+
+      \vspace{0.08cm}
+      \renewcommand{\arraystretch}{1.15}
+      \footnotesize
+      \begin{tabular}{@{}lrr@{}}
+        \toprule
+        Scene & per chirp & after AND \\
+        \midrule
+        \code{rd}     & 6.9\,\%  & 4.7\,\% \\
+        \code{sparse} & 6.2\,\%  & 3.9\,\% \\
+        \code{dense}  & 14.1\,\% & 12.5\,\% \\
+        \bottomrule
+      \end{tabular}
+
+      \vspace{0.12cm}
+      \begin{beamercolorbox}[wd=\textwidth,sep=0.28em,rounded=true]{block body}
+        \footnotesize
+        \key{Trade-off:} 16-bin granularity means a noise block can pass when
+        one cell crosses. That is the price of a 16-word DRAM burst.
+      \end{beamercolorbox}
+  \end{columns}
+\end{frame}
+
+% ===========================================================================
+% 7. k2: per-cell detector
+% ===========================================================================
+\begin{frame}{\code{k2}: fixed 16\,$\times$\,256 per-cell detector}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.51\textwidth}
+      \footnotesize
+      \begin{itemize}
+        \item Fixed patch: \key{16 range bins $\times$ 256 Doppler bins = 4096 cells}.
+        \item Two streams carry even/odd cells; the kernel interleaves them back to a linear 4096-cell vector.
+        \item Two-pass 64-bin histogram: coarse span $4\bar{x}$, then fine span $4\tilde{x}$.
+        \item Per-cell threshold and mask: \key{4096 bits = 128 words}; no 16-bin averaging.
+      \end{itemize}
+
+      \vspace{0.08cm}
+      \begin{beamercolorbox}[wd=\textwidth,sep=0.3em,rounded=true]{block body}
+        \footnotesize
+        \code{k2} runs on dedicated PLIOs:
+        \code{tempin6/7} $\rightarrow$ \code{k2} $\rightarrow$ \code{tempout6/7}.
+        It is not on the range-FFT critical path.
+      \end{beamercolorbox}
+
+    \column{0.46\textwidth}
+      \begin{block}{Synthetic test result}
+        \footnotesize
+        \begin{itemize}
+          \item 4096 cells, 5 strong targets + noise
+          \item \key{35 kept}, \key{0 definite mismatches}
+          \item implied median $[2217.60,\,2231.36)$; model 2223.31
+          \item 4096-bit mask exact against the Python model
+        \end{itemize}
+      \end{block}
+
+      \vspace{0.08cm}
+      \begin{alertblock}{Next correctness case}
+        \footnotesize
+        The test patch is fully populated. Sparse patches must \key{skip zero /
+        unwritten cells} before the histogram, or the noise floor is biased low.
+      \end{alertblock}
+  \end{columns}
+\end{frame}
+
+% ===========================================================================
+% 8. Angle FFT and detection tuple
+% ===========================================================================
+\begin{frame}{Angle FFT and the detection tuple}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.49\textwidth}
+      \footnotesize
+      \begin{itemize}
+        \item 128-pt FFT across the array/sequence axis $\rightarrow$ \key{azimuth bin}.
+        \item \code{TP\_SHIFT = 7}; the IP is already in the AIE graph.
+        \item Today: \code{angle\_part.cpp} only drains the mask stream; the graph is not in the testbench; only \code{seq = 0} is exercised.
+        \item Once wired, every detection carries range, Doppler, azimuth, slope, amplitude.
+      \end{itemize}
+
+      \vspace{0.12cm}
+      \begin{beamercolorbox}[wd=\textwidth,sep=0.35em,rounded=true]{block body}
+        \centering\small
+        \key{Detection tuple}\\[0.2em]
+        \code{(r\_float, doppler\_bin, azimuth\_bin, slope, amplitude)}
+      \end{beamercolorbox}
+
+    \column{0.48\textwidth}
+      \begin{block}{Range interpolation at the detection}
+        \footnotesize
+        Use the three range values at the same Doppler and azimuth:
+        \[
+          \delta=\frac{1}{2}\,
+          \frac{y_{-}-y_{+}}{y_{-}-2y_{0}+y_{+}},
+          \qquad r_{\rm float}=r_0+\delta .
+        \]
+        The fractional tuple is written to DRAM. The PS does \key{no lookback}
+        into the range cube.
+      \end{block}
+
+      \vspace{0.08cm}
+      \begin{beamercolorbox}[wd=\textwidth,sep=0.3em,rounded=true]{block body}
+        \footnotesize
+        Interpolate at the best-SNR point, after the angle FFT. Guard the block
+        edges and $r=0/2047$. \warn{This is the current critical path.}
+      \end{beamercolorbox}
+  \end{columns}
+\end{frame}
+
+% ===========================================================================
+% 9. Power addition library and URAM
+% ===========================================================================
+\begin{frame}{Power addition before the threshold}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.53\textwidth}
+      \footnotesize
+      \begin{itemize}
+        \item Packet: 256 powers + Doppler mask + \code{seq} + range index.
+        \item First packet allocates a \code{Brust}; later packets add in place.
+        \item Mask is AND-ed across \code{seq}; out-of-order or duplicate packets are rejected.
+        \item Powers are \code{uint32\_t}; each incoming power is shifted right by
+              \code{POWER\_SHIFT} (default 1) before adding.
+        \item Threshold uses the same accumulated values, so the scale cancels.
+      \end{itemize}
+
+      \vspace{0.08cm}
+      \begin{beamercolorbox}[wd=\textwidth,sep=0.28em,rounded=true]{block body}
+        \scriptsize
+        \key{Test:} 5396 checks, 0 failed; clean under \code{-Wall -Wextra}.
+      \end{beamercolorbox}
+
+    \column{0.44\textwidth}
+      \renewcommand{\arraystretch}{1.12}
+      \footnotesize
+      \begin{tabular}{@{}lrr@{}}
+        \toprule
+        Working set & size & URAM \\
+        \midrule
+        1024 \code{Brust}s & 1.031 MiB & 29 \\
+        full 2048 bins     & 2.016 MiB & 58 \\
+        \bottomrule
+      \end{tabular}
+
+      \vspace{0.08cm}
+      \begin{block}{PL mapping}
+        \footnotesize
+        \begin{itemize}
+          \item powers $\rightarrow$ \key{URAM} (36 KB/block)
+          \item masks, heads, free index $\rightarrow$ BRAM/LUTRAM
+          \item 1--2 MiB is 2--4\,\% of the VC1902 URAM
+        \end{itemize}
+      \end{block}
+
+      \vspace{0.06cm}
+      \begin{alertblock}{Do not use BRAM for powers}
+        \footnotesize
+        The same working set would cost \warn{230--459 BRAMs}. That is the
+        budget item to protect.
+      \end{alertblock}
+  \end{columns}
+\end{frame}
+
+% ===========================================================================
+% 10. Sparse DRAM path
+% ===========================================================================
+\begin{frame}{Sparse DRAM: write only what survives}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.52\textwidth}
+      \footnotesize
+      \begin{itemize}
+        \item Range, Doppler and angle cubes are \key{separate}: no overwrite, no aliasing of stages.
+        \item Each cube is $128\times2048\times256$ \code{cint16} = 256 MiB; 768 MiB reserved.
+        \item Storage and traffic are in \key{16-bin blocks}. One block = one 16-word burst.
+        \item Capacity is not the problem. \warn{Bandwidth and wasted burst slots} are.
+        \item The range write happens before the AND, so a block that later loses the AND has already been written.
+      \end{itemize}
+
+    \column{0.45\textwidth}
+      \renewcommand{\arraystretch}{1.12}
+      \scriptsize
+      \begin{tabular}{@{}lrrrr@{}}
+        \toprule
+        Scene & range & blocks & D-read & D-write \\
+             & KiB   & after AND & KiB & KiB \\
+        \midrule
+        \code{rd}     & 142 & 6  & 96  & 16 \\
+        \code{sparse} & 127 & 5  & 80  & 13 \\
+        \code{dense}  & 290 & 16 & 256 & 44 \\
+        \code{moving} & 68  & 1  & 16  & 3.4 \\
+        \bottomrule
+      \end{tabular}
+
+      \vspace{0.12cm}
+      \begin{beamercolorbox}[wd=\textwidth,sep=0.3em,rounded=true]{block body}
+        \footnotesize
+        \centering
+        \key{Never store what the scene did not return.}\\
+        The sparse cube is the architecture; the threshold is the policy.
+      \end{beamercolorbox}
+  \end{columns}
+\end{frame}
+
+% ===========================================================================
+% 11. Measured single-slope result
+% ===========================================================================
+\begin{frame}{What the current chain measures}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.62\textwidth}
+      \includegraphics[width=\linewidth,height=0.34\textheight,keepaspectratio]{img/moving_compare.png}
+      \vspace{0.08cm}
+
+      {\scriptsize\textcolor{slate}{Golden float model (left) and real HLS window + AIE 256-pt FFT (right).
+      Scene: 1153 nm, 44.97 m, $+14.07$ cm/s.}}
+
+    \column{0.35\textwidth}
+      \footnotesize
+      \begin{itemize}
+        \item all-cell power correlation \key{0.999999998}
+        \item above noise $+10$ dB: max 0.32 dB, mean 0.05 dB
+        \item \key{878 / 4096} Doppler cells written (21.4\,\%, 3.4 KiB)
+        \item one active range block: bins 288--303
+        \item range bin 300, Doppler bin 64 ($+0.141$ m/s)
+      \end{itemize}
+  \end{columns}
+
+  \vspace{0.18cm}
+  \begin{beamercolorbox}[wd=\textwidth,sep=0.3em,rounded=true]{block body}
+    \centering\footnotesize
+    This verifies the \key{chain}, not the \key{waveform}. Single sequence, dummy angle,
+    and a $\pm0.281$ m/s span.
+  \end{beamercolorbox}
+\end{frame}
+
+% ===========================================================================
+% 12. Dual-slope measurement
+% ===========================================================================
+\begin{frame}{The dual-slope measurement}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.49\textwidth}
+      \small
+      \begin{align*}
+        f_{\rm up} &= f_R - f_D, \qquad f_{\rm dn}=f_R+f_D \\[0.15em]
+        R &= \frac{cT}{4B}\left(f_{\rm up}+f_{\rm dn}\right) \\[0.15em]
+        v &= \frac{\lambda}{4}\left(f_{\rm dn}-f_{\rm up}\right)
+      \end{align*}
+
+      \begin{beamercolorbox}[wd=\textwidth,sep=0.33em,rounded=true]{block body}
+        \scriptsize
+        In range bins:
+        \[
+          v=(b_{\rm dn}-b_{\rm up})\,v_{\rm step},
+          \qquad
+          R=\frac{b_{\rm up}+b_{\rm dn}}{2}\,dR .
+        \]
+        Working point (1550 nm): $B=2.880$ GHz, $f_s=0.98$ GS/s,
+        $dR=5.205$ cm, $v_{\rm step}=185.43$ mm/s, $P=370.85$ mm/s.
+      \end{beamercolorbox}
+
+    \column{0.48\textwidth}
+      \begin{center}
+        \includegraphics[width=\linewidth,height=0.31\textheight,keepaspectratio]{img/waveform_pair.png}
+      \end{center}
+      \vspace{-0.14cm}
+      {\scriptsize\textcolor{slate}{Illustrative pair from the design note (1153 nm, $B=2.91$ GHz).
+      The 1550 nm working point keeps the same shape; the beat values shift by the wavelength ratio.}}
+
+      \vspace{0.06cm}
+      {\scriptsize At 30 m/s: $f_D=38.7$ MHz, separation $=161.8$ bins
+      $\rightarrow$ \key{two 128-chirp sub-frames}. The slow-time Doppler axis is
+      unchanged by the slope sign: it is the carrier phase, not the modulation.}
+  \end{columns}
+\end{frame}
+
+% ===========================================================================
+% 13. Triangular velocity envelope
+% ===========================================================================
+\begin{frame}{The triangular velocity envelope}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.52\textwidth}
+      \footnotesize
+      \begin{beamercolorbox}[wd=\textwidth,sep=0.35em,rounded=true]{block body}
+        \[
+          v_{\max}(R)\!=\!\frac{\lambda f_s}{2}\min(r,1-r)
+        \]
+        with $r=R/R_{\rm nyq}$. The beat must stay inside $[0,f_s]$:
+        $f_D\le f_R$ and $f_D\le f_s-f_R$.
+      \end{beamercolorbox}
+
+      \vspace{0.12cm}
+      \begin{center}
+      \begin{tikzpicture}[x=2.30cm,y=1.56cm]
+        \draw[->, draw=slate!70] (0,0) -- (2.75,0) node[right,font=\scriptsize] {$R$};
+        \draw[->, draw=slate!70] (0,0) -- (0,1.35) node[above,font=\scriptsize] {$v_{\max}$};
+        \draw[very thick, draw=teal] (0,0) -- (1.25,1.15) -- (2.5,0);
+        \draw[dashed, draw=amber] (2.35,0) -- (2.35,0.15);
+        \node[font=\scriptsize, text=amber, anchor=east] at (2.30,0.28) {30 m/s at 100 m};
+        \node[font=\scriptsize, text=slate, anchor=south] at (1.25,1.16) {$\lambda f_s/4$};
+      \end{tikzpicture}
+      \end{center}
+
+      {\scriptsize\textcolor{slate}{Exact-30 m/s design touches the edge at 100 m.
+      The 2.880 GHz working point keeps margin inside the window.}}
+
+    \column{0.45\textwidth}
+      \footnotesize
+      \begin{itemize}
+        \item Peak $\lambda f_s/4$ at half the unambiguous range.
+        \item Zero at both ends: high velocity is only unambiguous in the middle.
+        \item Near range is slow in practice; a 30 m/s target at 3 m would alias.
+        \item The slow-time FFT still supplies fine resolution; the dual estimate
+              only has to unwrap it.
+        \item The envelope is the price of the second equation, not an implementation bug.
+      \end{itemize}
+
+      \vspace{0.08cm}
+      \begin{beamercolorbox}[wd=\textwidth,sep=0.3em,rounded=true]{block body}
+        \footnotesize
+        At 1550 nm, 0.98 GS/s: peak $\approx380$ m/s; 30 m/s at 100 m sets the size.
+      \end{beamercolorbox}
+  \end{columns}
+\end{frame}
+
+% ===========================================================================
+% 14. Comb association
+% ===========================================================================
+\begin{frame}{Comb association: one integer, not a search}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.50\textwidth}
+      \footnotesize
+      Every detection already carries its Doppler bin, so it knows
+      $v \bmod P$. The up/down separation is then a comb with spacing 2 bins:
+      \[
+        \mathrm{sep}=b_{\rm dn}-b_{\rm up},\quad
+        f=\frac{2u}{P},\quad
+        m=\mathrm{round}\!\left(\frac{\mathrm{sep}-f}{2}\right),
+      \]
+      \[
+        \mathrm{resid}=\mathrm{sep}-f-2m.
+      \]
+      Accept if $|\mathrm{resid}|<0.15$ bin (tunable 0.15--0.25), $|v|\le v_{\rm design}$,
+      and azimuth agrees within $\pm1$ bin. Drop unpaired detections.
+
+      \vspace{0.1cm}
+      \begin{beamercolorbox}[wd=\textwidth,sep=0.32em,rounded=true]{block body}
+        \footnotesize
+        Bucket key is \code{(Doppler, azimuth)}, not Doppler alone. In a dense scene
+        this keeps the comparison count near $O(M)$.
+      \end{beamercolorbox}
+
+    \column{0.47\textwidth}
+      \begin{block}{Worked example: 100 m, 30 m/s}
+        \footnotesize
+        \begin{tabular}{@{}lr@{}}
+          $b_{\rm up}$ & 1840.43 \\
+          $b_{\rm dn}$ & 2002.22 \\
+          $u$ (Doppler) & 332.0 mm/s \\
+          $f=2u/P$ & 1.7907 \\
+          $m$ & 80 \\
+        \end{tabular}\\[0.3em]
+        $v=161.79\times185.43$ mm/s $=30.00$ m/s\\
+        $R=1921.33\times5.205$ cm $=100.00$ m
+      \end{block}
+
+      \vspace{0.08cm}
+      \begin{beamercolorbox}[wd=\textwidth,sep=0.3em,rounded=true]{block body}
+        \footnotesize
+        \key{No shift search.} Two subtractions, one divide, one round per
+        candidate. Unpaired peaks are discarded, so dual slope also acts as a
+        coincidence filter.
+      \end{beamercolorbox}
+  \end{columns}
+\end{frame}
+
+% ===========================================================================
+% 15. Roadmap and risks
+% ===========================================================================
+\begin{frame}{Roadmap and open risks}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.50\textwidth}
+      \scriptsize
+      \begin{enumerate}
+        \item \key{Finish the angle FFT.} Wire \code{angle\_part}; test beyond \code{seq = 0}.
+        \item \key{Emit the detection tuple.} Range interpolation at detection.
+        \item \key{Duplicate the chain.} 128 up + 128 down chirps per slope.
+        \item \key{Build the PS comb association.} Synthetic tuples, then dense ghosts.
+        \item \key{Freeze the front end.} Wavelength, ADC ceiling, laser sweep.
+      \end{enumerate}
+
+      \vspace{0.02cm}
+      \begin{beamercolorbox}[wd=\textwidth,sep=0.26em,rounded=true]{block body}
+        \scriptsize
+        \key{Immediate deliverable: the detection tuple.} Dual slope duplicates a
+        working chain. \warn{Decision:} freeze 1550 nm and the ADC ceiling.
+      \end{beamercolorbox}
+
+    \column{0.47\textwidth}
+      \begin{alertblock}{Risks to close}
+        \scriptsize
+        \begin{itemize}
+          \item \warn{Wavelength}: 1153 nm repo, 1550 nm design.
+          \item \warn{ADC}: 0.98 GS/s dual vs 10 GS/s single.
+          \item \warn{Angle}: not wired; no azimuth yet.
+          \item \warn{Pool}: 1024 \code{Brust}s for 2048 bins.
+          \item \warn{AND}: 128-chirp sub-frame changes false alarms.
+          \item \warn{Ghosts}: one alias period apart; use azimuth.
+        \end{itemize}
+      \end{alertblock}
+  \end{columns}
+\end{frame}
+
+\end{document}

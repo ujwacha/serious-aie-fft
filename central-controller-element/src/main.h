@@ -32,7 +32,22 @@ struct DopplerMaskPacket {
     ap_uint<16> mask;      /* 256 / 16 bits: one keep bit per 16-sample bin */
     ap_uint<16> seq;       /* sequence number                              */
     ap_uint<16> index;     /* range index                                  */
-    int32_t     data[256]; /* all 256 powers (|x|^2)                       */
+    uint32_t    data[256]; /* all 256 powers (|x|^2)                       */
+};
+
+/* One angle-stage detection written back to DRAM.  Four 32-bit words:
+ *   [0] range      fractional range bin after the range parabola fit (float)
+ *   [1] doppler    Doppler bin (uint16, plus padding)
+ *   [2] angle      fractional angle bin after the parabola fit (float)
+ *   [3] amplitude  interpolated peak magnitude (float)
+ * The stage never stores sparsely: detections are appended one after another
+ * starting at word 1 of kAngleBase, and word 0 holds the running count. */
+struct AngleDetection {
+    float    range;
+    uint16_t doppler;
+    uint16_t pad;
+    float    angle;
+    float    amplitude;
 };
 
 /* The packet is shipped on a 64-bit stream: the first beat is the header word

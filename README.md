@@ -21,6 +21,13 @@ ADC ──► HLS window ──► AIE 2048-pt range FFT ──► AIE range thr
                                           per-range-bin median threshold
                                                         ▼
                                             DRAM Doppler cube (sparser)
+                                                        │
+                                      16×256 pooled patch threshold (AIE)
+                                                        │
+                                    128-pt angle FFT per surviving cell
+                                                        ▼
+                                      DRAM detection tuples (range,
+                                      Doppler, angle, amplitude)
 ```
 
 ## Repository layout
@@ -44,6 +51,12 @@ The parts that do the real work:
 - `central-controller-element/src/doppler_part.cpp` — `seq_generator()` (the
   256-chirp AND), `doppler()` (read one block, Q15 window, hand to AIE),
   `aie_consume_doppler()` (median threshold, conditional write-back).
+- `central-controller-element/src/angle_part.cpp` — `thresh_tx()`/`thresh_rx()`
+  (pool the Doppler powers into 16×256 patches, threshold them, decode the
+  mask) and `anglefft_tx()`/`anglefft_rx()` (128-pt angle FFT, parabola fits,
+  detection tuples).
+- `central-controller-element/src/doppler_power_pool.h` — sparse per-range-bin
+  power pool and `FreeList_manage()`.
 - `aie_component/src/threshold_kernel_better.cpp` — the range-side block
   threshold.
 - `central-controller-element/tb/rd_test.py` — scene synthesis, the golden
@@ -153,6 +166,42 @@ Again the write granularity is 16 bins, so a noise chunk can pass when one of
 its 16 cells crosses the threshold. The measured result on the moving scene is
 21.4 % of the processed cells written.
 
+### 7. Angle stage — `thresh_tx()` / `thresh_rx()` / `anglefft_tx()` / `anglefft_rx()`
+
+The angle path runs in two DATAFLOW regions. Each `tx`/`rx` pair shares no C++
+scope; the few values `rx` needs from `tx` travel through a tiny message struct
+(`ThreshRxMsg`, `AngleFFTRxMsg`).
+
+1. **`thresh_tx`** folds the 256 Doppler powers of each packet into the sparse
+   pool (`doppler_power_pool.h`). When the final sequence of a 16-range-bin
+   block arrives, `FreeList_manage()` returns that block's base index; the
+   stage then streams the whole 16×256 patch to the AIE threshold tile, even
+   cells on `thr_tx_00` and odd cells on `thr_tx_01`, and publishes a
+   `ThreshRxMsg` first. An `IDX_NIL` sentinel ends the region.
+2. **`thresh_rx`** drains the tile's mask words (one 32-bit word per 32 cells,
+   the second output stream is drained too), decodes every set bit back to an
+   absolute `(range, Doppler)` pair, sets the range-neighbour flags
+   `fb[0]` (previous row exists) and `fb[1]` (next row exists), and routes the
+   `ToAngleFFTMsg` round-robin over the available angle-FFT elements.
+3. **`anglefft_tx`** reads one detection at a time from the Doppler cube
+   (`doppler_bin_ptr(mm, seq, posd, posr)`, 128 sequences). Angle traffic is
+   sparse, so only two sequence samples are pulled per iteration (even →
+   `fft_tx_00`, odd → `fft_tx_01`), never the 16-word burst used by the
+   range/Doppler passes. It sends the detection's own cell first, then the
+   previous row if `fb[0]` and the next row if `fb[1]`, and labels the batch
+   with an `AngleFFTRxMsg`.
+4. **`anglefft_rx`** reads the 128-bin frame, computes `|X|²`, and thresholds
+   it with the same integer mean → Q24 histogram → median → `6.9072` chain as
+   the Doppler stage (only the sample count changes to 128). Every
+   above-threshold local maximum is a detection:
+   - **angle** — 3-point parabola over the FFT bins, clamped to ±0.5;
+   - **range** — 3-point parabola over previous/centre/next rows, when both
+     neighbours were sent;
+   - **amplitude** — the parabola vertex value.
+
+   Detections are appended to DRAM as 16-byte tuples (see below), not stored
+   sparsely; the PS does the rest.
+
 ## DRAM layout
 
 One cube is `128 sequences × 2048 range × 256 chirps` cint16 words
@@ -166,6 +215,20 @@ doppler_bin_ptr(seq, chirp, index) -> [seq][index][chirp]   slow time contiguous
 
 `seq` is the sequence/frame slot. The testbench uses sequence 0; the
 accumulator arrays already support 128.
+
+The angle region does not use the sparse cube: `anglefft_rx` appends one
+`AngleDetection` per detection starting at word 1 of `kAngleBase`, with word 0
+holding the running count. Each tuple is four 32-bit words:
+
+| Word | Field | Meaning |
+|---|---|---|
+| 0 | `range` | fractional range bin after the range parabola fit |
+| 1 | `doppler` | Doppler bin (`uint16` + padding) |
+| 2 | `angle` | fractional angle bin after the parabola fit |
+| 3 | `amplitude` | interpolated peak magnitude |
+
+`range` and `angle` stay in bin units in HLS; the PS converts them to metres
+and radians.
 
 ## Fixed point
 
@@ -396,7 +459,13 @@ Full range axis, 0–307 m, with the kept block magnified:
 - **Range migration** within a CPI is ignored in the moving scene (2.6 mm at
   10 m/s). The measured velocity is intended to correct the range later, once
   the angle stage produces points.
-- **Angle stage.** `angle_part.cpp` and the 128-point AIE FFT graph exist, but
-  the angle path is not wired into this testbench yet.
+- **Angle stage.** `thresh`/`anglefft` are implemented in `angle_part.cpp` and
+  the 128-point AIE FFT graph exists, but the stage is not wired into
+  `kernel()`/the testbench yet: the top level still drains the Doppler stream
+  with `dummy()`. The 128-point FFT also has no HLS-side ports in the current
+  11-port kernel, so connecting it needs an interface change.
+- **Angle tuple format.** Detection tuples are appended densely at
+  `kAngleBase + 1`, and word 0 is the count. `range`/`angle` are fractional
+  bins; physical-unit conversion and any gating happen on the PS.
 - **Single sequence.** `seq_generator()` accumulates all 128 sequences but the
   current end marker and testbench use sequence 0 only.
