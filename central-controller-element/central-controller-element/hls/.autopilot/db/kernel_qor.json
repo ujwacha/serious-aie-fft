@@ -25,7 +25,7 @@
             "CIs": [],
             "loops": [
                 {
-                    "name": "VITIS_LOOP_53_1",
+                    "name": "VITIS_LOOP_52_1",
                     "type": "loop",
                     "trip_count": -1,
                     "pipelined": "no",
@@ -36,56 +36,40 @@
                     "calculated_tl": -1,
                     "assume_ti": -1,
                     "assume_tl": -1,
-                    "CIs": [],
-                    "loops": [
+                    "CIs": [
                         {
-                            "name": "VITIS_LOOP_55_2",
-                            "type": "loop",
-                            "trip_count": 2,
-                            "pipelined": "no",
+                            "ID": 0,
+                            "name": "adc_forward_Pipeline_VITIS_LOOP_57_3",
+                            "type": "function",
+                            "pipelined": "yes",
                             "dataflowed": "no",
-                            "original_ti": 2060,
-                            "original_tl": 2060,
+                            "original_ti": 2050,
+                            "original_tl": 2050,
                             "calculated_ti": -1,
                             "calculated_tl": -1,
                             "assume_ti": -1,
                             "assume_tl": -1,
-                            "CIs": [
+                            "CIs": [],
+                            "loops": [
                                 {
-                                    "ID": 0,
-                                    "name": "adc_forward_Pipeline_VITIS_LOOP_58_3",
-                                    "type": "function",
+                                    "name": "VITIS_LOOP_57_3",
+                                    "type": "loop",
+                                    "trip_count": 1024,
                                     "pipelined": "yes",
                                     "dataflowed": "no",
-                                    "original_ti": 1028,
-                                    "original_tl": 1028,
+                                    "original_ti": 2048,
+                                    "original_tl": 2049,
                                     "calculated_ti": -1,
                                     "calculated_tl": -1,
                                     "assume_ti": -1,
                                     "assume_tl": -1,
                                     "CIs": [],
-                                    "loops": [
-                                        {
-                                            "name": "VITIS_LOOP_58_3",
-                                            "type": "loop",
-                                            "trip_count": 1024,
-                                            "pipelined": "yes",
-                                            "dataflowed": "no",
-                                            "original_ti": 1024,
-                                            "original_tl": 1027,
-                                            "calculated_ti": -1,
-                                            "calculated_tl": -1,
-                                            "assume_ti": -1,
-                                            "assume_tl": -1,
-                                            "CIs": [],
-                                            "loops": []
-                                        }
-                                    ]
+                                    "loops": []
                                 }
-                            ],
-                            "loops": []
+                            ]
                         }
-                    ]
+                    ],
+                    "loops": []
                 }
             ]
         },
@@ -128,12 +112,75 @@
                             "calculated_tl": -1,
                             "assume_ti": -1,
                             "assume_tl": -1,
-                            "CIs": [],
+                            "CIs": [
+                                {
+                                    "ID": 0,
+                                    "name": "aie_range_consume_Pipeline_VITIS_LOOP_102_3",
+                                    "type": "function",
+                                    "pipelined": "yes",
+                                    "dataflowed": "no",
+                                    "original_ti": 66,
+                                    "original_tl": 66,
+                                    "calculated_ti": -1,
+                                    "calculated_tl": -1,
+                                    "assume_ti": -1,
+                                    "assume_tl": -1,
+                                    "CIs": [],
+                                    "loops": [
+                                        {
+                                            "name": "VITIS_LOOP_102_3",
+                                            "type": "loop",
+                                            "trip_count": 64,
+                                            "pipelined": "yes",
+                                            "dataflowed": "no",
+                                            "original_ti": 64,
+                                            "original_tl": 65,
+                                            "calculated_ti": -1,
+                                            "calculated_tl": -1,
+                                            "assume_ti": -1,
+                                            "assume_tl": -1,
+                                            "CIs": [],
+                                            "loops": []
+                                        }
+                                    ]
+                                },
+                                {
+                                    "ID": 1,
+                                    "name": "aie_range_consume_Pipeline_VITIS_LOOP_10_1",
+                                    "type": "function",
+                                    "pipelined": "yes",
+                                    "dataflowed": "no",
+                                    "original_ti": 131,
+                                    "original_tl": 131,
+                                    "calculated_ti": -1,
+                                    "calculated_tl": -1,
+                                    "assume_ti": -1,
+                                    "assume_tl": -1,
+                                    "CIs": [],
+                                    "loops": [
+                                        {
+                                            "name": "VITIS_LOOP_10_1",
+                                            "type": "loop",
+                                            "trip_count": 64,
+                                            "pipelined": "yes",
+                                            "dataflowed": "no",
+                                            "original_ti": 128,
+                                            "original_tl": 129,
+                                            "calculated_ti": -1,
+                                            "calculated_tl": -1,
+                                            "assume_ti": -1,
+                                            "assume_tl": -1,
+                                            "CIs": [],
+                                            "loops": []
+                                        }
+                                    ]
+                                }
+                            ],
                             "loops": [
                                 {
-                                    "name": "VITIS_LOOP_93_2",
+                                    "name": "VITIS_LOOP_113_4",
                                     "type": "loop",
-                                    "trip_count": 2,
+                                    "trip_count": -1,
                                     "pipelined": "no",
                                     "dataflowed": "no",
                                     "original_ti": -1,
@@ -144,75 +191,13 @@
                                     "assume_tl": -1,
                                     "CIs": [
                                         {
-                                            "ID": 0,
-                                            "name": "aie_range_consume_Pipeline_VITIS_LOOP_102_3",
-                                            "type": "function",
-                                            "pipelined": "yes",
-                                            "dataflowed": "no",
-                                            "original_ti": 66,
-                                            "original_tl": 66,
-                                            "calculated_ti": -1,
-                                            "calculated_tl": -1,
-                                            "assume_ti": -1,
-                                            "assume_tl": -1,
-                                            "CIs": [],
-                                            "loops": [
-                                                {
-                                                    "name": "VITIS_LOOP_102_3",
-                                                    "type": "loop",
-                                                    "trip_count": 64,
-                                                    "pipelined": "yes",
-                                                    "dataflowed": "no",
-                                                    "original_ti": 64,
-                                                    "original_tl": 65,
-                                                    "calculated_ti": -1,
-                                                    "calculated_tl": -1,
-                                                    "assume_ti": -1,
-                                                    "assume_tl": -1,
-                                                    "CIs": [],
-                                                    "loops": []
-                                                }
-                                            ]
-                                        },
-                                        {
-                                            "ID": 1,
-                                            "name": "aie_range_consume_Pipeline_VITIS_LOOP_10_1",
-                                            "type": "function",
-                                            "pipelined": "yes",
-                                            "dataflowed": "no",
-                                            "original_ti": 132,
-                                            "original_tl": 132,
-                                            "calculated_ti": -1,
-                                            "calculated_tl": -1,
-                                            "assume_ti": -1,
-                                            "assume_tl": -1,
-                                            "CIs": [],
-                                            "loops": [
-                                                {
-                                                    "name": "VITIS_LOOP_10_1",
-                                                    "type": "loop",
-                                                    "trip_count": 64,
-                                                    "pipelined": "yes",
-                                                    "dataflowed": "no",
-                                                    "original_ti": 128,
-                                                    "original_tl": 130,
-                                                    "calculated_ti": -1,
-                                                    "calculated_tl": -1,
-                                                    "assume_ti": -1,
-                                                    "assume_tl": -1,
-                                                    "CIs": [],
-                                                    "loops": []
-                                                }
-                                            ]
-                                        },
-                                        {
                                             "ID": 2,
-                                            "name": "aie_range_consume_Pipeline_VITIS_LOOP_112_4",
+                                            "name": "aie_range_consume_Pipeline_VITIS_LOOP_120_5",
                                             "type": "function",
                                             "pipelined": "yes",
                                             "dataflowed": "no",
-                                            "original_ti": -1,
-                                            "original_tl": -1,
+                                            "original_ti": 18,
+                                            "original_tl": 18,
                                             "calculated_ti": -1,
                                             "calculated_tl": -1,
                                             "assume_ti": -1,
@@ -220,13 +205,44 @@
                                             "CIs": [],
                                             "loops": [
                                                 {
-                                                    "name": "VITIS_LOOP_112_4",
+                                                    "name": "VITIS_LOOP_120_5",
                                                     "type": "loop",
-                                                    "trip_count": -1,
+                                                    "trip_count": 16,
                                                     "pipelined": "yes",
                                                     "dataflowed": "no",
-                                                    "original_ti": -1,
-                                                    "original_tl": -1,
+                                                    "original_ti": 16,
+                                                    "original_tl": 17,
+                                                    "calculated_ti": -1,
+                                                    "calculated_tl": -1,
+                                                    "assume_ti": -1,
+                                                    "assume_tl": -1,
+                                                    "CIs": [],
+                                                    "loops": []
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "ID": 3,
+                                            "name": "aie_range_consume_Pipeline_VITIS_LOOP_130_6",
+                                            "type": "function",
+                                            "pipelined": "yes",
+                                            "dataflowed": "no",
+                                            "original_ti": 93,
+                                            "original_tl": 93,
+                                            "calculated_ti": -1,
+                                            "calculated_tl": -1,
+                                            "assume_ti": -1,
+                                            "assume_tl": -1,
+                                            "CIs": [],
+                                            "loops": [
+                                                {
+                                                    "name": "VITIS_LOOP_130_6",
+                                                    "type": "loop",
+                                                    "trip_count": 16,
+                                                    "pipelined": "yes",
+                                                    "dataflowed": "no",
+                                                    "original_ti": 16,
+                                                    "original_tl": 92,
                                                     "calculated_ti": -1,
                                                     "calculated_tl": -1,
                                                     "assume_ti": -1,
@@ -258,7 +274,7 @@
                     "CIs": [],
                     "loops": [
                         {
-                            "name": "VITIS_LOOP_28_1",
+                            "name": "VITIS_LOOP_29_1",
                             "type": "loop",
                             "trip_count": -1,
                             "pipelined": "no",
@@ -272,7 +288,7 @@
                             "CIs": [
                                 {
                                     "ID": 0,
-                                    "name": "seq_generator_Pipeline_VITIS_LOOP_49_2",
+                                    "name": "seq_generator_Pipeline_VITIS_LOOP_50_2",
                                     "type": "function",
                                     "pipelined": "yes",
                                     "dataflowed": "no",
@@ -285,7 +301,7 @@
                                     "CIs": [],
                                     "loops": [
                                         {
-                                            "name": "VITIS_LOOP_49_2",
+                                            "name": "VITIS_LOOP_50_2",
                                             "type": "loop",
                                             "trip_count": 128,
                                             "pipelined": "yes",
@@ -321,7 +337,7 @@
                     "CIs": [],
                     "loops": [
                         {
-                            "name": "VITIS_LOOP_91_1",
+                            "name": "VITIS_LOOP_106_1",
                             "type": "loop",
                             "trip_count": -1,
                             "pipelined": "no",
@@ -335,12 +351,12 @@
                             "CIs": [
                                 {
                                     "ID": 0,
-                                    "name": "doppler_Pipeline_VITIS_LOOP_97_2_VITIS_LOOP_103_3",
+                                    "name": "doppler_Pipeline_VITIS_LOOP_112_2_VITIS_LOOP_118_3",
                                     "type": "function",
                                     "pipelined": "yes",
                                     "dataflowed": "no",
-                                    "original_ti": 4109,
-                                    "original_tl": 4109,
+                                    "original_ti": 4172,
+                                    "original_tl": 4172,
                                     "calculated_ti": -1,
                                     "calculated_tl": -1,
                                     "assume_ti": -1,
@@ -348,13 +364,13 @@
                                     "CIs": [],
                                     "loops": [
                                         {
-                                            "name": "VITIS_LOOP_97_2_VITIS_LOOP_103_3",
+                                            "name": "VITIS_LOOP_112_2_VITIS_LOOP_118_3",
                                             "type": "loop",
                                             "trip_count": 4096,
                                             "pipelined": "yes",
                                             "dataflowed": "no",
                                             "original_ti": 4096,
-                                            "original_tl": 4108,
+                                            "original_tl": 4171,
                                             "calculated_ti": -1,
                                             "calculated_tl": -1,
                                             "assume_ti": -1,
@@ -367,13 +383,13 @@
                             ],
                             "loops": [
                                 {
-                                    "name": "VITIS_LOOP_113_4",
+                                    "name": "VITIS_LOOP_129_4",
                                     "type": "loop",
                                     "trip_count": 16,
                                     "pipelined": "no",
                                     "dataflowed": "no",
-                                    "original_ti": 29760,
-                                    "original_tl": 29760,
+                                    "original_ti": 27264,
+                                    "original_tl": 27264,
                                     "calculated_ti": -1,
                                     "calculated_tl": -1,
                                     "assume_ti": -1,
@@ -385,8 +401,8 @@
                                             "type": "function",
                                             "pipelined": "yes",
                                             "dataflowed": "no",
-                                            "original_ti": 133,
-                                            "original_tl": 133,
+                                            "original_ti": 258,
+                                            "original_tl": 258,
                                             "calculated_ti": -1,
                                             "calculated_tl": -1,
                                             "assume_ti": -1,
@@ -394,13 +410,13 @@
                                             "CIs": [],
                                             "loops": [
                                                 {
-                                                    "name": "VITIS_LOOP_129_1",
+                                                    "name": "VITIS_LOOP_146_1",
                                                     "type": "loop",
                                                     "trip_count": 128,
                                                     "pipelined": "yes",
                                                     "dataflowed": "no",
-                                                    "original_ti": 128,
-                                                    "original_tl": 132,
+                                                    "original_ti": 256,
+                                                    "original_tl": 257,
                                                     "calculated_ti": -1,
                                                     "calculated_tl": -1,
                                                     "assume_ti": -1,
@@ -416,8 +432,8 @@
                                             "type": "function",
                                             "pipelined": "yes",
                                             "dataflowed": "no",
-                                            "original_ti": 1858,
-                                            "original_tl": 1858,
+                                            "original_ti": 1702,
+                                            "original_tl": 1702,
                                             "calculated_ti": -1,
                                             "calculated_tl": -1,
                                             "assume_ti": -1,
@@ -444,7 +460,7 @@
                                                             "pipelined": "yes",
                                                             "dataflowed": "no",
                                                             "original_ti": 64,
-                                                            "original_tl": 65,
+                                                            "original_tl": 64,
                                                             "calculated_ti": -1,
                                                             "calculated_tl": -1,
                                                             "assume_ti": -1,
@@ -456,12 +472,12 @@
                                                 },
                                                 {
                                                     "ID": 1,
-                                                    "name": "aie_consume_doppler_Pipeline_VITIS_LOOP_188_1",
+                                                    "name": "aie_consume_doppler_Pipeline_VITIS_LOOP_206_1",
                                                     "type": "function",
                                                     "pipelined": "yes",
                                                     "dataflowed": "no",
-                                                    "original_ti": 130,
-                                                    "original_tl": 130,
+                                                    "original_ti": 258,
+                                                    "original_tl": 258,
                                                     "calculated_ti": -1,
                                                     "calculated_tl": -1,
                                                     "assume_ti": -1,
@@ -469,13 +485,13 @@
                                                     "CIs": [],
                                                     "loops": [
                                                         {
-                                                            "name": "VITIS_LOOP_188_1",
+                                                            "name": "VITIS_LOOP_206_1",
                                                             "type": "loop",
-                                                            "trip_count": 128,
+                                                            "trip_count": 256,
                                                             "pipelined": "yes",
                                                             "dataflowed": "no",
-                                                            "original_ti": 128,
-                                                            "original_tl": 129,
+                                                            "original_ti": 256,
+                                                            "original_tl": 257,
                                                             "calculated_ti": -1,
                                                             "calculated_tl": -1,
                                                             "assume_ti": -1,
@@ -487,162 +503,7 @@
                                                 },
                                                 {
                                                     "ID": 2,
-                                                    "name": "aie_consume_doppler_Pipeline_VITIS_LOOP_199_2",
-                                                    "type": "function",
-                                                    "pipelined": "yes",
-                                                    "dataflowed": "no",
-                                                    "original_ti": 261,
-                                                    "original_tl": 261,
-                                                    "calculated_ti": -1,
-                                                    "calculated_tl": -1,
-                                                    "assume_ti": -1,
-                                                    "assume_tl": -1,
-                                                    "CIs": [],
-                                                    "loops": [
-                                                        {
-                                                            "name": "VITIS_LOOP_199_2",
-                                                            "type": "loop",
-                                                            "trip_count": 256,
-                                                            "pipelined": "yes",
-                                                            "dataflowed": "no",
-                                                            "original_ti": 256,
-                                                            "original_tl": 260,
-                                                            "calculated_ti": -1,
-                                                            "calculated_tl": -1,
-                                                            "assume_ti": -1,
-                                                            "assume_tl": -1,
-                                                            "CIs": [],
-                                                            "loops": []
-                                                        }
-                                                    ]
-                                                },
-                                                {
-                                                    "ID": 3,
-                                                    "name": "aie_consume_doppler_Pipeline_VITIS_LOOP_235_3",
-                                                    "type": "function",
-                                                    "pipelined": "yes",
-                                                    "dataflowed": "no",
-                                                    "original_ti": 60,
-                                                    "original_tl": 60,
-                                                    "calculated_ti": -1,
-                                                    "calculated_tl": -1,
-                                                    "assume_ti": -1,
-                                                    "assume_tl": -1,
-                                                    "CIs": [],
-                                                    "loops": [
-                                                        {
-                                                            "name": "VITIS_LOOP_235_3",
-                                                            "type": "loop",
-                                                            "trip_count": 29,
-                                                            "pipelined": "yes",
-                                                            "dataflowed": "no",
-                                                            "original_ti": 58,
-                                                            "original_tl": 59,
-                                                            "calculated_ti": -1,
-                                                            "calculated_tl": -1,
-                                                            "assume_ti": -1,
-                                                            "assume_tl": -1,
-                                                            "CIs": [],
-                                                            "loops": []
-                                                        }
-                                                    ]
-                                                },
-                                                {
-                                                    "ID": 4,
-                                                    "name": "aie_consume_doppler_Pipeline_VITIS_LOOP_245_4",
-                                                    "type": "function",
-                                                    "pipelined": "yes",
-                                                    "dataflowed": "no",
-                                                    "original_ti": 520,
-                                                    "original_tl": 520,
-                                                    "calculated_ti": -1,
-                                                    "calculated_tl": -1,
-                                                    "assume_ti": -1,
-                                                    "assume_tl": -1,
-                                                    "CIs": [],
-                                                    "loops": [
-                                                        {
-                                                            "name": "VITIS_LOOP_245_4",
-                                                            "type": "loop",
-                                                            "trip_count": 256,
-                                                            "pipelined": "yes",
-                                                            "dataflowed": "no",
-                                                            "original_ti": 512,
-                                                            "original_tl": 519,
-                                                            "calculated_ti": -1,
-                                                            "calculated_tl": -1,
-                                                            "assume_ti": -1,
-                                                            "assume_tl": -1,
-                                                            "CIs": [],
-                                                            "loops": []
-                                                        }
-                                                    ]
-                                                },
-                                                {
-                                                    "ID": 5,
-                                                    "name": "aie_consume_doppler_Pipeline_VITIS_LOOP_256_5",
-                                                    "type": "function",
-                                                    "pipelined": "yes",
-                                                    "dataflowed": "no",
-                                                    "original_ti": 197,
-                                                    "original_tl": 197,
-                                                    "calculated_ti": -1,
-                                                    "calculated_tl": -1,
-                                                    "assume_ti": -1,
-                                                    "assume_tl": -1,
-                                                    "CIs": [],
-                                                    "loops": [
-                                                        {
-                                                            "name": "VITIS_LOOP_256_5",
-                                                            "type": "loop",
-                                                            "trip_count": 64,
-                                                            "pipelined": "yes",
-                                                            "dataflowed": "no",
-                                                            "original_ti": 192,
-                                                            "original_tl": 192,
-                                                            "calculated_ti": -1,
-                                                            "calculated_tl": -1,
-                                                            "assume_ti": -1,
-                                                            "assume_tl": -1,
-                                                            "CIs": [],
-                                                            "loops": []
-                                                        }
-                                                    ]
-                                                },
-                                                {
-                                                    "ID": 6,
-                                                    "name": "aie_consume_doppler_Pipeline_VITIS_LOOP_296_6",
-                                                    "type": "function",
-                                                    "pipelined": "yes",
-                                                    "dataflowed": "no",
-                                                    "original_ti": 273,
-                                                    "original_tl": 273,
-                                                    "calculated_ti": -1,
-                                                    "calculated_tl": -1,
-                                                    "assume_ti": -1,
-                                                    "assume_tl": -1,
-                                                    "CIs": [],
-                                                    "loops": [
-                                                        {
-                                                            "name": "VITIS_LOOP_296_6",
-                                                            "type": "loop",
-                                                            "trip_count": 16,
-                                                            "pipelined": "yes",
-                                                            "dataflowed": "no",
-                                                            "original_ti": 256,
-                                                            "original_tl": 272,
-                                                            "calculated_ti": -1,
-                                                            "calculated_tl": -1,
-                                                            "assume_ti": -1,
-                                                            "assume_tl": -1,
-                                                            "CIs": [],
-                                                            "loops": []
-                                                        }
-                                                    ]
-                                                },
-                                                {
-                                                    "ID": 7,
-                                                    "name": "aie_consume_doppler_Pipeline_VITIS_LOOP_327_9",
+                                                    "name": "aie_consume_doppler_Pipeline_VITIS_LOOP_213_2",
                                                     "type": "function",
                                                     "pipelined": "yes",
                                                     "dataflowed": "no",
@@ -655,7 +516,7 @@
                                                     "CIs": [],
                                                     "loops": [
                                                         {
-                                                            "name": "VITIS_LOOP_327_9",
+                                                            "name": "VITIS_LOOP_213_2",
                                                             "type": "loop",
                                                             "trip_count": 256,
                                                             "pipelined": "yes",
@@ -672,8 +533,70 @@
                                                     ]
                                                 },
                                                 {
-                                                    "ID": 8,
-                                                    "name": "aie_consume_doppler_Pipeline_VITIS_LOOP_335_10",
+                                                    "ID": 3,
+                                                    "name": "aie_consume_doppler_Pipeline_VITIS_LOOP_249_3",
+                                                    "type": "function",
+                                                    "pipelined": "yes",
+                                                    "dataflowed": "no",
+                                                    "original_ti": 31,
+                                                    "original_tl": 31,
+                                                    "calculated_ti": -1,
+                                                    "calculated_tl": -1,
+                                                    "assume_ti": -1,
+                                                    "assume_tl": -1,
+                                                    "CIs": [],
+                                                    "loops": [
+                                                        {
+                                                            "name": "VITIS_LOOP_249_3",
+                                                            "type": "loop",
+                                                            "trip_count": 29,
+                                                            "pipelined": "yes",
+                                                            "dataflowed": "no",
+                                                            "original_ti": 29,
+                                                            "original_tl": 29,
+                                                            "calculated_ti": -1,
+                                                            "calculated_tl": -1,
+                                                            "assume_ti": -1,
+                                                            "assume_tl": -1,
+                                                            "CIs": [],
+                                                            "loops": []
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "ID": 4,
+                                                    "name": "aie_consume_doppler_Pipeline_VITIS_LOOP_259_4",
+                                                    "type": "function",
+                                                    "pipelined": "yes",
+                                                    "dataflowed": "no",
+                                                    "original_ti": 515,
+                                                    "original_tl": 515,
+                                                    "calculated_ti": -1,
+                                                    "calculated_tl": -1,
+                                                    "assume_ti": -1,
+                                                    "assume_tl": -1,
+                                                    "CIs": [],
+                                                    "loops": [
+                                                        {
+                                                            "name": "VITIS_LOOP_259_4",
+                                                            "type": "loop",
+                                                            "trip_count": 256,
+                                                            "pipelined": "yes",
+                                                            "dataflowed": "no",
+                                                            "original_ti": 512,
+                                                            "original_tl": 514,
+                                                            "calculated_ti": -1,
+                                                            "calculated_tl": -1,
+                                                            "assume_ti": -1,
+                                                            "assume_tl": -1,
+                                                            "CIs": [],
+                                                            "loops": []
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "ID": 5,
+                                                    "name": "aie_consume_doppler_Pipeline_VITIS_LOOP_270_5",
                                                     "type": "function",
                                                     "pipelined": "yes",
                                                     "dataflowed": "no",
@@ -686,13 +609,106 @@
                                                     "CIs": [],
                                                     "loops": [
                                                         {
-                                                            "name": "VITIS_LOOP_335_10",
+                                                            "name": "VITIS_LOOP_270_5",
+                                                            "type": "loop",
+                                                            "trip_count": 64,
+                                                            "pipelined": "yes",
+                                                            "dataflowed": "no",
+                                                            "original_ti": 128,
+                                                            "original_tl": 128,
+                                                            "calculated_ti": -1,
+                                                            "calculated_tl": -1,
+                                                            "assume_ti": -1,
+                                                            "assume_tl": -1,
+                                                            "CIs": [],
+                                                            "loops": []
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "ID": 6,
+                                                    "name": "aie_consume_doppler_Pipeline_VITIS_LOOP_310_6",
+                                                    "type": "function",
+                                                    "pipelined": "yes",
+                                                    "dataflowed": "no",
+                                                    "original_ti": 94,
+                                                    "original_tl": 94,
+                                                    "calculated_ti": -1,
+                                                    "calculated_tl": -1,
+                                                    "assume_ti": -1,
+                                                    "assume_tl": -1,
+                                                    "CIs": [],
+                                                    "loops": [
+                                                        {
+                                                            "name": "VITIS_LOOP_310_6",
+                                                            "type": "loop",
+                                                            "trip_count": 16,
+                                                            "pipelined": "yes",
+                                                            "dataflowed": "no",
+                                                            "original_ti": 16,
+                                                            "original_tl": 93,
+                                                            "calculated_ti": -1,
+                                                            "calculated_tl": -1,
+                                                            "assume_ti": -1,
+                                                            "assume_tl": -1,
+                                                            "CIs": [],
+                                                            "loops": []
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "ID": 7,
+                                                    "name": "aie_consume_doppler_Pipeline_VITIS_LOOP_341_9",
+                                                    "type": "function",
+                                                    "pipelined": "yes",
+                                                    "dataflowed": "no",
+                                                    "original_ti": 258,
+                                                    "original_tl": 258,
+                                                    "calculated_ti": -1,
+                                                    "calculated_tl": -1,
+                                                    "assume_ti": -1,
+                                                    "assume_tl": -1,
+                                                    "CIs": [],
+                                                    "loops": [
+                                                        {
+                                                            "name": "VITIS_LOOP_341_9",
+                                                            "type": "loop",
+                                                            "trip_count": 256,
+                                                            "pipelined": "yes",
+                                                            "dataflowed": "no",
+                                                            "original_ti": 256,
+                                                            "original_tl": 257,
+                                                            "calculated_ti": -1,
+                                                            "calculated_tl": -1,
+                                                            "assume_ti": -1,
+                                                            "assume_tl": -1,
+                                                            "CIs": [],
+                                                            "loops": []
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "ID": 8,
+                                                    "name": "aie_consume_doppler_Pipeline_VITIS_LOOP_349_10",
+                                                    "type": "function",
+                                                    "pipelined": "yes",
+                                                    "dataflowed": "no",
+                                                    "original_ti": 131,
+                                                    "original_tl": 131,
+                                                    "calculated_ti": -1,
+                                                    "calculated_tl": -1,
+                                                    "assume_ti": -1,
+                                                    "assume_tl": -1,
+                                                    "CIs": [],
+                                                    "loops": [
+                                                        {
+                                                            "name": "VITIS_LOOP_349_10",
                                                             "type": "loop",
                                                             "trip_count": 129,
                                                             "pipelined": "yes",
                                                             "dataflowed": "no",
                                                             "original_ti": 129,
-                                                            "original_tl": 131,
+                                                            "original_tl": 130,
                                                             "calculated_ti": -1,
                                                             "calculated_tl": -1,
                                                             "assume_ti": -1,

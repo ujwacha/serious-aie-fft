@@ -1,13 +1,13 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'Block_entry_gmem_wr_proc'" level="0">
-<item name = "Date">Sat Nov 14 14:52:50 2026
+<item name = "Date">Sat Dec  5 12:38:26 2026
 </item>
 <item name = "Version">2026.1 (Build 6493734 on Jun 16 2026)</item>
 <item name = "Project">central-controller-element</item>
-<item name = "Solution">hls</item>
-<item name = "Product family">azynq</item>
-<item name = "Target device">xa7z030-fbg484-1I</item>
+<item name = "Solution">hls (Vitis Kernel Flow Target)</item>
+<item name = "Product family">versalaiedge</item>
+<item name = "Target device">xcve2802-vsvh1760-2MP-e-S</item>
 </section>
 
 <section name = "Performance Estimates" level="0">
@@ -15,7 +15,7 @@
 <section name = "" level="1">
 <item name = "Summary"><table name="" hasTotal="0">
 <keys size="4">Clock, Target, Estimated, Uncertainty</keys>
-<column name="ap_clk">8.00 ns, 7.026 ns, 2.16 ns</column>
+<column name="ap_clk">8.00 ns, 5.453 ns, 2.16 ns</column>
 </table>
 </item>
 </section>
@@ -31,9 +31,9 @@
 <section name = "" level="1">
 <item name = "Instance"><table name="" hasTotal="0">
 <keys size="9">Instance, Module, min, max, min, max, min, max, Type</keys>
-<column name="grp_aie_range_consume_fu_150">aie_range_consume, ?, ?, ?, ?, ?, ?, no</column>
-<column name="grp_seq_generator_fu_179">seq_generator, ?, ?, ?, ?, ?, ?, no</column>
-<column name="grp_doppler_fu_189">doppler, ?, ?, ?, ?, ?, ?, no</column>
+<column name="grp_aie_range_consume_fu_118">aie_range_consume, ?, ?, ?, ?, ?, ?, no</column>
+<column name="grp_seq_generator_fu_137">seq_generator, ?, ?, ?, ?, ?, ?, no</column>
+<column name="grp_doppler_fu_148">doppler, ?, ?, ?, ?, ?, ?, no</column>
 </table>
 </item>
 <item name = "Loop"><table name="" hasTotal="0">
@@ -50,23 +50,23 @@
 <item name = "Summary"><table name="" hasTotal="1">
 <keys size="6">Name, BRAM_18K, DSP, FF, LUT, URAM</keys>
 <column name="DSP">-, -, -, -, -</column>
-<column name="Expression">-, -, 0, 8, -</column>
-<column name="FIFO">11, -, 314, 148, -</column>
-<column name="Instance">24, 14, 4737, 8129, 0</column>
+<column name="Expression">-, -, 0, 4, -</column>
+<column name="FIFO">5, -, 98, 193, 0</column>
+<column name="Instance">15, 14, 4460, 10685, 0</column>
 <column name="Memory">-, -, -, -, -</column>
-<column name="Multiplexer">-, -, 0, 494, -</column>
-<column name="Register">-, -, 191, -, -</column>
-<specialColumn name="Available">530, 400, 157200, 78600, 0</specialColumn>
-<specialColumn name="Utilization (%)">6, 3, 3, 11, 0</specialColumn>
+<column name="Multiplexer">-, -, 0, 25754, -</column>
+<column name="Register">-, -, 150, -, -</column>
+<specialColumn name="Available">1200, 1312, 1041408, 520704, 264</specialColumn>
+<specialColumn name="Utilization (%)">1, 1, ~0, 7, 0</specialColumn>
 </table>
 </item>
 <item name = "Detail">
 <section name = "" level="1">
 <item name = "Instance"><table name="" hasTotal="1">
 <keys size="7">Instance, Module, BRAM_18K, DSP, FF, LUT, URAM</keys>
-<column name="grp_aie_range_consume_fu_150">aie_range_consume, 3, 0, 1105, 3465, 0</column>
-<column name="grp_doppler_fu_189">doppler, 17, 14, 2907, 3990, 0</column>
-<column name="grp_seq_generator_fu_179">seq_generator, 4, 0, 725, 674, 0</column>
+<column name="grp_aie_range_consume_fu_118">aie_range_consume, 0, 0, 1285, 4122, 0</column>
+<column name="grp_doppler_fu_148">doppler, 11, 14, 2563, 5975, 0</column>
+<column name="grp_seq_generator_fu_137">seq_generator, 4, 0, 612, 588, 0</column>
 </table>
 </item>
 <item name = "DSP"><table name="" hasTotal="0">
@@ -79,79 +79,67 @@
 </item>
 <item name = "FIFO"><table name="" hasTotal="1">
 <keys size="8">Name, BRAM_18K, FF, LUT, URAM, Depth, Bits, Size:D*B</keys>
-<column name="idx_stream_fifo_U">2, 157, 74, 0, 128, 32, 4096</column>
-<column name="mask_stream_fifo_U">9, 157, 74, 0, 128, 160, 20480</column>
+<column name="idx_stream_fifo_U">0, 65, 147, 0, 128, 32, 4096</column>
+<column name="mask_stream_fifo_U">5, 33, 46, 0, 128, 160, 20480</column>
 </table>
 </item>
 <item name = "Expression"><table name="" hasTotal="1">
 <keys size="7">Variable Name, Operation, DSP, FF, LUT, Bitwidth P0, Bitwidth P1</keys>
-<column name="grp_doppler_fu_189_out_d_02_TREADY">and, 0, 0, 2, 1, 1</column>
-<column name="grp_doppler_fu_189_out_d_03_TREADY">and, 0, 0, 2, 1, 1</column>
+<column name="grp_doppler_fu_148_out_d_01_TREADY">and, 0, 0, 2, 1, 1</column>
 <column name="ap_block_state1">or, 0, 0, 2, 1, 1</column>
-<column name="ap_block_state8">or, 0, 0, 2, 1, 1</column>
 </table>
 </item>
 <item name = "Multiplexer"><table name="" hasTotal="1">
 <keys size="5">Name, LUT, Input Size, Bits, Total Bits</keys>
-<column name="ap_NS_fsm">48, 9, 1, 9</column>
-<column name="ap_done">9, 2, 1, 2</column>
-<column name="idx_stream_read">9, 2, 1, 2</column>
-<column name="idx_stream_write">9, 2, 1, 2</column>
-<column name="in_d_02_TREADY_int_regslice">9, 2, 1, 2</column>
-<column name="in_d_03_TREADY_int_regslice">9, 2, 1, 2</column>
-<column name="in_r_00_TREADY_int_regslice">9, 2, 1, 2</column>
-<column name="in_r_01_TREADY_int_regslice">9, 2, 1, 2</column>
-<column name="m_axi_gmem_0_ARVALID">9, 2, 1, 2</column>
-<column name="m_axi_gmem_0_AWADDR">14, 3, 64, 192</column>
-<column name="m_axi_gmem_0_AWBURST">14, 3, 2, 6</column>
-<column name="m_axi_gmem_0_AWCACHE">14, 3, 4, 12</column>
-<column name="m_axi_gmem_0_AWID">14, 3, 1, 3</column>
-<column name="m_axi_gmem_0_AWLEN">14, 3, 32, 96</column>
-<column name="m_axi_gmem_0_AWLOCK">14, 3, 2, 6</column>
-<column name="m_axi_gmem_0_AWPROT">14, 3, 3, 9</column>
-<column name="m_axi_gmem_0_AWQOS">14, 3, 4, 12</column>
-<column name="m_axi_gmem_0_AWREGION">14, 3, 4, 12</column>
-<column name="m_axi_gmem_0_AWSIZE">14, 3, 3, 9</column>
-<column name="m_axi_gmem_0_AWUSER">14, 3, 1, 3</column>
-<column name="m_axi_gmem_0_AWVALID">14, 3, 1, 3</column>
-<column name="m_axi_gmem_0_BREADY">14, 3, 1, 3</column>
-<column name="m_axi_gmem_0_RREADY">9, 2, 1, 2</column>
-<column name="m_axi_gmem_0_WDATA">14, 3, 32, 96</column>
-<column name="m_axi_gmem_0_WID">14, 3, 1, 3</column>
-<column name="m_axi_gmem_0_WLAST">14, 3, 1, 3</column>
-<column name="m_axi_gmem_0_WSTRB">14, 3, 4, 12</column>
-<column name="m_axi_gmem_0_WUSER">14, 3, 1, 3</column>
-<column name="m_axi_gmem_0_WVALID">14, 3, 1, 3</column>
-<column name="mask_stream_read">9, 2, 1, 2</column>
-<column name="mask_stream_write">9, 2, 1, 2</column>
-<column name="out_d_02_TDATA_int_regslice">9, 2, 32, 64</column>
-<column name="out_d_02_TKEEP_int_regslice">9, 2, 4, 8</column>
-<column name="out_d_02_TLAST_int_regslice">9, 2, 1, 2</column>
-<column name="out_d_02_TSTRB_int_regslice">9, 2, 4, 8</column>
-<column name="out_d_03_TDATA_int_regslice">9, 2, 32, 64</column>
-<column name="out_d_03_TKEEP_int_regslice">9, 2, 4, 8</column>
-<column name="out_d_03_TLAST_int_regslice">9, 2, 1, 2</column>
-<column name="out_d_03_TSTRB_int_regslice">9, 2, 4, 8</column>
-<column name="real_start">9, 2, 1, 2</column>
+<column name="ap_NS_fsm">5, 9, 1, 9</column>
+<column name="ap_done">1, 2, 1, 2</column>
+<column name="idx_stream_read">1, 2, 1, 2</column>
+<column name="idx_stream_write">1, 2, 1, 2</column>
+<column name="in_d_01_TREADY_int_regslice">1, 2, 1, 2</column>
+<column name="in_r_00_TREADY_int_regslice">1, 2, 1, 2</column>
+<column name="m_axi_gmem_0_ARVALID">1, 2, 1, 2</column>
+<column name="m_axi_gmem_0_AWADDR">64, 3, 64, 192</column>
+<column name="m_axi_gmem_0_AWBURST">8, 3, 2, 6</column>
+<column name="m_axi_gmem_0_AWCACHE">8, 3, 4, 12</column>
+<column name="m_axi_gmem_0_AWID">1, 3, 1, 3</column>
+<column name="m_axi_gmem_0_AWLEN">32, 3, 32, 96</column>
+<column name="m_axi_gmem_0_AWLOCK">8, 3, 2, 6</column>
+<column name="m_axi_gmem_0_AWPROT">8, 3, 3, 9</column>
+<column name="m_axi_gmem_0_AWQOS">8, 3, 4, 12</column>
+<column name="m_axi_gmem_0_AWREGION">8, 3, 4, 12</column>
+<column name="m_axi_gmem_0_AWSIZE">8, 3, 3, 9</column>
+<column name="m_axi_gmem_0_AWUSER">1, 3, 1, 3</column>
+<column name="m_axi_gmem_0_AWVALID">1, 3, 1, 3</column>
+<column name="m_axi_gmem_0_BREADY">1, 3, 1, 3</column>
+<column name="m_axi_gmem_0_RREADY">1, 2, 1, 2</column>
+<column name="m_axi_gmem_0_WDATA">25466, 3, 512, 1536</column>
+<column name="m_axi_gmem_0_WID">1, 3, 1, 3</column>
+<column name="m_axi_gmem_0_WLAST">1, 3, 1, 3</column>
+<column name="m_axi_gmem_0_WSTRB">64, 3, 64, 192</column>
+<column name="m_axi_gmem_0_WUSER">1, 3, 1, 3</column>
+<column name="m_axi_gmem_0_WVALID">1, 3, 1, 3</column>
+<column name="mask_stream_read">1, 2, 1, 2</column>
+<column name="mask_stream_write">1, 2, 1, 2</column>
+<column name="out_d_01_TDATA_int_regslice">32, 2, 32, 64</column>
+<column name="out_d_01_TKEEP_int_regslice">8, 2, 4, 8</column>
+<column name="out_d_01_TLAST_int_regslice">1, 2, 1, 2</column>
+<column name="out_d_01_TSTRB_int_regslice">8, 2, 4, 8</column>
+<column name="real_start">1, 2, 1, 2</column>
 </table>
 </item>
 <item name = "Register"><table name="" hasTotal="1">
 <keys size="5">Name, FF, LUT, Bits, Const Bits</keys>
 <column name="ap_CS_fsm">8, 0, 8, 0</column>
 <column name="ap_done_reg">1, 0, 1, 0</column>
-<column name="grp_aie_range_consume_fu_150_ap_start_reg">1, 0, 1, 0</column>
-<column name="grp_doppler_fu_189_ap_start_reg">1, 0, 1, 0</column>
-<column name="grp_seq_generator_fu_179_ap_start_reg">1, 0, 1, 0</column>
-<column name="mm_read_reg_250">64, 0, 64, 0</column>
-<column name="num_chirps_read_reg_245">32, 0, 32, 0</column>
-<column name="out_d_02_TDATA_reg">32, 0, 32, 0</column>
-<column name="out_d_02_TKEEP_reg">4, 0, 4, 0</column>
-<column name="out_d_02_TLAST_reg">1, 0, 1, 0</column>
-<column name="out_d_02_TSTRB_reg">4, 0, 4, 0</column>
-<column name="out_d_03_TDATA_reg">32, 0, 32, 0</column>
-<column name="out_d_03_TKEEP_reg">4, 0, 4, 0</column>
-<column name="out_d_03_TLAST_reg">1, 0, 1, 0</column>
-<column name="out_d_03_TSTRB_reg">4, 0, 4, 0</column>
+<column name="grp_aie_range_consume_fu_118_ap_start_reg">1, 0, 1, 0</column>
+<column name="grp_doppler_fu_148_ap_start_reg">1, 0, 1, 0</column>
+<column name="grp_seq_generator_fu_137_ap_start_reg">1, 0, 1, 0</column>
+<column name="mm_read_reg_194">64, 0, 64, 0</column>
+<column name="num_chirps_read_reg_188">32, 0, 32, 0</column>
+<column name="out_d_01_TDATA_reg">32, 0, 32, 0</column>
+<column name="out_d_01_TKEEP_reg">4, 0, 4, 0</column>
+<column name="out_d_01_TLAST_reg">1, 0, 1, 0</column>
+<column name="out_d_01_TSTRB_reg">4, 0, 4, 0</column>
 <column name="start_once_reg">1, 0, 1, 0</column>
 </table>
 </item>
@@ -178,12 +166,6 @@
 <column name="in_r_00_TLAST">in, 1, axis, in_r_00_V_last_V, pointer</column>
 <column name="in_r_00_TKEEP">in, 4, axis, in_r_00_V_keep_V, pointer</column>
 <column name="in_r_00_TSTRB">in, 4, axis, in_r_00_V_strb_V, pointer</column>
-<column name="in_r_01_TDATA">in, 32, axis, in_r_01_V_data_V, pointer</column>
-<column name="in_r_01_TVALID">in, 1, axis, in_r_01_V_last_V, pointer</column>
-<column name="in_r_01_TREADY">out, 1, axis, in_r_01_V_last_V, pointer</column>
-<column name="in_r_01_TLAST">in, 1, axis, in_r_01_V_last_V, pointer</column>
-<column name="in_r_01_TKEEP">in, 4, axis, in_r_01_V_keep_V, pointer</column>
-<column name="in_r_01_TSTRB">in, 4, axis, in_r_01_V_strb_V, pointer</column>
 <column name="m_axi_gmem_0_AWVALID">out, 1, m_axi, gmem, pointer</column>
 <column name="m_axi_gmem_0_AWREADY">in, 1, m_axi, gmem, pointer</column>
 <column name="m_axi_gmem_0_AWADDR">out, 64, m_axi, gmem, pointer</column>
@@ -199,8 +181,8 @@
 <column name="m_axi_gmem_0_AWUSER">out, 1, m_axi, gmem, pointer</column>
 <column name="m_axi_gmem_0_WVALID">out, 1, m_axi, gmem, pointer</column>
 <column name="m_axi_gmem_0_WREADY">in, 1, m_axi, gmem, pointer</column>
-<column name="m_axi_gmem_0_WDATA">out, 32, m_axi, gmem, pointer</column>
-<column name="m_axi_gmem_0_WSTRB">out, 4, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_WDATA">out, 512, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_WSTRB">out, 64, m_axi, gmem, pointer</column>
 <column name="m_axi_gmem_0_WLAST">out, 1, m_axi, gmem, pointer</column>
 <column name="m_axi_gmem_0_WID">out, 1, m_axi, gmem, pointer</column>
 <column name="m_axi_gmem_0_WUSER">out, 1, m_axi, gmem, pointer</column>
@@ -219,7 +201,7 @@
 <column name="m_axi_gmem_0_ARUSER">out, 1, m_axi, gmem, pointer</column>
 <column name="m_axi_gmem_0_RVALID">in, 1, m_axi, gmem, pointer</column>
 <column name="m_axi_gmem_0_RREADY">out, 1, m_axi, gmem, pointer</column>
-<column name="m_axi_gmem_0_RDATA">in, 32, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_RDATA">in, 512, m_axi, gmem, pointer</column>
 <column name="m_axi_gmem_0_RLAST">in, 1, m_axi, gmem, pointer</column>
 <column name="m_axi_gmem_0_RID">in, 1, m_axi, gmem, pointer</column>
 <column name="m_axi_gmem_0_RFIFONUM">in, 9, m_axi, gmem, pointer</column>
@@ -232,30 +214,18 @@
 <column name="m_axi_gmem_0_BUSER">in, 1, m_axi, gmem, pointer</column>
 <column name="mm">in, 64, ap_none, mm, scalar</column>
 <column name="num_chirps">in, 32, ap_none, num_chirps, scalar</column>
-<column name="out_d_02_TDATA">out, 32, axis, out_d_02_V_data_V, pointer</column>
-<column name="out_d_02_TVALID">out, 1, axis, out_d_02_V_last_V, pointer</column>
-<column name="out_d_02_TREADY">in, 1, axis, out_d_02_V_last_V, pointer</column>
-<column name="out_d_02_TLAST">out, 1, axis, out_d_02_V_last_V, pointer</column>
-<column name="out_d_02_TKEEP">out, 4, axis, out_d_02_V_keep_V, pointer</column>
-<column name="out_d_02_TSTRB">out, 4, axis, out_d_02_V_strb_V, pointer</column>
-<column name="out_d_03_TDATA">out, 32, axis, out_d_03_V_data_V, pointer</column>
-<column name="out_d_03_TVALID">out, 1, axis, out_d_03_V_last_V, pointer</column>
-<column name="out_d_03_TREADY">in, 1, axis, out_d_03_V_last_V, pointer</column>
-<column name="out_d_03_TLAST">out, 1, axis, out_d_03_V_last_V, pointer</column>
-<column name="out_d_03_TKEEP">out, 4, axis, out_d_03_V_keep_V, pointer</column>
-<column name="out_d_03_TSTRB">out, 4, axis, out_d_03_V_strb_V, pointer</column>
-<column name="in_d_02_TDATA">in, 32, axis, in_d_02_V_data_V, pointer</column>
-<column name="in_d_02_TVALID">in, 1, axis, in_d_02_V_last_V, pointer</column>
-<column name="in_d_02_TREADY">out, 1, axis, in_d_02_V_last_V, pointer</column>
-<column name="in_d_02_TLAST">in, 1, axis, in_d_02_V_last_V, pointer</column>
-<column name="in_d_02_TKEEP">in, 4, axis, in_d_02_V_keep_V, pointer</column>
-<column name="in_d_02_TSTRB">in, 4, axis, in_d_02_V_strb_V, pointer</column>
-<column name="in_d_03_TDATA">in, 32, axis, in_d_03_V_data_V, pointer</column>
-<column name="in_d_03_TVALID">in, 1, axis, in_d_03_V_last_V, pointer</column>
-<column name="in_d_03_TREADY">out, 1, axis, in_d_03_V_last_V, pointer</column>
-<column name="in_d_03_TLAST">in, 1, axis, in_d_03_V_last_V, pointer</column>
-<column name="in_d_03_TKEEP">in, 4, axis, in_d_03_V_keep_V, pointer</column>
-<column name="in_d_03_TSTRB">in, 4, axis, in_d_03_V_strb_V, pointer</column>
+<column name="out_d_01_TDATA">out, 32, axis, out_d_01_V_data_V, pointer</column>
+<column name="out_d_01_TVALID">out, 1, axis, out_d_01_V_last_V, pointer</column>
+<column name="out_d_01_TREADY">in, 1, axis, out_d_01_V_last_V, pointer</column>
+<column name="out_d_01_TLAST">out, 1, axis, out_d_01_V_last_V, pointer</column>
+<column name="out_d_01_TKEEP">out, 4, axis, out_d_01_V_keep_V, pointer</column>
+<column name="out_d_01_TSTRB">out, 4, axis, out_d_01_V_strb_V, pointer</column>
+<column name="in_d_01_TDATA">in, 32, axis, in_d_01_V_data_V, pointer</column>
+<column name="in_d_01_TVALID">in, 1, axis, in_d_01_V_last_V, pointer</column>
+<column name="in_d_01_TREADY">out, 1, axis, in_d_01_V_last_V, pointer</column>
+<column name="in_d_01_TLAST">in, 1, axis, in_d_01_V_last_V, pointer</column>
+<column name="in_d_01_TKEEP">in, 4, axis, in_d_01_V_keep_V, pointer</column>
+<column name="in_d_01_TSTRB">in, 4, axis, in_d_01_V_strb_V, pointer</column>
 <column name="doppler_mask_stream_din">out, 64, ap_fifo, doppler_mask_stream, pointer</column>
 <column name="doppler_mask_stream_full_n">in, 1, ap_fifo, doppler_mask_stream, pointer</column>
 <column name="doppler_mask_stream_write">out, 1, ap_fifo, doppler_mask_stream, pointer</column>

@@ -16,7 +16,7 @@ if {${::AESL::PGuard_autoexp_gen}} {
 if {${::AESL::PGuard_autoexp_gen}} {
 if {[info proc ::AESL_LIB_XILADAPTER::xil_bram_gen] == "::AESL_LIB_XILADAPTER::xil_bram_gen"} {
 eval "::AESL_LIB_XILADAPTER::xil_bram_gen { \
-    id 104 \
+    id 111 \
     name in_adc0 \
     reset_level 1 \
     sync_rst true \
@@ -35,150 +35,74 @@ puts "@W \[IMPL-110\] Cannot find bus interface model in the library. Ignored ge
 if {${::AESL::PGuard_autoexp_gen}} {
 if {[info proc ::AESL_LIB_XILADAPTER::native_axis_add] == "::AESL_LIB_XILADAPTER::native_axis_add"} {
 eval "::AESL_LIB_XILADAPTER::native_axis_add { \
-    id 106 \
-    name out_d_02_V_data_V \
-    reset_level 1 \
-    sync_rst true \
-    corename {out_d_02} \
-    metadata {  } \
-    op interface \
-    ports { out_d_02_TREADY { I 1 bit } out_d_02_TDATA { O 32 vector } } \
-} "
-} else {
-puts "@W \[IMPL-110\] Cannot find bus interface model in the library. Ignored generation of bus interface for 'out_d_02_V_data_V'"
-}
-}
-
-
-# Native AXIS:
-if {${::AESL::PGuard_autoexp_gen}} {
-if {[info proc ::AESL_LIB_XILADAPTER::native_axis_add] == "::AESL_LIB_XILADAPTER::native_axis_add"} {
-eval "::AESL_LIB_XILADAPTER::native_axis_add { \
-    id 107 \
-    name out_d_02_V_keep_V \
-    reset_level 1 \
-    sync_rst true \
-    corename {out_d_02} \
-    metadata {  } \
-    op interface \
-    ports { out_d_02_TKEEP { O 4 vector } } \
-} "
-} else {
-puts "@W \[IMPL-110\] Cannot find bus interface model in the library. Ignored generation of bus interface for 'out_d_02_V_keep_V'"
-}
-}
-
-
-# Native AXIS:
-if {${::AESL::PGuard_autoexp_gen}} {
-if {[info proc ::AESL_LIB_XILADAPTER::native_axis_add] == "::AESL_LIB_XILADAPTER::native_axis_add"} {
-eval "::AESL_LIB_XILADAPTER::native_axis_add { \
-    id 108 \
-    name out_d_02_V_strb_V \
-    reset_level 1 \
-    sync_rst true \
-    corename {out_d_02} \
-    metadata {  } \
-    op interface \
-    ports { out_d_02_TSTRB { O 4 vector } } \
-} "
-} else {
-puts "@W \[IMPL-110\] Cannot find bus interface model in the library. Ignored generation of bus interface for 'out_d_02_V_strb_V'"
-}
-}
-
-
-# Native AXIS:
-if {${::AESL::PGuard_autoexp_gen}} {
-if {[info proc ::AESL_LIB_XILADAPTER::native_axis_add] == "::AESL_LIB_XILADAPTER::native_axis_add"} {
-eval "::AESL_LIB_XILADAPTER::native_axis_add { \
-    id 109 \
-    name out_d_02_V_last_V \
-    reset_level 1 \
-    sync_rst true \
-    corename {out_d_02} \
-    metadata {  } \
-    op interface \
-    ports { out_d_02_TVALID { O 1 bit } out_d_02_TLAST { O 1 vector } } \
-} "
-} else {
-puts "@W \[IMPL-110\] Cannot find bus interface model in the library. Ignored generation of bus interface for 'out_d_02_V_last_V'"
-}
-}
-
-
-# Native AXIS:
-if {${::AESL::PGuard_autoexp_gen}} {
-if {[info proc ::AESL_LIB_XILADAPTER::native_axis_add] == "::AESL_LIB_XILADAPTER::native_axis_add"} {
-eval "::AESL_LIB_XILADAPTER::native_axis_add { \
-    id 110 \
-    name out_d_03_V_data_V \
-    reset_level 1 \
-    sync_rst true \
-    corename {out_d_03} \
-    metadata {  } \
-    op interface \
-    ports { out_d_03_TREADY { I 1 bit } out_d_03_TDATA { O 32 vector } } \
-} "
-} else {
-puts "@W \[IMPL-110\] Cannot find bus interface model in the library. Ignored generation of bus interface for 'out_d_03_V_data_V'"
-}
-}
-
-
-# Native AXIS:
-if {${::AESL::PGuard_autoexp_gen}} {
-if {[info proc ::AESL_LIB_XILADAPTER::native_axis_add] == "::AESL_LIB_XILADAPTER::native_axis_add"} {
-eval "::AESL_LIB_XILADAPTER::native_axis_add { \
-    id 111 \
-    name out_d_03_V_keep_V \
-    reset_level 1 \
-    sync_rst true \
-    corename {out_d_03} \
-    metadata {  } \
-    op interface \
-    ports { out_d_03_TKEEP { O 4 vector } } \
-} "
-} else {
-puts "@W \[IMPL-110\] Cannot find bus interface model in the library. Ignored generation of bus interface for 'out_d_03_V_keep_V'"
-}
-}
-
-
-# Native AXIS:
-if {${::AESL::PGuard_autoexp_gen}} {
-if {[info proc ::AESL_LIB_XILADAPTER::native_axis_add] == "::AESL_LIB_XILADAPTER::native_axis_add"} {
-eval "::AESL_LIB_XILADAPTER::native_axis_add { \
-    id 112 \
-    name out_d_03_V_strb_V \
-    reset_level 1 \
-    sync_rst true \
-    corename {out_d_03} \
-    metadata {  } \
-    op interface \
-    ports { out_d_03_TSTRB { O 4 vector } } \
-} "
-} else {
-puts "@W \[IMPL-110\] Cannot find bus interface model in the library. Ignored generation of bus interface for 'out_d_03_V_strb_V'"
-}
-}
-
-
-# Native AXIS:
-if {${::AESL::PGuard_autoexp_gen}} {
-if {[info proc ::AESL_LIB_XILADAPTER::native_axis_add] == "::AESL_LIB_XILADAPTER::native_axis_add"} {
-eval "::AESL_LIB_XILADAPTER::native_axis_add { \
     id 113 \
-    name out_d_03_V_last_V \
+    name out_d_01_V_data_V \
     reset_level 1 \
     sync_rst true \
-    corename {out_d_03} \
+    corename {out_d_01} \
     metadata {  } \
     op interface \
-    ports { out_d_03_TVALID { O 1 bit } out_d_03_TLAST { O 1 vector } } \
+    ports { out_d_01_TREADY { I 1 bit } out_d_01_TDATA { O 32 vector } } \
 } "
 } else {
-puts "@W \[IMPL-110\] Cannot find bus interface model in the library. Ignored generation of bus interface for 'out_d_03_V_last_V'"
+puts "@W \[IMPL-110\] Cannot find bus interface model in the library. Ignored generation of bus interface for 'out_d_01_V_data_V'"
+}
+}
+
+
+# Native AXIS:
+if {${::AESL::PGuard_autoexp_gen}} {
+if {[info proc ::AESL_LIB_XILADAPTER::native_axis_add] == "::AESL_LIB_XILADAPTER::native_axis_add"} {
+eval "::AESL_LIB_XILADAPTER::native_axis_add { \
+    id 114 \
+    name out_d_01_V_keep_V \
+    reset_level 1 \
+    sync_rst true \
+    corename {out_d_01} \
+    metadata {  } \
+    op interface \
+    ports { out_d_01_TKEEP { O 4 vector } } \
+} "
+} else {
+puts "@W \[IMPL-110\] Cannot find bus interface model in the library. Ignored generation of bus interface for 'out_d_01_V_keep_V'"
+}
+}
+
+
+# Native AXIS:
+if {${::AESL::PGuard_autoexp_gen}} {
+if {[info proc ::AESL_LIB_XILADAPTER::native_axis_add] == "::AESL_LIB_XILADAPTER::native_axis_add"} {
+eval "::AESL_LIB_XILADAPTER::native_axis_add { \
+    id 115 \
+    name out_d_01_V_strb_V \
+    reset_level 1 \
+    sync_rst true \
+    corename {out_d_01} \
+    metadata {  } \
+    op interface \
+    ports { out_d_01_TSTRB { O 4 vector } } \
+} "
+} else {
+puts "@W \[IMPL-110\] Cannot find bus interface model in the library. Ignored generation of bus interface for 'out_d_01_V_strb_V'"
+}
+}
+
+
+# Native AXIS:
+if {${::AESL::PGuard_autoexp_gen}} {
+if {[info proc ::AESL_LIB_XILADAPTER::native_axis_add] == "::AESL_LIB_XILADAPTER::native_axis_add"} {
+eval "::AESL_LIB_XILADAPTER::native_axis_add { \
+    id 116 \
+    name out_d_01_V_last_V \
+    reset_level 1 \
+    sync_rst true \
+    corename {out_d_01} \
+    metadata {  } \
+    op interface \
+    ports { out_d_01_TVALID { O 1 bit } out_d_01_TLAST { O 1 vector } } \
+} "
+} else {
+puts "@W \[IMPL-110\] Cannot find bus interface model in the library. Ignored generation of bus interface for 'out_d_01_V_last_V'"
 }
 }
 
@@ -186,7 +110,7 @@ puts "@W \[IMPL-110\] Cannot find bus interface model in the library. Ignored ge
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 105 \
+    id 112 \
     name in_adc0_offset \
     type other \
     dir I \

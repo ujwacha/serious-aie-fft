@@ -15,7 +15,7 @@ generic (
     C_M_AXI_GMEM_ADDR_WIDTH : INTEGER := 64;
     C_M_AXI_GMEM_ID_WIDTH : INTEGER := 1;
     C_M_AXI_GMEM_AWUSER_WIDTH : INTEGER := 1;
-    C_M_AXI_GMEM_DATA_WIDTH : INTEGER := 32;
+    C_M_AXI_GMEM_DATA_WIDTH : INTEGER := 512;
     C_M_AXI_GMEM_WUSER_WIDTH : INTEGER := 1;
     C_M_AXI_GMEM_ARUSER_WIDTH : INTEGER := 1;
     C_M_AXI_GMEM_RUSER_WIDTH : INTEGER := 1;
@@ -97,52 +97,28 @@ port (
     out_r_00_TKEEP : OUT STD_LOGIC_VECTOR (3 downto 0);
     out_r_00_TSTRB : OUT STD_LOGIC_VECTOR (3 downto 0);
     out_r_00_TLAST : OUT STD_LOGIC_VECTOR (0 downto 0);
-    out_r_01_TDATA : OUT STD_LOGIC_VECTOR (31 downto 0);
-    out_r_01_TKEEP : OUT STD_LOGIC_VECTOR (3 downto 0);
-    out_r_01_TSTRB : OUT STD_LOGIC_VECTOR (3 downto 0);
-    out_r_01_TLAST : OUT STD_LOGIC_VECTOR (0 downto 0);
     in_r_00_TDATA : IN STD_LOGIC_VECTOR (31 downto 0);
     in_r_00_TKEEP : IN STD_LOGIC_VECTOR (3 downto 0);
     in_r_00_TSTRB : IN STD_LOGIC_VECTOR (3 downto 0);
     in_r_00_TLAST : IN STD_LOGIC_VECTOR (0 downto 0);
-    in_r_01_TDATA : IN STD_LOGIC_VECTOR (31 downto 0);
-    in_r_01_TKEEP : IN STD_LOGIC_VECTOR (3 downto 0);
-    in_r_01_TSTRB : IN STD_LOGIC_VECTOR (3 downto 0);
-    in_r_01_TLAST : IN STD_LOGIC_VECTOR (0 downto 0);
-    out_d_02_TDATA : OUT STD_LOGIC_VECTOR (31 downto 0);
-    out_d_02_TKEEP : OUT STD_LOGIC_VECTOR (3 downto 0);
-    out_d_02_TSTRB : OUT STD_LOGIC_VECTOR (3 downto 0);
-    out_d_02_TLAST : OUT STD_LOGIC_VECTOR (0 downto 0);
-    out_d_03_TDATA : OUT STD_LOGIC_VECTOR (31 downto 0);
-    out_d_03_TKEEP : OUT STD_LOGIC_VECTOR (3 downto 0);
-    out_d_03_TSTRB : OUT STD_LOGIC_VECTOR (3 downto 0);
-    out_d_03_TLAST : OUT STD_LOGIC_VECTOR (0 downto 0);
-    in_d_02_TDATA : IN STD_LOGIC_VECTOR (31 downto 0);
-    in_d_02_TKEEP : IN STD_LOGIC_VECTOR (3 downto 0);
-    in_d_02_TSTRB : IN STD_LOGIC_VECTOR (3 downto 0);
-    in_d_02_TLAST : IN STD_LOGIC_VECTOR (0 downto 0);
-    in_d_03_TDATA : IN STD_LOGIC_VECTOR (31 downto 0);
-    in_d_03_TKEEP : IN STD_LOGIC_VECTOR (3 downto 0);
-    in_d_03_TSTRB : IN STD_LOGIC_VECTOR (3 downto 0);
-    in_d_03_TLAST : IN STD_LOGIC_VECTOR (0 downto 0);
+    out_d_01_TDATA : OUT STD_LOGIC_VECTOR (31 downto 0);
+    out_d_01_TKEEP : OUT STD_LOGIC_VECTOR (3 downto 0);
+    out_d_01_TSTRB : OUT STD_LOGIC_VECTOR (3 downto 0);
+    out_d_01_TLAST : OUT STD_LOGIC_VECTOR (0 downto 0);
+    in_d_01_TDATA : IN STD_LOGIC_VECTOR (31 downto 0);
+    in_d_01_TKEEP : IN STD_LOGIC_VECTOR (3 downto 0);
+    in_d_01_TSTRB : IN STD_LOGIC_VECTOR (3 downto 0);
+    in_d_01_TLAST : IN STD_LOGIC_VECTOR (0 downto 0);
     in_adc0_TVALID : IN STD_LOGIC;
     in_adc0_TREADY : OUT STD_LOGIC;
     out_r_00_TVALID : OUT STD_LOGIC;
     out_r_00_TREADY : IN STD_LOGIC;
-    out_r_01_TVALID : OUT STD_LOGIC;
-    out_r_01_TREADY : IN STD_LOGIC;
     in_r_00_TVALID : IN STD_LOGIC;
     in_r_00_TREADY : OUT STD_LOGIC;
-    in_r_01_TVALID : IN STD_LOGIC;
-    in_r_01_TREADY : OUT STD_LOGIC;
-    out_d_02_TVALID : OUT STD_LOGIC;
-    out_d_02_TREADY : IN STD_LOGIC;
-    out_d_03_TVALID : OUT STD_LOGIC;
-    out_d_03_TREADY : IN STD_LOGIC;
-    in_d_02_TVALID : IN STD_LOGIC;
-    in_d_02_TREADY : OUT STD_LOGIC;
-    in_d_03_TVALID : IN STD_LOGIC;
-    in_d_03_TREADY : OUT STD_LOGIC );
+    out_d_01_TVALID : OUT STD_LOGIC;
+    out_d_01_TREADY : IN STD_LOGIC;
+    in_d_01_TVALID : IN STD_LOGIC;
+    in_d_01_TREADY : OUT STD_LOGIC );
 end;
 
 
@@ -151,7 +127,7 @@ architecture behav of kernel is
     attribute DowngradeIPIdentifiedWarnings of behav : architecture is "yes";
     attribute CORE_GENERATION_INFO : STRING;
     attribute CORE_GENERATION_INFO of behav : architecture is
-    "kernel_kernel,hls_ip_2026_1,{HLS_INPUT_TYPE=cxx,HLS_INPUT_FLOAT=0,HLS_INPUT_FIXED=0,HLS_INPUT_PART=xa7z030-fbg484-1I,HLS_INPUT_CLOCK=8.000000,HLS_INPUT_ARCH=dataflow,HLS_SYN_CLOCK=7.026000,HLS_SYN_LAT=-1,HLS_SYN_TPT=-1,HLS_SYN_MEM=43,HLS_SYN_DSP=0,HLS_SYN_FF=6699,HLS_SYN_LUT=10383,HLS_VERSION=2026_1}";
+    "kernel_kernel,hls_ip_2026_1,{HLS_INPUT_TYPE=cxx,HLS_INPUT_FLOAT=0,HLS_INPUT_FIXED=0,HLS_INPUT_PART=xcve2802-vsvh1760-2MP-e-S,HLS_INPUT_CLOCK=8.000000,HLS_INPUT_ARCH=dataflow,HLS_SYN_CLOCK=5.453000,HLS_SYN_LAT=-1,HLS_SYN_TPT=-1,HLS_SYN_MEM=37,HLS_SYN_DSP=0,HLS_SYN_FF=9665,HLS_SYN_LUT=40403,HLS_VERSION=2026_1}";
     constant C_S_AXI_DATA_WIDTH : INTEGER := 32;
     constant ap_const_logic_1 : STD_LOGIC := '1';
     constant C_M_AXI_DATA_WIDTH : INTEGER := 32;
@@ -160,7 +136,13 @@ architecture behav of kernel is
     constant ap_const_lv2_0 : STD_LOGIC_VECTOR (1 downto 0) := "00";
     constant ap_const_boolean_1 : BOOLEAN := true;
 
-    signal ap_rst_n_inv : STD_LOGIC;
+attribute shreg_extract : string;
+    signal ap_rst_reg_2 : STD_LOGIC := '1';
+attribute shreg_extract of ap_rst_reg_2 : signal is "no";
+    signal ap_rst_reg_1 : STD_LOGIC := '1';
+attribute shreg_extract of ap_rst_reg_1 : signal is "no";
+    signal ap_rst_n_inv : STD_LOGIC := '1';
+attribute shreg_extract of ap_rst_n_inv : signal is "no";
     signal mm : STD_LOGIC_VECTOR (63 downto 0);
     signal num_chirps : STD_LOGIC_VECTOR (31 downto 0);
     signal ap_start : STD_LOGIC;
@@ -171,7 +153,7 @@ architecture behav of kernel is
     signal gmem_0_WREADY : STD_LOGIC;
     signal gmem_0_ARREADY : STD_LOGIC;
     signal gmem_0_RVALID : STD_LOGIC;
-    signal gmem_0_RDATA : STD_LOGIC_VECTOR (31 downto 0);
+    signal gmem_0_RDATA : STD_LOGIC_VECTOR (511 downto 0);
     signal gmem_0_RLAST : STD_LOGIC;
     signal gmem_0_RID : STD_LOGIC_VECTOR (0 downto 0);
     signal gmem_0_RFIFONUM : STD_LOGIC_VECTOR (8 downto 0);
@@ -192,11 +174,6 @@ architecture behav of kernel is
     signal adc_forward_U0_out_r_00_TKEEP : STD_LOGIC_VECTOR (3 downto 0);
     signal adc_forward_U0_out_r_00_TSTRB : STD_LOGIC_VECTOR (3 downto 0);
     signal adc_forward_U0_out_r_00_TLAST : STD_LOGIC_VECTOR (0 downto 0);
-    signal adc_forward_U0_out_r_01_TDATA : STD_LOGIC_VECTOR (31 downto 0);
-    signal adc_forward_U0_out_r_01_TVALID : STD_LOGIC;
-    signal adc_forward_U0_out_r_01_TKEEP : STD_LOGIC_VECTOR (3 downto 0);
-    signal adc_forward_U0_out_r_01_TSTRB : STD_LOGIC_VECTOR (3 downto 0);
-    signal adc_forward_U0_out_r_01_TLAST : STD_LOGIC_VECTOR (0 downto 0);
     signal Block_entry_gmem_wr_proc_U0_ap_start : STD_LOGIC;
     signal Block_entry_gmem_wr_proc_U0_ap_done : STD_LOGIC;
     signal Block_entry_gmem_wr_proc_U0_ap_continue : STD_LOGIC;
@@ -205,7 +182,6 @@ architecture behav of kernel is
     signal Block_entry_gmem_wr_proc_U0_start_out : STD_LOGIC;
     signal Block_entry_gmem_wr_proc_U0_start_write : STD_LOGIC;
     signal Block_entry_gmem_wr_proc_U0_in_r_00_TREADY : STD_LOGIC;
-    signal Block_entry_gmem_wr_proc_U0_in_r_01_TREADY : STD_LOGIC;
     signal Block_entry_gmem_wr_proc_U0_m_axi_gmem_0_AWVALID : STD_LOGIC;
     signal Block_entry_gmem_wr_proc_U0_m_axi_gmem_0_AWADDR : STD_LOGIC_VECTOR (63 downto 0);
     signal Block_entry_gmem_wr_proc_U0_m_axi_gmem_0_AWID : STD_LOGIC_VECTOR (0 downto 0);
@@ -219,8 +195,8 @@ architecture behav of kernel is
     signal Block_entry_gmem_wr_proc_U0_m_axi_gmem_0_AWREGION : STD_LOGIC_VECTOR (3 downto 0);
     signal Block_entry_gmem_wr_proc_U0_m_axi_gmem_0_AWUSER : STD_LOGIC_VECTOR (0 downto 0);
     signal Block_entry_gmem_wr_proc_U0_m_axi_gmem_0_WVALID : STD_LOGIC;
-    signal Block_entry_gmem_wr_proc_U0_m_axi_gmem_0_WDATA : STD_LOGIC_VECTOR (31 downto 0);
-    signal Block_entry_gmem_wr_proc_U0_m_axi_gmem_0_WSTRB : STD_LOGIC_VECTOR (3 downto 0);
+    signal Block_entry_gmem_wr_proc_U0_m_axi_gmem_0_WDATA : STD_LOGIC_VECTOR (511 downto 0);
+    signal Block_entry_gmem_wr_proc_U0_m_axi_gmem_0_WSTRB : STD_LOGIC_VECTOR (63 downto 0);
     signal Block_entry_gmem_wr_proc_U0_m_axi_gmem_0_WLAST : STD_LOGIC;
     signal Block_entry_gmem_wr_proc_U0_m_axi_gmem_0_WID : STD_LOGIC_VECTOR (0 downto 0);
     signal Block_entry_gmem_wr_proc_U0_m_axi_gmem_0_WUSER : STD_LOGIC_VECTOR (0 downto 0);
@@ -238,18 +214,12 @@ architecture behav of kernel is
     signal Block_entry_gmem_wr_proc_U0_m_axi_gmem_0_ARUSER : STD_LOGIC_VECTOR (0 downto 0);
     signal Block_entry_gmem_wr_proc_U0_m_axi_gmem_0_RREADY : STD_LOGIC;
     signal Block_entry_gmem_wr_proc_U0_m_axi_gmem_0_BREADY : STD_LOGIC;
-    signal Block_entry_gmem_wr_proc_U0_out_d_02_TDATA : STD_LOGIC_VECTOR (31 downto 0);
-    signal Block_entry_gmem_wr_proc_U0_out_d_02_TVALID : STD_LOGIC;
-    signal Block_entry_gmem_wr_proc_U0_out_d_02_TKEEP : STD_LOGIC_VECTOR (3 downto 0);
-    signal Block_entry_gmem_wr_proc_U0_out_d_02_TSTRB : STD_LOGIC_VECTOR (3 downto 0);
-    signal Block_entry_gmem_wr_proc_U0_out_d_02_TLAST : STD_LOGIC_VECTOR (0 downto 0);
-    signal Block_entry_gmem_wr_proc_U0_out_d_03_TDATA : STD_LOGIC_VECTOR (31 downto 0);
-    signal Block_entry_gmem_wr_proc_U0_out_d_03_TVALID : STD_LOGIC;
-    signal Block_entry_gmem_wr_proc_U0_out_d_03_TKEEP : STD_LOGIC_VECTOR (3 downto 0);
-    signal Block_entry_gmem_wr_proc_U0_out_d_03_TSTRB : STD_LOGIC_VECTOR (3 downto 0);
-    signal Block_entry_gmem_wr_proc_U0_out_d_03_TLAST : STD_LOGIC_VECTOR (0 downto 0);
-    signal Block_entry_gmem_wr_proc_U0_in_d_02_TREADY : STD_LOGIC;
-    signal Block_entry_gmem_wr_proc_U0_in_d_03_TREADY : STD_LOGIC;
+    signal Block_entry_gmem_wr_proc_U0_out_d_01_TDATA : STD_LOGIC_VECTOR (31 downto 0);
+    signal Block_entry_gmem_wr_proc_U0_out_d_01_TVALID : STD_LOGIC;
+    signal Block_entry_gmem_wr_proc_U0_out_d_01_TKEEP : STD_LOGIC_VECTOR (3 downto 0);
+    signal Block_entry_gmem_wr_proc_U0_out_d_01_TSTRB : STD_LOGIC_VECTOR (3 downto 0);
+    signal Block_entry_gmem_wr_proc_U0_out_d_01_TLAST : STD_LOGIC_VECTOR (0 downto 0);
+    signal Block_entry_gmem_wr_proc_U0_in_d_01_TREADY : STD_LOGIC;
     signal Block_entry_gmem_wr_proc_U0_doppler_mask_stream_din : STD_LOGIC_VECTOR (63 downto 0);
     signal Block_entry_gmem_wr_proc_U0_doppler_mask_stream_write : STD_LOGIC;
     signal Block_entry_gmem_wr_proc_U0_doppler_mask_stream_num_data_valid : STD_LOGIC_VECTOR (31 downto 0);
@@ -298,12 +268,6 @@ architecture behav of kernel is
         out_r_00_TKEEP : OUT STD_LOGIC_VECTOR (3 downto 0);
         out_r_00_TSTRB : OUT STD_LOGIC_VECTOR (3 downto 0);
         out_r_00_TLAST : OUT STD_LOGIC_VECTOR (0 downto 0);
-        out_r_01_TDATA : OUT STD_LOGIC_VECTOR (31 downto 0);
-        out_r_01_TVALID : OUT STD_LOGIC;
-        out_r_01_TREADY : IN STD_LOGIC;
-        out_r_01_TKEEP : OUT STD_LOGIC_VECTOR (3 downto 0);
-        out_r_01_TSTRB : OUT STD_LOGIC_VECTOR (3 downto 0);
-        out_r_01_TLAST : OUT STD_LOGIC_VECTOR (0 downto 0);
         num_chirps : IN STD_LOGIC_VECTOR (31 downto 0) );
     end component;
 
@@ -326,12 +290,6 @@ architecture behav of kernel is
         in_r_00_TKEEP : IN STD_LOGIC_VECTOR (3 downto 0);
         in_r_00_TSTRB : IN STD_LOGIC_VECTOR (3 downto 0);
         in_r_00_TLAST : IN STD_LOGIC_VECTOR (0 downto 0);
-        in_r_01_TDATA : IN STD_LOGIC_VECTOR (31 downto 0);
-        in_r_01_TVALID : IN STD_LOGIC;
-        in_r_01_TREADY : OUT STD_LOGIC;
-        in_r_01_TKEEP : IN STD_LOGIC_VECTOR (3 downto 0);
-        in_r_01_TSTRB : IN STD_LOGIC_VECTOR (3 downto 0);
-        in_r_01_TLAST : IN STD_LOGIC_VECTOR (0 downto 0);
         m_axi_gmem_0_AWVALID : OUT STD_LOGIC;
         m_axi_gmem_0_AWREADY : IN STD_LOGIC;
         m_axi_gmem_0_AWADDR : OUT STD_LOGIC_VECTOR (63 downto 0);
@@ -347,8 +305,8 @@ architecture behav of kernel is
         m_axi_gmem_0_AWUSER : OUT STD_LOGIC_VECTOR (0 downto 0);
         m_axi_gmem_0_WVALID : OUT STD_LOGIC;
         m_axi_gmem_0_WREADY : IN STD_LOGIC;
-        m_axi_gmem_0_WDATA : OUT STD_LOGIC_VECTOR (31 downto 0);
-        m_axi_gmem_0_WSTRB : OUT STD_LOGIC_VECTOR (3 downto 0);
+        m_axi_gmem_0_WDATA : OUT STD_LOGIC_VECTOR (511 downto 0);
+        m_axi_gmem_0_WSTRB : OUT STD_LOGIC_VECTOR (63 downto 0);
         m_axi_gmem_0_WLAST : OUT STD_LOGIC;
         m_axi_gmem_0_WID : OUT STD_LOGIC_VECTOR (0 downto 0);
         m_axi_gmem_0_WUSER : OUT STD_LOGIC_VECTOR (0 downto 0);
@@ -367,7 +325,7 @@ architecture behav of kernel is
         m_axi_gmem_0_ARUSER : OUT STD_LOGIC_VECTOR (0 downto 0);
         m_axi_gmem_0_RVALID : IN STD_LOGIC;
         m_axi_gmem_0_RREADY : OUT STD_LOGIC;
-        m_axi_gmem_0_RDATA : IN STD_LOGIC_VECTOR (31 downto 0);
+        m_axi_gmem_0_RDATA : IN STD_LOGIC_VECTOR (511 downto 0);
         m_axi_gmem_0_RLAST : IN STD_LOGIC;
         m_axi_gmem_0_RID : IN STD_LOGIC_VECTOR (0 downto 0);
         m_axi_gmem_0_RFIFONUM : IN STD_LOGIC_VECTOR (8 downto 0);
@@ -380,30 +338,18 @@ architecture behav of kernel is
         m_axi_gmem_0_BUSER : IN STD_LOGIC_VECTOR (0 downto 0);
         mm : IN STD_LOGIC_VECTOR (63 downto 0);
         num_chirps : IN STD_LOGIC_VECTOR (31 downto 0);
-        out_d_02_TDATA : OUT STD_LOGIC_VECTOR (31 downto 0);
-        out_d_02_TVALID : OUT STD_LOGIC;
-        out_d_02_TREADY : IN STD_LOGIC;
-        out_d_02_TKEEP : OUT STD_LOGIC_VECTOR (3 downto 0);
-        out_d_02_TSTRB : OUT STD_LOGIC_VECTOR (3 downto 0);
-        out_d_02_TLAST : OUT STD_LOGIC_VECTOR (0 downto 0);
-        out_d_03_TDATA : OUT STD_LOGIC_VECTOR (31 downto 0);
-        out_d_03_TVALID : OUT STD_LOGIC;
-        out_d_03_TREADY : IN STD_LOGIC;
-        out_d_03_TKEEP : OUT STD_LOGIC_VECTOR (3 downto 0);
-        out_d_03_TSTRB : OUT STD_LOGIC_VECTOR (3 downto 0);
-        out_d_03_TLAST : OUT STD_LOGIC_VECTOR (0 downto 0);
-        in_d_02_TDATA : IN STD_LOGIC_VECTOR (31 downto 0);
-        in_d_02_TVALID : IN STD_LOGIC;
-        in_d_02_TREADY : OUT STD_LOGIC;
-        in_d_02_TKEEP : IN STD_LOGIC_VECTOR (3 downto 0);
-        in_d_02_TSTRB : IN STD_LOGIC_VECTOR (3 downto 0);
-        in_d_02_TLAST : IN STD_LOGIC_VECTOR (0 downto 0);
-        in_d_03_TDATA : IN STD_LOGIC_VECTOR (31 downto 0);
-        in_d_03_TVALID : IN STD_LOGIC;
-        in_d_03_TREADY : OUT STD_LOGIC;
-        in_d_03_TKEEP : IN STD_LOGIC_VECTOR (3 downto 0);
-        in_d_03_TSTRB : IN STD_LOGIC_VECTOR (3 downto 0);
-        in_d_03_TLAST : IN STD_LOGIC_VECTOR (0 downto 0);
+        out_d_01_TDATA : OUT STD_LOGIC_VECTOR (31 downto 0);
+        out_d_01_TVALID : OUT STD_LOGIC;
+        out_d_01_TREADY : IN STD_LOGIC;
+        out_d_01_TKEEP : OUT STD_LOGIC_VECTOR (3 downto 0);
+        out_d_01_TSTRB : OUT STD_LOGIC_VECTOR (3 downto 0);
+        out_d_01_TLAST : OUT STD_LOGIC_VECTOR (0 downto 0);
+        in_d_01_TDATA : IN STD_LOGIC_VECTOR (31 downto 0);
+        in_d_01_TVALID : IN STD_LOGIC;
+        in_d_01_TREADY : OUT STD_LOGIC;
+        in_d_01_TKEEP : IN STD_LOGIC_VECTOR (3 downto 0);
+        in_d_01_TSTRB : IN STD_LOGIC_VECTOR (3 downto 0);
+        in_d_01_TLAST : IN STD_LOGIC_VECTOR (0 downto 0);
         doppler_mask_stream_din : OUT STD_LOGIC_VECTOR (63 downto 0);
         doppler_mask_stream_full_n : IN STD_LOGIC;
         doppler_mask_stream_write : OUT STD_LOGIC;
@@ -575,7 +521,7 @@ architecture behav of kernel is
         I_CH0_ARLEN : IN STD_LOGIC_VECTOR (31 downto 0);
         I_CH0_RVALID : OUT STD_LOGIC;
         I_CH0_RREADY : IN STD_LOGIC;
-        I_CH0_RDATA : OUT STD_LOGIC_VECTOR (31 downto 0);
+        I_CH0_RDATA : OUT STD_LOGIC_VECTOR (511 downto 0);
         I_CH0_RFIFONUM : OUT STD_LOGIC_VECTOR (8 downto 0);
         I_CH0_AWVALID : IN STD_LOGIC;
         I_CH0_AWREADY : OUT STD_LOGIC;
@@ -583,8 +529,8 @@ architecture behav of kernel is
         I_CH0_AWLEN : IN STD_LOGIC_VECTOR (31 downto 0);
         I_CH0_WVALID : IN STD_LOGIC;
         I_CH0_WREADY : OUT STD_LOGIC;
-        I_CH0_WDATA : IN STD_LOGIC_VECTOR (31 downto 0);
-        I_CH0_WSTRB : IN STD_LOGIC_VECTOR (3 downto 0);
+        I_CH0_WDATA : IN STD_LOGIC_VECTOR (511 downto 0);
+        I_CH0_WSTRB : IN STD_LOGIC_VECTOR (63 downto 0);
         I_CH0_BVALID : OUT STD_LOGIC;
         I_CH0_BREADY : IN STD_LOGIC );
     end component;
@@ -628,7 +574,7 @@ begin
     gmem_m_axi_U : component kernel_gmem_m_axi
     generic map (
         CONSERVATIVE => 1,
-        USER_MAXREQS => 7,
+        USER_MAXREQS => 73,
         MAX_READ_BURST_LENGTH => 16,
         MAX_WRITE_BURST_LENGTH => 16,
         C_M_AXI_ID_WIDTH => C_M_AXI_GMEM_ID_WIDTH,
@@ -645,7 +591,7 @@ begin
         CH0_NUM_READ_OUTSTANDING => 16,
         CH0_NUM_WRITE_OUTSTANDING => 16,
         CH0_USER_RFIFONUM_WIDTH => 9,
-        CH0_USER_DW => 32,
+        CH0_USER_DW => 512,
         CH0_USER_AW => 64,
         NUM_READ_OUTSTANDING => 16,
         NUM_WRITE_OUTSTANDING => 16)
@@ -738,12 +684,6 @@ begin
         out_r_00_TKEEP => adc_forward_U0_out_r_00_TKEEP,
         out_r_00_TSTRB => adc_forward_U0_out_r_00_TSTRB,
         out_r_00_TLAST => adc_forward_U0_out_r_00_TLAST,
-        out_r_01_TDATA => adc_forward_U0_out_r_01_TDATA,
-        out_r_01_TVALID => adc_forward_U0_out_r_01_TVALID,
-        out_r_01_TREADY => out_r_01_TREADY,
-        out_r_01_TKEEP => adc_forward_U0_out_r_01_TKEEP,
-        out_r_01_TSTRB => adc_forward_U0_out_r_01_TSTRB,
-        out_r_01_TLAST => adc_forward_U0_out_r_01_TLAST,
         num_chirps => num_chirps);
 
     Block_entry_gmem_wr_proc_U0 : component kernel_Block_entry_gmem_wr_proc
@@ -764,12 +704,6 @@ begin
         in_r_00_TKEEP => in_r_00_TKEEP,
         in_r_00_TSTRB => in_r_00_TSTRB,
         in_r_00_TLAST => in_r_00_TLAST,
-        in_r_01_TDATA => in_r_01_TDATA,
-        in_r_01_TVALID => in_r_01_TVALID,
-        in_r_01_TREADY => Block_entry_gmem_wr_proc_U0_in_r_01_TREADY,
-        in_r_01_TKEEP => in_r_01_TKEEP,
-        in_r_01_TSTRB => in_r_01_TSTRB,
-        in_r_01_TLAST => in_r_01_TLAST,
         m_axi_gmem_0_AWVALID => Block_entry_gmem_wr_proc_U0_m_axi_gmem_0_AWVALID,
         m_axi_gmem_0_AWREADY => gmem_0_AWREADY,
         m_axi_gmem_0_AWADDR => Block_entry_gmem_wr_proc_U0_m_axi_gmem_0_AWADDR,
@@ -818,30 +752,18 @@ begin
         m_axi_gmem_0_BUSER => gmem_0_BUSER,
         mm => mm,
         num_chirps => num_chirps,
-        out_d_02_TDATA => Block_entry_gmem_wr_proc_U0_out_d_02_TDATA,
-        out_d_02_TVALID => Block_entry_gmem_wr_proc_U0_out_d_02_TVALID,
-        out_d_02_TREADY => out_d_02_TREADY,
-        out_d_02_TKEEP => Block_entry_gmem_wr_proc_U0_out_d_02_TKEEP,
-        out_d_02_TSTRB => Block_entry_gmem_wr_proc_U0_out_d_02_TSTRB,
-        out_d_02_TLAST => Block_entry_gmem_wr_proc_U0_out_d_02_TLAST,
-        out_d_03_TDATA => Block_entry_gmem_wr_proc_U0_out_d_03_TDATA,
-        out_d_03_TVALID => Block_entry_gmem_wr_proc_U0_out_d_03_TVALID,
-        out_d_03_TREADY => out_d_03_TREADY,
-        out_d_03_TKEEP => Block_entry_gmem_wr_proc_U0_out_d_03_TKEEP,
-        out_d_03_TSTRB => Block_entry_gmem_wr_proc_U0_out_d_03_TSTRB,
-        out_d_03_TLAST => Block_entry_gmem_wr_proc_U0_out_d_03_TLAST,
-        in_d_02_TDATA => in_d_02_TDATA,
-        in_d_02_TVALID => in_d_02_TVALID,
-        in_d_02_TREADY => Block_entry_gmem_wr_proc_U0_in_d_02_TREADY,
-        in_d_02_TKEEP => in_d_02_TKEEP,
-        in_d_02_TSTRB => in_d_02_TSTRB,
-        in_d_02_TLAST => in_d_02_TLAST,
-        in_d_03_TDATA => in_d_03_TDATA,
-        in_d_03_TVALID => in_d_03_TVALID,
-        in_d_03_TREADY => Block_entry_gmem_wr_proc_U0_in_d_03_TREADY,
-        in_d_03_TKEEP => in_d_03_TKEEP,
-        in_d_03_TSTRB => in_d_03_TSTRB,
-        in_d_03_TLAST => in_d_03_TLAST,
+        out_d_01_TDATA => Block_entry_gmem_wr_proc_U0_out_d_01_TDATA,
+        out_d_01_TVALID => Block_entry_gmem_wr_proc_U0_out_d_01_TVALID,
+        out_d_01_TREADY => out_d_01_TREADY,
+        out_d_01_TKEEP => Block_entry_gmem_wr_proc_U0_out_d_01_TKEEP,
+        out_d_01_TSTRB => Block_entry_gmem_wr_proc_U0_out_d_01_TSTRB,
+        out_d_01_TLAST => Block_entry_gmem_wr_proc_U0_out_d_01_TLAST,
+        in_d_01_TDATA => in_d_01_TDATA,
+        in_d_01_TVALID => in_d_01_TVALID,
+        in_d_01_TREADY => Block_entry_gmem_wr_proc_U0_in_d_01_TREADY,
+        in_d_01_TKEEP => in_d_01_TKEEP,
+        in_d_01_TSTRB => in_d_01_TSTRB,
+        in_d_01_TLAST => in_d_01_TLAST,
         doppler_mask_stream_din => Block_entry_gmem_wr_proc_U0_doppler_mask_stream_din,
         doppler_mask_stream_full_n => doppler_mask_stream_full_n,
         doppler_mask_stream_write => Block_entry_gmem_wr_proc_U0_doppler_mask_stream_write,
@@ -926,6 +848,27 @@ begin
         end if;
     end process;
 
+
+    ap_rst_n_inv_assign_proc : process (ap_clk)
+    begin
+        if (ap_clk'event and ap_clk = '1') then
+            ap_rst_n_inv <= ap_rst_reg_1;
+        end if;
+    end process;
+
+    ap_rst_reg_1_assign_proc : process (ap_clk)
+    begin
+        if (ap_clk'event and ap_clk = '1') then
+            ap_rst_reg_1 <= ap_rst_reg_2;
+        end if;
+    end process;
+
+    ap_rst_reg_2_assign_proc : process (ap_clk)
+    begin
+        if (ap_clk'event and ap_clk = '1') then
+                        ap_rst_reg_2 <= not(ap_rst_n);
+        end if;
+    end process;
     Block_entry_gmem_wr_proc_U0_ap_continue <= ap_sync_done;
     Block_entry_gmem_wr_proc_U0_ap_start <= ((ap_sync_reg_Block_entry_gmem_wr_proc_U0_ap_ready xor ap_const_logic_1) and ap_start and ap_const_logic_1);
     Block_entry_gmem_wr_proc_U0_doppler_mask_stream_fifo_cap <= std_logic_vector(IEEE.numeric_std.resize(unsigned(std_logic_vector(IEEE.numeric_std.resize(unsigned(doppler_mask_stream_fifo_cap),8))),32));
@@ -935,12 +878,6 @@ begin
     ap_done <= ap_sync_done;
     ap_idle <= (dummy_U0_ap_idle and adc_forward_U0_ap_idle and Block_entry_gmem_wr_proc_U0_ap_idle);
     ap_ready <= ap_sync_ready;
-
-    ap_rst_n_inv_assign_proc : process(ap_rst_n)
-    begin
-                ap_rst_n_inv <= not(ap_rst_n);
-    end process;
-
     ap_sync_Block_entry_gmem_wr_proc_U0_ap_ready <= (ap_sync_reg_Block_entry_gmem_wr_proc_U0_ap_ready or Block_entry_gmem_wr_proc_U0_ap_ready);
     ap_sync_adc_forward_U0_ap_ready <= (ap_sync_reg_adc_forward_U0_ap_ready or adc_forward_U0_ap_ready);
     ap_sync_done <= (dummy_U0_ap_done and adc_forward_U0_ap_done and Block_entry_gmem_wr_proc_U0_ap_done);
@@ -955,29 +892,17 @@ begin
     gmem_0_RRESP <= ap_const_lv2_0;
     gmem_0_RUSER <= ap_const_lv1_0;
     in_adc0_TREADY <= adc_forward_U0_in_adc0_TREADY;
-    in_d_02_TREADY <= Block_entry_gmem_wr_proc_U0_in_d_02_TREADY;
-    in_d_03_TREADY <= Block_entry_gmem_wr_proc_U0_in_d_03_TREADY;
+    in_d_01_TREADY <= Block_entry_gmem_wr_proc_U0_in_d_01_TREADY;
     in_r_00_TREADY <= Block_entry_gmem_wr_proc_U0_in_r_00_TREADY;
-    in_r_01_TREADY <= Block_entry_gmem_wr_proc_U0_in_r_01_TREADY;
-    out_d_02_TDATA <= Block_entry_gmem_wr_proc_U0_out_d_02_TDATA;
-    out_d_02_TKEEP <= Block_entry_gmem_wr_proc_U0_out_d_02_TKEEP;
-    out_d_02_TLAST <= Block_entry_gmem_wr_proc_U0_out_d_02_TLAST;
-    out_d_02_TSTRB <= Block_entry_gmem_wr_proc_U0_out_d_02_TSTRB;
-    out_d_02_TVALID <= Block_entry_gmem_wr_proc_U0_out_d_02_TVALID;
-    out_d_03_TDATA <= Block_entry_gmem_wr_proc_U0_out_d_03_TDATA;
-    out_d_03_TKEEP <= Block_entry_gmem_wr_proc_U0_out_d_03_TKEEP;
-    out_d_03_TLAST <= Block_entry_gmem_wr_proc_U0_out_d_03_TLAST;
-    out_d_03_TSTRB <= Block_entry_gmem_wr_proc_U0_out_d_03_TSTRB;
-    out_d_03_TVALID <= Block_entry_gmem_wr_proc_U0_out_d_03_TVALID;
+    out_d_01_TDATA <= Block_entry_gmem_wr_proc_U0_out_d_01_TDATA;
+    out_d_01_TKEEP <= Block_entry_gmem_wr_proc_U0_out_d_01_TKEEP;
+    out_d_01_TLAST <= Block_entry_gmem_wr_proc_U0_out_d_01_TLAST;
+    out_d_01_TSTRB <= Block_entry_gmem_wr_proc_U0_out_d_01_TSTRB;
+    out_d_01_TVALID <= Block_entry_gmem_wr_proc_U0_out_d_01_TVALID;
     out_r_00_TDATA <= adc_forward_U0_out_r_00_TDATA;
     out_r_00_TKEEP <= adc_forward_U0_out_r_00_TKEEP;
     out_r_00_TLAST <= adc_forward_U0_out_r_00_TLAST;
     out_r_00_TSTRB <= adc_forward_U0_out_r_00_TSTRB;
     out_r_00_TVALID <= adc_forward_U0_out_r_00_TVALID;
-    out_r_01_TDATA <= adc_forward_U0_out_r_01_TDATA;
-    out_r_01_TKEEP <= adc_forward_U0_out_r_01_TKEEP;
-    out_r_01_TLAST <= adc_forward_U0_out_r_01_TLAST;
-    out_r_01_TSTRB <= adc_forward_U0_out_r_01_TSTRB;
-    out_r_01_TVALID <= adc_forward_U0_out_r_01_TVALID;
     start_for_dummy_U0_din <= (0=>ap_const_logic_1, others=>'-');
 end behav;

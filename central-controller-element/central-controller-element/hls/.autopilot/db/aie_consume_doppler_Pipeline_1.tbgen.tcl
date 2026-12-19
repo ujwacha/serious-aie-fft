@@ -15,7 +15,7 @@ set hasInterrupt 0
 set DLRegFirstOffset 0
 set DLRegItemOffset 0
 set svuvm_can_support 1
-set cdfgNum 27
+set cdfgNum 28
 set C_modelName {aie_consume_doppler_Pipeline_1}
 set C_modelType { void 0 }
 set ap_memory_interface_dict [dict create]
@@ -56,7 +56,7 @@ set NewPortList {[
 
 set ArgLastReadFirstWriteLatency {
 	aie_consume_doppler_Pipeline_1 {
-		histogram {Type O LastRead -1 FirstWrite 1}}}
+		histogram {Type O LastRead -1 FirstWrite 0}}}
 
 set hasDtUnsupportedChannel 0
 
@@ -66,7 +66,6 @@ set PerformanceInfo {[
 ]}
 
 set PipelineEnableSignalInfo {[
-	{"Pipeline" : "0", "EnableSignal" : "ap_enable_pp0"}
 ]}
 
 set Spec2ImplPortList { 

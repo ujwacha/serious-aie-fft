@@ -77,10 +77,10 @@ private:
 public:
   threshold_kernel_better(int32 _in_len, float _thr_db = 8.393f);
 
+  // AIE-ML has one 32-bit stream in and one 32-bit stream out per core, so
+  // the whole frame arrives on a single stream in natural order.
   void run(input_stream<cint16>* in0,
-	   input_stream<cint16>* in1,
-           output_stream<cint16>* data0,
-           output_stream<cint16>* data1);
+           output_stream<cint16>* data0);
 
   static void registerKernelClass(void)
   {

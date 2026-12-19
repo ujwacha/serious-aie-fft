@@ -20,7 +20,7 @@ if {${::AESL::PGuard_autoexp_gen}} {
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 93 \
+    id 99 \
     name mask_stream \
     type fifo \
     dir I \
@@ -35,7 +35,7 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 94 \
+    id 100 \
     name idx_stream \
     type fifo \
     dir O \
@@ -44,6 +44,21 @@ eval "cg_default_interface_gen_dc { \
     corename dc_idx_stream \
     op interface \
     ports { idx_stream_din { O 32 vector } idx_stream_full_n { I 1 bit } idx_stream_write { O 1 bit } } \
+} "
+}
+
+# Direct connection:
+if {${::AESL::PGuard_autoexp_gen}} {
+eval "cg_default_interface_gen_dc { \
+    id 101 \
+    name num_chirps \
+    type other \
+    dir I \
+    reset_level 1 \
+    sync_rst true \
+    corename dc_num_chirps \
+    op interface \
+    ports { num_chirps { I 32 vector } } \
 } "
 }
 

@@ -61,6 +61,7 @@ attribute shreg_extract : string;
     signal ap_sig_allocacmp_i_3 : STD_LOGIC_VECTOR (7 downto 0);
     signal ap_block_pp0_stage0 : BOOLEAN;
     signal ap_block_pp0_stage0_11001_grp1 : BOOLEAN;
+    signal doppler_mask_stream_read_local : STD_LOGIC;
     signal ap_done_reg : STD_LOGIC := '0';
     signal ap_continue_int : STD_LOGIC;
     signal ap_done_int : STD_LOGIC;
@@ -271,13 +272,14 @@ begin
         end if; 
     end process;
 
+    doppler_mask_stream_read <= doppler_mask_stream_read_local;
 
-    doppler_mask_stream_read_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter1, ap_block_pp0_stage0_11001_grp1)
+    doppler_mask_stream_read_local_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter1, ap_block_pp0_stage0_11001_grp1)
     begin
         if (((ap_const_boolean_0 = ap_block_pp0_stage0_11001_grp1) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
-            doppler_mask_stream_read <= ap_const_logic_1;
+            doppler_mask_stream_read_local <= ap_const_logic_1;
         else 
-            doppler_mask_stream_read <= ap_const_logic_0;
+            doppler_mask_stream_read_local <= ap_const_logic_0;
         end if; 
     end process;
 

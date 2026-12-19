@@ -58,8 +58,9 @@ wire    grp_dummy_Pipeline_VITIS_LOOP_15_2_fu_28_doppler_mask_stream_read;
 reg    grp_dummy_Pipeline_VITIS_LOOP_15_2_fu_28_ap_start_reg;
 wire    ap_CS_fsm_state3;
 wire    ap_CS_fsm_state4;
-wire   [15:0] rank_fu_34_p1;
-wire   [0:0] icmp_ln12_fu_38_p2;
+reg    doppler_mask_stream_read_local;
+wire   [15:0] rank_fu_36_p1;
+wire   [0:0] icmp_ln12_fu_40_p2;
 reg   [3:0] ap_NS_fsm;
 reg    ap_block_state1;
 reg    ap_ST_fsm_state1_blk;
@@ -103,7 +104,7 @@ always @ (posedge ap_clk) begin
     end else begin
         if ((ap_continue == 1'b1)) begin
             ap_done_reg <= 1'b0;
-        end else if (((icmp_ln12_fu_38_p2 == 1'd1) & (doppler_mask_stream_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state2))) begin
+        end else if (((icmp_ln12_fu_40_p2 == 1'd1) & (doppler_mask_stream_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state2))) begin
             ap_done_reg <= 1'b1;
         end
     end
@@ -148,7 +149,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((icmp_ln12_fu_38_p2 == 1'd1) & (doppler_mask_stream_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state2))) begin
+    if (((icmp_ln12_fu_40_p2 == 1'd1) & (doppler_mask_stream_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state2))) begin
         ap_done = 1'b1;
     end else begin
         ap_done = ap_done_reg;
@@ -164,7 +165,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((icmp_ln12_fu_38_p2 == 1'd1) & (doppler_mask_stream_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state2))) begin
+    if (((icmp_ln12_fu_40_p2 == 1'd1) & (doppler_mask_stream_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state2))) begin
         ap_ready = 1'b1;
     end else begin
         ap_ready = 1'b0;
@@ -180,12 +181,18 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((doppler_mask_stream_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state2))) begin
-        doppler_mask_stream_read = 1'b1;
-    end else if ((1'b1 == ap_CS_fsm_state4)) begin
+    if ((1'b1 == ap_CS_fsm_state4)) begin
         doppler_mask_stream_read = grp_dummy_Pipeline_VITIS_LOOP_15_2_fu_28_doppler_mask_stream_read;
     end else begin
-        doppler_mask_stream_read = 1'b0;
+        doppler_mask_stream_read = doppler_mask_stream_read_local;
+    end
+end
+
+always @ (*) begin
+    if (((doppler_mask_stream_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state2))) begin
+        doppler_mask_stream_read_local = 1'b1;
+    end else begin
+        doppler_mask_stream_read_local = 1'b0;
     end
 end
 
@@ -199,9 +206,9 @@ always @ (*) begin
             end
         end
         ap_ST_fsm_state2 : begin
-            if (((icmp_ln12_fu_38_p2 == 1'd1) & (doppler_mask_stream_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state2))) begin
+            if (((icmp_ln12_fu_40_p2 == 1'd1) & (doppler_mask_stream_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state2))) begin
                 ap_NS_fsm = ap_ST_fsm_state1;
-            end else if (((icmp_ln12_fu_38_p2 == 1'd0) & (doppler_mask_stream_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state2))) begin
+            end else if (((icmp_ln12_fu_40_p2 == 1'd0) & (doppler_mask_stream_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state2))) begin
                 ap_NS_fsm = ap_ST_fsm_state3;
             end else begin
                 ap_NS_fsm = ap_ST_fsm_state2;
@@ -237,8 +244,8 @@ end
 
 assign grp_dummy_Pipeline_VITIS_LOOP_15_2_fu_28_ap_start = grp_dummy_Pipeline_VITIS_LOOP_15_2_fu_28_ap_start_reg;
 
-assign icmp_ln12_fu_38_p2 = ((rank_fu_34_p1 == 16'd65535) ? 1'b1 : 1'b0);
+assign icmp_ln12_fu_40_p2 = ((rank_fu_36_p1 == 16'd65535) ? 1'b1 : 1'b0);
 
-assign rank_fu_34_p1 = doppler_mask_stream_dout[15:0];
+assign rank_fu_36_p1 = doppler_mask_stream_dout[15:0];
 
 endmodule //kernel_dummy

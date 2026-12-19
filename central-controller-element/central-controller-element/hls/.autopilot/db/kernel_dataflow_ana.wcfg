@@ -52,21 +52,21 @@
             <obj_property name="Render_Data">/apatb_kernel_top/AESL_inst_kernel/adc_forward_U0/adc_forward_U0_activity.dataflowTxWaveData.Cycles</obj_property>
             <obj_property name="Value_Data">/apatb_kernel_top/AESL_inst_kernel/adc_forward_U0/adc_forward_U0_activity.dataflowTxWaveData.OutStanding</obj_property>
             <obj_property name="Detail_Data">/apatb_kernel_top/AESL_inst_kernel/adc_forward_U0/adc_forward_U0_activity.dataflowTxTooltipData</obj_property>
-            <wvobject type="group" fp_name="/apatb_kernel_top/AESL_inst_kernel/adc_forward_U0/grp_adc_forward_Pipeline_VITIS_LOOP_58_3_fu_93/grp_adc_forward_Pipeline_VITIS_LOOP_58_3_fu_93_activity">
-               <obj_property name="label">grp_adc_forward_Pipeline_VITIS_LOOP_58_3_fu_93_activity</obj_property>
+            <wvobject type="group" fp_name="/apatb_kernel_top/AESL_inst_kernel/adc_forward_U0/grp_adc_forward_Pipeline_VITIS_LOOP_57_3_fu_60/grp_adc_forward_Pipeline_VITIS_LOOP_57_3_fu_60_activity">
+               <obj_property name="label">grp_adc_forward_Pipeline_VITIS_LOOP_57_3_fu_60_activity</obj_property>
                <obj_property name="DisplayName">label</obj_property>
                <obj_property name="UseFullPath">true</obj_property>
-               <obj_property name="ElementShortName">grp_adc_forward_Pipeline_VITIS_LOOP_58_3_fu_93_activity</obj_property>
-               <obj_property name="ObjectShortName">grp_adc_forward_Pipeline_VITIS_LOOP_58_3_fu_93_activity</obj_property>
+               <obj_property name="ElementShortName">grp_adc_forward_Pipeline_VITIS_LOOP_57_3_fu_60_activity</obj_property>
+               <obj_property name="ObjectShortName">grp_adc_forward_Pipeline_VITIS_LOOP_57_3_fu_60_activity</obj_property>
                <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
                <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
                <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
                <obj_property name="UseCustomSignalColor">true</obj_property>
                <obj_property name="CustomSignalColor">turquoise</obj_property>
                <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
-               <obj_property name="Render_Data">/apatb_kernel_top/AESL_inst_kernel/adc_forward_U0/grp_adc_forward_Pipeline_VITIS_LOOP_58_3_fu_93/grp_adc_forward_Pipeline_VITIS_LOOP_58_3_fu_93_activity.dataflowTxWaveData.Cycles</obj_property>
-               <obj_property name="Value_Data">/apatb_kernel_top/AESL_inst_kernel/adc_forward_U0/grp_adc_forward_Pipeline_VITIS_LOOP_58_3_fu_93/grp_adc_forward_Pipeline_VITIS_LOOP_58_3_fu_93_activity.dataflowTxWaveData.OutStanding</obj_property>
-               <obj_property name="Detail_Data">/apatb_kernel_top/AESL_inst_kernel/adc_forward_U0/grp_adc_forward_Pipeline_VITIS_LOOP_58_3_fu_93/grp_adc_forward_Pipeline_VITIS_LOOP_58_3_fu_93_activity.dataflowTxTooltipData</obj_property>
+               <obj_property name="Render_Data">/apatb_kernel_top/AESL_inst_kernel/adc_forward_U0/grp_adc_forward_Pipeline_VITIS_LOOP_57_3_fu_60/grp_adc_forward_Pipeline_VITIS_LOOP_57_3_fu_60_activity.dataflowTxWaveData.Cycles</obj_property>
+               <obj_property name="Value_Data">/apatb_kernel_top/AESL_inst_kernel/adc_forward_U0/grp_adc_forward_Pipeline_VITIS_LOOP_57_3_fu_60/grp_adc_forward_Pipeline_VITIS_LOOP_57_3_fu_60_activity.dataflowTxWaveData.OutStanding</obj_property>
+               <obj_property name="Detail_Data">/apatb_kernel_top/AESL_inst_kernel/adc_forward_U0/grp_adc_forward_Pipeline_VITIS_LOOP_57_3_fu_60/grp_adc_forward_Pipeline_VITIS_LOOP_57_3_fu_60_activity.dataflowTxTooltipData</obj_property>
             </wvobject>
          </wvobject>
          <wvobject type="group" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/Block_entry_gmem_wr_proc_U0_activity">
@@ -84,307 +84,323 @@
             <obj_property name="Render_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/Block_entry_gmem_wr_proc_U0_activity.dataflowTxWaveData.Cycles</obj_property>
             <obj_property name="Value_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/Block_entry_gmem_wr_proc_U0_activity.dataflowTxWaveData.OutStanding</obj_property>
             <obj_property name="Detail_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/Block_entry_gmem_wr_proc_U0_activity.dataflowTxTooltipData</obj_property>
-            <wvobject type="group" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_150/grp_aie_range_consume_fu_150_activity">
-               <obj_property name="label">grp_aie_range_consume_fu_150_activity</obj_property>
+            <wvobject type="group" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_118/grp_aie_range_consume_fu_118_activity">
+               <obj_property name="label">grp_aie_range_consume_fu_118_activity</obj_property>
                <obj_property name="DisplayName">label</obj_property>
                <obj_property name="UseFullPath">true</obj_property>
-               <obj_property name="ElementShortName">grp_aie_range_consume_fu_150_activity</obj_property>
-               <obj_property name="ObjectShortName">grp_aie_range_consume_fu_150_activity</obj_property>
+               <obj_property name="ElementShortName">grp_aie_range_consume_fu_118_activity</obj_property>
+               <obj_property name="ObjectShortName">grp_aie_range_consume_fu_118_activity</obj_property>
                <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
                <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
                <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
                <obj_property name="UseCustomSignalColor">true</obj_property>
                <obj_property name="CustomSignalColor">turquoise</obj_property>
                <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
-               <obj_property name="Render_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_150/grp_aie_range_consume_fu_150_activity.dataflowTxWaveData.Cycles</obj_property>
-               <obj_property name="Value_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_150/grp_aie_range_consume_fu_150_activity.dataflowTxWaveData.OutStanding</obj_property>
-               <obj_property name="Detail_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_150/grp_aie_range_consume_fu_150_activity.dataflowTxTooltipData</obj_property>
-               <wvobject type="group" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_150/grp_aie_range_consume_Pipeline_VITIS_LOOP_102_3_fu_810/grp_aie_range_consume_Pipeline_VITIS_LOOP_102_3_fu_810_activity">
-                  <obj_property name="label">grp_aie_range_consume_Pipeline_VITIS_LOOP_102_3_fu_810_activity</obj_property>
+               <obj_property name="Render_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_118/grp_aie_range_consume_fu_118_activity.dataflowTxWaveData.Cycles</obj_property>
+               <obj_property name="Value_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_118/grp_aie_range_consume_fu_118_activity.dataflowTxWaveData.OutStanding</obj_property>
+               <obj_property name="Detail_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_118/grp_aie_range_consume_fu_118_activity.dataflowTxTooltipData</obj_property>
+               <wvobject type="group" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_118/grp_aie_range_consume_Pipeline_VITIS_LOOP_102_3_fu_859/grp_aie_range_consume_Pipeline_VITIS_LOOP_102_3_fu_859_activity">
+                  <obj_property name="label">grp_aie_range_consume_Pipeline_VITIS_LOOP_102_3_fu_859_activity</obj_property>
                   <obj_property name="DisplayName">label</obj_property>
                   <obj_property name="UseFullPath">true</obj_property>
-                  <obj_property name="ElementShortName">grp_aie_range_consume_Pipeline_VITIS_LOOP_102_3_fu_810_activity</obj_property>
-                  <obj_property name="ObjectShortName">grp_aie_range_consume_Pipeline_VITIS_LOOP_102_3_fu_810_activity</obj_property>
+                  <obj_property name="ElementShortName">grp_aie_range_consume_Pipeline_VITIS_LOOP_102_3_fu_859_activity</obj_property>
+                  <obj_property name="ObjectShortName">grp_aie_range_consume_Pipeline_VITIS_LOOP_102_3_fu_859_activity</obj_property>
                   <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
                   <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
                   <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
                   <obj_property name="UseCustomSignalColor">true</obj_property>
                   <obj_property name="CustomSignalColor">turquoise</obj_property>
                   <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
-                  <obj_property name="Render_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_150/grp_aie_range_consume_Pipeline_VITIS_LOOP_102_3_fu_810/grp_aie_range_consume_Pipeline_VITIS_LOOP_102_3_fu_810_activity.dataflowTxWaveData.Cycles</obj_property>
-                  <obj_property name="Value_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_150/grp_aie_range_consume_Pipeline_VITIS_LOOP_102_3_fu_810/grp_aie_range_consume_Pipeline_VITIS_LOOP_102_3_fu_810_activity.dataflowTxWaveData.OutStanding</obj_property>
-                  <obj_property name="Detail_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_150/grp_aie_range_consume_Pipeline_VITIS_LOOP_102_3_fu_810/grp_aie_range_consume_Pipeline_VITIS_LOOP_102_3_fu_810_activity.dataflowTxTooltipData</obj_property>
+                  <obj_property name="Render_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_118/grp_aie_range_consume_Pipeline_VITIS_LOOP_102_3_fu_859/grp_aie_range_consume_Pipeline_VITIS_LOOP_102_3_fu_859_activity.dataflowTxWaveData.Cycles</obj_property>
+                  <obj_property name="Value_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_118/grp_aie_range_consume_Pipeline_VITIS_LOOP_102_3_fu_859/grp_aie_range_consume_Pipeline_VITIS_LOOP_102_3_fu_859_activity.dataflowTxWaveData.OutStanding</obj_property>
+                  <obj_property name="Detail_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_118/grp_aie_range_consume_Pipeline_VITIS_LOOP_102_3_fu_859/grp_aie_range_consume_Pipeline_VITIS_LOOP_102_3_fu_859_activity.dataflowTxTooltipData</obj_property>
                </wvobject>
-               <wvobject type="group" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_150/grp_aie_range_consume_Pipeline_VITIS_LOOP_10_1_fu_831/grp_aie_range_consume_Pipeline_VITIS_LOOP_10_1_fu_831_activity">
-                  <obj_property name="label">grp_aie_range_consume_Pipeline_VITIS_LOOP_10_1_fu_831_activity</obj_property>
+               <wvobject type="group" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_118/grp_aie_range_consume_Pipeline_VITIS_LOOP_10_1_fu_872/grp_aie_range_consume_Pipeline_VITIS_LOOP_10_1_fu_872_activity">
+                  <obj_property name="label">grp_aie_range_consume_Pipeline_VITIS_LOOP_10_1_fu_872_activity</obj_property>
                   <obj_property name="DisplayName">label</obj_property>
                   <obj_property name="UseFullPath">true</obj_property>
-                  <obj_property name="ElementShortName">grp_aie_range_consume_Pipeline_VITIS_LOOP_10_1_fu_831_activity</obj_property>
-                  <obj_property name="ObjectShortName">grp_aie_range_consume_Pipeline_VITIS_LOOP_10_1_fu_831_activity</obj_property>
+                  <obj_property name="ElementShortName">grp_aie_range_consume_Pipeline_VITIS_LOOP_10_1_fu_872_activity</obj_property>
+                  <obj_property name="ObjectShortName">grp_aie_range_consume_Pipeline_VITIS_LOOP_10_1_fu_872_activity</obj_property>
                   <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
                   <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
                   <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
                   <obj_property name="UseCustomSignalColor">true</obj_property>
                   <obj_property name="CustomSignalColor">turquoise</obj_property>
                   <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
-                  <obj_property name="Render_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_150/grp_aie_range_consume_Pipeline_VITIS_LOOP_10_1_fu_831/grp_aie_range_consume_Pipeline_VITIS_LOOP_10_1_fu_831_activity.dataflowTxWaveData.Cycles</obj_property>
-                  <obj_property name="Value_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_150/grp_aie_range_consume_Pipeline_VITIS_LOOP_10_1_fu_831/grp_aie_range_consume_Pipeline_VITIS_LOOP_10_1_fu_831_activity.dataflowTxWaveData.OutStanding</obj_property>
-                  <obj_property name="Detail_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_150/grp_aie_range_consume_Pipeline_VITIS_LOOP_10_1_fu_831/grp_aie_range_consume_Pipeline_VITIS_LOOP_10_1_fu_831_activity.dataflowTxTooltipData</obj_property>
+                  <obj_property name="Render_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_118/grp_aie_range_consume_Pipeline_VITIS_LOOP_10_1_fu_872/grp_aie_range_consume_Pipeline_VITIS_LOOP_10_1_fu_872_activity.dataflowTxWaveData.Cycles</obj_property>
+                  <obj_property name="Value_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_118/grp_aie_range_consume_Pipeline_VITIS_LOOP_10_1_fu_872/grp_aie_range_consume_Pipeline_VITIS_LOOP_10_1_fu_872_activity.dataflowTxWaveData.OutStanding</obj_property>
+                  <obj_property name="Detail_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_118/grp_aie_range_consume_Pipeline_VITIS_LOOP_10_1_fu_872/grp_aie_range_consume_Pipeline_VITIS_LOOP_10_1_fu_872_activity.dataflowTxTooltipData</obj_property>
                </wvobject>
-               <wvobject type="group" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_150/grp_aie_range_consume_Pipeline_VITIS_LOOP_112_4_fu_838/grp_aie_range_consume_Pipeline_VITIS_LOOP_112_4_fu_838_activity">
-                  <obj_property name="label">grp_aie_range_consume_Pipeline_VITIS_LOOP_112_4_fu_838_activity</obj_property>
+               <wvobject type="group" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_118/grp_aie_range_consume_Pipeline_VITIS_LOOP_120_5_fu_879/grp_aie_range_consume_Pipeline_VITIS_LOOP_120_5_fu_879_activity">
+                  <obj_property name="label">grp_aie_range_consume_Pipeline_VITIS_LOOP_120_5_fu_879_activity</obj_property>
                   <obj_property name="DisplayName">label</obj_property>
                   <obj_property name="UseFullPath">true</obj_property>
-                  <obj_property name="ElementShortName">grp_aie_range_consume_Pipeline_VITIS_LOOP_112_4_fu_838_activity</obj_property>
-                  <obj_property name="ObjectShortName">grp_aie_range_consume_Pipeline_VITIS_LOOP_112_4_fu_838_activity</obj_property>
+                  <obj_property name="ElementShortName">grp_aie_range_consume_Pipeline_VITIS_LOOP_120_5_fu_879_activity</obj_property>
+                  <obj_property name="ObjectShortName">grp_aie_range_consume_Pipeline_VITIS_LOOP_120_5_fu_879_activity</obj_property>
                   <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
                   <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
                   <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
                   <obj_property name="UseCustomSignalColor">true</obj_property>
                   <obj_property name="CustomSignalColor">turquoise</obj_property>
                   <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
-                  <obj_property name="Render_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_150/grp_aie_range_consume_Pipeline_VITIS_LOOP_112_4_fu_838/grp_aie_range_consume_Pipeline_VITIS_LOOP_112_4_fu_838_activity.dataflowTxWaveData.Cycles</obj_property>
-                  <obj_property name="Value_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_150/grp_aie_range_consume_Pipeline_VITIS_LOOP_112_4_fu_838/grp_aie_range_consume_Pipeline_VITIS_LOOP_112_4_fu_838_activity.dataflowTxWaveData.OutStanding</obj_property>
-                  <obj_property name="Detail_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_150/grp_aie_range_consume_Pipeline_VITIS_LOOP_112_4_fu_838/grp_aie_range_consume_Pipeline_VITIS_LOOP_112_4_fu_838_activity.dataflowTxTooltipData</obj_property>
+                  <obj_property name="Render_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_118/grp_aie_range_consume_Pipeline_VITIS_LOOP_120_5_fu_879/grp_aie_range_consume_Pipeline_VITIS_LOOP_120_5_fu_879_activity.dataflowTxWaveData.Cycles</obj_property>
+                  <obj_property name="Value_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_118/grp_aie_range_consume_Pipeline_VITIS_LOOP_120_5_fu_879/grp_aie_range_consume_Pipeline_VITIS_LOOP_120_5_fu_879_activity.dataflowTxWaveData.OutStanding</obj_property>
+                  <obj_property name="Detail_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_118/grp_aie_range_consume_Pipeline_VITIS_LOOP_120_5_fu_879/grp_aie_range_consume_Pipeline_VITIS_LOOP_120_5_fu_879_activity.dataflowTxTooltipData</obj_property>
+               </wvobject>
+               <wvobject type="group" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_118/grp_aie_range_consume_Pipeline_VITIS_LOOP_130_6_fu_907/grp_aie_range_consume_Pipeline_VITIS_LOOP_130_6_fu_907_activity">
+                  <obj_property name="label">grp_aie_range_consume_Pipeline_VITIS_LOOP_130_6_fu_907_activity</obj_property>
+                  <obj_property name="DisplayName">label</obj_property>
+                  <obj_property name="UseFullPath">true</obj_property>
+                  <obj_property name="ElementShortName">grp_aie_range_consume_Pipeline_VITIS_LOOP_130_6_fu_907_activity</obj_property>
+                  <obj_property name="ObjectShortName">grp_aie_range_consume_Pipeline_VITIS_LOOP_130_6_fu_907_activity</obj_property>
+                  <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+                  <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
+                  <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
+                  <obj_property name="UseCustomSignalColor">true</obj_property>
+                  <obj_property name="CustomSignalColor">turquoise</obj_property>
+                  <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
+                  <obj_property name="Render_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_118/grp_aie_range_consume_Pipeline_VITIS_LOOP_130_6_fu_907/grp_aie_range_consume_Pipeline_VITIS_LOOP_130_6_fu_907_activity.dataflowTxWaveData.Cycles</obj_property>
+                  <obj_property name="Value_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_118/grp_aie_range_consume_Pipeline_VITIS_LOOP_130_6_fu_907/grp_aie_range_consume_Pipeline_VITIS_LOOP_130_6_fu_907_activity.dataflowTxWaveData.OutStanding</obj_property>
+                  <obj_property name="Detail_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_118/grp_aie_range_consume_Pipeline_VITIS_LOOP_130_6_fu_907/grp_aie_range_consume_Pipeline_VITIS_LOOP_130_6_fu_907_activity.dataflowTxTooltipData</obj_property>
                </wvobject>
             </wvobject>
-            <wvobject type="group" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_seq_generator_fu_179/grp_seq_generator_fu_179_activity">
-               <obj_property name="label">grp_seq_generator_fu_179_activity</obj_property>
+            <wvobject type="group" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_seq_generator_fu_137/grp_seq_generator_fu_137_activity">
+               <obj_property name="label">grp_seq_generator_fu_137_activity</obj_property>
                <obj_property name="DisplayName">label</obj_property>
                <obj_property name="UseFullPath">true</obj_property>
-               <obj_property name="ElementShortName">grp_seq_generator_fu_179_activity</obj_property>
-               <obj_property name="ObjectShortName">grp_seq_generator_fu_179_activity</obj_property>
+               <obj_property name="ElementShortName">grp_seq_generator_fu_137_activity</obj_property>
+               <obj_property name="ObjectShortName">grp_seq_generator_fu_137_activity</obj_property>
                <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
                <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
                <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
                <obj_property name="UseCustomSignalColor">true</obj_property>
                <obj_property name="CustomSignalColor">turquoise</obj_property>
                <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
-               <obj_property name="Render_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_seq_generator_fu_179/grp_seq_generator_fu_179_activity.dataflowTxWaveData.Cycles</obj_property>
-               <obj_property name="Value_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_seq_generator_fu_179/grp_seq_generator_fu_179_activity.dataflowTxWaveData.OutStanding</obj_property>
-               <obj_property name="Detail_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_seq_generator_fu_179/grp_seq_generator_fu_179_activity.dataflowTxTooltipData</obj_property>
-               <wvobject type="group" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_seq_generator_fu_179/grp_seq_generator_Pipeline_VITIS_LOOP_49_2_fu_91/grp_seq_generator_Pipeline_VITIS_LOOP_49_2_fu_91_activity">
-                  <obj_property name="label">grp_seq_generator_Pipeline_VITIS_LOOP_49_2_fu_91_activity</obj_property>
+               <obj_property name="Render_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_seq_generator_fu_137/grp_seq_generator_fu_137_activity.dataflowTxWaveData.Cycles</obj_property>
+               <obj_property name="Value_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_seq_generator_fu_137/grp_seq_generator_fu_137_activity.dataflowTxWaveData.OutStanding</obj_property>
+               <obj_property name="Detail_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_seq_generator_fu_137/grp_seq_generator_fu_137_activity.dataflowTxTooltipData</obj_property>
+               <wvobject type="group" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_seq_generator_fu_137/grp_seq_generator_Pipeline_VITIS_LOOP_50_2_fu_111/grp_seq_generator_Pipeline_VITIS_LOOP_50_2_fu_111_activity">
+                  <obj_property name="label">grp_seq_generator_Pipeline_VITIS_LOOP_50_2_fu_111_activity</obj_property>
                   <obj_property name="DisplayName">label</obj_property>
                   <obj_property name="UseFullPath">true</obj_property>
-                  <obj_property name="ElementShortName">grp_seq_generator_Pipeline_VITIS_LOOP_49_2_fu_91_activity</obj_property>
-                  <obj_property name="ObjectShortName">grp_seq_generator_Pipeline_VITIS_LOOP_49_2_fu_91_activity</obj_property>
+                  <obj_property name="ElementShortName">grp_seq_generator_Pipeline_VITIS_LOOP_50_2_fu_111_activity</obj_property>
+                  <obj_property name="ObjectShortName">grp_seq_generator_Pipeline_VITIS_LOOP_50_2_fu_111_activity</obj_property>
                   <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
                   <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
                   <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
                   <obj_property name="UseCustomSignalColor">true</obj_property>
                   <obj_property name="CustomSignalColor">turquoise</obj_property>
                   <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
-                  <obj_property name="Render_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_seq_generator_fu_179/grp_seq_generator_Pipeline_VITIS_LOOP_49_2_fu_91/grp_seq_generator_Pipeline_VITIS_LOOP_49_2_fu_91_activity.dataflowTxWaveData.Cycles</obj_property>
-                  <obj_property name="Value_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_seq_generator_fu_179/grp_seq_generator_Pipeline_VITIS_LOOP_49_2_fu_91/grp_seq_generator_Pipeline_VITIS_LOOP_49_2_fu_91_activity.dataflowTxWaveData.OutStanding</obj_property>
-                  <obj_property name="Detail_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_seq_generator_fu_179/grp_seq_generator_Pipeline_VITIS_LOOP_49_2_fu_91/grp_seq_generator_Pipeline_VITIS_LOOP_49_2_fu_91_activity.dataflowTxTooltipData</obj_property>
+                  <obj_property name="Render_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_seq_generator_fu_137/grp_seq_generator_Pipeline_VITIS_LOOP_50_2_fu_111/grp_seq_generator_Pipeline_VITIS_LOOP_50_2_fu_111_activity.dataflowTxWaveData.Cycles</obj_property>
+                  <obj_property name="Value_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_seq_generator_fu_137/grp_seq_generator_Pipeline_VITIS_LOOP_50_2_fu_111/grp_seq_generator_Pipeline_VITIS_LOOP_50_2_fu_111_activity.dataflowTxWaveData.OutStanding</obj_property>
+                  <obj_property name="Detail_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_seq_generator_fu_137/grp_seq_generator_Pipeline_VITIS_LOOP_50_2_fu_111/grp_seq_generator_Pipeline_VITIS_LOOP_50_2_fu_111_activity.dataflowTxTooltipData</obj_property>
                </wvobject>
             </wvobject>
-            <wvobject type="group" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_doppler_fu_189_activity">
-               <obj_property name="label">grp_doppler_fu_189_activity</obj_property>
+            <wvobject type="group" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_doppler_fu_148_activity">
+               <obj_property name="label">grp_doppler_fu_148_activity</obj_property>
                <obj_property name="DisplayName">label</obj_property>
                <obj_property name="UseFullPath">true</obj_property>
-               <obj_property name="ElementShortName">grp_doppler_fu_189_activity</obj_property>
-               <obj_property name="ObjectShortName">grp_doppler_fu_189_activity</obj_property>
+               <obj_property name="ElementShortName">grp_doppler_fu_148_activity</obj_property>
+               <obj_property name="ObjectShortName">grp_doppler_fu_148_activity</obj_property>
                <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
                <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
                <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
                <obj_property name="UseCustomSignalColor">true</obj_property>
                <obj_property name="CustomSignalColor">turquoise</obj_property>
                <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
-               <obj_property name="Render_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_doppler_fu_189_activity.dataflowTxWaveData.Cycles</obj_property>
-               <obj_property name="Value_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_doppler_fu_189_activity.dataflowTxWaveData.OutStanding</obj_property>
-               <obj_property name="Detail_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_doppler_fu_189_activity.dataflowTxTooltipData</obj_property>
-               <wvobject type="group" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_doppler_Pipeline_VITIS_LOOP_97_2_VITIS_LOOP_103_3_fu_163/grp_doppler_Pipeline_VITIS_LOOP_97_2_VITIS_LOOP_103_3_fu_163_activity">
-                  <obj_property name="label">grp_doppler_Pipeline_VITIS_LOOP_97_2_VITIS_LOOP_103_3_fu_163_activity</obj_property>
+               <obj_property name="Render_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_doppler_fu_148_activity.dataflowTxWaveData.Cycles</obj_property>
+               <obj_property name="Value_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_doppler_fu_148_activity.dataflowTxWaveData.OutStanding</obj_property>
+               <obj_property name="Detail_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_doppler_fu_148_activity.dataflowTxTooltipData</obj_property>
+               <wvobject type="group" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_doppler_Pipeline_VITIS_LOOP_112_2_VITIS_LOOP_118_3_fu_143/grp_doppler_Pipeline_VITIS_LOOP_112_2_VITIS_LOOP_118_3_fu_143_activity">
+                  <obj_property name="label">grp_doppler_Pipeline_VITIS_LOOP_112_2_VITIS_LOOP_118_3_fu_143_activity</obj_property>
                   <obj_property name="DisplayName">label</obj_property>
                   <obj_property name="UseFullPath">true</obj_property>
-                  <obj_property name="ElementShortName">grp_doppler_Pipeline_VITIS_LOOP_97_2_VITIS_LOOP_103_3_fu_163_activity</obj_property>
-                  <obj_property name="ObjectShortName">grp_doppler_Pipeline_VITIS_LOOP_97_2_VITIS_LOOP_103_3_fu_163_activity</obj_property>
+                  <obj_property name="ElementShortName">grp_doppler_Pipeline_VITIS_LOOP_112_2_VITIS_LOOP_118_3_fu_143_activity</obj_property>
+                  <obj_property name="ObjectShortName">grp_doppler_Pipeline_VITIS_LOOP_112_2_VITIS_LOOP_118_3_fu_143_activity</obj_property>
                   <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
                   <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
                   <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
                   <obj_property name="UseCustomSignalColor">true</obj_property>
                   <obj_property name="CustomSignalColor">turquoise</obj_property>
                   <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
-                  <obj_property name="Render_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_doppler_Pipeline_VITIS_LOOP_97_2_VITIS_LOOP_103_3_fu_163/grp_doppler_Pipeline_VITIS_LOOP_97_2_VITIS_LOOP_103_3_fu_163_activity.dataflowTxWaveData.Cycles</obj_property>
-                  <obj_property name="Value_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_doppler_Pipeline_VITIS_LOOP_97_2_VITIS_LOOP_103_3_fu_163/grp_doppler_Pipeline_VITIS_LOOP_97_2_VITIS_LOOP_103_3_fu_163_activity.dataflowTxWaveData.OutStanding</obj_property>
-                  <obj_property name="Detail_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_doppler_Pipeline_VITIS_LOOP_97_2_VITIS_LOOP_103_3_fu_163/grp_doppler_Pipeline_VITIS_LOOP_97_2_VITIS_LOOP_103_3_fu_163_activity.dataflowTxTooltipData</obj_property>
+                  <obj_property name="Render_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_doppler_Pipeline_VITIS_LOOP_112_2_VITIS_LOOP_118_3_fu_143/grp_doppler_Pipeline_VITIS_LOOP_112_2_VITIS_LOOP_118_3_fu_143_activity.dataflowTxWaveData.Cycles</obj_property>
+                  <obj_property name="Value_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_doppler_Pipeline_VITIS_LOOP_112_2_VITIS_LOOP_118_3_fu_143/grp_doppler_Pipeline_VITIS_LOOP_112_2_VITIS_LOOP_118_3_fu_143_activity.dataflowTxWaveData.OutStanding</obj_property>
+                  <obj_property name="Detail_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_doppler_Pipeline_VITIS_LOOP_112_2_VITIS_LOOP_118_3_fu_143/grp_doppler_Pipeline_VITIS_LOOP_112_2_VITIS_LOOP_118_3_fu_143_activity.dataflowTxTooltipData</obj_property>
                </wvobject>
-               <wvobject type="group" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_doppler_forward_one_fu_172/grp_doppler_forward_one_fu_172_activity">
-                  <obj_property name="label">grp_doppler_forward_one_fu_172_activity</obj_property>
+               <wvobject type="group" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_doppler_forward_one_fu_152/grp_doppler_forward_one_fu_152_activity">
+                  <obj_property name="label">grp_doppler_forward_one_fu_152_activity</obj_property>
                   <obj_property name="DisplayName">label</obj_property>
                   <obj_property name="UseFullPath">true</obj_property>
-                  <obj_property name="ElementShortName">grp_doppler_forward_one_fu_172_activity</obj_property>
-                  <obj_property name="ObjectShortName">grp_doppler_forward_one_fu_172_activity</obj_property>
+                  <obj_property name="ElementShortName">grp_doppler_forward_one_fu_152_activity</obj_property>
+                  <obj_property name="ObjectShortName">grp_doppler_forward_one_fu_152_activity</obj_property>
                   <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
                   <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
                   <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
                   <obj_property name="UseCustomSignalColor">true</obj_property>
                   <obj_property name="CustomSignalColor">turquoise</obj_property>
                   <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
-                  <obj_property name="Render_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_doppler_forward_one_fu_172/grp_doppler_forward_one_fu_172_activity.dataflowTxWaveData.Cycles</obj_property>
-                  <obj_property name="Value_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_doppler_forward_one_fu_172/grp_doppler_forward_one_fu_172_activity.dataflowTxWaveData.OutStanding</obj_property>
-                  <obj_property name="Detail_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_doppler_forward_one_fu_172/grp_doppler_forward_one_fu_172_activity.dataflowTxTooltipData</obj_property>
+                  <obj_property name="Render_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_doppler_forward_one_fu_152/grp_doppler_forward_one_fu_152_activity.dataflowTxWaveData.Cycles</obj_property>
+                  <obj_property name="Value_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_doppler_forward_one_fu_152/grp_doppler_forward_one_fu_152_activity.dataflowTxWaveData.OutStanding</obj_property>
+                  <obj_property name="Detail_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_doppler_forward_one_fu_152/grp_doppler_forward_one_fu_152_activity.dataflowTxTooltipData</obj_property>
                </wvobject>
-               <wvobject type="group" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_fu_196_activity">
-                  <obj_property name="label">grp_aie_consume_doppler_fu_196_activity</obj_property>
+               <wvobject type="group" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_fu_168_activity">
+                  <obj_property name="label">grp_aie_consume_doppler_fu_168_activity</obj_property>
                   <obj_property name="DisplayName">label</obj_property>
                   <obj_property name="UseFullPath">true</obj_property>
-                  <obj_property name="ElementShortName">grp_aie_consume_doppler_fu_196_activity</obj_property>
-                  <obj_property name="ObjectShortName">grp_aie_consume_doppler_fu_196_activity</obj_property>
+                  <obj_property name="ElementShortName">grp_aie_consume_doppler_fu_168_activity</obj_property>
+                  <obj_property name="ObjectShortName">grp_aie_consume_doppler_fu_168_activity</obj_property>
                   <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
                   <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
                   <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
                   <obj_property name="UseCustomSignalColor">true</obj_property>
                   <obj_property name="CustomSignalColor">turquoise</obj_property>
                   <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
-                  <obj_property name="Render_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_fu_196_activity.dataflowTxWaveData.Cycles</obj_property>
-                  <obj_property name="Value_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_fu_196_activity.dataflowTxWaveData.OutStanding</obj_property>
-                  <obj_property name="Detail_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_fu_196_activity.dataflowTxTooltipData</obj_property>
-                  <wvobject type="group" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_1_fu_239/grp_aie_consume_doppler_Pipeline_1_fu_239_activity">
-                     <obj_property name="label">grp_aie_consume_doppler_Pipeline_1_fu_239_activity</obj_property>
+                  <obj_property name="Render_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_fu_168_activity.dataflowTxWaveData.Cycles</obj_property>
+                  <obj_property name="Value_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_fu_168_activity.dataflowTxWaveData.OutStanding</obj_property>
+                  <obj_property name="Detail_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_fu_168_activity.dataflowTxTooltipData</obj_property>
+                  <wvobject type="group" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_1_fu_313/grp_aie_consume_doppler_Pipeline_1_fu_313_activity">
+                     <obj_property name="label">grp_aie_consume_doppler_Pipeline_1_fu_313_activity</obj_property>
                      <obj_property name="DisplayName">label</obj_property>
                      <obj_property name="UseFullPath">true</obj_property>
-                     <obj_property name="ElementShortName">grp_aie_consume_doppler_Pipeline_1_fu_239_activity</obj_property>
-                     <obj_property name="ObjectShortName">grp_aie_consume_doppler_Pipeline_1_fu_239_activity</obj_property>
+                     <obj_property name="ElementShortName">grp_aie_consume_doppler_Pipeline_1_fu_313_activity</obj_property>
+                     <obj_property name="ObjectShortName">grp_aie_consume_doppler_Pipeline_1_fu_313_activity</obj_property>
                      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
                      <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
                      <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
                      <obj_property name="UseCustomSignalColor">true</obj_property>
                      <obj_property name="CustomSignalColor">turquoise</obj_property>
                      <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
-                     <obj_property name="Render_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_1_fu_239/grp_aie_consume_doppler_Pipeline_1_fu_239_activity.dataflowTxWaveData.Cycles</obj_property>
-                     <obj_property name="Value_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_1_fu_239/grp_aie_consume_doppler_Pipeline_1_fu_239_activity.dataflowTxWaveData.OutStanding</obj_property>
-                     <obj_property name="Detail_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_1_fu_239/grp_aie_consume_doppler_Pipeline_1_fu_239_activity.dataflowTxTooltipData</obj_property>
+                     <obj_property name="Render_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_1_fu_313/grp_aie_consume_doppler_Pipeline_1_fu_313_activity.dataflowTxWaveData.Cycles</obj_property>
+                     <obj_property name="Value_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_1_fu_313/grp_aie_consume_doppler_Pipeline_1_fu_313_activity.dataflowTxWaveData.OutStanding</obj_property>
+                     <obj_property name="Detail_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_1_fu_313/grp_aie_consume_doppler_Pipeline_1_fu_313_activity.dataflowTxTooltipData</obj_property>
                   </wvobject>
-                  <wvobject type="group" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_188_1_fu_245/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_188_1_fu_245_activity">
-                     <obj_property name="label">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_188_1_fu_245_activity</obj_property>
+                  <wvobject type="group" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_206_1_fu_319/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_206_1_fu_319_activity">
+                     <obj_property name="label">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_206_1_fu_319_activity</obj_property>
                      <obj_property name="DisplayName">label</obj_property>
                      <obj_property name="UseFullPath">true</obj_property>
-                     <obj_property name="ElementShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_188_1_fu_245_activity</obj_property>
-                     <obj_property name="ObjectShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_188_1_fu_245_activity</obj_property>
+                     <obj_property name="ElementShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_206_1_fu_319_activity</obj_property>
+                     <obj_property name="ObjectShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_206_1_fu_319_activity</obj_property>
                      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
                      <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
                      <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
                      <obj_property name="UseCustomSignalColor">true</obj_property>
                      <obj_property name="CustomSignalColor">turquoise</obj_property>
                      <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
-                     <obj_property name="Render_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_188_1_fu_245/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_188_1_fu_245_activity.dataflowTxWaveData.Cycles</obj_property>
-                     <obj_property name="Value_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_188_1_fu_245/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_188_1_fu_245_activity.dataflowTxWaveData.OutStanding</obj_property>
-                     <obj_property name="Detail_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_188_1_fu_245/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_188_1_fu_245_activity.dataflowTxTooltipData</obj_property>
+                     <obj_property name="Render_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_206_1_fu_319/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_206_1_fu_319_activity.dataflowTxWaveData.Cycles</obj_property>
+                     <obj_property name="Value_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_206_1_fu_319/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_206_1_fu_319_activity.dataflowTxWaveData.OutStanding</obj_property>
+                     <obj_property name="Detail_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_206_1_fu_319/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_206_1_fu_319_activity.dataflowTxTooltipData</obj_property>
                   </wvobject>
-                  <wvobject type="group" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_199_2_fu_269/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_199_2_fu_269_activity">
-                     <obj_property name="label">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_199_2_fu_269_activity</obj_property>
+                  <wvobject type="group" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_213_2_fu_363/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_213_2_fu_363_activity">
+                     <obj_property name="label">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_213_2_fu_363_activity</obj_property>
                      <obj_property name="DisplayName">label</obj_property>
                      <obj_property name="UseFullPath">true</obj_property>
-                     <obj_property name="ElementShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_199_2_fu_269_activity</obj_property>
-                     <obj_property name="ObjectShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_199_2_fu_269_activity</obj_property>
+                     <obj_property name="ElementShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_213_2_fu_363_activity</obj_property>
+                     <obj_property name="ObjectShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_213_2_fu_363_activity</obj_property>
                      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
                      <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
                      <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
                      <obj_property name="UseCustomSignalColor">true</obj_property>
                      <obj_property name="CustomSignalColor">turquoise</obj_property>
                      <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
-                     <obj_property name="Render_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_199_2_fu_269/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_199_2_fu_269_activity.dataflowTxWaveData.Cycles</obj_property>
-                     <obj_property name="Value_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_199_2_fu_269/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_199_2_fu_269_activity.dataflowTxWaveData.OutStanding</obj_property>
-                     <obj_property name="Detail_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_199_2_fu_269/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_199_2_fu_269_activity.dataflowTxTooltipData</obj_property>
+                     <obj_property name="Render_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_213_2_fu_363/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_213_2_fu_363_activity.dataflowTxWaveData.Cycles</obj_property>
+                     <obj_property name="Value_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_213_2_fu_363/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_213_2_fu_363_activity.dataflowTxWaveData.OutStanding</obj_property>
+                     <obj_property name="Detail_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_213_2_fu_363/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_213_2_fu_363_activity.dataflowTxTooltipData</obj_property>
                   </wvobject>
-                  <wvobject type="group" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_235_3_fu_277/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_235_3_fu_277_activity">
-                     <obj_property name="label">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_235_3_fu_277_activity</obj_property>
+                  <wvobject type="group" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_249_3_fu_392/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_249_3_fu_392_activity">
+                     <obj_property name="label">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_249_3_fu_392_activity</obj_property>
                      <obj_property name="DisplayName">label</obj_property>
                      <obj_property name="UseFullPath">true</obj_property>
-                     <obj_property name="ElementShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_235_3_fu_277_activity</obj_property>
-                     <obj_property name="ObjectShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_235_3_fu_277_activity</obj_property>
+                     <obj_property name="ElementShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_249_3_fu_392_activity</obj_property>
+                     <obj_property name="ObjectShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_249_3_fu_392_activity</obj_property>
                      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
                      <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
                      <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
                      <obj_property name="UseCustomSignalColor">true</obj_property>
                      <obj_property name="CustomSignalColor">turquoise</obj_property>
                      <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
-                     <obj_property name="Render_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_235_3_fu_277/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_235_3_fu_277_activity.dataflowTxWaveData.Cycles</obj_property>
-                     <obj_property name="Value_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_235_3_fu_277/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_235_3_fu_277_activity.dataflowTxWaveData.OutStanding</obj_property>
-                     <obj_property name="Detail_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_235_3_fu_277/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_235_3_fu_277_activity.dataflowTxTooltipData</obj_property>
+                     <obj_property name="Render_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_249_3_fu_392/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_249_3_fu_392_activity.dataflowTxWaveData.Cycles</obj_property>
+                     <obj_property name="Value_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_249_3_fu_392/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_249_3_fu_392_activity.dataflowTxWaveData.OutStanding</obj_property>
+                     <obj_property name="Detail_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_249_3_fu_392/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_249_3_fu_392_activity.dataflowTxTooltipData</obj_property>
                   </wvobject>
-                  <wvobject type="group" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_245_4_fu_283/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_245_4_fu_283_activity">
-                     <obj_property name="label">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_245_4_fu_283_activity</obj_property>
+                  <wvobject type="group" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_259_4_fu_398/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_259_4_fu_398_activity">
+                     <obj_property name="label">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_259_4_fu_398_activity</obj_property>
                      <obj_property name="DisplayName">label</obj_property>
                      <obj_property name="UseFullPath">true</obj_property>
-                     <obj_property name="ElementShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_245_4_fu_283_activity</obj_property>
-                     <obj_property name="ObjectShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_245_4_fu_283_activity</obj_property>
+                     <obj_property name="ElementShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_259_4_fu_398_activity</obj_property>
+                     <obj_property name="ObjectShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_259_4_fu_398_activity</obj_property>
                      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
                      <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
                      <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
                      <obj_property name="UseCustomSignalColor">true</obj_property>
                      <obj_property name="CustomSignalColor">turquoise</obj_property>
                      <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
-                     <obj_property name="Render_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_245_4_fu_283/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_245_4_fu_283_activity.dataflowTxWaveData.Cycles</obj_property>
-                     <obj_property name="Value_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_245_4_fu_283/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_245_4_fu_283_activity.dataflowTxWaveData.OutStanding</obj_property>
-                     <obj_property name="Detail_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_245_4_fu_283/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_245_4_fu_283_activity.dataflowTxTooltipData</obj_property>
+                     <obj_property name="Render_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_259_4_fu_398/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_259_4_fu_398_activity.dataflowTxWaveData.Cycles</obj_property>
+                     <obj_property name="Value_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_259_4_fu_398/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_259_4_fu_398_activity.dataflowTxWaveData.OutStanding</obj_property>
+                     <obj_property name="Detail_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_259_4_fu_398/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_259_4_fu_398_activity.dataflowTxTooltipData</obj_property>
                   </wvobject>
-                  <wvobject type="group" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_256_5_fu_290/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_256_5_fu_290_activity">
-                     <obj_property name="label">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_256_5_fu_290_activity</obj_property>
+                  <wvobject type="group" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_270_5_fu_412/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_270_5_fu_412_activity">
+                     <obj_property name="label">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_270_5_fu_412_activity</obj_property>
                      <obj_property name="DisplayName">label</obj_property>
                      <obj_property name="UseFullPath">true</obj_property>
-                     <obj_property name="ElementShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_256_5_fu_290_activity</obj_property>
-                     <obj_property name="ObjectShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_256_5_fu_290_activity</obj_property>
+                     <obj_property name="ElementShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_270_5_fu_412_activity</obj_property>
+                     <obj_property name="ObjectShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_270_5_fu_412_activity</obj_property>
                      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
                      <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
                      <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
                      <obj_property name="UseCustomSignalColor">true</obj_property>
                      <obj_property name="CustomSignalColor">turquoise</obj_property>
                      <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
-                     <obj_property name="Render_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_256_5_fu_290/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_256_5_fu_290_activity.dataflowTxWaveData.Cycles</obj_property>
-                     <obj_property name="Value_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_256_5_fu_290/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_256_5_fu_290_activity.dataflowTxWaveData.OutStanding</obj_property>
-                     <obj_property name="Detail_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_256_5_fu_290/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_256_5_fu_290_activity.dataflowTxTooltipData</obj_property>
+                     <obj_property name="Render_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_270_5_fu_412/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_270_5_fu_412_activity.dataflowTxWaveData.Cycles</obj_property>
+                     <obj_property name="Value_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_270_5_fu_412/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_270_5_fu_412_activity.dataflowTxWaveData.OutStanding</obj_property>
+                     <obj_property name="Detail_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_270_5_fu_412/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_270_5_fu_412_activity.dataflowTxTooltipData</obj_property>
                   </wvobject>
-                  <wvobject type="group" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_296_6_fu_296/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_296_6_fu_296_activity">
-                     <obj_property name="label">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_296_6_fu_296_activity</obj_property>
+                  <wvobject type="group" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_310_6_fu_418/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_310_6_fu_418_activity">
+                     <obj_property name="label">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_310_6_fu_418_activity</obj_property>
                      <obj_property name="DisplayName">label</obj_property>
                      <obj_property name="UseFullPath">true</obj_property>
-                     <obj_property name="ElementShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_296_6_fu_296_activity</obj_property>
-                     <obj_property name="ObjectShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_296_6_fu_296_activity</obj_property>
+                     <obj_property name="ElementShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_310_6_fu_418_activity</obj_property>
+                     <obj_property name="ObjectShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_310_6_fu_418_activity</obj_property>
                      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
                      <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
                      <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
                      <obj_property name="UseCustomSignalColor">true</obj_property>
                      <obj_property name="CustomSignalColor">turquoise</obj_property>
                      <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
-                     <obj_property name="Render_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_296_6_fu_296/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_296_6_fu_296_activity.dataflowTxWaveData.Cycles</obj_property>
-                     <obj_property name="Value_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_296_6_fu_296/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_296_6_fu_296_activity.dataflowTxWaveData.OutStanding</obj_property>
-                     <obj_property name="Detail_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_296_6_fu_296/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_296_6_fu_296_activity.dataflowTxTooltipData</obj_property>
+                     <obj_property name="Render_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_310_6_fu_418/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_310_6_fu_418_activity.dataflowTxWaveData.Cycles</obj_property>
+                     <obj_property name="Value_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_310_6_fu_418/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_310_6_fu_418_activity.dataflowTxWaveData.OutStanding</obj_property>
+                     <obj_property name="Detail_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_310_6_fu_418/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_310_6_fu_418_activity.dataflowTxTooltipData</obj_property>
                   </wvobject>
-                  <wvobject type="group" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_327_9_fu_310/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_327_9_fu_310_activity">
-                     <obj_property name="label">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_327_9_fu_310_activity</obj_property>
+                  <wvobject type="group" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_341_9_fu_453/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_341_9_fu_453_activity">
+                     <obj_property name="label">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_341_9_fu_453_activity</obj_property>
                      <obj_property name="DisplayName">label</obj_property>
                      <obj_property name="UseFullPath">true</obj_property>
-                     <obj_property name="ElementShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_327_9_fu_310_activity</obj_property>
-                     <obj_property name="ObjectShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_327_9_fu_310_activity</obj_property>
+                     <obj_property name="ElementShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_341_9_fu_453_activity</obj_property>
+                     <obj_property name="ObjectShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_341_9_fu_453_activity</obj_property>
                      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
                      <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
                      <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
                      <obj_property name="UseCustomSignalColor">true</obj_property>
                      <obj_property name="CustomSignalColor">turquoise</obj_property>
                      <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
-                     <obj_property name="Render_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_327_9_fu_310/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_327_9_fu_310_activity.dataflowTxWaveData.Cycles</obj_property>
-                     <obj_property name="Value_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_327_9_fu_310/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_327_9_fu_310_activity.dataflowTxWaveData.OutStanding</obj_property>
-                     <obj_property name="Detail_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_327_9_fu_310/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_327_9_fu_310_activity.dataflowTxTooltipData</obj_property>
+                     <obj_property name="Render_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_341_9_fu_453/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_341_9_fu_453_activity.dataflowTxWaveData.Cycles</obj_property>
+                     <obj_property name="Value_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_341_9_fu_453/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_341_9_fu_453_activity.dataflowTxWaveData.OutStanding</obj_property>
+                     <obj_property name="Detail_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_341_9_fu_453/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_341_9_fu_453_activity.dataflowTxTooltipData</obj_property>
                   </wvobject>
-                  <wvobject type="group" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_335_10_fu_316/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_335_10_fu_316_activity">
-                     <obj_property name="label">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_335_10_fu_316_activity</obj_property>
+                  <wvobject type="group" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_349_10_fu_466/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_349_10_fu_466_activity">
+                     <obj_property name="label">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_349_10_fu_466_activity</obj_property>
                      <obj_property name="DisplayName">label</obj_property>
                      <obj_property name="UseFullPath">true</obj_property>
-                     <obj_property name="ElementShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_335_10_fu_316_activity</obj_property>
-                     <obj_property name="ObjectShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_335_10_fu_316_activity</obj_property>
+                     <obj_property name="ElementShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_349_10_fu_466_activity</obj_property>
+                     <obj_property name="ObjectShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_349_10_fu_466_activity</obj_property>
                      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
                      <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
                      <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
                      <obj_property name="UseCustomSignalColor">true</obj_property>
                      <obj_property name="CustomSignalColor">turquoise</obj_property>
                      <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
-                     <obj_property name="Render_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_335_10_fu_316/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_335_10_fu_316_activity.dataflowTxWaveData.Cycles</obj_property>
-                     <obj_property name="Value_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_335_10_fu_316/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_335_10_fu_316_activity.dataflowTxWaveData.OutStanding</obj_property>
-                     <obj_property name="Detail_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_335_10_fu_316/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_335_10_fu_316_activity.dataflowTxTooltipData</obj_property>
+                     <obj_property name="Render_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_349_10_fu_466/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_349_10_fu_466_activity.dataflowTxWaveData.Cycles</obj_property>
+                     <obj_property name="Value_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_349_10_fu_466/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_349_10_fu_466_activity.dataflowTxWaveData.OutStanding</obj_property>
+                     <obj_property name="Detail_Data">/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_349_10_fu_466/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_349_10_fu_466_activity.dataflowTxTooltipData</obj_property>
                   </wvobject>
                </wvobject>
             </wvobject>
@@ -461,9 +477,9 @@
       <wvobject type="group" fp_name="adc_forward_U0_group">
          <obj_property name="label">adc_forward_U0</obj_property>
          <obj_property name="DisplayName">label</obj_property>
-         <wvobject type="protoinst" fp_name="/apatb_kernel_top/AESL_inst_kernel/adc_forward_U0/grp_adc_forward_Pipeline_VITIS_LOOP_58_3_fu_93/grp_adc_forward_Pipeline_VITIS_LOOP_58_3_fu_93_activity">
-            <obj_property name="ElementShortName">grp_adc_forward_Pipeline_VITIS_LOOP_58_3_fu_93_activity</obj_property>
-            <obj_property name="ObjectShortName">grp_adc_forward_Pipeline_VITIS_LOOP_58_3_fu_93_activity</obj_property>
+         <wvobject type="protoinst" fp_name="/apatb_kernel_top/AESL_inst_kernel/adc_forward_U0/grp_adc_forward_Pipeline_VITIS_LOOP_57_3_fu_60/grp_adc_forward_Pipeline_VITIS_LOOP_57_3_fu_60_activity">
+            <obj_property name="ElementShortName">grp_adc_forward_Pipeline_VITIS_LOOP_57_3_fu_60_activity</obj_property>
+            <obj_property name="ObjectShortName">grp_adc_forward_Pipeline_VITIS_LOOP_57_3_fu_60_activity</obj_property>
          </wvobject>
          <wvobject type="group" fp_name="adc_forward_U0_Input_group">
             <obj_property name="label">Input Channels</obj_property>
@@ -511,21 +527,21 @@
             <obj_property name="label">Output Channels</obj_property>
             <obj_property name="DisplayName">label</obj_property>
          </wvobject>
-         <wvobject type="group" fp_name="grp_adc_forward_Pipeline_VITIS_LOOP_58_3_fu_93_group">
-            <obj_property name="label">grp_adc_forward_Pipeline_VITIS_LOOP_58_3_fu_93</obj_property>
+         <wvobject type="group" fp_name="grp_adc_forward_Pipeline_VITIS_LOOP_57_3_fu_60_group">
+            <obj_property name="label">grp_adc_forward_Pipeline_VITIS_LOOP_57_3_fu_60</obj_property>
             <obj_property name="DisplayName">label</obj_property>
-            <wvobject type="group" fp_name="grp_adc_forward_Pipeline_VITIS_LOOP_58_3_fu_93_Handshake_group">
+            <wvobject type="group" fp_name="grp_adc_forward_Pipeline_VITIS_LOOP_57_3_fu_60_Handshake_group">
                <obj_property name="label">Block-level handshake</obj_property>
                <obj_property name="DisplayName">label</obj_property>
-               <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/adc_forward_U0/grp_adc_forward_Pipeline_VITIS_LOOP_58_3_fu_93/ap_start">
+               <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/adc_forward_U0/grp_adc_forward_Pipeline_VITIS_LOOP_57_3_fu_60/ap_start">
                   <obj_property name="ElementShortName">ap_start</obj_property>
                   <obj_property name="ObjectShortName">ap_start</obj_property>
                </wvobject>
-               <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/adc_forward_U0/grp_adc_forward_Pipeline_VITIS_LOOP_58_3_fu_93/ap_ready">
+               <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/adc_forward_U0/grp_adc_forward_Pipeline_VITIS_LOOP_57_3_fu_60/ap_ready">
                   <obj_property name="ElementShortName">ap_ready</obj_property>
                   <obj_property name="ObjectShortName">ap_ready</obj_property>
                </wvobject>
-               <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/adc_forward_U0/grp_adc_forward_Pipeline_VITIS_LOOP_58_3_fu_93/ap_done">
+               <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/adc_forward_U0/grp_adc_forward_Pipeline_VITIS_LOOP_57_3_fu_60/ap_done">
                   <obj_property name="ElementShortName">ap_done</obj_property>
                   <obj_property name="ObjectShortName">ap_done</obj_property>
                </wvobject>
@@ -535,39 +551,21 @@
       <wvobject type="group" fp_name="Block_entry_gmem_wr_proc_U0_group">
          <obj_property name="label">Block_entry_gmem_wr_proc_U0</obj_property>
          <obj_property name="DisplayName">label</obj_property>
-         <wvobject type="protoinst" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_150/grp_aie_range_consume_fu_150_activity">
-            <obj_property name="ElementShortName">grp_aie_range_consume_fu_150_activity</obj_property>
-            <obj_property name="ObjectShortName">grp_aie_range_consume_fu_150_activity</obj_property>
+         <wvobject type="protoinst" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_118/grp_aie_range_consume_fu_118_activity">
+            <obj_property name="ElementShortName">grp_aie_range_consume_fu_118_activity</obj_property>
+            <obj_property name="ObjectShortName">grp_aie_range_consume_fu_118_activity</obj_property>
          </wvobject>
-         <wvobject type="protoinst" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_seq_generator_fu_179/grp_seq_generator_fu_179_activity">
-            <obj_property name="ElementShortName">grp_seq_generator_fu_179_activity</obj_property>
-            <obj_property name="ObjectShortName">grp_seq_generator_fu_179_activity</obj_property>
+         <wvobject type="protoinst" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_seq_generator_fu_137/grp_seq_generator_fu_137_activity">
+            <obj_property name="ElementShortName">grp_seq_generator_fu_137_activity</obj_property>
+            <obj_property name="ObjectShortName">grp_seq_generator_fu_137_activity</obj_property>
          </wvobject>
-         <wvobject type="protoinst" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_doppler_fu_189_activity">
-            <obj_property name="ElementShortName">grp_doppler_fu_189_activity</obj_property>
-            <obj_property name="ObjectShortName">grp_doppler_fu_189_activity</obj_property>
+         <wvobject type="protoinst" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_doppler_fu_148_activity">
+            <obj_property name="ElementShortName">grp_doppler_fu_148_activity</obj_property>
+            <obj_property name="ObjectShortName">grp_doppler_fu_148_activity</obj_property>
          </wvobject>
          <wvobject type="group" fp_name="Block_entry_gmem_wr_proc_U0_Input_group">
             <obj_property name="label">Input Channels</obj_property>
             <obj_property name="DisplayName">label</obj_property>
-            <wvobject type="group" fp_name="agg_tmp1_ids_group">
-               <obj_property name="label">agg_tmp1_ids(PIPO)</obj_property>
-               <obj_property name="DisplayName">label</obj_property>
-               <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/agg_tmp1_ids_address0">
-               </wvobject>
-               <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/agg_tmp1_ids_q0">
-               </wvobject>
-               <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/agg_tmp1_ids_ce0">
-                  <obj_property name="ElementShortName">agg_tmp1_ids_ce0</obj_property>
-                  <obj_property name="ObjectShortName">agg_tmp1_ids_ce0</obj_property>
-               </wvobject>
-               <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/ap_ready">
-                  <obj_property name="ElementShortName">ap_ready</obj_property>
-                  <obj_property name="ObjectShortName">ap_ready</obj_property>
-                  <obj_property name="label">ap_ready(t_read)</obj_property>
-                  <obj_property name="DisplayName">label</obj_property>
-               </wvobject>
-            </wvobject>
             <wvobject type="group" fp_name="hamming_window_256_real_group">
                <obj_property name="label">hamming_window_256_real(PIPO)</obj_property>
                <obj_property name="DisplayName">label</obj_property>
@@ -629,443 +627,467 @@
                </wvobject>
             </wvobject>
          </wvobject>
-         <wvobject type="group" fp_name="grp_aie_range_consume_fu_150_group">
-            <obj_property name="label">grp_aie_range_consume_fu_150</obj_property>
+         <wvobject type="group" fp_name="grp_aie_range_consume_fu_118_group">
+            <obj_property name="label">grp_aie_range_consume_fu_118</obj_property>
             <obj_property name="DisplayName">label</obj_property>
-            <wvobject type="protoinst" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_150/grp_aie_range_consume_Pipeline_VITIS_LOOP_102_3_fu_810/grp_aie_range_consume_Pipeline_VITIS_LOOP_102_3_fu_810_activity">
-               <obj_property name="ElementShortName">grp_aie_range_consume_Pipeline_VITIS_LOOP_102_3_fu_810_activity</obj_property>
-               <obj_property name="ObjectShortName">grp_aie_range_consume_Pipeline_VITIS_LOOP_102_3_fu_810_activity</obj_property>
+            <wvobject type="protoinst" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_118/grp_aie_range_consume_Pipeline_VITIS_LOOP_102_3_fu_859/grp_aie_range_consume_Pipeline_VITIS_LOOP_102_3_fu_859_activity">
+               <obj_property name="ElementShortName">grp_aie_range_consume_Pipeline_VITIS_LOOP_102_3_fu_859_activity</obj_property>
+               <obj_property name="ObjectShortName">grp_aie_range_consume_Pipeline_VITIS_LOOP_102_3_fu_859_activity</obj_property>
             </wvobject>
-            <wvobject type="protoinst" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_150/grp_aie_range_consume_Pipeline_VITIS_LOOP_10_1_fu_831/grp_aie_range_consume_Pipeline_VITIS_LOOP_10_1_fu_831_activity">
-               <obj_property name="ElementShortName">grp_aie_range_consume_Pipeline_VITIS_LOOP_10_1_fu_831_activity</obj_property>
-               <obj_property name="ObjectShortName">grp_aie_range_consume_Pipeline_VITIS_LOOP_10_1_fu_831_activity</obj_property>
+            <wvobject type="protoinst" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_118/grp_aie_range_consume_Pipeline_VITIS_LOOP_10_1_fu_872/grp_aie_range_consume_Pipeline_VITIS_LOOP_10_1_fu_872_activity">
+               <obj_property name="ElementShortName">grp_aie_range_consume_Pipeline_VITIS_LOOP_10_1_fu_872_activity</obj_property>
+               <obj_property name="ObjectShortName">grp_aie_range_consume_Pipeline_VITIS_LOOP_10_1_fu_872_activity</obj_property>
             </wvobject>
-            <wvobject type="protoinst" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_150/grp_aie_range_consume_Pipeline_VITIS_LOOP_112_4_fu_838/grp_aie_range_consume_Pipeline_VITIS_LOOP_112_4_fu_838_activity">
-               <obj_property name="ElementShortName">grp_aie_range_consume_Pipeline_VITIS_LOOP_112_4_fu_838_activity</obj_property>
-               <obj_property name="ObjectShortName">grp_aie_range_consume_Pipeline_VITIS_LOOP_112_4_fu_838_activity</obj_property>
+            <wvobject type="protoinst" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_118/grp_aie_range_consume_Pipeline_VITIS_LOOP_120_5_fu_879/grp_aie_range_consume_Pipeline_VITIS_LOOP_120_5_fu_879_activity">
+               <obj_property name="ElementShortName">grp_aie_range_consume_Pipeline_VITIS_LOOP_120_5_fu_879_activity</obj_property>
+               <obj_property name="ObjectShortName">grp_aie_range_consume_Pipeline_VITIS_LOOP_120_5_fu_879_activity</obj_property>
             </wvobject>
-            <wvobject type="group" fp_name="grp_aie_range_consume_fu_150_Handshake_group">
+            <wvobject type="protoinst" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_118/grp_aie_range_consume_Pipeline_VITIS_LOOP_130_6_fu_907/grp_aie_range_consume_Pipeline_VITIS_LOOP_130_6_fu_907_activity">
+               <obj_property name="ElementShortName">grp_aie_range_consume_Pipeline_VITIS_LOOP_130_6_fu_907_activity</obj_property>
+               <obj_property name="ObjectShortName">grp_aie_range_consume_Pipeline_VITIS_LOOP_130_6_fu_907_activity</obj_property>
+            </wvobject>
+            <wvobject type="group" fp_name="grp_aie_range_consume_fu_118_Handshake_group">
                <obj_property name="label">Block-level handshake</obj_property>
                <obj_property name="DisplayName">label</obj_property>
-               <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_150/ap_start">
+               <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_118/ap_start">
                   <obj_property name="ElementShortName">ap_start</obj_property>
                   <obj_property name="ObjectShortName">ap_start</obj_property>
                </wvobject>
-               <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_150/ap_ready">
+               <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_118/ap_ready">
                   <obj_property name="ElementShortName">ap_ready</obj_property>
                   <obj_property name="ObjectShortName">ap_ready</obj_property>
                </wvobject>
-               <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_150/ap_done">
+               <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_118/ap_done">
                   <obj_property name="ElementShortName">ap_done</obj_property>
                   <obj_property name="ObjectShortName">ap_done</obj_property>
                </wvobject>
             </wvobject>
-            <wvobject type="group" fp_name="grp_aie_range_consume_Pipeline_VITIS_LOOP_102_3_fu_810_group">
-               <obj_property name="label">grp_aie_range_consume_Pipeline_VITIS_LOOP_102_3_fu_810</obj_property>
+            <wvobject type="group" fp_name="grp_aie_range_consume_Pipeline_VITIS_LOOP_102_3_fu_859_group">
+               <obj_property name="label">grp_aie_range_consume_Pipeline_VITIS_LOOP_102_3_fu_859</obj_property>
                <obj_property name="DisplayName">label</obj_property>
-               <wvobject type="group" fp_name="grp_aie_range_consume_Pipeline_VITIS_LOOP_102_3_fu_810_Handshake_group">
+               <wvobject type="group" fp_name="grp_aie_range_consume_Pipeline_VITIS_LOOP_102_3_fu_859_Handshake_group">
                   <obj_property name="label">Block-level handshake</obj_property>
                   <obj_property name="DisplayName">label</obj_property>
-                  <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_150/grp_aie_range_consume_Pipeline_VITIS_LOOP_102_3_fu_810/ap_start">
+                  <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_118/grp_aie_range_consume_Pipeline_VITIS_LOOP_102_3_fu_859/ap_start">
                      <obj_property name="ElementShortName">ap_start</obj_property>
                      <obj_property name="ObjectShortName">ap_start</obj_property>
                   </wvobject>
-                  <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_150/grp_aie_range_consume_Pipeline_VITIS_LOOP_102_3_fu_810/ap_ready">
+                  <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_118/grp_aie_range_consume_Pipeline_VITIS_LOOP_102_3_fu_859/ap_ready">
                      <obj_property name="ElementShortName">ap_ready</obj_property>
                      <obj_property name="ObjectShortName">ap_ready</obj_property>
                   </wvobject>
-                  <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_150/grp_aie_range_consume_Pipeline_VITIS_LOOP_102_3_fu_810/ap_done">
+                  <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_118/grp_aie_range_consume_Pipeline_VITIS_LOOP_102_3_fu_859/ap_done">
                      <obj_property name="ElementShortName">ap_done</obj_property>
                      <obj_property name="ObjectShortName">ap_done</obj_property>
                   </wvobject>
                </wvobject>
             </wvobject>
-            <wvobject type="group" fp_name="grp_aie_range_consume_Pipeline_VITIS_LOOP_10_1_fu_831_group">
-               <obj_property name="label">grp_aie_range_consume_Pipeline_VITIS_LOOP_10_1_fu_831</obj_property>
+            <wvobject type="group" fp_name="grp_aie_range_consume_Pipeline_VITIS_LOOP_10_1_fu_872_group">
+               <obj_property name="label">grp_aie_range_consume_Pipeline_VITIS_LOOP_10_1_fu_872</obj_property>
                <obj_property name="DisplayName">label</obj_property>
-               <wvobject type="group" fp_name="grp_aie_range_consume_Pipeline_VITIS_LOOP_10_1_fu_831_Handshake_group">
+               <wvobject type="group" fp_name="grp_aie_range_consume_Pipeline_VITIS_LOOP_10_1_fu_872_Handshake_group">
                   <obj_property name="label">Block-level handshake</obj_property>
                   <obj_property name="DisplayName">label</obj_property>
-                  <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_150/grp_aie_range_consume_Pipeline_VITIS_LOOP_10_1_fu_831/ap_start">
+                  <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_118/grp_aie_range_consume_Pipeline_VITIS_LOOP_10_1_fu_872/ap_start">
                      <obj_property name="ElementShortName">ap_start</obj_property>
                      <obj_property name="ObjectShortName">ap_start</obj_property>
                   </wvobject>
-                  <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_150/grp_aie_range_consume_Pipeline_VITIS_LOOP_10_1_fu_831/ap_ready">
+                  <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_118/grp_aie_range_consume_Pipeline_VITIS_LOOP_10_1_fu_872/ap_ready">
                      <obj_property name="ElementShortName">ap_ready</obj_property>
                      <obj_property name="ObjectShortName">ap_ready</obj_property>
                   </wvobject>
-                  <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_150/grp_aie_range_consume_Pipeline_VITIS_LOOP_10_1_fu_831/ap_done">
+                  <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_118/grp_aie_range_consume_Pipeline_VITIS_LOOP_10_1_fu_872/ap_done">
                      <obj_property name="ElementShortName">ap_done</obj_property>
                      <obj_property name="ObjectShortName">ap_done</obj_property>
                   </wvobject>
                </wvobject>
             </wvobject>
-            <wvobject type="group" fp_name="grp_aie_range_consume_Pipeline_VITIS_LOOP_112_4_fu_838_group">
-               <obj_property name="label">grp_aie_range_consume_Pipeline_VITIS_LOOP_112_4_fu_838</obj_property>
+            <wvobject type="group" fp_name="grp_aie_range_consume_Pipeline_VITIS_LOOP_120_5_fu_879_group">
+               <obj_property name="label">grp_aie_range_consume_Pipeline_VITIS_LOOP_120_5_fu_879</obj_property>
                <obj_property name="DisplayName">label</obj_property>
-               <wvobject type="group" fp_name="grp_aie_range_consume_Pipeline_VITIS_LOOP_112_4_fu_838_Handshake_group">
+               <wvobject type="group" fp_name="grp_aie_range_consume_Pipeline_VITIS_LOOP_120_5_fu_879_Handshake_group">
                   <obj_property name="label">Block-level handshake</obj_property>
                   <obj_property name="DisplayName">label</obj_property>
-                  <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_150/grp_aie_range_consume_Pipeline_VITIS_LOOP_112_4_fu_838/ap_start">
+                  <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_118/grp_aie_range_consume_Pipeline_VITIS_LOOP_120_5_fu_879/ap_start">
                      <obj_property name="ElementShortName">ap_start</obj_property>
                      <obj_property name="ObjectShortName">ap_start</obj_property>
                   </wvobject>
-                  <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_150/grp_aie_range_consume_Pipeline_VITIS_LOOP_112_4_fu_838/ap_ready">
+                  <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_118/grp_aie_range_consume_Pipeline_VITIS_LOOP_120_5_fu_879/ap_ready">
                      <obj_property name="ElementShortName">ap_ready</obj_property>
                      <obj_property name="ObjectShortName">ap_ready</obj_property>
                   </wvobject>
-                  <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_150/grp_aie_range_consume_Pipeline_VITIS_LOOP_112_4_fu_838/ap_done">
+                  <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_118/grp_aie_range_consume_Pipeline_VITIS_LOOP_120_5_fu_879/ap_done">
+                     <obj_property name="ElementShortName">ap_done</obj_property>
+                     <obj_property name="ObjectShortName">ap_done</obj_property>
+                  </wvobject>
+               </wvobject>
+            </wvobject>
+            <wvobject type="group" fp_name="grp_aie_range_consume_Pipeline_VITIS_LOOP_130_6_fu_907_group">
+               <obj_property name="label">grp_aie_range_consume_Pipeline_VITIS_LOOP_130_6_fu_907</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <wvobject type="group" fp_name="grp_aie_range_consume_Pipeline_VITIS_LOOP_130_6_fu_907_Handshake_group">
+                  <obj_property name="label">Block-level handshake</obj_property>
+                  <obj_property name="DisplayName">label</obj_property>
+                  <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_118/grp_aie_range_consume_Pipeline_VITIS_LOOP_130_6_fu_907/ap_start">
+                     <obj_property name="ElementShortName">ap_start</obj_property>
+                     <obj_property name="ObjectShortName">ap_start</obj_property>
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_118/grp_aie_range_consume_Pipeline_VITIS_LOOP_130_6_fu_907/ap_ready">
+                     <obj_property name="ElementShortName">ap_ready</obj_property>
+                     <obj_property name="ObjectShortName">ap_ready</obj_property>
+                  </wvobject>
+                  <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_aie_range_consume_fu_118/grp_aie_range_consume_Pipeline_VITIS_LOOP_130_6_fu_907/ap_done">
                      <obj_property name="ElementShortName">ap_done</obj_property>
                      <obj_property name="ObjectShortName">ap_done</obj_property>
                   </wvobject>
                </wvobject>
             </wvobject>
          </wvobject>
-         <wvobject type="group" fp_name="grp_seq_generator_fu_179_group">
-            <obj_property name="label">grp_seq_generator_fu_179</obj_property>
+         <wvobject type="group" fp_name="grp_seq_generator_fu_137_group">
+            <obj_property name="label">grp_seq_generator_fu_137</obj_property>
             <obj_property name="DisplayName">label</obj_property>
-            <wvobject type="protoinst" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_seq_generator_fu_179/grp_seq_generator_Pipeline_VITIS_LOOP_49_2_fu_91/grp_seq_generator_Pipeline_VITIS_LOOP_49_2_fu_91_activity">
-               <obj_property name="ElementShortName">grp_seq_generator_Pipeline_VITIS_LOOP_49_2_fu_91_activity</obj_property>
-               <obj_property name="ObjectShortName">grp_seq_generator_Pipeline_VITIS_LOOP_49_2_fu_91_activity</obj_property>
+            <wvobject type="protoinst" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_seq_generator_fu_137/grp_seq_generator_Pipeline_VITIS_LOOP_50_2_fu_111/grp_seq_generator_Pipeline_VITIS_LOOP_50_2_fu_111_activity">
+               <obj_property name="ElementShortName">grp_seq_generator_Pipeline_VITIS_LOOP_50_2_fu_111_activity</obj_property>
+               <obj_property name="ObjectShortName">grp_seq_generator_Pipeline_VITIS_LOOP_50_2_fu_111_activity</obj_property>
             </wvobject>
-            <wvobject type="group" fp_name="grp_seq_generator_fu_179_Handshake_group">
+            <wvobject type="group" fp_name="grp_seq_generator_fu_137_Handshake_group">
                <obj_property name="label">Block-level handshake</obj_property>
                <obj_property name="DisplayName">label</obj_property>
-               <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_seq_generator_fu_179/ap_start">
+               <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_seq_generator_fu_137/ap_start">
                   <obj_property name="ElementShortName">ap_start</obj_property>
                   <obj_property name="ObjectShortName">ap_start</obj_property>
                </wvobject>
-               <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_seq_generator_fu_179/ap_ready">
+               <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_seq_generator_fu_137/ap_ready">
                   <obj_property name="ElementShortName">ap_ready</obj_property>
                   <obj_property name="ObjectShortName">ap_ready</obj_property>
                </wvobject>
-               <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_seq_generator_fu_179/ap_done">
+               <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_seq_generator_fu_137/ap_done">
                   <obj_property name="ElementShortName">ap_done</obj_property>
                   <obj_property name="ObjectShortName">ap_done</obj_property>
                </wvobject>
             </wvobject>
-            <wvobject type="group" fp_name="grp_seq_generator_Pipeline_VITIS_LOOP_49_2_fu_91_group">
-               <obj_property name="label">grp_seq_generator_Pipeline_VITIS_LOOP_49_2_fu_91</obj_property>
+            <wvobject type="group" fp_name="grp_seq_generator_Pipeline_VITIS_LOOP_50_2_fu_111_group">
+               <obj_property name="label">grp_seq_generator_Pipeline_VITIS_LOOP_50_2_fu_111</obj_property>
                <obj_property name="DisplayName">label</obj_property>
-               <wvobject type="group" fp_name="grp_seq_generator_Pipeline_VITIS_LOOP_49_2_fu_91_Handshake_group">
+               <wvobject type="group" fp_name="grp_seq_generator_Pipeline_VITIS_LOOP_50_2_fu_111_Handshake_group">
                   <obj_property name="label">Block-level handshake</obj_property>
                   <obj_property name="DisplayName">label</obj_property>
-                  <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_seq_generator_fu_179/grp_seq_generator_Pipeline_VITIS_LOOP_49_2_fu_91/ap_start">
+                  <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_seq_generator_fu_137/grp_seq_generator_Pipeline_VITIS_LOOP_50_2_fu_111/ap_start">
                      <obj_property name="ElementShortName">ap_start</obj_property>
                      <obj_property name="ObjectShortName">ap_start</obj_property>
                   </wvobject>
-                  <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_seq_generator_fu_179/grp_seq_generator_Pipeline_VITIS_LOOP_49_2_fu_91/ap_ready">
+                  <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_seq_generator_fu_137/grp_seq_generator_Pipeline_VITIS_LOOP_50_2_fu_111/ap_ready">
                      <obj_property name="ElementShortName">ap_ready</obj_property>
                      <obj_property name="ObjectShortName">ap_ready</obj_property>
                   </wvobject>
-                  <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_seq_generator_fu_179/grp_seq_generator_Pipeline_VITIS_LOOP_49_2_fu_91/ap_done">
+                  <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_seq_generator_fu_137/grp_seq_generator_Pipeline_VITIS_LOOP_50_2_fu_111/ap_done">
                      <obj_property name="ElementShortName">ap_done</obj_property>
                      <obj_property name="ObjectShortName">ap_done</obj_property>
                   </wvobject>
                </wvobject>
             </wvobject>
          </wvobject>
-         <wvobject type="group" fp_name="grp_doppler_fu_189_group">
-            <obj_property name="label">grp_doppler_fu_189</obj_property>
+         <wvobject type="group" fp_name="grp_doppler_fu_148_group">
+            <obj_property name="label">grp_doppler_fu_148</obj_property>
             <obj_property name="DisplayName">label</obj_property>
-            <wvobject type="protoinst" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_doppler_Pipeline_VITIS_LOOP_97_2_VITIS_LOOP_103_3_fu_163/grp_doppler_Pipeline_VITIS_LOOP_97_2_VITIS_LOOP_103_3_fu_163_activity">
-               <obj_property name="ElementShortName">grp_doppler_Pipeline_VITIS_LOOP_97_2_VITIS_LOOP_103_3_fu_163_activity</obj_property>
-               <obj_property name="ObjectShortName">grp_doppler_Pipeline_VITIS_LOOP_97_2_VITIS_LOOP_103_3_fu_163_activity</obj_property>
+            <wvobject type="protoinst" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_doppler_Pipeline_VITIS_LOOP_112_2_VITIS_LOOP_118_3_fu_143/grp_doppler_Pipeline_VITIS_LOOP_112_2_VITIS_LOOP_118_3_fu_143_activity">
+               <obj_property name="ElementShortName">grp_doppler_Pipeline_VITIS_LOOP_112_2_VITIS_LOOP_118_3_fu_143_activity</obj_property>
+               <obj_property name="ObjectShortName">grp_doppler_Pipeline_VITIS_LOOP_112_2_VITIS_LOOP_118_3_fu_143_activity</obj_property>
             </wvobject>
-            <wvobject type="protoinst" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_doppler_forward_one_fu_172/grp_doppler_forward_one_fu_172_activity">
-               <obj_property name="ElementShortName">grp_doppler_forward_one_fu_172_activity</obj_property>
-               <obj_property name="ObjectShortName">grp_doppler_forward_one_fu_172_activity</obj_property>
+            <wvobject type="protoinst" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_doppler_forward_one_fu_152/grp_doppler_forward_one_fu_152_activity">
+               <obj_property name="ElementShortName">grp_doppler_forward_one_fu_152_activity</obj_property>
+               <obj_property name="ObjectShortName">grp_doppler_forward_one_fu_152_activity</obj_property>
             </wvobject>
-            <wvobject type="protoinst" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_fu_196_activity">
-               <obj_property name="ElementShortName">grp_aie_consume_doppler_fu_196_activity</obj_property>
-               <obj_property name="ObjectShortName">grp_aie_consume_doppler_fu_196_activity</obj_property>
+            <wvobject type="protoinst" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_fu_168_activity">
+               <obj_property name="ElementShortName">grp_aie_consume_doppler_fu_168_activity</obj_property>
+               <obj_property name="ObjectShortName">grp_aie_consume_doppler_fu_168_activity</obj_property>
             </wvobject>
-            <wvobject type="group" fp_name="grp_doppler_fu_189_Handshake_group">
+            <wvobject type="group" fp_name="grp_doppler_fu_148_Handshake_group">
                <obj_property name="label">Block-level handshake</obj_property>
                <obj_property name="DisplayName">label</obj_property>
-               <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/ap_start">
+               <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/ap_start">
                   <obj_property name="ElementShortName">ap_start</obj_property>
                   <obj_property name="ObjectShortName">ap_start</obj_property>
                </wvobject>
-               <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/ap_ready">
+               <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/ap_ready">
                   <obj_property name="ElementShortName">ap_ready</obj_property>
                   <obj_property name="ObjectShortName">ap_ready</obj_property>
                </wvobject>
-               <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/ap_done">
+               <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/ap_done">
                   <obj_property name="ElementShortName">ap_done</obj_property>
                   <obj_property name="ObjectShortName">ap_done</obj_property>
                </wvobject>
             </wvobject>
-            <wvobject type="group" fp_name="grp_doppler_Pipeline_VITIS_LOOP_97_2_VITIS_LOOP_103_3_fu_163_group">
-               <obj_property name="label">grp_doppler_Pipeline_VITIS_LOOP_97_2_VITIS_LOOP_103_3_fu_163</obj_property>
+            <wvobject type="group" fp_name="grp_doppler_Pipeline_VITIS_LOOP_112_2_VITIS_LOOP_118_3_fu_143_group">
+               <obj_property name="label">grp_doppler_Pipeline_VITIS_LOOP_112_2_VITIS_LOOP_118_3_fu_143</obj_property>
                <obj_property name="DisplayName">label</obj_property>
-               <wvobject type="group" fp_name="grp_doppler_Pipeline_VITIS_LOOP_97_2_VITIS_LOOP_103_3_fu_163_Handshake_group">
+               <wvobject type="group" fp_name="grp_doppler_Pipeline_VITIS_LOOP_112_2_VITIS_LOOP_118_3_fu_143_Handshake_group">
                   <obj_property name="label">Block-level handshake</obj_property>
                   <obj_property name="DisplayName">label</obj_property>
-                  <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_doppler_Pipeline_VITIS_LOOP_97_2_VITIS_LOOP_103_3_fu_163/ap_start">
+                  <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_doppler_Pipeline_VITIS_LOOP_112_2_VITIS_LOOP_118_3_fu_143/ap_start">
                      <obj_property name="ElementShortName">ap_start</obj_property>
                      <obj_property name="ObjectShortName">ap_start</obj_property>
                   </wvobject>
-                  <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_doppler_Pipeline_VITIS_LOOP_97_2_VITIS_LOOP_103_3_fu_163/ap_ready">
+                  <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_doppler_Pipeline_VITIS_LOOP_112_2_VITIS_LOOP_118_3_fu_143/ap_ready">
                      <obj_property name="ElementShortName">ap_ready</obj_property>
                      <obj_property name="ObjectShortName">ap_ready</obj_property>
                   </wvobject>
-                  <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_doppler_Pipeline_VITIS_LOOP_97_2_VITIS_LOOP_103_3_fu_163/ap_done">
+                  <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_doppler_Pipeline_VITIS_LOOP_112_2_VITIS_LOOP_118_3_fu_143/ap_done">
                      <obj_property name="ElementShortName">ap_done</obj_property>
                      <obj_property name="ObjectShortName">ap_done</obj_property>
                   </wvobject>
                </wvobject>
             </wvobject>
-            <wvobject type="group" fp_name="grp_doppler_forward_one_fu_172_group">
-               <obj_property name="label">grp_doppler_forward_one_fu_172</obj_property>
+            <wvobject type="group" fp_name="grp_doppler_forward_one_fu_152_group">
+               <obj_property name="label">grp_doppler_forward_one_fu_152</obj_property>
                <obj_property name="DisplayName">label</obj_property>
-               <wvobject type="group" fp_name="grp_doppler_forward_one_fu_172_Handshake_group">
+               <wvobject type="group" fp_name="grp_doppler_forward_one_fu_152_Handshake_group">
                   <obj_property name="label">Block-level handshake</obj_property>
                   <obj_property name="DisplayName">label</obj_property>
-                  <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_doppler_forward_one_fu_172/ap_start">
+                  <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_doppler_forward_one_fu_152/ap_start">
                      <obj_property name="ElementShortName">ap_start</obj_property>
                      <obj_property name="ObjectShortName">ap_start</obj_property>
                   </wvobject>
-                  <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_doppler_forward_one_fu_172/ap_ready">
+                  <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_doppler_forward_one_fu_152/ap_ready">
                      <obj_property name="ElementShortName">ap_ready</obj_property>
                      <obj_property name="ObjectShortName">ap_ready</obj_property>
                   </wvobject>
-                  <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_doppler_forward_one_fu_172/ap_done">
+                  <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_doppler_forward_one_fu_152/ap_done">
                      <obj_property name="ElementShortName">ap_done</obj_property>
                      <obj_property name="ObjectShortName">ap_done</obj_property>
                   </wvobject>
                </wvobject>
             </wvobject>
-            <wvobject type="group" fp_name="grp_aie_consume_doppler_fu_196_group">
-               <obj_property name="label">grp_aie_consume_doppler_fu_196</obj_property>
+            <wvobject type="group" fp_name="grp_aie_consume_doppler_fu_168_group">
+               <obj_property name="label">grp_aie_consume_doppler_fu_168</obj_property>
                <obj_property name="DisplayName">label</obj_property>
-               <wvobject type="protoinst" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_1_fu_239/grp_aie_consume_doppler_Pipeline_1_fu_239_activity">
-                  <obj_property name="ElementShortName">grp_aie_consume_doppler_Pipeline_1_fu_239_activity</obj_property>
-                  <obj_property name="ObjectShortName">grp_aie_consume_doppler_Pipeline_1_fu_239_activity</obj_property>
+               <wvobject type="protoinst" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_1_fu_313/grp_aie_consume_doppler_Pipeline_1_fu_313_activity">
+                  <obj_property name="ElementShortName">grp_aie_consume_doppler_Pipeline_1_fu_313_activity</obj_property>
+                  <obj_property name="ObjectShortName">grp_aie_consume_doppler_Pipeline_1_fu_313_activity</obj_property>
                </wvobject>
-               <wvobject type="protoinst" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_188_1_fu_245/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_188_1_fu_245_activity">
-                  <obj_property name="ElementShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_188_1_fu_245_activity</obj_property>
-                  <obj_property name="ObjectShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_188_1_fu_245_activity</obj_property>
+               <wvobject type="protoinst" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_206_1_fu_319/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_206_1_fu_319_activity">
+                  <obj_property name="ElementShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_206_1_fu_319_activity</obj_property>
+                  <obj_property name="ObjectShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_206_1_fu_319_activity</obj_property>
                </wvobject>
-               <wvobject type="protoinst" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_199_2_fu_269/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_199_2_fu_269_activity">
-                  <obj_property name="ElementShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_199_2_fu_269_activity</obj_property>
-                  <obj_property name="ObjectShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_199_2_fu_269_activity</obj_property>
+               <wvobject type="protoinst" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_213_2_fu_363/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_213_2_fu_363_activity">
+                  <obj_property name="ElementShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_213_2_fu_363_activity</obj_property>
+                  <obj_property name="ObjectShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_213_2_fu_363_activity</obj_property>
                </wvobject>
-               <wvobject type="protoinst" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_235_3_fu_277/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_235_3_fu_277_activity">
-                  <obj_property name="ElementShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_235_3_fu_277_activity</obj_property>
-                  <obj_property name="ObjectShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_235_3_fu_277_activity</obj_property>
+               <wvobject type="protoinst" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_249_3_fu_392/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_249_3_fu_392_activity">
+                  <obj_property name="ElementShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_249_3_fu_392_activity</obj_property>
+                  <obj_property name="ObjectShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_249_3_fu_392_activity</obj_property>
                </wvobject>
-               <wvobject type="protoinst" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_245_4_fu_283/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_245_4_fu_283_activity">
-                  <obj_property name="ElementShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_245_4_fu_283_activity</obj_property>
-                  <obj_property name="ObjectShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_245_4_fu_283_activity</obj_property>
+               <wvobject type="protoinst" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_259_4_fu_398/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_259_4_fu_398_activity">
+                  <obj_property name="ElementShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_259_4_fu_398_activity</obj_property>
+                  <obj_property name="ObjectShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_259_4_fu_398_activity</obj_property>
                </wvobject>
-               <wvobject type="protoinst" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_256_5_fu_290/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_256_5_fu_290_activity">
-                  <obj_property name="ElementShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_256_5_fu_290_activity</obj_property>
-                  <obj_property name="ObjectShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_256_5_fu_290_activity</obj_property>
+               <wvobject type="protoinst" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_270_5_fu_412/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_270_5_fu_412_activity">
+                  <obj_property name="ElementShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_270_5_fu_412_activity</obj_property>
+                  <obj_property name="ObjectShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_270_5_fu_412_activity</obj_property>
                </wvobject>
-               <wvobject type="protoinst" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_296_6_fu_296/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_296_6_fu_296_activity">
-                  <obj_property name="ElementShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_296_6_fu_296_activity</obj_property>
-                  <obj_property name="ObjectShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_296_6_fu_296_activity</obj_property>
+               <wvobject type="protoinst" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_310_6_fu_418/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_310_6_fu_418_activity">
+                  <obj_property name="ElementShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_310_6_fu_418_activity</obj_property>
+                  <obj_property name="ObjectShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_310_6_fu_418_activity</obj_property>
                </wvobject>
-               <wvobject type="protoinst" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_327_9_fu_310/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_327_9_fu_310_activity">
-                  <obj_property name="ElementShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_327_9_fu_310_activity</obj_property>
-                  <obj_property name="ObjectShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_327_9_fu_310_activity</obj_property>
+               <wvobject type="protoinst" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_341_9_fu_453/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_341_9_fu_453_activity">
+                  <obj_property name="ElementShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_341_9_fu_453_activity</obj_property>
+                  <obj_property name="ObjectShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_341_9_fu_453_activity</obj_property>
                </wvobject>
-               <wvobject type="protoinst" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_335_10_fu_316/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_335_10_fu_316_activity">
-                  <obj_property name="ElementShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_335_10_fu_316_activity</obj_property>
-                  <obj_property name="ObjectShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_335_10_fu_316_activity</obj_property>
+               <wvobject type="protoinst" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_349_10_fu_466/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_349_10_fu_466_activity">
+                  <obj_property name="ElementShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_349_10_fu_466_activity</obj_property>
+                  <obj_property name="ObjectShortName">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_349_10_fu_466_activity</obj_property>
                </wvobject>
-               <wvobject type="group" fp_name="grp_aie_consume_doppler_fu_196_Handshake_group">
+               <wvobject type="group" fp_name="grp_aie_consume_doppler_fu_168_Handshake_group">
                   <obj_property name="label">Block-level handshake</obj_property>
                   <obj_property name="DisplayName">label</obj_property>
-                  <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/ap_start">
+                  <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/ap_start">
                      <obj_property name="ElementShortName">ap_start</obj_property>
                      <obj_property name="ObjectShortName">ap_start</obj_property>
                   </wvobject>
-                  <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/ap_ready">
+                  <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/ap_ready">
                      <obj_property name="ElementShortName">ap_ready</obj_property>
                      <obj_property name="ObjectShortName">ap_ready</obj_property>
                   </wvobject>
-                  <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/ap_done">
+                  <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/ap_done">
                      <obj_property name="ElementShortName">ap_done</obj_property>
                      <obj_property name="ObjectShortName">ap_done</obj_property>
                   </wvobject>
                </wvobject>
-               <wvobject type="group" fp_name="grp_aie_consume_doppler_Pipeline_1_fu_239_group">
-                  <obj_property name="label">grp_aie_consume_doppler_Pipeline_1_fu_239</obj_property>
+               <wvobject type="group" fp_name="grp_aie_consume_doppler_Pipeline_1_fu_313_group">
+                  <obj_property name="label">grp_aie_consume_doppler_Pipeline_1_fu_313</obj_property>
                   <obj_property name="DisplayName">label</obj_property>
-                  <wvobject type="group" fp_name="grp_aie_consume_doppler_Pipeline_1_fu_239_Handshake_group">
+                  <wvobject type="group" fp_name="grp_aie_consume_doppler_Pipeline_1_fu_313_Handshake_group">
                      <obj_property name="label">Block-level handshake</obj_property>
                      <obj_property name="DisplayName">label</obj_property>
-                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_1_fu_239/ap_start">
+                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_1_fu_313/ap_start">
                         <obj_property name="ElementShortName">ap_start</obj_property>
                         <obj_property name="ObjectShortName">ap_start</obj_property>
                      </wvobject>
-                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_1_fu_239/ap_ready">
+                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_1_fu_313/ap_ready">
                         <obj_property name="ElementShortName">ap_ready</obj_property>
                         <obj_property name="ObjectShortName">ap_ready</obj_property>
                      </wvobject>
-                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_1_fu_239/ap_done">
+                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_1_fu_313/ap_done">
                         <obj_property name="ElementShortName">ap_done</obj_property>
                         <obj_property name="ObjectShortName">ap_done</obj_property>
                      </wvobject>
                   </wvobject>
                </wvobject>
-               <wvobject type="group" fp_name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_188_1_fu_245_group">
-                  <obj_property name="label">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_188_1_fu_245</obj_property>
+               <wvobject type="group" fp_name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_206_1_fu_319_group">
+                  <obj_property name="label">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_206_1_fu_319</obj_property>
                   <obj_property name="DisplayName">label</obj_property>
-                  <wvobject type="group" fp_name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_188_1_fu_245_Handshake_group">
+                  <wvobject type="group" fp_name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_206_1_fu_319_Handshake_group">
                      <obj_property name="label">Block-level handshake</obj_property>
                      <obj_property name="DisplayName">label</obj_property>
-                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_188_1_fu_245/ap_start">
+                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_206_1_fu_319/ap_start">
                         <obj_property name="ElementShortName">ap_start</obj_property>
                         <obj_property name="ObjectShortName">ap_start</obj_property>
                      </wvobject>
-                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_188_1_fu_245/ap_ready">
+                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_206_1_fu_319/ap_ready">
                         <obj_property name="ElementShortName">ap_ready</obj_property>
                         <obj_property name="ObjectShortName">ap_ready</obj_property>
                      </wvobject>
-                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_188_1_fu_245/ap_done">
+                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_206_1_fu_319/ap_done">
                         <obj_property name="ElementShortName">ap_done</obj_property>
                         <obj_property name="ObjectShortName">ap_done</obj_property>
                      </wvobject>
                   </wvobject>
                </wvobject>
-               <wvobject type="group" fp_name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_199_2_fu_269_group">
-                  <obj_property name="label">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_199_2_fu_269</obj_property>
+               <wvobject type="group" fp_name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_213_2_fu_363_group">
+                  <obj_property name="label">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_213_2_fu_363</obj_property>
                   <obj_property name="DisplayName">label</obj_property>
-                  <wvobject type="group" fp_name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_199_2_fu_269_Handshake_group">
+                  <wvobject type="group" fp_name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_213_2_fu_363_Handshake_group">
                      <obj_property name="label">Block-level handshake</obj_property>
                      <obj_property name="DisplayName">label</obj_property>
-                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_199_2_fu_269/ap_start">
+                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_213_2_fu_363/ap_start">
                         <obj_property name="ElementShortName">ap_start</obj_property>
                         <obj_property name="ObjectShortName">ap_start</obj_property>
                      </wvobject>
-                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_199_2_fu_269/ap_ready">
+                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_213_2_fu_363/ap_ready">
                         <obj_property name="ElementShortName">ap_ready</obj_property>
                         <obj_property name="ObjectShortName">ap_ready</obj_property>
                      </wvobject>
-                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_199_2_fu_269/ap_done">
+                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_213_2_fu_363/ap_done">
                         <obj_property name="ElementShortName">ap_done</obj_property>
                         <obj_property name="ObjectShortName">ap_done</obj_property>
                      </wvobject>
                   </wvobject>
                </wvobject>
-               <wvobject type="group" fp_name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_235_3_fu_277_group">
-                  <obj_property name="label">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_235_3_fu_277</obj_property>
+               <wvobject type="group" fp_name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_249_3_fu_392_group">
+                  <obj_property name="label">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_249_3_fu_392</obj_property>
                   <obj_property name="DisplayName">label</obj_property>
-                  <wvobject type="group" fp_name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_235_3_fu_277_Handshake_group">
+                  <wvobject type="group" fp_name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_249_3_fu_392_Handshake_group">
                      <obj_property name="label">Block-level handshake</obj_property>
                      <obj_property name="DisplayName">label</obj_property>
-                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_235_3_fu_277/ap_start">
+                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_249_3_fu_392/ap_start">
                         <obj_property name="ElementShortName">ap_start</obj_property>
                         <obj_property name="ObjectShortName">ap_start</obj_property>
                      </wvobject>
-                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_235_3_fu_277/ap_ready">
+                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_249_3_fu_392/ap_ready">
                         <obj_property name="ElementShortName">ap_ready</obj_property>
                         <obj_property name="ObjectShortName">ap_ready</obj_property>
                      </wvobject>
-                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_235_3_fu_277/ap_done">
+                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_249_3_fu_392/ap_done">
                         <obj_property name="ElementShortName">ap_done</obj_property>
                         <obj_property name="ObjectShortName">ap_done</obj_property>
                      </wvobject>
                   </wvobject>
                </wvobject>
-               <wvobject type="group" fp_name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_245_4_fu_283_group">
-                  <obj_property name="label">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_245_4_fu_283</obj_property>
+               <wvobject type="group" fp_name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_259_4_fu_398_group">
+                  <obj_property name="label">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_259_4_fu_398</obj_property>
                   <obj_property name="DisplayName">label</obj_property>
-                  <wvobject type="group" fp_name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_245_4_fu_283_Handshake_group">
+                  <wvobject type="group" fp_name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_259_4_fu_398_Handshake_group">
                      <obj_property name="label">Block-level handshake</obj_property>
                      <obj_property name="DisplayName">label</obj_property>
-                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_245_4_fu_283/ap_start">
+                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_259_4_fu_398/ap_start">
                         <obj_property name="ElementShortName">ap_start</obj_property>
                         <obj_property name="ObjectShortName">ap_start</obj_property>
                      </wvobject>
-                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_245_4_fu_283/ap_ready">
+                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_259_4_fu_398/ap_ready">
                         <obj_property name="ElementShortName">ap_ready</obj_property>
                         <obj_property name="ObjectShortName">ap_ready</obj_property>
                      </wvobject>
-                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_245_4_fu_283/ap_done">
+                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_259_4_fu_398/ap_done">
                         <obj_property name="ElementShortName">ap_done</obj_property>
                         <obj_property name="ObjectShortName">ap_done</obj_property>
                      </wvobject>
                   </wvobject>
                </wvobject>
-               <wvobject type="group" fp_name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_256_5_fu_290_group">
-                  <obj_property name="label">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_256_5_fu_290</obj_property>
+               <wvobject type="group" fp_name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_270_5_fu_412_group">
+                  <obj_property name="label">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_270_5_fu_412</obj_property>
                   <obj_property name="DisplayName">label</obj_property>
-                  <wvobject type="group" fp_name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_256_5_fu_290_Handshake_group">
+                  <wvobject type="group" fp_name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_270_5_fu_412_Handshake_group">
                      <obj_property name="label">Block-level handshake</obj_property>
                      <obj_property name="DisplayName">label</obj_property>
-                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_256_5_fu_290/ap_start">
+                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_270_5_fu_412/ap_start">
                         <obj_property name="ElementShortName">ap_start</obj_property>
                         <obj_property name="ObjectShortName">ap_start</obj_property>
                      </wvobject>
-                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_256_5_fu_290/ap_ready">
+                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_270_5_fu_412/ap_ready">
                         <obj_property name="ElementShortName">ap_ready</obj_property>
                         <obj_property name="ObjectShortName">ap_ready</obj_property>
                      </wvobject>
-                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_256_5_fu_290/ap_done">
+                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_270_5_fu_412/ap_done">
                         <obj_property name="ElementShortName">ap_done</obj_property>
                         <obj_property name="ObjectShortName">ap_done</obj_property>
                      </wvobject>
                   </wvobject>
                </wvobject>
-               <wvobject type="group" fp_name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_296_6_fu_296_group">
-                  <obj_property name="label">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_296_6_fu_296</obj_property>
+               <wvobject type="group" fp_name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_310_6_fu_418_group">
+                  <obj_property name="label">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_310_6_fu_418</obj_property>
                   <obj_property name="DisplayName">label</obj_property>
-                  <wvobject type="group" fp_name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_296_6_fu_296_Handshake_group">
+                  <wvobject type="group" fp_name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_310_6_fu_418_Handshake_group">
                      <obj_property name="label">Block-level handshake</obj_property>
                      <obj_property name="DisplayName">label</obj_property>
-                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_296_6_fu_296/ap_start">
+                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_310_6_fu_418/ap_start">
                         <obj_property name="ElementShortName">ap_start</obj_property>
                         <obj_property name="ObjectShortName">ap_start</obj_property>
                      </wvobject>
-                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_296_6_fu_296/ap_ready">
+                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_310_6_fu_418/ap_ready">
                         <obj_property name="ElementShortName">ap_ready</obj_property>
                         <obj_property name="ObjectShortName">ap_ready</obj_property>
                      </wvobject>
-                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_296_6_fu_296/ap_done">
+                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_310_6_fu_418/ap_done">
                         <obj_property name="ElementShortName">ap_done</obj_property>
                         <obj_property name="ObjectShortName">ap_done</obj_property>
                      </wvobject>
                   </wvobject>
                </wvobject>
-               <wvobject type="group" fp_name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_327_9_fu_310_group">
-                  <obj_property name="label">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_327_9_fu_310</obj_property>
+               <wvobject type="group" fp_name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_341_9_fu_453_group">
+                  <obj_property name="label">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_341_9_fu_453</obj_property>
                   <obj_property name="DisplayName">label</obj_property>
-                  <wvobject type="group" fp_name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_327_9_fu_310_Handshake_group">
+                  <wvobject type="group" fp_name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_341_9_fu_453_Handshake_group">
                      <obj_property name="label">Block-level handshake</obj_property>
                      <obj_property name="DisplayName">label</obj_property>
-                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_327_9_fu_310/ap_start">
+                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_341_9_fu_453/ap_start">
                         <obj_property name="ElementShortName">ap_start</obj_property>
                         <obj_property name="ObjectShortName">ap_start</obj_property>
                      </wvobject>
-                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_327_9_fu_310/ap_ready">
+                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_341_9_fu_453/ap_ready">
                         <obj_property name="ElementShortName">ap_ready</obj_property>
                         <obj_property name="ObjectShortName">ap_ready</obj_property>
                      </wvobject>
-                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_327_9_fu_310/ap_done">
+                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_341_9_fu_453/ap_done">
                         <obj_property name="ElementShortName">ap_done</obj_property>
                         <obj_property name="ObjectShortName">ap_done</obj_property>
                      </wvobject>
                   </wvobject>
                </wvobject>
-               <wvobject type="group" fp_name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_335_10_fu_316_group">
-                  <obj_property name="label">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_335_10_fu_316</obj_property>
+               <wvobject type="group" fp_name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_349_10_fu_466_group">
+                  <obj_property name="label">grp_aie_consume_doppler_Pipeline_VITIS_LOOP_349_10_fu_466</obj_property>
                   <obj_property name="DisplayName">label</obj_property>
-                  <wvobject type="group" fp_name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_335_10_fu_316_Handshake_group">
+                  <wvobject type="group" fp_name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_349_10_fu_466_Handshake_group">
                      <obj_property name="label">Block-level handshake</obj_property>
                      <obj_property name="DisplayName">label</obj_property>
-                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_335_10_fu_316/ap_start">
+                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_349_10_fu_466/ap_start">
                         <obj_property name="ElementShortName">ap_start</obj_property>
                         <obj_property name="ObjectShortName">ap_start</obj_property>
                      </wvobject>
-                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_335_10_fu_316/ap_ready">
+                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_349_10_fu_466/ap_ready">
                         <obj_property name="ElementShortName">ap_ready</obj_property>
                         <obj_property name="ObjectShortName">ap_ready</obj_property>
                      </wvobject>
-                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_189/grp_aie_consume_doppler_fu_196/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_335_10_fu_316/ap_done">
+                     <wvobject type="logic" fp_name="/apatb_kernel_top/AESL_inst_kernel/Block_entry_gmem_wr_proc_U0/grp_doppler_fu_148/grp_aie_consume_doppler_fu_168/grp_aie_consume_doppler_Pipeline_VITIS_LOOP_349_10_fu_466/ap_done">
                         <obj_property name="ElementShortName">ap_done</obj_property>
                         <obj_property name="ObjectShortName">ap_done</obj_property>
                      </wvobject>

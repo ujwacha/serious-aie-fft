@@ -1,0 +1,17 @@
+{
+  "name": "app_component",
+  "type": "HOST",
+  "platform": "platform",
+  "domain": "standalone_psv_cortexa72_0",
+  "cpuInstance": "psv_cortexa72_0",
+  "cpuType": "cortex-a72",
+  "os": "standalone",
+  "configuration": {
+    "componentType": "HOST",
+    "hostToolchainConfigurations": []
+  },
+  "domainRealName": "standalone_psv_cortexa72_0",
+  "useSysrootToolchain": false,
+  "applicationFlow": "EMBEDDED_VPP_LINK_GENERATED",
+  "templateFlow": "VITIS"
+}

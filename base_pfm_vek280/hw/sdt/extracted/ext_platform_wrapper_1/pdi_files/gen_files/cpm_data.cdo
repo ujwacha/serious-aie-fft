@@ -1,0 +1,202 @@
+version 2.0
+marker 0x64 "CPM_INIT"
+# pwr_cpm5 init_start
+pm_init_node 0x4218027 0
+# pwr_cpm5 scan_clear
+pm_init_node 0x4218027 0x2
+marker 0x65 "CPM_INIT"
+marker 0x64 "CPM_DATA_PRE"
+marker 0 "UNLOCK CODE"
+marker 0 "Lock register for the MASK and PCR Registers"
+mask_write 0xfcff000c 0xffffffff 0xf9e8d7c6
+marker 0 "POLL PCSR LOCK DE ASSERTED"
+mask_poll 0xfcff0008 0x1 0 0x1000
+marker 0 "MASK CPM HOLD STATE DE ASSERTED"
+marker 0 "Per field mask registers for PCR register"
+write 0xfcff0000 0x80
+marker 0 "CPM HOLD STATE DE ASSERTED"
+marker 0 "The lower 16 bits of the programming Control Register will include the standard control bits that are defined for every NPI programmed COE. The upper 16 bits can be used for any additional control bits they may need"
+write 0xfcff0004 0
+marker 0 "MASK CPM INISTATE STATE DE ASSERTED"
+marker 0 "Per field mask registers for PCR register"
+write 0xfcff0000 0x40
+marker 0 "INITSTATE DE ASSERTED"
+marker 0 "The lower 16 bits of the programming Control Register will include the standard control bits that are defined for every NPI programmed COE. The upper 16 bits can be used for any additional control bits they may need"
+write 0xfcff0004 0
+marker 0 "MASK CPM INISTATE STATE DE ASSERTED"
+marker 0 "Per field mask registers for PCR register"
+write 0xfcff0000 0
+marker 0 "WAIT FOR 20US FOR CPM INTERCONNECT"
+delay 96
+marker 0 "CPLL INIT"
+marker 0 "DISABLE WRITE PROTECT CRX"
+marker 0 "CPM5_CRX Write protection register. In order to write any of the registers(other than the registers that are POR only) within the CPM5-CRX, this register must be set to 0. All registers in this set are protected other then: SAFETY_CHK"
+mask_write 0xfcdc0030 0x1 0
+marker 0 "CRCPM Write protection register for registers that are on POR. In order to write any of the POR only registers within the CPM5-CRX, this register must be set to 0."
+mask_write 0xfcdc0034 0x1 0
+marker 0 "DISABLE WRITE PROTECT SLCR"
+marker 0 "CPM5 SLCR Write protection on SRST register"
+mask_write 0xfcdd0000 0x1 0
+marker 0 "CPM5 SLCR Write protection on POR register"
+mask_write 0xfcdd0004 0x1 0
+marker 0 "CPLL CONFIG"
+marker 0 "Helper data. Values are to be looked up in a table from Data Sheet based on FBDIV value"
+write 0xfcdc0044 0x7e4b0c64
+marker 0 "UPDATE CLKOUTDIV AND FBDIV"
+marker 0 "PLL Basic Control"
+mask_write 0xfcdc0040 0x73ff00 0x16c00
+marker 0 "BY PASS PLL"
+marker 0 "PLL Basic Control"
+mask_write 0xfcdc0040 0x8 0x8
+marker 0 "ASSERT RESET"
+marker 0 "PLL Basic Control"
+mask_write 0xfcdc0040 0x1 0x1
+marker 0 "DEASSERT RESET"
+marker 0 "PLL Basic Control"
+mask_write 0xfcdc0040 0x1 0
+marker 0 "CHECK PLL STATUS"
+mask_poll 0xfcdc0050 0x1 0x1 0x1000
+marker 0 "REMOVE PLL BY PASS"
+marker 0 "PLL Basic Control"
+mask_write 0xfcdc0040 0x8 0
+marker 0 "REMOVE GTY RESET"
+marker 0 "Unused"
+mask_write 0xfcdc0334 0x7 0
+marker 0 "CPM CLOCK CONTROL REGISTER"
+marker 0 "Enable and Divider controls for cpm_core_clk. All CCB features (CMN, L2, Address Remap) run on this clock"
+mask_write 0xfcdc0100 0x203ff00 0x2000200
+marker 0 "Enable and Divider controls for cpm_dbg_clk. All SOC Debug features run on this clock"
+mask_write 0xfcdc0108 0x203ff00 0x2000400
+marker 0 "Enable and Divider controls for cpm_aux0_clk."
+mask_write 0xfcdc0110 0x203ff00 0x2000200
+marker 0 "Enable and Divider controls for cpm_aux1_clk."
+mask_write 0xfcdc0114 0x203ff00 0x2000c00
+marker 0 "SET UP CLOCKS FOR MBIST AND CLEAR"
+marker 0 "Reset for PCIe configuration Registers (PCIE_ATTRIB*) (POR only register)"
+mask_write 0xfcdc0304 0x1 0
+marker 0 "Unused"
+mask_write 0xfcdc0308 0x1 0
+marker 0 "Unused"
+mask_write 0xfcdc030c 0x1 0
+marker 0 "Unused"
+mask_write 0xfcdc0310 0x1 0
+marker 0 "Unused"
+mask_write 0xfcdc0314 0x1 0
+marker 0 "WPROTP"
+mask_write 0xfce08028 0x1 0
+marker 0 "WPROTP"
+mask_write 0xfce0002c 0x1 0
+marker 0 "Write Protection Register for attributes"
+mask_write 0xfce10004 0x1 0
+marker 0 "WPROTP"
+mask_write 0xfce88028 0x1 0
+marker 0 "WPROTP"
+mask_write 0xfce8002c 0x1 0
+marker 0 "Write Protection Register for attributes"
+mask_write 0xfce90004 0x1 0
+marker 0 "PL AXI-MM Misc Control Register"
+mask_write 0xfcdd020c 0x3 0x3
+marker 0 "CXS Control Register"
+mask_write 0xfcdd021c 0x1 0x1
+marker 0 "CXS Control Register"
+mask_write 0xfcdd0220 0x1 0x1
+marker 0 "CMN Misc Control Register"
+mask_write 0xfcdd0204 0x7 0x7
+marker 0 "L2 Misc Control Register"
+mask_write 0xfcdd0208 0x3 0x3
+marker 0 "Register to specify which set of clocks are output to the RCLK from CPM5"
+mask_write 0xfcdd0280 0xff 0xff
+marker 0 "Register to specify which set of clocks are output to the RCLK from CPM5"
+mask_write 0xfcdd0290 0xff 0xff
+marker 0 "Register to specify which set of clocks are output to the RCLK from CPM5"
+mask_write 0xfcdd0298 0xf 0xf
+marker 0 "Register to specify which set of clocks are output to the RCLK from CPM5"
+mask_write 0xfcdd027c 0x3 0x2
+marker 0 "Register to specify which set of clocks are output to the RCLK from CPM5"
+mask_write 0xfcdd028c 0x3 0x2
+marker 0 "Reset for Individual block"
+mask_write 0xf1260400 0x1 0
+marker 0 "Reset for Individual block"
+mask_write 0xff5e0338 0x1 0
+marker 0 "Reset for SOC Debug Logic (POR only register)"
+mask_write 0xfcdc0300 0x1 0
+marker 0 "Control Register for Soc debug features in PCIe-A"
+mask_write 0xfcdd0214 0x1010 0x1010
+marker 0 "Design Use Mode Input : Valid encodings are : 1) 0000000b : Block Disabled. 2) 0000001b : AXI4-ST Interfaces Enabled (PCIE Stream Mode) and 3) 0000100b : DMA Interfaces Enabled (DMA Mode). All other encodings are Reserved."
+mask_write 0xfce0a900 0x7f 0x4
+marker 0 "Design Use Mode Input : Valid encodings are : 1) 0000000b : Block Disabled. 2) 0000001b : AXI4-ST Interfaces Enabled (PCIE Stream Mode) and 3) 0000100b : DMA Interfaces Enabled (DMA Mode). All other encodings are Reserved."
+mask_write 0xfce8a900 0x7f 0x4
+marker 0 "CPM PCIE_DIV_OVERIDE0"
+marker 0 "div_override"
+write 0xfce002a0 0x40db7
+marker 0 "div_override"
+write 0xfce802a0 0x40db7
+marker 0 "Enables override of gt_outclk at input of divider with output of PLL in CRX"
+mask_write 0xfcdd0400 0x3 0x3
+marker 0 "CPM PCIE_DIV_OVERIDE1"
+marker 0 "div_override"
+write 0xfce002a0 0xdb7
+marker 0 "div_override"
+write 0xfce802a0 0xdb7
+marker 0 "CPM PCIE_DIV_OVERIDE2"
+marker 0 "div_override"
+write 0xfce002a0 0x2db7
+marker 0 "div_override"
+write 0xfce802a0 0x2db7
+marker 0x65 "CPM_DATA_PRE"
+marker 0x64 "CPM_BISR"
+# pwr_cpm5 bisr
+pm_init_node 0x4218027 0x3
+# pwr_cpm5 mbist_clear
+pm_init_node 0x4218027 0x6
+marker 0x65 "CPM_BISR"
+marker 0x64 "CPM_GTY"
+marker 0x65 "CPM_GTY"
+marker 0x64 "CPM_DATA_POST"
+marker 0 "PCOMPLETE MASK ASSERTED"
+marker 0 "Per field mask registers for PCR register"
+write 0xfcff0000 0x1
+marker 0 "PCOMPLETE ASSERTED"
+marker 0 "The lower 16 bits of the programming Control Register will include the standard control bits that are defined for every NPI programmed COE. The upper 16 bits can be used for any additional control bits they may need"
+write 0xfcff0004 0x1
+marker 0 "DISABLE ALL PCSR MASK"
+marker 0 "Per field mask registers for PCR register"
+write 0xfcff0000 0
+marker 0 "LOCK CODE"
+marker 0 "Lock register for the MASK and PCR Registers"
+mask_write 0xfcff000c 0xffffffff 0x1
+marker 0 "RESET"
+marker 0 "GT Mux Configuration Mode Register."
+mask_write 0xfcdd0200 0x30300 0
+marker 0 "ECO Register 3"
+mask_write 0xfcdd008c 0xffffffff 0
+marker 0 "Control Register for Soc debug features in PCIe-A"
+mask_write 0xfcdd0214 0x1010 0x1010
+marker 0 "This register enables the alt dma clock"
+mask_write 0xfcdd0408 0xc 0xc
+marker 0 "ENABLE WRITE ORDERING FOR ACE LITE SLAVE"
+marker 0 "Ordering and dependency settings"
+mask_write 0xff41a004 0x3f 0x3f
+marker 0 "UNLOCK CODE"
+marker 0 "Lock register for the MASK and PCR Registers"
+mask_write 0xfcff000c 0xffffffff 0xf9e8d7c6
+marker 0 "POLL PCSR LOCK DEASSERTED"
+mask_poll 0xfcff0008 0x1 0 0x1000
+marker 0 "MASK CPM FABRICEN MASK ASSERTED"
+marker 0 "Per field mask registers for PCR register"
+write 0xfcff0000 0x200
+marker 0 "PCSR FABRICEN ASSERTED"
+marker 0 "The lower 16 bits of the programming Control Register will include the standard control bits that are defined for every NPI programmed COE. The upper 16 bits can be used for any additional control bits they may need"
+write 0xfcff0004 0x200
+marker 0 "LOCK CODE"
+marker 0 "Lock register for the MASK and PCR Registers"
+mask_write 0xfcff000c 0xffffffff 0
+marker 0 "PCSR LOCK ASSERTED"
+mask_poll 0xfcff0008 0x1 0x1 0x1000
+marker 0x65 "CPM_DATA_POST"
+marker 0x64 "CPM_WIN"
+marker 0x65 "CPM_WIN"
+marker 0x64 "CPM_FINISH"
+# pwr_cpm5 init_finish
+pm_init_node 0x4218027 0x1
+marker 0x65 "CPM_FINISH"

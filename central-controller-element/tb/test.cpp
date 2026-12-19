@@ -1,8 +1,10 @@
 // ---------------------------------------------------------------------------
 // End-to-end testbench for the central-controller-element HLS kernel.
 //
-// The kernel is used unmodified.  The test drives the same three stages the
-// hardware sees:
+// The test calls kernel(), the full-chain top.  The system project links only
+// the range path, but both share the same range code, which is what stages 1
+// and 2 below exercise.  The test drives the same three stages the hardware
+// sees:
 //
 //   1. adc.txt --[HLS: Hamming + split]--> windowed{0,1}.txt
 //      windowed{0,1}.txt --[AIE: 2048-pt range FFT]--> aie{0,1}.txt
@@ -124,66 +126,76 @@ std::vector<Iq> drain_stream(hls::stream<pkt> &s) {
 void run_window_pass(unsigned chirps, const std::vector<Iq> &adc,
                      std::vector<Iq> &out0, std::vector<Iq> &out1) {
     hls::stream<pkt_adc> in_adc0;
-    hls::stream<pkt> out00, out01;
+    hls::stream<pkt> out_r_0;
+
+    // adc_forward() now emits one natural-order stream.  The AIE bridge
+    // (tb/run_aie.sh) and the Python model still use the even/odd pair, so
+    // window one sequence and split the result back into even/odd here.
+    SequenceList seqs = {{0, 1}, 1};
 
     push_adc(in_adc0, chirps, adc);
-    adc_forward(in_adc0, out00, out01, chirps);
-    out0 = drain_stream(out00);
-    out1 = drain_stream(out01);
+    adc_forward(in_adc0, out_r_0, chirps, seqs);
+
+    std::vector<Iq> natural = drain_stream(out_r_0);
+    out0.clear();
+    out1.clear();
+    for (std::size_t k = 0; k + 1 < natural.size(); k += 2) {
+        out0.push_back(natural[k]);
+        out1.push_back(natural[k + 1]);
+    }
 }
 
 // Stages 2 and 3 in one kernel call: the range AIE payload and the Doppler AIE
-// payload are preloaded, exactly as the PL would receive them from the two
-// AIE FFTs.
+// payload are preloaded, exactly as the PL would receive them from the AIE
+// FFTs.  Both payloads are single-stream on AIE-ML.
 void run_kernel_pass(unsigned chirps, const std::vector<Iq> &adc,
                      const std::vector<ap_uint<32>> &aie0,
-                     const std::vector<ap_uint<32>> &aie1,
                      const std::vector<ap_uint<32>> &dop0,
                      const std::vector<ap_uint<32>> &dop1,
                      std::vector<Iq> &dop_win0, std::vector<Iq> &dop_win1,
                      ap_uint<32> *mm) {
     hls::stream<pkt_adc> in_adc0;
-    hls::stream<pkt> out_r_00, out_r_01, in_r_00, in_r_01;
-    hls::stream<pkt> out_d_02, out_d_03, in_d_02, in_d_03;
+    hls::stream<pkt> out_r_0, in_r_0;
+    hls::stream<pkt> out_d_0, in_d_0;
 
     push_adc(in_adc0, chirps, adc);
 
+    // 64 mask beats, then all kept blocks in ascending order (single stream).
     for (std::size_t k = 0; k < aie0.size(); ++k) {
         pkt p;
         p.data = aie0[k];
         p.last = 0;
-        in_r_00.write(p);
+        in_r_0.write(p);
     }
-    for (std::size_t k = 0; k < aie1.size(); ++k) {
-        pkt p;
-        p.data = aie1[k];
-        p.last = 0;
-        in_r_01.write(p);
-    }
-    for (std::size_t k = 0; k < dop0.size(); ++k) {
-        pkt p;
-        p.data = dop0[k];
-        p.last = 0;
-        in_d_02.write(p);
-    }
-    for (std::size_t k = 0; k < dop1.size(); ++k) {
-        pkt p;
-        p.data = dop1[k];
-        p.last = 0;
-        in_d_03.write(p);
+    // The Doppler FFT input is one interleaved stream: even sample then odd
+    // sample.  dop0/dop1 are the even/odd halves of each 128-word frame.
+    for (std::size_t base = 0; base + 128 <= dop0.size(); base += 128) {
+        for (std::size_t k = 0; k < 128; ++k) {
+            pkt pe, po;
+            pe.data = dop0[base + k];
+            pe.last = 0;
+            po.data = dop1[base + k];
+            po.last = 0;
+            in_d_0.write(pe);
+            in_d_0.write(po);
+        }
     }
 
-    kernel(mm, in_adc0, out_r_00, out_r_01, in_r_00, in_r_01,
-           out_d_02, out_d_03, in_d_02, in_d_03, chirps);
+    kernel(mm, in_adc0, out_r_0, in_r_0, out_d_0, in_d_0, chirps);
 
-    // The range-window streams are not used in this pass.  Drain them anyway
-    // so the simulation does not accumulate data.
-    (void)drain_stream(out_r_00);
-    (void)drain_stream(out_r_01);
+    // The range-window stream is not used in this pass.  Drain it anyway so
+    // the simulation does not accumulate data.
+    (void)drain_stream(out_r_0);
 
-    // The kernel sends the Doppler-windowed 256-point frames to the AIE here.
-    dop_win0 = drain_stream(out_d_02);
-    dop_win1 = drain_stream(out_d_03);
+    // The kernel sends the Doppler-windowed 256-point frames to the AIE here;
+    // split the interleaved result back into even/odd halves.
+    std::vector<Iq> natural = drain_stream(out_d_0);
+    dop_win0.clear();
+    dop_win1.clear();
+    for (std::size_t k = 0; k + 1 < natural.size(); k += 2) {
+        dop_win0.push_back(natural[k]);
+        dop_win1.push_back(natural[k + 1]);
+    }
 }
 
 }  // namespace
@@ -214,10 +226,13 @@ int main() {
         return 1;
     }
 
-    // The range cube is at mm[0..], the Doppler cube starts kDopplerBase words
-    // later.  Only sequence 0 is exercised, so the allocation covers the range
-    // cube plus seq 0 of the Doppler cube.
-    std::vector<ap_uint<32>> mm(kDopplerBase + kRangeBins * kChirps, 0);
+    // The AXI4 master port is declared with depth 3 * kCubeWords (the three
+    // reserved cubes, 768 MiB).  C/RTL cosim copies the full declared port
+    // range into the generated wrapper, so the testbench buffer must match
+    // that depth even though this frame only exercises sequence 0 of the
+    // range and Doppler cubes.  A smaller buffer makes the cosim copy_in()
+    // read past the end of mm and SIGSEGV during ENTER_WRAPC.
+    std::vector<ap_uint<32>> mm(3u * kCubeWords, 0);
     std::vector<Iq> w0, w1;
 
     // ---- stage 1: ADC -> Hamming window -> range AIE ----------------------
@@ -248,13 +263,12 @@ int main() {
     }
 
     std::vector<ap_uint<32>> aie0 = load_words(work + "/aie0.txt");
-    std::vector<ap_uint<32>> aie1 = load_words(work + "/aie1.txt");
-    if (aie0.size() < chirps * 64 || aie1.size() < chirps * 64) {
-        std::printf("TB: range AIE output too short (%zu / %zu words, need >= %u each)\n",
-                    aie0.size(), aie1.size(), chirps * 64);
+    if (aie0.size() < chirps * 64) {
+        std::printf("TB: range AIE output too short (%zu words, need >= %u)\n",
+                    aie0.size(), chirps * 64);
         return 1;
     }
-    std::printf("TB: range AIE returned %zu / %zu words\n", aie0.size(), aie1.size());
+    std::printf("TB: range AIE returned %zu words\n", aie0.size());
 
     // ---- Python builds the 256-point Doppler FFT inputs -------------------
     const std::string prep_cmd =
@@ -279,7 +293,7 @@ int main() {
 
     // ---- stages 2+3: range consume and Doppler stage ----------------------
     std::vector<Iq> dw0, dw1;
-    run_kernel_pass(chirps, adc, aie0, aie1, dop0, dop1, dw0, dw1, mm.data());
+    run_kernel_pass(chirps, adc, aie0, dop0, dop1, dw0, dw1, mm.data());
 
     if (!write_iq(work + "/dop_win0.txt", dw0) ||
         !write_iq(work + "/dop_win1.txt", dw1)) {

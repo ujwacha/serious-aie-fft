@@ -1,0 +1,70 @@
+{
+  "name": "base_pfm_vek280",
+  "type": "PLATFORM",
+  "configuration": {
+    "description": "",
+    "xsa": "/home/utsav/base_platform_xcve/vek280_platform_wrapper.xsa",
+    "xsaPathInPlatform": "base_pfm_vek280/hw/vek280_platform_wrapper.xsa",
+    "emulationXsa": "",
+    "emulationXsaPathInPlatform": "",
+    "isCustomFSBL": false,
+    "fsblPath": "",
+    "pmufwElf": "",
+    "flow": "EMBEDDED_ACCEL",
+    "processorsMap": {
+      "psv_cortexa72_0": "psv_cortexa72",
+      "psv_cortexa72_1": "psv_cortexa72",
+      "psv_cortexr5_0": "psv_cortexr5",
+      "psv_cortexr5_1": "psv_cortexr5",
+      "psv_pmc_0": "psv_pmc",
+      "psv_psm_0": "psv_psm",
+      "ai_engine": "ai_engine"
+    },
+    "supportedOS": [
+      "aie_runtime",
+      "linux",
+      "standalone",
+      "freertos"
+    ],
+    "supportedFamily": "versal",
+    "stdGenHookList": [
+      {
+        "key": "VITIS_SDT_REPO",
+        "value": ""
+      },
+      {
+        "key": "VITIS_SDT_BOARD_DTS",
+        "value": ""
+      },
+      {
+        "key": "VITIS_SDT_INCLUDE_DTS",
+        "value": ""
+      },
+      {
+        "key": "-dt_overlay",
+        "value": "0"
+      },
+      {
+        "key": "custom_dtsi",
+        "value": ""
+      }
+    ],
+    "componentType": "PLATFORM",
+    "domains": [
+      {
+        "name": "aie_runtime_ai_engine",
+        "displayName": "aie_runtime_ai_engine",
+        "qemuData": "resources/aie_runtime_ai_engine/qemu",
+        "qemuArgsFile": "resources/aie_runtime_ai_engine/qemu/qemu_args.txt",
+        "pmcQemuArgsFile": "resources/aie_runtime_ai_engine/qemu/pmc_args.txt",
+        "processor": "ai_engine",
+        "cpuType": "ai_engine",
+        "cpuInstance": "ai_engine",
+        "os": "aie_runtime"
+      }
+    ],
+    "emptyToolchainConfiguration": []
+  },
+  "useSysrootToolchain": false,
+  "templateFlow": "VITIS"
+}

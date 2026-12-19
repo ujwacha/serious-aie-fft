@@ -1,0 +1,427 @@
+
+
+================================================================
+== Vitis HLS Report for 'aie_range_consume'
+================================================================
+* Date:           Sat Dec  5 12:38:18 2026
+
+* Version:        2026.1 (Build 6493734 on Jun 16 2026)
+* Project:        central-controller-element
+* Solution:       hls (Vitis Kernel Flow Target)
+* Product family: versalaiedge
+* Target device:  xcve2802-vsvh1760-2MP-e-S
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  8.00 ns|  3.548 ns|     2.16 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+---------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval | Pipeline|
+    |   min   |   max   |    min   |    max   | min | max |   Type  |
+    +---------+---------+----------+----------+-----+-----+---------+
+    |        ?|        ?|         ?|         ?|    ?|    ?|       no|
+    +---------+---------+----------+----------+-----+-----+---------+
+
+    + Detail: 
+        * Instance: 
+        +--------------------------------------------------------+---------------------------------------------+---------+---------+----------+----------+-----+-----+-------------------+
+        |                                                        |                                             |  Latency (cycles) |  Latency (absolute) |  Interval |      Pipeline     |
+        |                        Instance                        |                    Module                   |   min   |   max   |    min   |    max   | min | max |        Type       |
+        +--------------------------------------------------------+---------------------------------------------+---------+---------+----------+----------+-----+-----+-------------------+
+        |grp_aie_range_consume_Pipeline_VITIS_LOOP_102_3_fu_859  |aie_range_consume_Pipeline_VITIS_LOOP_102_3  |       66|       66|  0.528 us|  0.528 us|    0|    0|  loop pipeline stp|
+        |grp_aie_range_consume_Pipeline_VITIS_LOOP_10_1_fu_872   |aie_range_consume_Pipeline_VITIS_LOOP_10_1   |      131|      131|  1.048 us|  1.048 us|    0|    0|  loop pipeline stp|
+        |grp_aie_range_consume_Pipeline_VITIS_LOOP_120_5_fu_879  |aie_range_consume_Pipeline_VITIS_LOOP_120_5  |       18|       18|  0.144 us|  0.144 us|    0|    0|  loop pipeline stp|
+        |grp_aie_range_consume_Pipeline_VITIS_LOOP_130_6_fu_907  |aie_range_consume_Pipeline_VITIS_LOOP_130_6  |       93|       93|  0.744 us|  0.744 us|    0|    0|  loop pipeline stp|
+        +--------------------------------------------------------+---------------------------------------------+---------+---------+----------+----------+-----+-----+-------------------+
+
+        * Loop: 
+        +---------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |                     |  Latency (cycles) | Iteration|  Initiation Interval  | Trip |          |
+        |      Loop Name      |   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        +---------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |- VITIS_LOOP_92_1    |        ?|        ?|         ?|          -|          -|     ?|        no|
+        | + VITIS_LOOP_113_4  |        ?|        ?|       115|          -|          -|     ?|        no|
+        +---------------------+---------+---------+----------+-----------+-----------+------+----------+
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+------+---------+--------+-----+
+|       Name      | BRAM_18K|  DSP |    FF   |   LUT  | URAM|
++-----------------+---------+------+---------+--------+-----+
+|DSP              |        -|     -|        -|       -|    -|
+|Expression       |        -|     -|        0|     579|    -|
+|FIFO             |        -|     -|        -|       -|    -|
+|Instance         |        -|     -|      836|    2985|    -|
+|Memory           |        0|     -|       80|     115|    0|
+|Multiplexer      |        -|     -|        0|     443|    -|
+|Register         |        -|     -|      369|       -|    -|
++-----------------+---------+------+---------+--------+-----+
+|Total            |        0|     0|     1285|    4122|    0|
++-----------------+---------+------+---------+--------+-----+
+|Available        |     1200|  1312|  1041408|  520704|  264|
++-----------------+---------+------+---------+--------+-----+
+|Utilization (%)  |        0|     0|       ~0|      ~0|    0|
++-----------------+---------+------+---------+--------+-----+
+
++ Detail: 
+    * Instance: 
+    +--------------------------------------------------------+---------------------------------------------+---------+----+-----+------+-----+
+    |                        Instance                        |                    Module                   | BRAM_18K| DSP|  FF |  LUT | URAM|
+    +--------------------------------------------------------+---------------------------------------------+---------+----+-----+------+-----+
+    |grp_aie_range_consume_Pipeline_VITIS_LOOP_102_3_fu_859  |aie_range_consume_Pipeline_VITIS_LOOP_102_3  |        0|   0|   17|    34|    0|
+    |grp_aie_range_consume_Pipeline_VITIS_LOOP_10_1_fu_872   |aie_range_consume_Pipeline_VITIS_LOOP_10_1   |        0|   0|  123|   297|    0|
+    |grp_aie_range_consume_Pipeline_VITIS_LOOP_120_5_fu_879  |aie_range_consume_Pipeline_VITIS_LOOP_120_5  |        0|   0|  524|    32|    0|
+    |grp_aie_range_consume_Pipeline_VITIS_LOOP_130_6_fu_907  |aie_range_consume_Pipeline_VITIS_LOOP_130_6  |        0|   0|  172|  2622|    0|
+    +--------------------------------------------------------+---------------------------------------------+---------+----+-----+------+-----+
+    |Total                                                   |                                             |        0|   0|  836|  2985|    0|
+    +--------------------------------------------------------+---------------------------------------------+---------+----+-----+------+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    +-------------+-------------------------------------------+---------+----+----+-----+------+-----+------+-------------+
+    |    Memory   |                   Module                  | BRAM_18K| FF | LUT| URAM| Words| Bits| Banks| W*Bits*Banks|
+    +-------------+-------------------------------------------+---------+----+----+-----+------+-----+------+-------------+
+    |adr_buf_U    |aie_range_consume_adr_buf_RAM_AUTO_1R1W    |        0|  16|  50|    0|   128|   12|     1|         1536|
+    |mask_head_U  |aie_range_consume_mask_head_RAM_AUTO_1R1W  |        0|  64|  65|    0|    64|   32|     1|         2048|
+    +-------------+-------------------------------------------+---------+----+----+-----+------+-----+------+-------------+
+    |Total        |                                           |        0|  80| 115|    0|   192|   44|     2|         3584|
+    +-------------+-------------------------------------------+---------+----+----+-----+------+-----+------+-------------+
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +--------------------------+----------+----+---+----+------------+------------+
+    |       Variable Name      | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +--------------------------+----------+----+---+----+------------+------------+
+    |add_ln113_fu_1044_p2      |         +|   0|  0|  32|          32|           1|
+    |add_ln130_fu_1141_p2      |         +|   0|  0|  27|          27|          27|
+    |c_2_fu_967_p2             |         +|   0|  0|  32|          32|           1|
+    |grp_fu_939_p2             |      icmp|   0|  0|   7|          16|           2|
+    |grp_fu_953_p2             |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln113_fu_1050_p2     |      icmp|   0|  0|  13|          32|          32|
+    |icmp_ln141_10_fu_1289_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_11_fu_1299_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_12_fu_1315_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_13_fu_1325_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_14_fu_1341_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_15_fu_1351_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_16_fu_1367_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_17_fu_1377_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_18_fu_1393_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_19_fu_1403_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_1_fu_1169_p2   |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_20_fu_1419_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_21_fu_1429_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_22_fu_1445_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_23_fu_1455_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_24_fu_1471_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_25_fu_1481_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_26_fu_1497_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_27_fu_1507_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_28_fu_1523_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_29_fu_1533_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_2_fu_1185_p2   |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_30_fu_1549_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_31_fu_1559_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_32_fu_1575_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_33_fu_1585_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_34_fu_1601_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_35_fu_1611_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_36_fu_1627_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_37_fu_1637_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_38_fu_1653_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_39_fu_1663_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_3_fu_1195_p2   |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_40_fu_1679_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_41_fu_1689_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_42_fu_1705_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_43_fu_1715_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_44_fu_1731_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_45_fu_1741_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_46_fu_1757_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_47_fu_1767_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_48_fu_1783_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_49_fu_1793_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_4_fu_1211_p2   |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_50_fu_1809_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_51_fu_1819_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_52_fu_1835_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_53_fu_1845_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_54_fu_1861_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_55_fu_1871_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_56_fu_1887_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_57_fu_1897_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_58_fu_1913_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_59_fu_1923_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_5_fu_1221_p2   |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_60_fu_1939_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_61_fu_1949_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_62_fu_1965_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_63_fu_1975_p2  |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_6_fu_1237_p2   |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_7_fu_1247_p2   |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_8_fu_1263_p2   |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_9_fu_1273_p2   |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln141_fu_1159_p2     |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln92_fu_973_p2       |      icmp|   0|  0|  13|          32|          32|
+    +--------------------------+----------+----+---+----+------------+------------+
+    |Total                     |          |   0|  0| 579|        1211|         225|
+    +--------------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +--------------------------+-----+-----------+-----+-----------+
+    |           Name           | LUT | Input Size| Bits| Total Bits|
+    +--------------------------+-----+-----------+-----+-----------+
+    |adr_buf_address0          |    8|          2|    7|         14|
+    |adr_buf_ce0               |    1|          2|    1|          2|
+    |adr_buf_we0               |    1|          2|    1|          2|
+    |ap_NS_fsm                 |   21|         43|    1|         43|
+    |c_fu_216                  |   32|          2|   32|         64|
+    |i_4_reg_848               |   32|          2|   32|         64|
+    |in_r_00_TREADY            |    1|          3|    1|          3|
+    |mask_head_address0        |    8|          3|    6|         18|
+    |mask_head_address0_local  |  168|         33|    6|        198|
+    |mask_head_address1_local  |  168|         33|    6|        198|
+    |mask_head_ce0             |    1|          3|    1|          3|
+    |mask_head_we0             |    1|          2|    1|          2|
+    |mask_stream_blk_n         |    1|          2|    1|          2|
+    +--------------------------+-----+-----------+-----+-----------+
+    |Total                     |  443|        132|   96|        613|
+    +--------------------------+-----+-----------+-----+-----------+
+
+    * Register: 
+    +---------------------------------------------------------------------+----+----+-----+-----------+
+    |                                 Name                                | FF | LUT| Bits| Const Bits|
+    +---------------------------------------------------------------------+----+----+-----+-----------+
+    |add_ln113_reg_2650                                                   |  32|   0|   32|          0|
+    |ap_CS_fsm                                                            |  42|   0|   42|          0|
+    |c_2_reg_2628                                                         |  32|   0|   32|          0|
+    |c_fu_216                                                             |  32|   0|   32|          0|
+    |chirp_reg_2636                                                       |  16|   0|   16|          0|
+    |grp_aie_range_consume_Pipeline_VITIS_LOOP_102_3_fu_859_ap_start_reg  |   1|   0|    1|          0|
+    |grp_aie_range_consume_Pipeline_VITIS_LOOP_10_1_fu_872_ap_start_reg   |   1|   0|    1|          0|
+    |grp_aie_range_consume_Pipeline_VITIS_LOOP_120_5_fu_879_ap_start_reg  |   1|   0|    1|          0|
+    |grp_aie_range_consume_Pipeline_VITIS_LOOP_130_6_fu_907_ap_start_reg  |   1|   0|    1|          0|
+    |i_4_reg_848                                                          |  32|   0|   32|          0|
+    |icmp_ln141_10_reg_2821                                               |   1|   0|    1|          0|
+    |icmp_ln141_11_reg_2831                                               |   1|   0|    1|          0|
+    |icmp_ln141_12_reg_2841                                               |   1|   0|    1|          0|
+    |icmp_ln141_13_reg_2851                                               |   1|   0|    1|          0|
+    |icmp_ln141_14_reg_2861                                               |   1|   0|    1|          0|
+    |icmp_ln141_15_reg_2871                                               |   1|   0|    1|          0|
+    |icmp_ln141_16_reg_2881                                               |   1|   0|    1|          0|
+    |icmp_ln141_17_reg_2891                                               |   1|   0|    1|          0|
+    |icmp_ln141_18_reg_2901                                               |   1|   0|    1|          0|
+    |icmp_ln141_19_reg_2911                                               |   1|   0|    1|          0|
+    |icmp_ln141_1_reg_2731                                                |   1|   0|    1|          0|
+    |icmp_ln141_20_reg_2921                                               |   1|   0|    1|          0|
+    |icmp_ln141_21_reg_2931                                               |   1|   0|    1|          0|
+    |icmp_ln141_22_reg_2941                                               |   1|   0|    1|          0|
+    |icmp_ln141_23_reg_2951                                               |   1|   0|    1|          0|
+    |icmp_ln141_24_reg_2961                                               |   1|   0|    1|          0|
+    |icmp_ln141_25_reg_2971                                               |   1|   0|    1|          0|
+    |icmp_ln141_26_reg_2981                                               |   1|   0|    1|          0|
+    |icmp_ln141_27_reg_2991                                               |   1|   0|    1|          0|
+    |icmp_ln141_28_reg_3001                                               |   1|   0|    1|          0|
+    |icmp_ln141_29_reg_3011                                               |   1|   0|    1|          0|
+    |icmp_ln141_2_reg_2741                                                |   1|   0|    1|          0|
+    |icmp_ln141_30_reg_3021                                               |   1|   0|    1|          0|
+    |icmp_ln141_31_reg_3031                                               |   1|   0|    1|          0|
+    |icmp_ln141_32_reg_3041                                               |   1|   0|    1|          0|
+    |icmp_ln141_33_reg_3051                                               |   1|   0|    1|          0|
+    |icmp_ln141_34_reg_3061                                               |   1|   0|    1|          0|
+    |icmp_ln141_35_reg_3071                                               |   1|   0|    1|          0|
+    |icmp_ln141_36_reg_3081                                               |   1|   0|    1|          0|
+    |icmp_ln141_37_reg_3091                                               |   1|   0|    1|          0|
+    |icmp_ln141_38_reg_3101                                               |   1|   0|    1|          0|
+    |icmp_ln141_39_reg_3111                                               |   1|   0|    1|          0|
+    |icmp_ln141_3_reg_2751                                                |   1|   0|    1|          0|
+    |icmp_ln141_40_reg_3121                                               |   1|   0|    1|          0|
+    |icmp_ln141_41_reg_3131                                               |   1|   0|    1|          0|
+    |icmp_ln141_42_reg_3141                                               |   1|   0|    1|          0|
+    |icmp_ln141_43_reg_3151                                               |   1|   0|    1|          0|
+    |icmp_ln141_44_reg_3161                                               |   1|   0|    1|          0|
+    |icmp_ln141_45_reg_3171                                               |   1|   0|    1|          0|
+    |icmp_ln141_46_reg_3181                                               |   1|   0|    1|          0|
+    |icmp_ln141_47_reg_3191                                               |   1|   0|    1|          0|
+    |icmp_ln141_48_reg_3201                                               |   1|   0|    1|          0|
+    |icmp_ln141_49_reg_3211                                               |   1|   0|    1|          0|
+    |icmp_ln141_4_reg_2761                                                |   1|   0|    1|          0|
+    |icmp_ln141_50_reg_3221                                               |   1|   0|    1|          0|
+    |icmp_ln141_51_reg_3231                                               |   1|   0|    1|          0|
+    |icmp_ln141_52_reg_3241                                               |   1|   0|    1|          0|
+    |icmp_ln141_53_reg_3251                                               |   1|   0|    1|          0|
+    |icmp_ln141_54_reg_3261                                               |   1|   0|    1|          0|
+    |icmp_ln141_55_reg_3271                                               |   1|   0|    1|          0|
+    |icmp_ln141_56_reg_3281                                               |   1|   0|    1|          0|
+    |icmp_ln141_57_reg_3291                                               |   1|   0|    1|          0|
+    |icmp_ln141_58_reg_3301                                               |   1|   0|    1|          0|
+    |icmp_ln141_59_reg_3311                                               |   1|   0|    1|          0|
+    |icmp_ln141_5_reg_2771                                                |   1|   0|    1|          0|
+    |icmp_ln141_60_reg_3321                                               |   1|   0|    1|          0|
+    |icmp_ln141_61_reg_3331                                               |   1|   0|    1|          0|
+    |icmp_ln141_6_reg_2781                                                |   1|   0|    1|          0|
+    |icmp_ln141_7_reg_2791                                                |   1|   0|    1|          0|
+    |icmp_ln141_8_reg_2801                                                |   1|   0|    1|          0|
+    |icmp_ln141_9_reg_2811                                                |   1|   0|    1|          0|
+    |icmp_ln141_reg_2721                                                  |   1|   0|    1|          0|
+    |icmp_ln142_10_reg_2826                                               |   1|   0|    1|          0|
+    |icmp_ln142_11_reg_2836                                               |   1|   0|    1|          0|
+    |icmp_ln142_12_reg_2846                                               |   1|   0|    1|          0|
+    |icmp_ln142_13_reg_2856                                               |   1|   0|    1|          0|
+    |icmp_ln142_14_reg_2866                                               |   1|   0|    1|          0|
+    |icmp_ln142_15_reg_2876                                               |   1|   0|    1|          0|
+    |icmp_ln142_16_reg_2886                                               |   1|   0|    1|          0|
+    |icmp_ln142_17_reg_2896                                               |   1|   0|    1|          0|
+    |icmp_ln142_18_reg_2906                                               |   1|   0|    1|          0|
+    |icmp_ln142_19_reg_2916                                               |   1|   0|    1|          0|
+    |icmp_ln142_1_reg_2736                                                |   1|   0|    1|          0|
+    |icmp_ln142_20_reg_2926                                               |   1|   0|    1|          0|
+    |icmp_ln142_21_reg_2936                                               |   1|   0|    1|          0|
+    |icmp_ln142_22_reg_2946                                               |   1|   0|    1|          0|
+    |icmp_ln142_23_reg_2956                                               |   1|   0|    1|          0|
+    |icmp_ln142_24_reg_2966                                               |   1|   0|    1|          0|
+    |icmp_ln142_25_reg_2976                                               |   1|   0|    1|          0|
+    |icmp_ln142_26_reg_2986                                               |   1|   0|    1|          0|
+    |icmp_ln142_27_reg_2996                                               |   1|   0|    1|          0|
+    |icmp_ln142_28_reg_3006                                               |   1|   0|    1|          0|
+    |icmp_ln142_29_reg_3016                                               |   1|   0|    1|          0|
+    |icmp_ln142_2_reg_2746                                                |   1|   0|    1|          0|
+    |icmp_ln142_30_reg_3026                                               |   1|   0|    1|          0|
+    |icmp_ln142_31_reg_3036                                               |   1|   0|    1|          0|
+    |icmp_ln142_32_reg_3046                                               |   1|   0|    1|          0|
+    |icmp_ln142_33_reg_3056                                               |   1|   0|    1|          0|
+    |icmp_ln142_34_reg_3066                                               |   1|   0|    1|          0|
+    |icmp_ln142_35_reg_3076                                               |   1|   0|    1|          0|
+    |icmp_ln142_36_reg_3086                                               |   1|   0|    1|          0|
+    |icmp_ln142_37_reg_3096                                               |   1|   0|    1|          0|
+    |icmp_ln142_38_reg_3106                                               |   1|   0|    1|          0|
+    |icmp_ln142_39_reg_3116                                               |   1|   0|    1|          0|
+    |icmp_ln142_3_reg_2756                                                |   1|   0|    1|          0|
+    |icmp_ln142_40_reg_3126                                               |   1|   0|    1|          0|
+    |icmp_ln142_41_reg_3136                                               |   1|   0|    1|          0|
+    |icmp_ln142_42_reg_3146                                               |   1|   0|    1|          0|
+    |icmp_ln142_43_reg_3156                                               |   1|   0|    1|          0|
+    |icmp_ln142_44_reg_3166                                               |   1|   0|    1|          0|
+    |icmp_ln142_45_reg_3176                                               |   1|   0|    1|          0|
+    |icmp_ln142_46_reg_3186                                               |   1|   0|    1|          0|
+    |icmp_ln142_47_reg_3196                                               |   1|   0|    1|          0|
+    |icmp_ln142_48_reg_3206                                               |   1|   0|    1|          0|
+    |icmp_ln142_49_reg_3216                                               |   1|   0|    1|          0|
+    |icmp_ln142_4_reg_2766                                                |   1|   0|    1|          0|
+    |icmp_ln142_50_reg_3226                                               |   1|   0|    1|          0|
+    |icmp_ln142_51_reg_3236                                               |   1|   0|    1|          0|
+    |icmp_ln142_52_reg_3246                                               |   1|   0|    1|          0|
+    |icmp_ln142_53_reg_3256                                               |   1|   0|    1|          0|
+    |icmp_ln142_54_reg_3266                                               |   1|   0|    1|          0|
+    |icmp_ln142_55_reg_3276                                               |   1|   0|    1|          0|
+    |icmp_ln142_56_reg_3286                                               |   1|   0|    1|          0|
+    |icmp_ln142_57_reg_3296                                               |   1|   0|    1|          0|
+    |icmp_ln142_58_reg_3306                                               |   1|   0|    1|          0|
+    |icmp_ln142_59_reg_3316                                               |   1|   0|    1|          0|
+    |icmp_ln142_5_reg_2776                                                |   1|   0|    1|          0|
+    |icmp_ln142_60_reg_3326                                               |   1|   0|    1|          0|
+    |icmp_ln142_61_reg_3336                                               |   1|   0|    1|          0|
+    |icmp_ln142_6_reg_2786                                                |   1|   0|    1|          0|
+    |icmp_ln142_7_reg_2796                                                |   1|   0|    1|          0|
+    |icmp_ln142_8_reg_2806                                                |   1|   0|    1|          0|
+    |icmp_ln142_9_reg_2816                                                |   1|   0|    1|          0|
+    |icmp_ln142_reg_2726                                                  |   1|   0|    1|          0|
+    |index_reg_2663                                                       |  12|   0|   12|          0|
+    |shl_ln2_reg_2716                                                     |  27|   0|   29|          2|
+    |shl_ln_reg_2645                                                      |  16|   0|   27|         11|
+    +---------------------------------------------------------------------+----+----+-----+-----------+
+    |Total                                                                | 369|   0|  382|         13|
+    +---------------------------------------------------------------------+----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++-----------------------+-----+-----+------------+-------------------+--------------+
+|       RTL Ports       | Dir | Bits|  Protocol  |   Source Object   |    C Type    |
++-----------------------+-----+-----+------------+-------------------+--------------+
+|ap_clk                 |   in|    1|  ap_ctrl_hs|  aie_range_consume|  return value|
+|ap_rst                 |   in|    1|  ap_ctrl_hs|  aie_range_consume|  return value|
+|ap_start               |   in|    1|  ap_ctrl_hs|  aie_range_consume|  return value|
+|ap_done                |  out|    1|  ap_ctrl_hs|  aie_range_consume|  return value|
+|ap_idle                |  out|    1|  ap_ctrl_hs|  aie_range_consume|  return value|
+|ap_ready               |  out|    1|  ap_ctrl_hs|  aie_range_consume|  return value|
+|in_r_00_TDATA          |   in|   32|        axis|   in_r_00_V_data_V|       pointer|
+|in_r_00_TVALID         |   in|    1|        axis|   in_r_00_V_last_V|       pointer|
+|in_r_00_TREADY         |  out|    1|        axis|   in_r_00_V_last_V|       pointer|
+|in_r_00_TLAST          |   in|    1|        axis|   in_r_00_V_last_V|       pointer|
+|in_r_00_TKEEP          |   in|    4|        axis|   in_r_00_V_keep_V|       pointer|
+|in_r_00_TSTRB          |   in|    4|        axis|   in_r_00_V_strb_V|       pointer|
+|mask_stream_din        |  out|  160|     ap_fifo|        mask_stream|       pointer|
+|mask_stream_full_n     |   in|    1|     ap_fifo|        mask_stream|       pointer|
+|mask_stream_write      |  out|    1|     ap_fifo|        mask_stream|       pointer|
+|m_axi_gmem_0_AWVALID   |  out|    1|       m_axi|               gmem|       pointer|
+|m_axi_gmem_0_AWREADY   |   in|    1|       m_axi|               gmem|       pointer|
+|m_axi_gmem_0_AWADDR    |  out|   64|       m_axi|               gmem|       pointer|
+|m_axi_gmem_0_AWID      |  out|    1|       m_axi|               gmem|       pointer|
+|m_axi_gmem_0_AWLEN     |  out|   32|       m_axi|               gmem|       pointer|
+|m_axi_gmem_0_AWSIZE    |  out|    3|       m_axi|               gmem|       pointer|
+|m_axi_gmem_0_AWBURST   |  out|    2|       m_axi|               gmem|       pointer|
+|m_axi_gmem_0_AWLOCK    |  out|    2|       m_axi|               gmem|       pointer|
+|m_axi_gmem_0_AWCACHE   |  out|    4|       m_axi|               gmem|       pointer|
+|m_axi_gmem_0_AWPROT    |  out|    3|       m_axi|               gmem|       pointer|
+|m_axi_gmem_0_AWQOS     |  out|    4|       m_axi|               gmem|       pointer|
+|m_axi_gmem_0_AWREGION  |  out|    4|       m_axi|               gmem|       pointer|
+|m_axi_gmem_0_AWUSER    |  out|    1|       m_axi|               gmem|       pointer|
+|m_axi_gmem_0_WVALID    |  out|    1|       m_axi|               gmem|       pointer|
+|m_axi_gmem_0_WREADY    |   in|    1|       m_axi|               gmem|       pointer|
+|m_axi_gmem_0_WDATA     |  out|  512|       m_axi|               gmem|       pointer|
+|m_axi_gmem_0_WSTRB     |  out|   64|       m_axi|               gmem|       pointer|
+|m_axi_gmem_0_WLAST     |  out|    1|       m_axi|               gmem|       pointer|
+|m_axi_gmem_0_WID       |  out|    1|       m_axi|               gmem|       pointer|
+|m_axi_gmem_0_WUSER     |  out|    1|       m_axi|               gmem|       pointer|
+|m_axi_gmem_0_ARVALID   |  out|    1|       m_axi|               gmem|       pointer|
+|m_axi_gmem_0_ARREADY   |   in|    1|       m_axi|               gmem|       pointer|
+|m_axi_gmem_0_ARADDR    |  out|   64|       m_axi|               gmem|       pointer|
+|m_axi_gmem_0_ARID      |  out|    1|       m_axi|               gmem|       pointer|
+|m_axi_gmem_0_ARLEN     |  out|   32|       m_axi|               gmem|       pointer|
+|m_axi_gmem_0_ARSIZE    |  out|    3|       m_axi|               gmem|       pointer|
+|m_axi_gmem_0_ARBURST   |  out|    2|       m_axi|               gmem|       pointer|
+|m_axi_gmem_0_ARLOCK    |  out|    2|       m_axi|               gmem|       pointer|
+|m_axi_gmem_0_ARCACHE   |  out|    4|       m_axi|               gmem|       pointer|
+|m_axi_gmem_0_ARPROT    |  out|    3|       m_axi|               gmem|       pointer|
+|m_axi_gmem_0_ARQOS     |  out|    4|       m_axi|               gmem|       pointer|
+|m_axi_gmem_0_ARREGION  |  out|    4|       m_axi|               gmem|       pointer|
+|m_axi_gmem_0_ARUSER    |  out|    1|       m_axi|               gmem|       pointer|
+|m_axi_gmem_0_RVALID    |   in|    1|       m_axi|               gmem|       pointer|
+|m_axi_gmem_0_RREADY    |  out|    1|       m_axi|               gmem|       pointer|
+|m_axi_gmem_0_RDATA     |   in|  512|       m_axi|               gmem|       pointer|
+|m_axi_gmem_0_RLAST     |   in|    1|       m_axi|               gmem|       pointer|
+|m_axi_gmem_0_RID       |   in|    1|       m_axi|               gmem|       pointer|
+|m_axi_gmem_0_RFIFONUM  |   in|    9|       m_axi|               gmem|       pointer|
+|m_axi_gmem_0_RUSER     |   in|    1|       m_axi|               gmem|       pointer|
+|m_axi_gmem_0_RRESP     |   in|    2|       m_axi|               gmem|       pointer|
+|m_axi_gmem_0_BVALID    |   in|    1|       m_axi|               gmem|       pointer|
+|m_axi_gmem_0_BREADY    |  out|    1|       m_axi|               gmem|       pointer|
+|m_axi_gmem_0_BRESP     |   in|    2|       m_axi|               gmem|       pointer|
+|m_axi_gmem_0_BID       |   in|    1|       m_axi|               gmem|       pointer|
+|m_axi_gmem_0_BUSER     |   in|    1|       m_axi|               gmem|       pointer|
+|mm                     |   in|   64|     ap_none|                 mm|        scalar|
+|num_chirps             |   in|   32|     ap_none|         num_chirps|        scalar|
++-----------------------+-----+-----+------------+-------------------+--------------+
+

@@ -3,26 +3,26 @@
 
 <trans_list>
 
-<trans id="16" from="1" to="2">
+<trans id="17" from="1" to="2">
 <condition id="-1">
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 </trans>
 
-<trans id="17" from="2" to="3">
+<trans id="18" from="2" to="3">
 <condition id="-1">
 <or_exp><and_exp><literal name="icmp_ln12" val="0"/>
 </and_exp></or_exp>
 </condition>
 </trans>
 
-<trans id="18" from="3" to="4">
+<trans id="19" from="3" to="4">
 <condition id="-1">
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 </trans>
 
-<trans id="19" from="4" to="2">
+<trans id="20" from="4" to="2">
 <condition id="-1">
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
@@ -44,7 +44,7 @@
 
 <Node id="2" bw="0" op_0_bw="0" op_1_bw="64" op_2_bw="0" op_3_bw="32" op_4_bw="32" op_5_bw="0" op_6_bw="32" op_7_bw="32" op_8_bw="0" op_9_bw="0" op_10_bw="0" op_11_bw="32" op_12_bw="32" op_13_bw="32" op_14_bw="32" op_15_bw="0" op_16_bw="0" op_17_bw="32" op_18_bw="32" op_19_bw="32" op_20_bw="32">
 <![CDATA[
-entry:0 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i64 %doppler_mask_stream, void @empty_20, i32 0, i32 0, void @empty_43, i32 0, i32 0, void @empty_43, void @empty_43, void @empty_43, i32 0, i32 0, i32 0, i32 0, void @empty_43, void @empty_43, i32 4294967295, i32 0, i32 0, i32 0
+entry:0 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i64 %doppler_mask_stream, void @empty_28, i32 0, i32 0, void @empty, i32 0, i32 0, void @empty, void @empty, void @empty, i32 0, i32 0, i32 0, i32 0, void @empty, void @empty, i32 4294967295, i32 0, i32 0, i32 0
 
 ]]></Node>
 <StgValue><ssdm name="specinterface_ln0"/></StgValue>
@@ -69,66 +69,81 @@ entry:1 %br_ln9 = br void %for.cond
 <state id="2" st_id="2">
 
 <operation id="7" st_id="2" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="5" bw="64">
+<![CDATA[
+for.cond:0 %muxLogicFIFOCE_to_header = muxlogic
+
+]]></Node>
+<StgValue><ssdm name="muxLogicFIFOCE_to_header"/></StgValue>
+</operation>
+
+<operation id="8" st_id="2" stage="1" lat="1">
 <core>FIFO</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="5" bw="64" op_0_bw="64" op_1_bw="64">
+<Node id="6" bw="64" op_0_bw="64" op_1_bw="64" op_2_bw="1">
 <![CDATA[
-for.cond:0 %header = read i64 @_ssdm_op_Read.ap_fifo.volatile.i64P0A, i64 %doppler_mask_stream
+for.cond:1 %header = read i64 @_ssdm_op_Read.ap_fifo.volatile.i64P0A, i64 %doppler_mask_stream
 
 ]]></Node>
 <StgValue><ssdm name="header"/></StgValue>
 </operation>
 
-<operation id="8" st_id="2" stage="1" lat="1">
+<operation id="9" st_id="2" stage="1" lat="1">
 <core>NULL</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="6" bw="16" op_0_bw="64">
+<Node id="7" bw="16" op_0_bw="64">
 <![CDATA[
-for.cond:1 %rank = trunc i64 %header
+for.cond:2 %rank = trunc i64 %header
 
 ]]></Node>
 <StgValue><ssdm name="rank"/></StgValue>
 </operation>
 
-<operation id="9" st_id="2" stage="1" lat="1">
-<core>Cmp</core>
+<operation id="10" st_id="2" stage="1" lat="1">
+<core>ICmp_EQ</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="7" bw="1" op_0_bw="16" op_1_bw="16">
+<Node id="8" bw="1" op_0_bw="16" op_1_bw="16">
 <![CDATA[
-for.cond:2 %icmp_ln12 = icmp_eq  i16 %rank, i16 65535
+for.cond:3 %icmp_ln12 = icmp_eq  i16 %rank, i16 65535
 
 ]]></Node>
 <StgValue><ssdm name="icmp_ln12"/></StgValue>
 </operation>
 
-<operation id="10" st_id="2" stage="1" lat="1">
+<operation id="11" st_id="2" stage="1" lat="1">
 <core>NULL</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="8" bw="0" op_0_bw="1" op_1_bw="0" op_2_bw="0">
+<Node id="9" bw="0" op_0_bw="1" op_1_bw="0" op_2_bw="0">
 <![CDATA[
-for.cond:3 %br_ln12 = br i1 %icmp_ln12, void %VITIS_LOOP_15_2, void %for.end3.critedge
+for.cond:4 %br_ln12 = br i1 %icmp_ln12, void %VITIS_LOOP_15_2, void %for.end3.critedge
 
 ]]></Node>
 <StgValue><ssdm name="br_ln12"/></StgValue>
 </operation>
 
-<operation id="11" st_id="2" stage="1" lat="1">
+<operation id="12" st_id="2" stage="1" lat="1">
 <core>NULL</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
@@ -136,7 +151,7 @@ for.cond:3 %br_ln12 = br i1 %icmp_ln12, void %VITIS_LOOP_15_2, void %for.end3.cr
 </and_exp></or_exp>
 </condition>
 
-<Node id="14" bw="0">
+<Node id="15" bw="0">
 <![CDATA[
 for.end3.critedge:0 %ret_ln20 = ret
 
@@ -147,14 +162,14 @@ for.end3.critedge:0 %ret_ln20 = ret
 
 <state id="3" st_id="3">
 
-<operation id="12" st_id="3" stage="2" lat="2">
+<operation id="13" st_id="3" stage="2" lat="2">
 <core></core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="11" bw="0" op_0_bw="0" op_1_bw="64" op_2_bw="0">
+<Node id="12" bw="0" op_0_bw="0" op_1_bw="64" op_2_bw="0">
 <![CDATA[
 VITIS_LOOP_15_2:1 %call_ln0 = call void @dummy_Pipeline_VITIS_LOOP_15_2, i64 %doppler_mask_stream
 
@@ -165,29 +180,29 @@ VITIS_LOOP_15_2:1 %call_ln0 = call void @dummy_Pipeline_VITIS_LOOP_15_2, i64 %do
 
 <state id="4" st_id="4">
 
-<operation id="13" st_id="4" stage="1" lat="1">
+<operation id="14" st_id="4" stage="1" lat="1">
 <core>NULL</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="10" bw="0" op_0_bw="0" op_1_bw="0">
+<Node id="11" bw="0" op_0_bw="0" op_1_bw="0">
 <![CDATA[
-VITIS_LOOP_15_2:0 %specloopname_ln9 = specloopname void @_ssdm_op_SpecLoopName, void @empty_25
+VITIS_LOOP_15_2:0 %specloopname_ln9 = specloopname void @_ssdm_op_SpecLoopName, void @empty_32
 
 ]]></Node>
 <StgValue><ssdm name="specloopname_ln9"/></StgValue>
 </operation>
 
-<operation id="14" st_id="4" stage="1" lat="2">
+<operation id="15" st_id="4" stage="1" lat="2">
 <core></core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="11" bw="0" op_0_bw="0" op_1_bw="64" op_2_bw="0">
+<Node id="12" bw="0" op_0_bw="0" op_1_bw="64" op_2_bw="0">
 <![CDATA[
 VITIS_LOOP_15_2:1 %call_ln0 = call void @dummy_Pipeline_VITIS_LOOP_15_2, i64 %doppler_mask_stream
 
@@ -195,14 +210,14 @@ VITIS_LOOP_15_2:1 %call_ln0 = call void @dummy_Pipeline_VITIS_LOOP_15_2, i64 %do
 <StgValue><ssdm name="call_ln0"/></StgValue>
 </operation>
 
-<operation id="15" st_id="4" stage="1" lat="1">
+<operation id="16" st_id="4" stage="1" lat="1">
 <core>NULL</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="12" bw="0" op_0_bw="0">
+<Node id="13" bw="0" op_0_bw="0">
 <![CDATA[
 VITIS_LOOP_15_2:2 %br_ln9 = br void %for.cond
 

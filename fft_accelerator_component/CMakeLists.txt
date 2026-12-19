@@ -27,12 +27,12 @@ set_property(CACHE VITIS_TARGET
 )
 
 set(VITIS_PLATFORM_PATH
-""
+
 CACHE STRING
 "Vitis Platform"
 )
 set(VITIS_PART
-xa7z010clg225-1I
+xcve2802-vsvh1760-2MP-e-S
 CACHE STRING
 "Vitis Part"
 )

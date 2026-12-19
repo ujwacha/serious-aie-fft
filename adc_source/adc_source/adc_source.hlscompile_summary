@@ -1,0 +1,246 @@
+<ENTRY>
+{
+ "thisFile": "/home/utsav/major_project/repos/serious-aie-fft/adc_source/adc_source/adc_source.hlscompile_summary",
+ "connectId": "",
+ "serverToken": "",
+ "timestamp": "0"
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_CmdStep",
+ "dateTimestamp": "Wed Dec  2 11:11:31 2026",
+ "timestampMillis": "1796189191660",
+ "buildStep": {
+  "cmdId": "274ed347-4f32-43e8-8655-c63163fa6b65",
+  "name": "v++",
+  "logFile": "/home/utsav/major_project/repos/serious-aie-fft/adc_source/adc_source/logs/adc_source.steps.log",
+  "commandLine": "/home/utsav/amd/2026.1/Vitis/bin/unwrapped/lnx64.o/v++  -c --mode hls --config /home/utsav/major_project/repos/serious-aie-fft/adc_source/hls_config.cfg --work_dir adc_source ",
+  "args": [
+   "-c",
+   "--mode",
+   "hls",
+   "--config",
+   "/home/utsav/major_project/repos/serious-aie-fft/adc_source/hls_config.cfg",
+   "--work_dir",
+   "adc_source"
+  ],
+  "iniFiles": [
+   {
+    "path": "/home/utsav/major_project/repos/serious-aie-fft/adc_source/hls_config.cfg",
+    "content": "part=xcve2802-vsvh1760-2MP-e-S\n# part=xa7z030fbg484-1I\n# part=xa7z020clg484-1Q\n\n[hls]\nflow_target=vitis\npackage.output.format=xo\npackage.output.syn=false\nsyn.interface.default_axi=0\nsyn.file=./src/adc_source.h\nsyn.file=./src/adc_source.cpp\nsyn.top=adc_source\ntb.file=./tb/test.cpp\n"
+   }
+  ],
+  "cwd": "/home/utsav/major_project/repos/serious-aie-fft/adc_source"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Wed Dec  2 11:11:31 2026",
+ "timestampMillis": "1796189191660",
+ "status": {
+  "cmdId": "274ed347-4f32-43e8-8655-c63163fa6b65",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_FlowMetaData",
+ "dateTimestamp": "Wed Dec  2 11:11:34 2026",
+ "timestampMillis": "1796189194858",
+ "buildSummary": {
+  "hardwarePlatform": "",
+  "hardwareDsa": "",
+  "platformDirectory": "",
+  "runtime": "",
+  "systemConfig": "",
+  "flow": "BF_COMPILE",
+  "target": "TT_HW",
+  "kernels": [
+   {
+    "base": {
+     "type": "KERNEL",
+     "name": "adc_source",
+     "file": "",
+     "reports": [],
+     "uuid": ""
+    },
+    "sources": [
+     "/home/utsav/major_project/repos/serious-aie-fft/adc_source/src/adc_source.h",
+     "/home/utsav/major_project/repos/serious-aie-fft/adc_source/src/adc_source.cpp"
+    ],
+    "psSources": [],
+    "cuNames": [],
+    "type": "HLS",
+    "frequency": 0,
+    "freqUnits": ""
+   }
+  ],
+  "toolVersion": "2026.1"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "Wed Dec  2 11:11:34 2026",
+ "timestampMillis": "1796189194858",
+ "buildStep": {
+  "cmdId": "db2cce37-992e-4f7f-861c-a62bc257c7e0",
+  "name": "",
+  "logFile": "/home/utsav/major_project/repos/serious-aie-fft/adc_source/adc_source/hls/hls.log",
+  "commandLine": "",
+  "args": [],
+  "iniFiles": [],
+  "cwd": "/home/utsav/major_project/repos/serious-aie-fft/adc_source"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Wed Dec  2 11:11:34 2026",
+ "timestampMillis": "1796189194859",
+ "status": {
+  "cmdId": "db2cce37-992e-4f7f-861c-a62bc257c7e0",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Dec  2 11:11:34 2026",
+ "timestampMillis": "1796189194859",
+ "report": {
+  "path": "/home/utsav/major_project/repos/serious-aie-fft/adc_source/adc_source/hls/hls_data.json",
+  "name": "",
+  "fileType": "JSON",
+  "reportType": "HLS_SYNTHESIS",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Dec  2 11:11:34 2026",
+ "timestampMillis": "1796189194859",
+ "report": {
+  "path": "/home/utsav/major_project/repos/serious-aie-fft/adc_source/adc_source/hls/syn/report/csynth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "HLS_SYNTHESIS",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Dec  2 11:11:34 2026",
+ "timestampMillis": "1796189194859",
+ "report": {
+  "path": "/home/utsav/major_project/repos/serious-aie-fft/adc_source/adc_source/hls/syn/report/csynth.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "HLS_SYNTHESIS",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Dec  2 11:11:53 2026",
+ "timestampMillis": "1796189213589",
+ "report": {
+  "path": "/home/utsav/major_project/repos/serious-aie-fft/adc_source/adc_source/hls",
+  "name": "",
+  "fileType": "DIR",
+  "reportType": "HLS_DATAFLOW",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Dec  2 11:11:53 2026",
+ "timestampMillis": "1796189213590",
+ "report": {
+  "path": "/home/utsav/major_project/repos/serious-aie-fft/adc_source/adc_source/hls",
+  "name": "",
+  "fileType": "DIR",
+  "reportType": "HLS_FUNCTION_CALL_GRAPH",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Dec  2 11:11:53 2026",
+ "timestampMillis": "1796189213590",
+ "report": {
+  "path": "/home/utsav/major_project/repos/serious-aie-fft/adc_source/adc_source/hls",
+  "name": "",
+  "fileType": "DIR",
+  "reportType": "HLS_SCHEDULE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Wed Dec  2 11:11:53 2026",
+ "timestampMillis": "1796189213590",
+ "status": {
+  "cmdId": "db2cce37-992e-4f7f-861c-a62bc257c7e0",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Wed Dec  2 11:11:53 2026",
+ "timestampMillis": "1796189213658",
+ "status": {
+  "cmdId": "274ed347-4f32-43e8-8655-c63163fa6b65",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Dec  2 11:11:53 2026",
+ "timestampMillis": "1796189213673",
+ "report": {
+  "path": "/home/utsav/major_project/repos/serious-aie-fft/adc_source/adc_source/reports/v++_compile_adc_source_guidance.html",
+  "name": "",
+  "fileType": "HTML",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Dec  2 11:11:53 2026",
+ "timestampMillis": "1796189213673",
+ "report": {
+  "path": "/home/utsav/major_project/repos/serious-aie-fft/adc_source/adc_source/reports/.db/v++_compile_adc_source_guidance.pb3",
+  "name": "",
+  "fileType": "BINARY_PROTOBUF",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>

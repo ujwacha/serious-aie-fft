@@ -1,0 +1,186 @@
+<ENTRY>
+{
+ "thisFile": "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/central-controller-element.hlsrun_cosim_summary",
+ "connectId": "",
+ "serverToken": "",
+ "timestamp": "0"
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_CmdStep",
+ "dateTimestamp": "Fri Dec 18 13:52:14 2026",
+ "timestampMillis": "1797581234753",
+ "buildStep": {
+  "cmdId": "497d382c-608b-4ef1-8cac-95a0b69749cb",
+  "name": "vitis-run",
+  "logFile": "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/logs/central-controller-element.steps.log",
+  "commandLine": "/home/utsav/amd/2026.1/Vitis/bin/unwrapped/lnx64.o/vitis-run  --mode hls --cosim --config ./hls_config.cfg --work_dir . ",
+  "args": [
+   "--mode",
+   "hls",
+   "--cosim",
+   "--config",
+   "./hls_config.cfg",
+   "--work_dir",
+   "."
+  ],
+  "iniFiles": [],
+  "cwd": "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Fri Dec 18 13:52:14 2026",
+ "timestampMillis": "1797581234753",
+ "status": {
+  "cmdId": "497d382c-608b-4ef1-8cac-95a0b69749cb",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_FlowMetaData",
+ "dateTimestamp": "Fri Dec 18 13:52:20 2026",
+ "timestampMillis": "1797581240220",
+ "buildSummary": {
+  "hardwarePlatform": "",
+  "hardwareDsa": "",
+  "platformDirectory": "",
+  "runtime": "",
+  "systemConfig": "",
+  "flow": "BF_RUN",
+  "target": "TT_HLS_RTL_COSIM",
+  "kernels": [
+   {
+    "base": {
+     "type": "KERNEL",
+     "name": "kernel",
+     "file": "",
+     "reports": [],
+     "uuid": ""
+    },
+    "sources": [
+     "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/main.h",
+     "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/main.cpp",
+     "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/range_part.h",
+     "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/range_part.cpp",
+     "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/doppler_part.h",
+     "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/doppler_part.cpp",
+     "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/angle_part.h",
+     "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/angle_part.cpp",
+     "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/complex-math.h",
+     "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/complex-math.cpp",
+     "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/hamming.h"
+    ],
+    "psSources": [],
+    "cuNames": [],
+    "type": "HLS",
+    "frequency": 0,
+    "freqUnits": ""
+   }
+  ],
+  "toolVersion": "2026.1"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "Fri Dec 18 13:52:20 2026",
+ "timestampMillis": "1797581240221",
+ "buildStep": {
+  "cmdId": "41b713d7-d7f5-43c8-9ba3-0de4b3beeea2",
+  "name": "",
+  "logFile": "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/hls/hls.log",
+  "commandLine": "",
+  "args": [],
+  "iniFiles": [],
+  "cwd": "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Fri Dec 18 13:52:20 2026",
+ "timestampMillis": "1797581240221",
+ "status": {
+  "cmdId": "41b713d7-d7f5-43c8-9ba3-0de4b3beeea2",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Dec 18 13:52:20 2026",
+ "timestampMillis": "1797581240221",
+ "report": {
+  "path": "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/hls/sim/report/kernel_cosim.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "HLS_COSIMULATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Dec 18 13:52:20 2026",
+ "timestampMillis": "1797581240221",
+ "report": {
+  "path": "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/hls",
+  "name": "",
+  "fileType": "DIR",
+  "reportType": "HLS_DATAFLOW",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Dec 18 13:52:20 2026",
+ "timestampMillis": "1797581240222",
+ "report": {
+  "path": "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/hls",
+  "name": "",
+  "fileType": "DIR",
+  "reportType": "HLS_FUNCTION_CALL_GRAPH_COSIM",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Dec 18 13:52:20 2026",
+ "timestampMillis": "1797581240222",
+ "report": {
+  "path": "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/hls",
+  "name": "",
+  "fileType": "DIR",
+  "reportType": "HLS_TIMELINE_TRACE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Fri Dec 18 13:52:20 2026",
+ "timestampMillis": "1797581240222",
+ "report": {
+  "path": "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/hls",
+  "name": "",
+  "fileType": "DIR",
+  "reportType": "HLS_WAVE",
+  "cmdId": ""
+ }
+}
+</ENTRY>

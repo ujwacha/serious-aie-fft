@@ -1,13 +1,13 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'dummy'" level="0">
-<item name = "Date">Sat Nov 14 14:52:48 2026
+<item name = "Date">Sat Dec  5 12:38:15 2026
 </item>
 <item name = "Version">2026.1 (Build 6493734 on Jun 16 2026)</item>
 <item name = "Project">central-controller-element</item>
-<item name = "Solution">hls</item>
-<item name = "Product family">azynq</item>
-<item name = "Target device">xa7z030-fbg484-1I</item>
+<item name = "Solution">hls (Vitis Kernel Flow Target)</item>
+<item name = "Product family">versalaiedge</item>
+<item name = "Target device">xcve2802-vsvh1760-2MP-e-S</item>
 </section>
 
 <section name = "Performance Estimates" level="0">
@@ -15,7 +15,7 @@
 <section name = "" level="1">
 <item name = "Summary"><table name="" hasTotal="0">
 <keys size="4">Clock, Target, Estimated, Uncertainty</keys>
-<column name="ap_clk">8.00 ns, 5.091 ns, 2.16 ns</column>
+<column name="ap_clk">8.00 ns, 1.450 ns, 2.16 ns</column>
 </table>
 </item>
 </section>

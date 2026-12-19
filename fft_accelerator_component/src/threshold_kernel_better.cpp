@@ -1,8 +1,12 @@
 #include <adf.h>
 #include <aie_api/aie.hpp>
 
+#include "adf/window/complexint.h"
 #include "adf/window/types.h"
-#include "adf/x86sim/streamApi.h"
+#ifdef __X86SIM__
+#include "adf/x86sim/streamStructs.h"
+#include <adf/x86sim/streamApi.h>
+#endif
 #include "threshold_kernel_better.h"
 
 namespace {
@@ -130,31 +134,24 @@ threshold_kernel_better::threshold_kernel_better(int32 _in_len, float _thr_db)
 }
 
 void threshold_kernel_better::run(input_stream<cint16> *in0,
-			    input_stream<cint16>* in1,                            
-                            output_stream<cint16>* data0,
-                            output_stream<cint16>* data1) {
+                                  output_stream<cint16> *out_stream) {
   const int nb = in_len / kBlock;
 
   // ---- pass 1: buffer the input, 16-bin mean, total ---------------------
   float total = 0.0f;
 
-  for (int b = 0; b < nb; ++b) {
-    // 1. Read evens from in0 and odds from in1
-    const aie::vector<cint16, 4> e0 = readincr_v<4>(in0); // x[0], x[2], x[4], x[6]
-    const aie::vector<cint16, 4> o0 = readincr_v<4>(in1); // x[1], x[3], x[5], x[7]
-    
-    const aie::vector<cint16, 4> e1 = readincr_v<4>(in0); // x[8], x[10], x[12], x[14]
-    const aie::vector<cint16, 4> o1 = readincr_v<4>(in1); // x[9], x[11], x[13], x[15]
+  for (int b = 0; b < nb; ++b)
+  chess_prepare_for_pipelining
+  chess_loop_range(3,) {
 
-    // 2. Interleave them to reconstruct the linear sequence
-    // interleave_zip(a, b, step) with step=1 gives: a[0], b[0], a[1], b[1]...
-    const auto [v0lo, v0hi] = aie::interleave_zip(e0, o0, 1);
-    const auto [v1lo, v1hi] = aie::interleave_zip(e1, o1, 1);
-    const auto v0 = aie::concat(v0lo, v0hi); // x[0]..x[7]
-    const auto v1 = aie::concat(v1lo, v1hi); // x[8]..x[15]
+    // Single AIE-ML stream: samples arrive in natural order, so 16 lanes are
+    // just four consecutive 4-lane reads (no even/odd de-interleave needed).
+    const aie::vector<cint16, 4> q0 = readincr_v<4>(in0); // x[0]..x[3]
+    const aie::vector<cint16, 4> q1 = readincr_v<4>(in0); // x[4]..x[7]
+    const aie::vector<cint16, 4> q2 = readincr_v<4>(in0); // x[8]..x[11]
+    const aie::vector<cint16, 4> q3 = readincr_v<4>(in0); // x[12]..x[15]
     
-    // 3. Concatenate to get the final 16-element vector
-    const auto v  = aie::concat(v0, v1);            // 16 elements (x[0]..x[15])
+    const auto v = aie::concat(aie::concat(q0, q1), aie::concat(q2, q3));
 
     aie::store_v(&xbuf[b * kBlock], v); // keep the raw samples for the PL
 
@@ -217,58 +214,33 @@ void threshold_kernel_better::run(input_stream<cint16> *in0,
 
   }
 
-  // first push the mask
+  // first push the mask: one 32-bit beat per two blocks
   
   for (int i = 0; i < kBlocks / 2; ++i) {
     const uint32 packed = marry[i];
     cint16 mask_word;
     mask_word.real = (packed & 0x0000FFFFu) ? -1 : 0;
     mask_word.imag = (packed & 0xFFFF0000u) ? -1 : 0;
-    const cint16 zero_word = {0, 0};
-    writeincr(data0, mask_word);
-    writeincr(data1, zero_word);
+    writeincr(out_stream, mask_word);
   }
 
-  // 3. Push the payload data, alternating between data0 and data1
-  bool d0turn = false; // false = data0, true = data1
+  // 3. Push the payload data in ascending block order on the single stream
+  for (int b = 0; b < nb; ++b) {
+    const uint32 mask = marry[b / 2];
+    const bool keep = (b & 1) ? (mask & 0xFFFF0000u) : (mask & 0x0000FFFFu);
+    // printf("%u\n",keep);
+    if (!keep)
+      continue;
 
-  for (int i = 0; i < kBlocks / 2; i++) {
-    uint32 mask = marry[i];
+    const auto a0 = aie::load_v<4>(&xbuf[b * kBlock + 0]);
+    const auto a1 = aie::load_v<4>(&xbuf[b * kBlock + 4]);
+    const auto a2 = aie::load_v<4>(&xbuf[b * kBlock + 8]);
+    const auto a3 = aie::load_v<4>(&xbuf[b * kBlock + 12]);
 
-    // --- Low half: Block 2*i ---
-    if (mask & 0x0000FFFF) {
-      const int b = 2 * i;
-      const auto a0 = aie::load_v<4>(&xbuf[b * kBlock + 0]);
-      const auto a1 = aie::load_v<4>(&xbuf[b * kBlock + 4]);
-      const auto a2 = aie::load_v<4>(&xbuf[b * kBlock + 8]);
-      const auto a3 = aie::load_v<4>(&xbuf[b * kBlock + 12]);
+    writeincr_v4(out_stream, a0);
+    writeincr_v4(out_stream, a1);
+    writeincr_v4(out_stream, a2);
+    writeincr_v4(out_stream, a3);
 
-      if (d0turn) {
-        writeincr_v4(data1, a0); writeincr_v4(data1, a1);
-        writeincr_v4(data1, a2); writeincr_v4(data1, a3);
-      } else {
-        writeincr_v4(data0, a0); writeincr_v4(data0, a1);
-        writeincr_v4(data0, a2); writeincr_v4(data0, a3);
-      }
-      d0turn = !d0turn; // Flip stream for the next block
-    }
-
-    // --- High half: Block 2*i + 1 ---
-    if (mask & 0xFFFF0000) {
-      const int b = 2 * i + 1;
-      const auto a0 = aie::load_v<4>(&xbuf[b * kBlock + 0]);
-      const auto a1 = aie::load_v<4>(&xbuf[b * kBlock + 4]);
-      const auto a2 = aie::load_v<4>(&xbuf[b * kBlock + 8]);
-      const auto a3 = aie::load_v<4>(&xbuf[b * kBlock + 12]);
-
-      if (d0turn) {
-        writeincr_v4(data1, a0); writeincr_v4(data1, a1);
-        writeincr_v4(data1, a2); writeincr_v4(data1, a3);
-      } else {
-        writeincr_v4(data0, a0); writeincr_v4(data0, a1);
-        writeincr_v4(data0, a2); writeincr_v4(data0, a3);
-      }
-      d0turn = !d0turn; // Flip stream for next block
-    }
   }
 }

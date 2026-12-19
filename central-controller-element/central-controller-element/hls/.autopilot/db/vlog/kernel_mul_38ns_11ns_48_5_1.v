@@ -2,7 +2,7 @@
 
 `timescale 1 ns / 1 ps
 
- (* use_dsp = "yes" , DowngradeIPIdentifiedWarnings="yes" *) module kernel_mul_38ns_11ns_48_5_1(clk,ce,reset,din0, din1, dout);
+ (* use_dsp = "yes" *)  (* keep_hierarchy ="yes" , DowngradeIPIdentifiedWarnings="yes" *) module kernel_mul_38ns_11ns_48_5_1(clk,ce,reset,din0, din1, dout);
 parameter ID = 1;
 parameter NUM_STAGE = 0;
 parameter din0_WIDTH = 14;

@@ -77,16 +77,12 @@ inline ap_uint<32> *doppler_bin_ptr(ap_uint<32> *mm, ap_uint<16> seq,
 
 extern "C" {
 void kernel(ap_uint<32>         *mm,
-            hls::stream<pkt_adc> &in_adc0,
-            hls::stream<pkt>     &out_r_00,
-            hls::stream<pkt>     &out_r_01,
-            hls::stream<pkt>     &in_r_00,
-            hls::stream<pkt>     &in_r_01,
-            hls::stream<pkt>     &out_d_02,
-            hls::stream<pkt>     &out_d_03,
-            hls::stream<pkt>     &in_d_02,
-            hls::stream<pkt>     &in_d_03,
-            unsigned int          num_chirps);
+                 hls::stream<pkt_adc> &in_adc0,
+                 hls::stream<pkt>     &out_r_00,
+                 hls::stream<pkt>     &in_r_00,
+                 hls::stream<pkt>     &out_d_01,
+                 hls::stream<pkt>     &in_d_01,
+                 unsigned int          num_chirps);
 }
 
 #endif

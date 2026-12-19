@@ -18,10 +18,6 @@ entity kernel_doppler_forward_one_hamming_window_256_real_ROM_AUTO_1R is
           address0        : in std_logic_vector(AddressWidth-1 downto 0); 
           ce0             : in std_logic; 
           q0              : out std_logic_vector(DataWidth-1 downto 0);
- 
-          address1        : in std_logic_vector(AddressWidth-1 downto 0); 
-          ce1             : in std_logic; 
-          q1              : out std_logic_vector(DataWidth-1 downto 0);
 
           reset               : in std_logic;
           clk                 : in std_logic
@@ -33,8 +29,7 @@ architecture rtl of kernel_doppler_forward_one_hamming_window_256_real_ROM_AUTO_
 attribute DowngradeIPIdentifiedWarnings : string;
 attribute DowngradeIPIdentifiedWarnings of rtl: architecture is "yes";
  
-signal address0_tmp : std_logic_vector(AddressWidth-1 downto 0);  
-signal address1_tmp : std_logic_vector(AddressWidth-1 downto 0); 
+signal address0_tmp : std_logic_vector(AddressWidth-1 downto 0); 
 
 type mem_array is array (0 to AddressRange-1) of std_logic_vector (DataWidth-1 downto 0); 
 
@@ -120,18 +115,6 @@ begin
       end if;
 --synthesis translate_on
 end process;
- 
-memory_access_guard_1: process (address1) 
-begin
-      address1_tmp <= address1;
---synthesis translate_off
-      if (CONV_INTEGER(address1) > AddressRange-1) then
-           address1_tmp <= (others => '0');
-      else 
-           address1_tmp <= address1;
-      end if;
---synthesis translate_on
-end process;
 
 p_rom_access: process (clk)  
 begin 
@@ -139,10 +122,6 @@ begin
  
         if (ce0 = '1') then  
             q0 <= mem0(CONV_INTEGER(address0_tmp)); 
-        end if;
- 
-        if (ce1 = '1') then  
-            q1 <= mem0(CONV_INTEGER(address1_tmp)); 
         end if;
 
 end if;

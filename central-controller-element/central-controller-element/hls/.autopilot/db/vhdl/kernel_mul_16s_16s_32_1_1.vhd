@@ -18,6 +18,8 @@ port (
     dout: out std_logic_vector(dout_WIDTH - 1 downto 0));
 
 
+attribute keep_hierarchy : string;
+attribute keep_hierarchy of kernel_mul_16s_16s_32_1_1: entity is "yes";
 end entity;
 
 architecture behav of kernel_mul_16s_16s_32_1_1 is

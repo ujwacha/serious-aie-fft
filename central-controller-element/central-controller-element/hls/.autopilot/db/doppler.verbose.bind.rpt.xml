@@ -1,13 +1,13 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'doppler'" level="0">
-<item name = "Date">Sat Nov 14 14:52:48 2026
+<item name = "Date">Sat Dec  5 12:38:15 2026
 </item>
 <item name = "Version">2026.1 (Build 6493734 on Jun 16 2026)</item>
 <item name = "Project">central-controller-element</item>
-<item name = "Solution">hls</item>
-<item name = "Product family">azynq</item>
-<item name = "Target device">xa7z030-fbg484-1I</item>
+<item name = "Solution">hls (Vitis Kernel Flow Target)</item>
+<item name = "Product family">versalaiedge</item>
+<item name = "Target device">xcve2802-vsvh1760-2MP-e-S</item>
 </section>
 
 <section name = "Performance Estimates" level="0">
@@ -15,7 +15,7 @@
 <section name = "" level="1">
 <item name = "Summary"><table name="" hasTotal="0">
 <keys size="4">Clock, Target, Estimated, Uncertainty</keys>
-<column name="ap_clk">8.00 ns, 7.026 ns, 2.16 ns</column>
+<column name="ap_clk">8.00 ns, 5.453 ns, 2.16 ns</column>
 </table>
 </item>
 </section>
@@ -31,15 +31,15 @@
 <section name = "" level="1">
 <item name = "Instance"><table name="" hasTotal="0">
 <keys size="9">Instance, Module, min, max, min, max, min, max, Type</keys>
-<column name="grp_doppler_Pipeline_VITIS_LOOP_97_2_VITIS_LOOP_103_3_fu_163">doppler_Pipeline_VITIS_LOOP_97_2_VITIS_LOOP_103_3, 4109, 4109, 32.872 us, 32.872 us, 0, 0, loop pipeline stp</column>
-<column name="grp_doppler_forward_one_fu_172">doppler_forward_one, 133, 133, 1.064 us, 1.064 us, 0, 0, loop pipeline stp</column>
-<column name="grp_aie_consume_doppler_fu_196">aie_consume_doppler, 1665, 1858, 13.320 us, 14.864 us, 1665, 1858, no</column>
+<column name="grp_doppler_Pipeline_VITIS_LOOP_112_2_VITIS_LOOP_118_3_fu_143">doppler_Pipeline_VITIS_LOOP_112_2_VITIS_LOOP_118_3, 4172, 4172, 33.376 us, 33.376 us, 0, 0, loop pipeline stp</column>
+<column name="grp_doppler_forward_one_fu_152">doppler_forward_one, 258, 258, 2.064 us, 2.064 us, 0, 0, loop pipeline stp</column>
+<column name="grp_aie_consume_doppler_fu_168">aie_consume_doppler, 1573, 1702, 12.584 us, 13.616 us, 1573, 1702, no</column>
 </table>
 </item>
 <item name = "Loop"><table name="" hasTotal="0">
 <keys size="8">Loop Name, min, max, Latency, achieved, target, Count, Pipelined</keys>
-<column name="- VITIS_LOOP_91_1">?, ?, 30784 ~ 33872, -, -, ?, no</column>
-<column name=" + VITIS_LOOP_113_4">26672, 29760, 1667 ~ 1860, -, -, 16, no</column>
+<column name="- VITIS_LOOP_106_1">?, ?, 29375 ~ 31439, -, -, ?, no</column>
+<column name=" + VITIS_LOOP_129_4">25200, 27264, 1575 ~ 1704, -, -, 16, no</column>
 </table>
 </item>
 </section>

@@ -1,0 +1,8 @@
+INFO: [SIM 2] *************** CSIM start ***************
+   Compiling ../../../../src/adc_source.cpp in debug mode
+   Generating csim.exe
+adc_source: 256 chirps x 1024 beats match adc.txt
+RESULT: PASS
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 262144
+INFO: [SIM 1] CSim done with 0 errors.
+INFO: [SIM 3] *************** CSIM finish ***************

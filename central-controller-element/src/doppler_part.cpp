@@ -20,7 +20,8 @@ constexpr float kThrMagMult = 6.9072f;
 // exactly one MaskPacket per call and keeps its accumulation state in
 // mask_seqs / chirp_ind across calls.
 void seq_generator(hls::stream<MaskPacket> &mask_in,
-                   hls::stream<Addr> &idx_out) {
+                   hls::stream<Addr> &idx_out,
+                   unsigned int num_chirps) {
   // One bit per sequence, set when that sequence reaches chirp 255.  The end
   // marker is only sent once every sequence (0..127) is done.
   static ap_uint<128> seqs_done = 0;
@@ -57,6 +58,20 @@ void seq_generator(hls::stream<MaskPacket> &mask_in,
       }
     }
 
+    // Short-frame bring-up: a frame with fewer than TOTAL_CHIRPS chirps cannot
+    // fill the 256-point Doppler FFT, so end the index stream after the last
+    // chirp.  doppler() then exits without emitting any block, leaving the
+    // range cube valid and the Doppler cube untouched.  Full 256-chirp frames
+    // take the normal path below.
+    if (num_chirps < TOTAL_CHIRPS &&
+        (unsigned int)mask.chirp + 1u >= num_chirps) {
+      Addr end;
+      end.index = ADDR_END;
+      end.seq = 0;
+      idx_out.write(end);
+      break;
+    }
+
     // All 128 sequences have reached chirp 255: send the single end marker
     // and stop.
     // if (seqs_done == ~ap_uint<128>(0)) {
@@ -79,8 +94,8 @@ void seq_generator(hls::stream<MaskPacket> &mask_in,
 }
 
 void doppler(ap_uint<32> *mm, hls::stream<Addr> &idx_in,
-             hls::stream<pkt> &out_d_02, hls::stream<pkt> &out_d_03,
-             hls::stream<pkt> &in_d_02, hls::stream<pkt> &in_d_03,
+             hls::stream<pkt> &out_d_01,
+             hls::stream<pkt> &in_d_01,
              hls::stream<ap_uint<64>> &mask_stream) {
   // One long window: 16 range bins x every chirp of the frame.  It is kept
   // whole so a single Doppler pass sees the complete chirp axis; the window is
@@ -109,10 +124,11 @@ void doppler(ap_uint<32> *mm, hls::stream<Addr> &idx_in,
     }
 
     // Doppler FFT along the chirp axis (c) for each of the 16 bins: send the
-    // bin to the AIE 256-point FFT, then consume its result.
+    // bin to the AIE 256-point FFT, then consume its result.  AIE-ML has one
+    // 32-bit stream port per core, so each direction uses a single stream.
     for (int b = 0; b < 16; b++) {
-      doppler_forward_one(window[b], out_d_02, out_d_03);
-      aie_consume_doppler(in_d_02, in_d_03, mask_stream, mm, a.seq,
+      doppler_forward_one(window[b], out_d_01);
+      aie_consume_doppler(in_d_01, mask_stream, mm, a.seq,
                           (ap_uint<16>)(a.index + b));
     }
   }
@@ -124,8 +140,9 @@ void doppler(ap_uint<32> *mm, hls::stream<Addr> &idx_in,
   mask_stream.write((ap_uint<64>)0xFFFF);
 }
 
-void doppler_forward_one(ap_uint<32> *in_adc0, hls::stream<pkt> &out_d_02,
-                         hls::stream<pkt> &out_d_03) {
+void doppler_forward_one(ap_uint<32> *in_adc0, hls::stream<pkt> &out_d_01) {
+  // Both samples of every 64-bit beat go out on the same 32-bit stream, in
+  // natural order: x[2i] then x[2i+1].
   for (int i = 0; i < TOTAL_CHIRPS; i += 2) {
 #pragma HLS PIPELINE II = 1
 
@@ -147,8 +164,8 @@ void doppler_forward_one(ap_uint<32> *in_adc0, hls::stream<pkt> &out_d_02,
     q1.data = cint16_to_bits(y_high);
     // no last here
 
-    out_d_02.write(q0);
-    out_d_03.write(q1);
+    out_d_01.write(q0);
+    out_d_01.write(q1);
   }
 }
 
@@ -175,7 +192,7 @@ void doppler_forward_one(ap_uint<32> *in_adc0, hls::stream<pkt> &out_d_02,
 
 
 
-void aie_consume_doppler(hls::stream<pkt> &in_d_02, hls::stream<pkt> &in_d_03,
+void aie_consume_doppler(hls::stream<pkt> &in_d_01,
                          hls::stream<ap_uint<64>> &mask_stream,
                          ap_uint<32> *mm, ap_uint<16> seq, ap_uint<16> ind) {
 
@@ -184,14 +201,11 @@ void aie_consume_doppler(hls::stream<pkt> &in_d_02, hls::stream<pkt> &in_d_03,
   cint16 in_data[256];
   int32_t in_data_mag[256];
 
-  // Store the raw samples only; this loop touches the streams and in_data.
-  for (int i = 0; i < 256; i += 2) {
+  // One 32-bit beat per sample, in the same natural order the forward path
+  // wrote them (x[0], x[1], ..., x[255]).
+  for (int i = 0; i < 256; i++) {
 #pragma HLS PIPELINE II = 1
-    auto even_element = bits_to_cint16(in_d_02.read().get_data());
-    auto odd_element = bits_to_cint16(in_d_03.read().get_data());
-
-    in_data[i] = even_element;
-    in_data[i + 1] = odd_element;
+    in_data[i] = bits_to_cint16(in_d_01.read().get_data());
   }
 
   int64_t mean_acc = 0;

@@ -1,6 +1,17 @@
 # Ignore build output directory
 /build
 /export
+*/build
+*/export
+*/Work
+*/*output
+*/.cache
+*/resources
+*/psv_cortexa*
+*/hls
+*/hls_comp
+*/kernel
+*/reports
 
 # Ignore object files and dependent files
 .o
@@ -9,6 +20,7 @@
 #Ignore logs folder and log files
 /logs
 .log
+*/*.log
 
 #Ignore lock files
 .lock
@@ -30,3 +42,8 @@ __pycache__/
 docs/*.aux
 docs/*.log
 docs/*.out
+
+.*
+*/.*
+*/*~
+*/*.*~

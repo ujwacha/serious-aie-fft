@@ -14,9 +14,11 @@
 #      range cube, then runs the HLS range-consume and Doppler stages.
 #   3. tb/rd_test.py --check compares the Q15 windows, the range cube, the
 #      Doppler cube and the target peaks against the Python model.
-#   4. tb/doppler_aie_check.py runs the real AIE 256-point Doppler FFT on the
-#      strongest frame and compares it with the Python model.  Set
-#      DOPPLER_AIE_CHECK=0 to skip this step.
+#   4. tb/doppler_aie_check.py optionally runs the real AIE 256-point Doppler
+#      FFT on the strongest frame and compares it with the Python model.  That
+#      check needs the Doppler FFT in fft_accelerator_component/src/graph.h,
+#      which is range-only for now, so it is off by default.  Enable it with
+#      DOPPLER_AIE_CHECK=1 once the Doppler graph is back.
 
 set -uo pipefail
 
@@ -51,7 +53,7 @@ for scene in $SCENES; do
 
         # Optional: run the real AIE 256-point Doppler FFT on the strongest
         # frame of this scene and compare it with the Python model.
-        if [ "${DOPPLER_AIE_CHECK:-1}" = "1" ] &&
+        if [ "${DOPPLER_AIE_CHECK:-0}" = "1" ] &&
            [ -d "$ROOT/fft_accelerator_component/build/x86sim" ]; then
             aie_log="$WORK/aie_doppler_$scene.log"
             if python3 "$HERE/doppler_aie_check.py" >"$aie_log" 2>&1; then

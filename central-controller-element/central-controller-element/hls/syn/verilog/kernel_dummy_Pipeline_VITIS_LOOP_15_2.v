@@ -36,7 +36,6 @@ input  [7:0] doppler_mask_stream_num_data_valid;
 input  [7:0] doppler_mask_stream_fifo_cap;
 
 reg ap_idle;
-reg doppler_mask_stream_read;
 
 (* fsm_encoding = "none" *) reg   [0:0] ap_CS_fsm;
 wire    ap_CS_fsm_pp0_stage0;
@@ -57,6 +56,7 @@ reg    ap_block_pp0_stage0_11001;
 reg   [7:0] ap_sig_allocacmp_i_3;
 wire    ap_block_pp0_stage0;
 reg    ap_block_pp0_stage0_11001_grp1;
+reg    doppler_mask_stream_read_local;
 reg    ap_done_reg;
 wire    ap_continue_int;
 reg    ap_done_int;
@@ -190,9 +190,9 @@ end
 
 always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0_11001_grp1) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        doppler_mask_stream_read = 1'b1;
+        doppler_mask_stream_read_local = 1'b1;
     end else begin
-        doppler_mask_stream_read = 1'b0;
+        doppler_mask_stream_read_local = 1'b0;
     end
 end
 
@@ -234,6 +234,8 @@ assign ap_enable_reg_pp0_iter0 = ap_start_int;
 assign ap_loop_exit_ready = ap_condition_exit_pp0_iter0_stage0;
 
 assign ap_ready = ap_ready_sig;
+
+assign doppler_mask_stream_read = doppler_mask_stream_read_local;
 
 assign i_4_fu_54_p2 = (ap_sig_allocacmp_i_3 + 8'd1);
 

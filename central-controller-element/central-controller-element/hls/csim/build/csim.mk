@@ -27,7 +27,7 @@ HLS_SOURCES = ../../../../tb/test.cpp ../../../../src/complex-math.cpp ../../../
 
 override TARGET := csim.exe
 
-AUTOPILOT_ROOT := /home/light/FPGA/2026.1/Vitis
+AUTOPILOT_ROOT := /home/utsav/amd/2026.1/Vitis
 AUTOPILOT_MACH := lnx64
 ifdef AP_GCC_M32
   AUTOPILOT_MACH := Linux_x86
@@ -35,7 +35,7 @@ ifdef AP_GCC_M32
 endif
 IFLAG += -fPIC
 ifndef AP_GCC_PATH
-  AP_GCC_PATH := /home/light/FPGA/2026.1/Vitis/tps/lnx64/gcc-8.3.0/bin
+  AP_GCC_PATH := /home/utsav/amd/2026.1/Vitis/tps/lnx64/gcc-8.3.0/bin
 endif
 AUTOPILOT_TOOL := ${AUTOPILOT_ROOT}/${AUTOPILOT_MACH}/tools
 AP_CLANG_PATH := ${AUTOPILOT_ROOT}/lnx64/tools/clang-16/bin
@@ -65,17 +65,17 @@ IFLAG += -D__SIM_FIR__
 
 IFLAG += -D__SIM_DDS__
 
-IFLAG += -D__DSP48E1__
+IFLAG += -D__DSP58_PRIMARY__
 IFLAG += -g
 DFLAG += -D__xilinx_ip_top= -DAESL_TB
 CCFLAG += -Werror=return-type
 CCFLAG += -Wno-abi
 CCFLAG += -fdebug-default-version=4
-CCFLAG += --gcc-toolchain=/home/light/FPGA/2026.1/Vitis/tps/lnx64/gcc-8.3.0
+CCFLAG += --gcc-toolchain=/home/utsav/amd/2026.1/Vitis/tps/lnx64/gcc-8.3.0
 CCFLAG += -Werror=uninitialized
 CCFLAG += -Wno-c++11-narrowing
 CCFLAG += -Wno-error=sometimes-uninitialized
-LFLAG += --gcc-toolchain=/home/light/FPGA/2026.1/Vitis/tps/lnx64/gcc-8.3.0
+LFLAG += --gcc-toolchain=/home/utsav/amd/2026.1/Vitis/tps/lnx64/gcc-8.3.0
 LFLAG += -lstdc++fs
 
 

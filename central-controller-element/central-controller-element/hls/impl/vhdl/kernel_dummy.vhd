@@ -65,8 +65,9 @@ attribute shreg_extract : string;
     attribute fsm_encoding of ap_CS_fsm_state3 : signal is "none";
     signal ap_CS_fsm_state4 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state4 : signal is "none";
-    signal rank_fu_34_p1 : STD_LOGIC_VECTOR (15 downto 0);
-    signal icmp_ln12_fu_38_p2 : STD_LOGIC_VECTOR (0 downto 0);
+    signal doppler_mask_stream_read_local : STD_LOGIC;
+    signal rank_fu_36_p1 : STD_LOGIC_VECTOR (15 downto 0);
+    signal icmp_ln12_fu_40_p2 : STD_LOGIC_VECTOR (0 downto 0);
     signal ap_NS_fsm : STD_LOGIC_VECTOR (3 downto 0);
     signal ap_block_state1 : BOOLEAN;
     signal ap_ST_fsm_state1_blk : STD_LOGIC;
@@ -131,7 +132,7 @@ begin
             else
                 if ((ap_continue = ap_const_logic_1)) then 
                     ap_done_reg <= ap_const_logic_0;
-                elsif (((icmp_ln12_fu_38_p2 = ap_const_lv1_1) and (doppler_mask_stream_empty_n = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state2))) then 
+                elsif (((icmp_ln12_fu_40_p2 = ap_const_lv1_1) and (doppler_mask_stream_empty_n = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state2))) then 
                     ap_done_reg <= ap_const_logic_1;
                 end if; 
             end if;
@@ -155,7 +156,7 @@ begin
     end process;
 
 
-    ap_NS_fsm_assign_proc : process (ap_CS_fsm, ap_CS_fsm_state1, doppler_mask_stream_empty_n, ap_CS_fsm_state2, grp_dummy_Pipeline_VITIS_LOOP_15_2_fu_28_ap_done, ap_CS_fsm_state4, icmp_ln12_fu_38_p2, ap_block_state1)
+    ap_NS_fsm_assign_proc : process (ap_CS_fsm, ap_CS_fsm_state1, doppler_mask_stream_empty_n, ap_CS_fsm_state2, grp_dummy_Pipeline_VITIS_LOOP_15_2_fu_28_ap_done, ap_CS_fsm_state4, icmp_ln12_fu_40_p2, ap_block_state1)
     begin
         case ap_CS_fsm is
             when ap_ST_fsm_state1 => 
@@ -165,9 +166,9 @@ begin
                     ap_NS_fsm <= ap_ST_fsm_state1;
                 end if;
             when ap_ST_fsm_state2 => 
-                if (((icmp_ln12_fu_38_p2 = ap_const_lv1_1) and (doppler_mask_stream_empty_n = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state2))) then
+                if (((icmp_ln12_fu_40_p2 = ap_const_lv1_1) and (doppler_mask_stream_empty_n = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state2))) then
                     ap_NS_fsm <= ap_ST_fsm_state1;
-                elsif (((icmp_ln12_fu_38_p2 = ap_const_lv1_0) and (doppler_mask_stream_empty_n = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state2))) then
+                elsif (((icmp_ln12_fu_40_p2 = ap_const_lv1_0) and (doppler_mask_stream_empty_n = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state2))) then
                     ap_NS_fsm <= ap_ST_fsm_state3;
                 else
                     ap_NS_fsm <= ap_ST_fsm_state2;
@@ -226,9 +227,9 @@ begin
     end process;
 
 
-    ap_done_assign_proc : process(ap_done_reg, doppler_mask_stream_empty_n, ap_CS_fsm_state2, icmp_ln12_fu_38_p2)
+    ap_done_assign_proc : process(ap_done_reg, doppler_mask_stream_empty_n, ap_CS_fsm_state2, icmp_ln12_fu_40_p2)
     begin
-        if (((icmp_ln12_fu_38_p2 = ap_const_lv1_1) and (doppler_mask_stream_empty_n = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state2))) then 
+        if (((icmp_ln12_fu_40_p2 = ap_const_lv1_1) and (doppler_mask_stream_empty_n = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state2))) then 
             ap_done <= ap_const_logic_1;
         else 
             ap_done <= ap_done_reg;
@@ -246,9 +247,9 @@ begin
     end process;
 
 
-    ap_ready_assign_proc : process(doppler_mask_stream_empty_n, ap_CS_fsm_state2, icmp_ln12_fu_38_p2)
+    ap_ready_assign_proc : process(doppler_mask_stream_empty_n, ap_CS_fsm_state2, icmp_ln12_fu_40_p2)
     begin
-        if (((icmp_ln12_fu_38_p2 = ap_const_lv1_1) and (doppler_mask_stream_empty_n = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state2))) then 
+        if (((icmp_ln12_fu_40_p2 = ap_const_lv1_1) and (doppler_mask_stream_empty_n = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state2))) then 
             ap_ready <= ap_const_logic_1;
         else 
             ap_ready <= ap_const_logic_0;
@@ -266,18 +267,26 @@ begin
     end process;
 
 
-    doppler_mask_stream_read_assign_proc : process(doppler_mask_stream_empty_n, ap_CS_fsm_state2, grp_dummy_Pipeline_VITIS_LOOP_15_2_fu_28_doppler_mask_stream_read, ap_CS_fsm_state4)
+    doppler_mask_stream_read_assign_proc : process(grp_dummy_Pipeline_VITIS_LOOP_15_2_fu_28_doppler_mask_stream_read, ap_CS_fsm_state4, doppler_mask_stream_read_local)
     begin
-        if (((doppler_mask_stream_empty_n = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state2))) then 
-            doppler_mask_stream_read <= ap_const_logic_1;
-        elsif ((ap_const_logic_1 = ap_CS_fsm_state4)) then 
+        if ((ap_const_logic_1 = ap_CS_fsm_state4)) then 
             doppler_mask_stream_read <= grp_dummy_Pipeline_VITIS_LOOP_15_2_fu_28_doppler_mask_stream_read;
         else 
-            doppler_mask_stream_read <= ap_const_logic_0;
+            doppler_mask_stream_read <= doppler_mask_stream_read_local;
+        end if; 
+    end process;
+
+
+    doppler_mask_stream_read_local_assign_proc : process(doppler_mask_stream_empty_n, ap_CS_fsm_state2)
+    begin
+        if (((doppler_mask_stream_empty_n = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state2))) then 
+            doppler_mask_stream_read_local <= ap_const_logic_1;
+        else 
+            doppler_mask_stream_read_local <= ap_const_logic_0;
         end if; 
     end process;
 
     grp_dummy_Pipeline_VITIS_LOOP_15_2_fu_28_ap_start <= grp_dummy_Pipeline_VITIS_LOOP_15_2_fu_28_ap_start_reg;
-    icmp_ln12_fu_38_p2 <= "1" when (rank_fu_34_p1 = ap_const_lv16_FFFF) else "0";
-    rank_fu_34_p1 <= doppler_mask_stream_dout(16 - 1 downto 0);
+    icmp_ln12_fu_40_p2 <= "1" when (rank_fu_36_p1 = ap_const_lv16_FFFF) else "0";
+    rank_fu_36_p1 <= doppler_mask_stream_dout(16 - 1 downto 0);
 end behav;

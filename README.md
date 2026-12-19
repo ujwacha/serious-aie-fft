@@ -27,25 +27,30 @@ ADC ──► HLS window ──► AIE 2048-pt range FFT ──► AIE range thr
 
 | Path | What it is |
 |---|---|
-| `central-controller-element/` | The HLS PL kernel (`kernel`, 11 ports), its testbench and Python models |
+| `central-controller-element/` | The HLS PL kernel (`kernel`), its testbench and Python models |
+| `adc_source/` | Small HLS PL producer: replays the ADC frame from DDR into `kernel.in_adc0` |
 | `aie_component/` | AIE graph for the 2048-point range FFT + range threshold kernel |
-| `fft_accelerator_component/` | Combined AIE graph: 2048-pt range FFT, 256-pt Doppler FFT, 128-pt angle FFT |
+| `fft_accelerator_component/` | AIE graph: 2048-pt range FFT + threshold (Doppler/angle FFTs currently removed) |
+| `system_project/` | Vitis system project: links the PL kernels and the AIE graph into `binary_container_1.xsa` |
 | `hls.sh` | HLS build/test helper (`csim`, `cosim`, `syn`, `impl`, `package`) |
 | `central-controller-element/tb/` | Scene generator, end-to-end test, AIE cross-checks, plotting |
 | `docs/img/` | Plots referenced below |
 
 The parts that do the real work:
 
-- `central-controller-element/src/main.cpp` — the 11-port `kernel()`, dataflow
-  wiring and the three-cube DRAM map.
+- `central-controller-element/src/main.cpp` — the two `kernel` entry points
+  (range-only hardware top and full-chain csim top), dataflow wiring and the
+  three-cube DRAM map.
 - `central-controller-element/src/range_part.cpp` — `adc_forward()`
-  (Q15 Hamming + even/odd split) and `aie_range_consume()` (mask walk, burst
-  the kept blocks into DRAM).
+  (Q15 Hamming, one natural-order AIE-ML stream) and `aie_range_consume()`
+  (mask walk, burst the kept blocks into DRAM).
 - `central-controller-element/src/doppler_part.cpp` — `seq_generator()` (the
   256-chirp AND), `doppler()` (read one block, Q15 window, hand to AIE),
   `aie_consume_doppler()` (median threshold, conditional write-back).
-- `aie_component/src/threshold_kernel_better.cpp` — the range-side block
-  threshold.
+- `adc_source/src/adc_source.cpp` — the PL producer for `in_adc0`
+  (64-bit beat per two `cint16` samples, TLAST per chirp).
+- `fft_accelerator_component/src/threshold_kernel_better.cpp` — the range-side
+  block threshold.
 - `central-controller-element/tb/rd_test.py` — scene synthesis, the golden
   fixed-point model, and every check.
 
@@ -167,6 +172,30 @@ doppler_bin_ptr(seq, chirp, index) -> [seq][index][chirp]   slow time contiguous
 `seq` is the sequence/frame slot. The testbench uses sequence 0; the
 accumulator arrays already support 128.
 
+The hardware build has a second, separate `mm` allocation for the raw ADC
+frame (`adc_source`): `256 chirps × 2048 cint16` = 2 MiB, laid out exactly like
+`tb/work/adc.txt`. The host stages a frame there before starting a run; the
+two address ranges are assigned independently by the linker, so the three
+processing cubes stay contiguous.
+
+## Hardware system project
+
+`system_project/` builds the range-only integrated system for the VEK280:
+
+- PL: `adc_source` → `kernel` (`out_r_0`) → AIE range graph → `kernel`
+  (`in_r_0`) → range cube in DDR, written by `kernel.mm`.
+- AIE: `fft_accelerator_component` is a range-only graph (2048-pt FFT +
+  threshold). The 256-pt Doppler and 128-pt angle FFTs have been removed for
+  now: cfgen requires every AIE stream port to have a producer and consumer,
+  and a `__X86SIM__` guard does not work because the AIE frontend preprocesses
+  `graph.cpp` without defining it. Re-add them together with their PLIOs when
+  the Doppler/angle stages are linked.
+- `kernel`'s hardware top is range-only for the same reason; the full chain
+  lives in `kernel_full()`, which `tb/test.cpp` calls.
+
+The shell exposes no AXI-Stream source, so `adc_source` is the producer for
+`kernel.in_adc0` (see `system_project/hw_link/binary_container_1-link.cfg`).
+
 ## Fixed point
 
 - ADC and FFT data: `cint16`.
@@ -203,7 +232,9 @@ Scenes (`--scene`):
    window, the Doppler FFT and the final cube, then checks the target peaks.
 
 `doppler_aie_check.py` adds an independent check: it runs the real 256-point
-AIE FFT on the strongest frame and compares it against the Python FFT.
+AIE FFT on the strongest frame and compares it against the Python FFT. It is
+skipped by default because the AIE graph is range-only for now; set
+`DOPPLER_AIE_CHECK=1` after restoring the Doppler FFT in `src/graph.h`.
 
 ### Run it
 

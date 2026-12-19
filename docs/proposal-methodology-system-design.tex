@@ -1,0 +1,823 @@
+\documentclass[12pt]{report}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{cleveref}
+
+\tikzset{
+  fpganode/.style={draw, rounded corners=2pt, fill=blue!8, align=center,
+    font=\scriptsize, minimum height=7mm, text width=2.9cm},
+  simnode/.style={draw, rounded corners=2pt, fill=orange!12, align=center,
+    font=\scriptsize, minimum height=7mm, text width=2.9cm},
+  paramnode/.style={draw, rounded corners=2pt, fill=green!8, align=center,
+    font=\scriptsize, minimum height=7mm, text width=2.9cm},
+  fpgabox/.style={draw=blue!55, dashed, rounded corners=4pt, fill=blue!3,
+    inner sep=4pt},
+  simbox/.style={draw=orange!70, dashed, rounded corners=4pt, fill=orange!4,
+    inner sep=4pt},
+  arr/.style={-{Latex[length=2mm]}, thick},
+}
+
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\setcounter{chapter}{2}
+%======================================================================
+% Short report chapters: Methodology, System Design, Implementation,
+% Results, Remaining Tasks.
+%
+% Assumes two preceding chapters, so Methodology is Chapter 3 and
+% Implementation Details is Chapter 5.  The standalone wrapper sets
+% \setcounter{chapter}{2} before including this file.
+%
+% Preamble needs: amsmath, amssymb, graphicx, tikz, pgfplots, cleveref.
+% TikZ styles: fpganode, simnode, paramnode, fpgabox, simbox, arr.
+%======================================================================
+
+\chapter{Methodology}
+\label{ch:methodology}
+
+This chapter summarises how the FMCW LiDAR processing chain was specified and
+verified.  The design was developed stage by stage: a fixed-point model was
+written first, the stage was implemented in HLS or in the AI Engine graph, and
+the implementation was accepted only after it matched the model.  The range and
+Doppler paths are implemented; the angle FFT is specified as the next stage and
+is not yet part of the built graph.
+
+\section{Design and Verification Flow}
+\label{sec:design-flow}
+
+Each stage follows the same three-level check.  First, an HLS C simulation
+compares the kernel against a bit-accurate NumPy model using the same
+fixed-point types and input vectors.  Second, the AIE graph is run in the x86
+functional simulator or in the cycle-approximate AIE simulator with the PL
+stream replayed from a file.  Third, the packaged system is run in hardware
+emulation: the PS starts the kernels, waits for the completion interrupt, and
+hashes the DDR cubes.  A stage is not connected to the next one until its
+stream contract, word order, and fixed-point scaling are closed.
+
+The interface contract is deliberately narrow.  The selected AIE-ML FFT
+instances use one 32-bit stream in each direction, with samples in natural
+order.  The PL packs two \texttt{cint16} samples into one 64-bit ADC beat, and
+the AIE receives one sample per 32-bit beat.  Mask packets, end-of-frame
+markers, and DDR layouts are fixed before integration.  This makes a failure
+attributable to a specific stage rather than to the whole chain.
+
+\section{Signal Model and Frame Format}
+\label{sec:signal-model}
+
+For a chirp with slope $S$ and duration $T_c$, a target at range $R$ with
+radial velocity $v$ produces a beat signal with
+\begin{equation}
+  f_{\mathrm{b}} = \frac{2SR}{c},
+  \qquad
+  f_{\mathrm{D}} = \frac{2v}{\lambda},
+  \qquad
+  R = \frac{c\,f_{\mathrm{b}}}{2S},
+  \qquad
+  v = \frac{\lambda\,f_{\mathrm{D}}}{2}.
+  \label{eq:beat}
+\end{equation}
+The implemented frame uses $N_r = 2048$ complex samples per chirp and
+$N_c = 256$ chirps.  A sample is a 16-bit signed I/Q pair, so one chirp is
+8\,KiB and one sequence is 2\,MiB.  The DDR layout reserves 128 sequence slots,
+one per virtual array element; the current bring-up exercises sequence~0 only.
+The ADC frame is generated offline from \cref{eq:beat} with a small number of
+targets plus noise and is replayed from DDR by the \texttt{adc\_source} kernel.
+A four-chirp mode is used for fast bring-up; it runs the range path and
+terminates the Doppler path cleanly.
+
+\section{Range Processing}
+\label{sec:range-processing}
+
+The PL reads 64-bit ADC beats, splits them into two \texttt{cint16} samples,
+multiplies them by a 2048-point Hamming window, and sends them to the AIE on a
+single 32-bit stream.  A 2048-point streaming FFT from the AIE DSP library
+performs the range transform with a scaling shift of 11 bits.  The output is a
+2048-bin complex range spectrum for each chirp.
+
+The range threshold is a custom AIE kernel.  It computes the power of every
+bin, groups the bins into 128 blocks of 16, and estimates the noise floor from
+a two-pass histogram of the block means.  The mode of the histogram is
+corrected by the Gamma(16) factor $16/15$, and the threshold is placed
+8.393\,dB above the estimated noise mean, corresponding to a per-bin false
+alarm probability of about $10^{-3}$.  A 16-bin block is kept if any bin in it
+exceeds the threshold.  The kernel emits the 64 mask words first and then the
+16 complex samples of every kept block.
+
+The PL consumer reconstructs the kept-block list and writes each block to DDR
+as one 64-byte burst.  The range cube is indexed
+$[\text{sequence}][\text{chirp}][\text{range}]$ and is sparse: bins below the
+threshold are never written and are not zero-filled.  The condensed 128-bit
+mask is forwarded to the Doppler stage.
+
+\section{Doppler Processing}
+\label{sec:doppler-processing}
+
+The \texttt{seq\_generator} block ANDs the per-chirp range masks.  A range block
+is forwarded only if it is occupied in every chirp of the sequence.  This is a
+persistence test: it suppresses isolated noise and targets that appear for only
+part of the frame.  A stationary reflector also passes and appears in the
+zero-Doppler bin; a target whose range migrates across block boundaries during
+the frame is attenuated.  This is an accepted limitation for the static-scene
+point-cloud use case.
+
+For each persistent block, the PL gathers 16 range bins across all 256 chirps,
+applies a 256-point Hamming window, and sends each range bin to a 256-point AIE
+FFT with a scaling shift of 4 bits.  The returned Doppler spectrum is
+thresholded in the PL with a 64-bin histogram and the same fixed 8.4\,dB margin.
+Kept 16-bin blocks are written to the sparse Doppler cube in
+$[\text{sequence}][\text{range}][\text{Doppler}]$ order.  A 64-bit mask packet
+carrying all 256 powers, the keep mask, the sequence, and the range index is
+emitted for the angle stage.
+
+\section{Angle Processing}
+\label{sec:angle-processing}
+
+The angle stage estimates the direction of arrival of each detected
+range--Doppler cell.  It is specified here but is \emph{not} yet in the built
+AIE graph.  For a uniform array with $N_a$ elements and spacing $d$, the
+spatial frequency maps to the FFT bin
+\begin{equation}
+  k_a = N_a\frac{d\sin\theta}{\lambda},
+  \qquad
+  \sin\theta = \frac{k_a\lambda}{N_a d}.
+  \label{eq:angle-bin}
+\end{equation}
+For $d=\lambda/2$ and $N_a=128$, the broadside resolution is about $0.9^\circ$
+and the field of view is $\pm 90^\circ$.  The stage will be detection-guided:
+the PL will gather the 128 sequence values only for cells that survive the
+Doppler threshold, window them, and send them to a 128-point AIE FFT with a
+scaling shift of 7 bits.  The resulting angle bins will be thresholded and
+written to the reserved angle cube.  The stage will replace the temporary
+\texttt{dummy()} sink that currently drains the Doppler packet.
+
+\section{Point-Cloud Formation}
+\label{sec:point-cloud}
+
+Each detection is converted from range, Doppler, and angle bins to physical
+coordinates.  The Doppler bin is shifted so that zero velocity is at the centre
+of the spectrum, and a three-point parabolic interpolation refines the peak.
+For azimuth-only operation the Cartesian point is
+\begin{equation}
+  x = R\sin\theta,
+  \qquad
+  y = R\cos\theta,
+  \qquad
+  z = 0,
+  \label{eq:cartesian}
+\end{equation}
+and the same expression is extended with elevation if it is available.  Each
+point carries its coordinates, radial velocity, and a power-derived intensity.
+The point cloud is written by the PS after the sparse cubes are read back.
+
+\section{Verification Approach}
+\label{sec:verification-approach}
+
+The range path is checked word-for-word against the model.  The Doppler path
+is checked by correlation and relative error because the FFT scaling and
+Hamming coefficients introduce a small bounded difference.  At system level,
+the PS prints the non-zero count, a 64-bit FNV-1a hash, and the first words of
+each cube.  These fingerprints allow a hardware-emulation run to be compared
+against a known-good result without transferring the whole cube over UART.
+
+\chapter{Proposed System Design}
+\label{ch:system-design}
+
+The design targets the AMD Versal AI Edge VE2802 on the VEK280 board and is
+split into three partitions: the PS runs control and frame-level software, the
+PL implements the streaming front-end and DDR writers, and the AIE implements
+the fixed-point transforms.  \Cref{fig:system-block} shows the arrangement.
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}[font=\scriptsize, node distance=6mm]
+    \node[fpgabox, minimum width=3.4cm, minimum height=10.4cm] (ps) at (1.8,4.7) {};
+    \node[fpgabox, minimum width=4.2cm, minimum height=10.4cm] (pl) at (6.3,4.7) {};
+    \node[simbox, minimum width=3.6cm, minimum height=10.4cm] (aie) at (11.1,4.7) {};
+
+    \node[font=\bfseries\scriptsize, align=center] at (1.8,9.55) {PS\\ (Processing System)};
+    \node[font=\bfseries\scriptsize, align=center] at (6.3,9.55) {PL\\ (Programmable Logic)};
+    \node[font=\bfseries\scriptsize, align=center] at (11.1,9.55) {AIE\\ (AI Engine-ML)};
+
+    \node[paramnode] (app)  at (1.8,8.2)  {PS application\\ frame control};
+    \node[paramnode] (ctrl) at (1.8,6.6)  {AXI-Lite control\\ interrupt handler};
+    \node[paramnode] (pc)   at (1.8,4.6)  {Point-cloud\\ formation};
+    \node[paramnode] (out)  at (1.8,2.6)  {Host / storage\\ interface};
+
+    \node[fpganode] (src)  at (6.3,8.2) {adc\_source\\ DDR replay};
+    \node[fpganode] (win)  at (6.3,6.8) {adc\_forward\\ Hamming-2048};
+    \node[fpganode] (rcons) at (6.3,5.4) {range consume\\ sparse writer};
+    \node[fpganode] (seq)  at (6.3,4.0) {seq\_generator\\ persistence};
+    \node[fpganode] (dop)  at (6.3,2.6) {Doppler gather\\ Hamming-256};
+    \node[fpganode] (dthr) at (6.3,1.2) {Doppler threshold\\ sparse writer};
+    \node[fpganode, dashed] (agath) at (6.3,-0.2) {angle gather\\ (planned)};
+
+    \node[simnode] (rfft) at (11.1,6.8) {2048-point\\ range FFT};
+    \node[simnode] (rthr) at (11.1,5.4) {adaptive\\ range threshold};
+    \node[simnode] (dfft) at (11.1,2.6) {256-point\\ Doppler FFT};
+    \node[simnode, dashed] (afft) at (11.1,-0.2) {128-point\\ angle FFT (planned)};
+
+    \node[fpgabox, minimum width=12.6cm, minimum height=2.0cm] (ddr) at (6.3,-2.8) {};
+    \node[font=\bfseries\scriptsize, anchor=north west] at (0.35,-1.92) {DDR (LPDDR)};
+    \node[paramnode, minimum width=2.2cm] (adcbuf) at (1.8,-2.8) {ADC frame\\ 2 MiB};
+    \node[paramnode, minimum width=2.2cm] (rcube)  at (5.0,-2.8) {range cube\\ sparse};
+    \node[paramnode, minimum width=2.2cm] (dcube)  at (8.2,-2.8) {Doppler cube\\ sparse};
+    \node[paramnode, minimum width=2.2cm] (acube)  at (11.4,-2.8) {angle cube\\ reserved};
+
+    \draw[arr] (app) -- (ctrl);
+    \draw[arr] (ctrl) -- (pc);
+    \draw[arr] (pc) -- (out);
+    \draw[arr] (src) -- (win);
+    \draw[arr] (win) -- (rcons);
+    \draw[arr] (rcons) -- (seq);
+    \draw[arr] (seq) -- (dop);
+    \draw[arr] (dop) -- (dthr);
+    \draw[arr, dashed] (dthr) -- (agath);
+    \draw[arr] (rfft) -- (rthr);
+
+    \draw[arr] (ctrl.east) to[out=0,in=180]
+      node[below,pos=0.50,font=\tiny,fill=white,inner sep=1pt]
+      {AXI-Lite / start} (src.west);
+    \draw[arr] (win.east) to[out=0,in=180]
+      node[above,pos=0.45,font=\tiny,fill=white,inner sep=1pt]
+      {AXIS 32 b} (rfft.west);
+    \draw[arr] (rthr.west) to[out=180,in=0]
+      node[below,pos=0.45,font=\tiny,fill=white,inner sep=1pt]
+      {mask + data} (rcons.east);
+    \draw[arr] ([yshift= 2mm]dop.east) --
+      node[above,font=\tiny,fill=white,inner sep=1pt]
+      {AXIS 32 b} ([yshift= 2mm]dfft.west);
+    \draw[arr] ([yshift=-2mm]dfft.west) --
+      node[below,font=\tiny,fill=white,inner sep=1pt]
+      {spectrum} ([yshift=-2mm]dop.east);
+    \draw[arr, dashed] (agath.east) --
+      node[above,font=\tiny,fill=white,inner sep=1pt]
+      {AXIS 32 b} (afft.west);
+
+    \draw[arr, <->] (1.8,-0.5) --
+      node[midway,right,align=left]{ADC staging\\ / cube reads} (adcbuf.north);
+    \draw[arr] (6.3,-0.5) --
+      node[midway,right,align=left]{sparse writes\\ (m\_axi)} (6.3,-1.8);
+    \draw[arr] (11.1,-0.5) --
+      node[midway,right,align=left]{angle cube\\ writes} (acube.north);
+  \end{tikzpicture}}
+  \caption{Proposed PS/PL/AIE architecture.  Solid paths are implemented;
+  dashed paths are the planned angle extension.}
+  \label{fig:system-block}
+\end{figure}
+
+\section{Partition Responsibilities}
+\label{sec:partition-responsibilities}
+
+\Cref{tab:partitions} summarises the division of work.  The PL handles the
+irregular streaming operations, while the AIE handles the regular, compute-dense
+transforms that fit in local tile memory.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Partition responsibilities.}
+  \label{tab:partitions}
+  \small
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}p{2.2cm}p{11.8cm}@{}}
+    \hline
+    \textbf{Partition} & \textbf{Responsibilities} \\
+    \hline
+    PS & Boot, configuration, ADC staging, kernel start, completion interrupt,
+         cache maintenance, cube read-back, point-cloud formation, host
+         interface \\
+    PL & \texttt{adc\_source}, Hamming windows, range consume, mask
+         persistence, Doppler gather, Doppler threshold, DDR burst writes \\
+    AIE & 2048-point range FFT, adaptive range threshold, 256-point Doppler
+         FFT, planned 128-point angle FFT \\
+    \hline
+  \end{tabular}}
+\end{table}
+
+\section{Dataflow and Memory}
+\label{sec:dataflow-memory}
+
+The PS stages one 2\,MiB ADC frame and starts \texttt{adc\_source} and the
+central controller.  Each sparse path writes only the 16-bin blocks that pass
+its threshold.  The three 256\,MiB cubes share one contiguous DDR allocation,
+so their addresses differ only in the base offset; the angle cube is reserved
+but unused in the current build.
+
+\section{Angle Extension}
+\label{sec:angle-extension}
+
+The angle path will add a fourth AIE kernel and a third PLIO pair.  The PL
+gather block will use the Doppler mask packet to select detections; the angle
+FFT will write the reserved cube and replace the temporary \texttt{dummy()}
+sink.  The rest of the architecture is unchanged.
+
+\chapter{Implementation Details}
+\label{ch:implementation}
+
+This chapter describes how the design was translated into a working system.
+It is intended to start near the midpoint of the report: the preceding chapters
+define the method and architecture, and the following chapters evaluate the
+implementation and plan the remaining work.
+
+\section{Target and Toolchain}
+\label{sec:toolchain}
+
+The design targets the AMD Versal AI Edge VE2802 device on the VEK280
+evaluation board and is built with Vitis 2026.1.  The PS application is bare-metal, so there is no XRT or
+xclbin runtime in the loop; the AIE is loaded from the PDI at boot.  The HLS
+kernels are synthesised with an 8\,ns target and exported as \texttt{.xo}
+files.  The AIE graph is compiled into \texttt{libadf.a}.  The link step
+produces the fixed platform and the programmable-device image, and the PS
+application is compiled into an ELF.
+
+\section{Component Structure}
+\label{sec:component-structure}
+
+The repository is divided into five build units:
+\begin{itemize}
+  \item \texttt{adc\_source}: HLS producer that replays the ADC frame from DDR.
+  \item \texttt{central-controller-element}: HLS \texttt{kernel} containing the
+        windowing, range consume, persistence, Doppler gather, and threshold.
+  \item \texttt{fft\_accelerator\_component}: AIE graph with the range FFT,
+        threshold kernel, and Doppler FFT.
+  \item \texttt{app\_component}: bare-metal PS application with the register
+        map, interrupt handler, and fingerprint checks.
+  \item \texttt{system\_project}: link configuration, packaging, and the
+        hardware-emulation build.
+\end{itemize}
+
+\section{PL Implementation}
+\label{sec:pl-implementation}
+
+The \texttt{adc\_source} kernel exposes a 64-bit AXI master and a 64-bit AXI4-
+Stream output.  It reads 1024 beats per chirp and asserts \texttt{TLAST} at the
+end of each chirp, matching the HLS testbench.  The read loop sustains one beat
+per cycle.  Its post-synthesis footprint is 1,060 LUTs, 1,402 flip-flops, one
+BRAM, and no DSP.
+
+The central \texttt{kernel} is a DATAFLOW region with five processes
+(\texttt{adc\_forward}, \texttt{aie\_range\_consume}, \texttt{seq\_generator},
+\texttt{doppler}, and \texttt{dummy}).  The external streams are given a depth
+of 1024 and the internal mask and address streams a depth of 128.  The
+\texttt{mm} master is widened from 32 to 512 bits, with a maximum burst of 16
+and 16 outstanding reads and writes.  This allows each kept 16-bin block to be
+written as one 64-byte burst.  The block-level HLS report shows 1,814 LUTs,
+2,802 flip-flops, one BRAM, and four DSPs after synthesis.
+
+The range consumer reads 64 mask words, reconstructs the 128 block decisions,
+and stages each kept block in a 16-word register array before the burst write.
+The Doppler gather keeps a $16 \times 256$ window in BRAM, reads one burst per
+chirp, and drives the 256-point FFT one range bin at a time.  The threshold
+uses fixed-point arithmetic: the histogram reciprocal is a 29-step restoring
+division, and the threshold multiply is bound to DSPs to keep the combinational
+path short.
+
+\section{AIE Implementation}
+\label{sec:aie-implementation}
+
+The AIE graph contains three kernels: the 2048-point range FFT, the custom
+threshold kernel, and the 256-point Doppler FFT.  The FFTs are configured for
+forward transform, streaming API, one cascade stage, and scaling shifts of 11
+and 4 bits respectively.  The graph uses four PLIOs: one input and one output
+for the range path and one input and one output for the Doppler path.
+
+The current mapping uses three AIE tiles (PT0 range FFT, PT1 threshold, PT2
+Doppler FFT), 2.2997 cores of utilisation, 94,152 bytes of tile memory, and
+four PLIOs.  No angle PLIO is declared yet because an undeclared PLIO cannot be
+connected by the linker and a file-less PLIO breaks simulator elaboration.
+
+\section{PS Application and Boot}
+\label{sec:ps-application}
+
+The PS application uses fixed physical addresses.  The range cube starts at
+\texttt{0x20000000}, the ADC buffer at \texttt{0x50000000}, and the Doppler
+cube is computed from \texttt{MM\_ADDR} plus one cube of offset.  The kernel
+control registers are at \texttt{0x00A4020000} and the ADC source registers at
+\texttt{0x00A4010000}.  The application writes \texttt{num\_chirps} and the
+base addresses, enables the \texttt{ap\_done} interrupt, starts both kernels,
+and then polls the latched \texttt{ISR[0]} bit.  It does not poll the live
+\texttt{AP\_DONE} bit in the control register, so a short completion pulse is
+not missed.
+
+Before a frame the application flushes the ADC buffer.  After completion it
+invalidates the range and Doppler cube ranges, computes the non-zero count,
+the FNV-1a hash, and the first words, and prints them over UART.  The frame
+length is a compile-time constant: \texttt{-DNUM\_CHIRPS=256} selects a full
+frame, while the default build uses four chirps for bring-up.  The full build
+sets the Doppler base to \texttt{0x30000000}; the four-chirp build computes a
+different base from the same layout.
+
+\section{Integration and Debug}
+\label{sec:integration-debug}
+
+The link configuration connects the kernels and the AIE by name.  The ADC
+source drives \texttt{kernel\_1.in\_adc0}; the range and Doppler streams connect
+to \texttt{ai\_engine\_0.mygraph\_tempin0/tempout0} and
+\texttt{tempin1/tempout1}.  Both \texttt{kernel\_1.mm} and
+\texttt{adc\_source\_1.mm} are placed in LPDDR1.  There is no clock section in
+the link configuration because the platform clocks are fixed; setting a clock
+frequency makes the linker fail.
+
+Two debug mechanisms were essential.  First, the PS fingerprints make each
+hardware-emulation run self-checking.  Second, the simulation writes a
+62-signal waveform configuration beside the WDB.  The waveform captures the
+kernel streams, the ADC source, the AIE shim AXIS interfaces, and the
+\texttt{ap\_*} control signals, which is how the stream and control behaviour
+was verified cycle by cycle.
+
+The hardware-emulation package is bare-metal and uses an SD-card boot image.
+The packaging flow uses the SD boot mode with generated SD-card files and a
+dummy ext4 root filesystem.  The ELF is embedded in \texttt{BOOT.BIN}, so the image must
+be repacked after every application change.
+
+\section{Replication Checklist}
+\label{sec:replication}
+
+\begin{enumerate}
+  \item Build the two HLS components and confirm the C simulations pass.
+  \item Build the AIE graph with \texttt{v++ -c --mode aie} and confirm
+        \texttt{libadf.a} is produced.
+  \item Link the two \texttt{.xo} files, \texttt{libadf.a}, and the link
+        configuration into the fixed platform.
+  \item Build the bare-metal PS application and set \texttt{NUM\_CHIRPS} to 4
+        for bring-up or 256 for a full frame.
+  \item Package the boot image and confirm that the ELF is embedded in
+        \texttt{BOOT.BIN}.
+  \item Run the four-chirp frame and compare the range fingerprint with the
+        known-good value before attempting a full frame.
+\end{enumerate}
+
+\chapter{Results and Analysis}
+\label{ch:results}
+
+This chapter presents the functional and implementation results.  The
+measurements come from the 256-chirp C simulation, the standalone AIE Doppler
+test, the post-synthesis reports, and the four-chirp hardware-emulation run.
+The full 256-chirp hardware run is not yet complete, so the hardware evidence
+is limited to the range path.
+
+\section{Experimental Setup}
+\label{sec:experimental-setup}
+
+The functional scene contains four targets at
+$(r,d) = (192,0)$, $(512,32)$, $(900,200)$, and $(1500,128)$, with amplitudes
+2.2, 1.8, 1.5, and 1.0.  The range dimension is 2048 bins and the Doppler
+dimension is 256 bins.  The C simulation runs the full 256-chirp frame.  The
+hardware-emulation run uses four chirps to close the range path quickly; in
+this mode the persistence block terminates the Doppler stream after the last
+chirp, so the Doppler cube is intentionally left at zero.
+
+\section{Functional Correctness}
+\label{sec:functional-correctness}
+
+\Cref{tab:numerical} compares the implementation with the fixed-point model.
+The range path is exact: all 262,144 windowed samples and all 524,288 range
+cube words match.  The Doppler window and the Doppler FFT also match exactly in
+the full-chain C simulation.  The standalone AIE FFT test gives a correlation
+of 0.999999170, a maximum absolute error of 8.320 LSB, and an RMS error of
+1.051 LSB.  The maximum error is 0.0797\% of the 1225-LSB peak magnitude.
+All four targets are detected at the expected range and Doppler bins.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Numerical agreement with the fixed-point model.}
+  \label{tab:numerical}
+  \small
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}p{6.4cm}p{3.2cm}p{4.8cm}@{}}
+    \hline
+    \textbf{Check} & \textbf{Result} & \textbf{Interpretation} \\
+    \hline
+    Windowed range samples & 262,144 exact & Bit-identical \\
+    Range cube & 524,288 words exact & Bit-identical \\
+    Doppler window & 24,576 samples exact & Bit-identical \\
+    Doppler FFT (C simulation) & 24,576 samples exact & Bit-identical \\
+    AIE Doppler FFT correlation & 0.999999170 & Very high agreement \\
+    AIE maximum absolute error & 8.320 LSB & 0.0797\% of peak \\
+    AIE RMS error & 1.051 LSB & Below one LSB \\
+    Detected targets & 4 of 4 & Correct bins \\
+    \hline
+  \end{tabular}}
+\end{table}
+
+\Cref{fig:target-powers} shows the detected peak powers.  The strongest target
+is at range bin 192 with a power of $1.0899 \times 10^8$; the weakest is at
+range bin 1500 with $2.2715 \times 10^7$.  The ordering follows the scene
+amplitudes, and no target is lost or merged.  \Cref{tab:targets} lists the
+exact values.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      ybar,
+      width=0.92\textwidth,
+      height=6.0cm,
+      ymin=0,
+      ymax=120000000,
+      ylabel={Peak power (LSB$^2$)},
+      xlabel={Target (range bin, Doppler bin)},
+      symbolic x coords={T1,T2,T3,T4},
+      xtick=data,
+      xticklabels={{$(192,0)$},{$(512,32)$},{$(900,200)$},{$(1500,128)$}},
+      yticklabel style={/pgf/number format/fixed},
+      bar width=18pt,
+      enlarge x limits=0.15,
+    ]
+      \addplot coordinates {
+        (T1,108987008)
+        (T2,73463090)
+        (T3,50861000)
+        (T4,22715285)
+      };
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Detected peak power for the four synthetic targets in the 256-chirp
+  C simulation.}
+  \label{fig:target-powers}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Target detections in the 256-chirp C simulation.}
+  \label{tab:targets}
+  \small
+  \begin{tabular}{@{}rrrrl@{}}
+    \hline
+    \textbf{Range bin} & \textbf{Doppler bin} & \textbf{Amplitude} &
+    \textbf{Peak power} & \textbf{Result} \\
+    \hline
+    192  & 0   & 2.2 & 108,987,008 & Correct \\
+    512  & 32  & 1.8 & 73,463,090  & Correct \\
+    900  & 200 & 1.5 & 50,861,000  & Correct \\
+    1500 & 128 & 1.0 & 22,715,285  & Correct \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\section{Resource Utilisation and Timing}
+\label{sec:resources}
+
+\Cref{tab:resources} lists the implementation footprint.  The PL kernels use a
+small fraction of the device: the central controller uses 1,814 LUTs, 2,802
+flip-flops, one BRAM, and four DSPs, while the ADC source uses 1,060 LUTs,
+1,402 flip-flops, one BRAM, and no DSP.  The AIE graph occupies three tiles with
+a core utilisation of 2.2997 and 94,152 bytes of tile memory.  The routed design
+meets timing with a worst negative slack of 0.000\,ns and zero failing
+endpoints.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Post-synthesis and post-route resource utilisation.}
+  \label{tab:resources}
+  \small
+  \begin{tabular}{@{}lrrrrl@{}}
+    \hline
+    \textbf{Block} & \textbf{LUT} & \textbf{FF} & \textbf{BRAM} &
+    \textbf{DSP} & \textbf{Notes} \\
+    \hline
+    \texttt{kernel} & 1,814 & 2,802 & 1 & 4 & 0.35\% LUT, 0.27\% FF \\
+    \texttt{adc\_source} & 1,060 & 1,402 & 1 & 0 & 0.20\% LUT, 0.13\% FF \\
+    AIE graph & -- & -- & -- & -- & 3 tiles, 2.2997 cores, 94,152 B \\
+    Routed design & -- & -- & -- & -- & WNS 0.000\,ns, TNS 0.000\,ns \\
+    \hline
+  \end{tabular}
+\end{table}
+
+The low PL utilisation is expected because the heavy arithmetic is in the AIE.
+It leaves room for the angle gather and threshold logic.  The AIE graph uses
+only three tiles, so the planned 128-point angle FFT can be added as a fourth
+kernel without re-mapping the range or Doppler paths.  The 2.2997-core
+utilisation is the sum over the three kernels and is a useful headroom
+indicator, not a frame-level performance number.
+
+\section{Memory and Sparsity}
+\label{sec:sparsity}
+
+The sparse write policy is visible in \Cref{fig:occupancy}.  For the 256-chirp
+scene, six active range blocks occupy 24,576 of the 524,288 range-cube words, or
+4.69\%.  The four-chirp bring-up frame writes 560 of 8,192 words, or 6.84\%.
+The difference is scene-dependent, not an implementation change: the four-chirp
+frame has a smaller denominator and fewer chirps over which to average the
+mask.  In both cases the DDR traffic is far below a dense cube, and the
+consumer must use the masks rather than assume zero-filled gaps.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      ybar,
+      width=0.72\textwidth,
+      height=5.4cm,
+      ymin=0,
+      ymax=10,
+      ylabel={Range-cube occupancy (\%)},
+      xlabel={Frame},
+      symbolic x coords={256-chirp,4-chirp},
+      xtick=data,
+      nodes near coords,
+      bar width=26pt,
+      enlarge x limits=0.35,
+    ]
+      \addplot coordinates {
+        (256-chirp,4.69)
+        (4-chirp,6.84)
+      };
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Fraction of the range cube actually written by the sparse
+  threshold path.}
+  \label{fig:occupancy}
+\end{figure}
+
+\section{Hardware Emulation}
+\label{sec:hw-emulation}
+
+\Cref{tab:hw-fingerprint} lists the four-chirp hardware-emulation result.  The
+range cube reports 560 non-zero words and hash
+\texttt{0xE7CCD01C0AC0CCB2}; the Doppler cube reports zero non-zero words and
+hash \texttt{0x8F6955BF94EC2325}; the application reaches \texttt{RANGE\_DONE}.
+The zero Doppler count is expected, not a failure: the short-frame path ends
+the index stream after the last chirp and \texttt{doppler()} exits without
+writing a partial cube.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Four-chirp hardware-emulation fingerprints.}
+  \label{tab:hw-fingerprint}
+  \small
+  \begin{tabular}{@{}lrl@{}}
+    \hline
+    \textbf{Check} & \textbf{Value} & \textbf{Comment} \\
+    \hline
+    Range non-zero words & 560 & Sparse range path active \\
+    Range hash & \texttt{0xE7CCD01C0AC0CCB2} & Reproducible \\
+    Doppler non-zero words & 0 & Expected short-frame bypass \\
+    Doppler hash & \texttt{0x8F6955BF94EC2325} & Empty cube \\
+    Completion & \texttt{RANGE\_DONE} & Interrupt path works \\
+    \hline
+  \end{tabular}
+\end{table}
+
+The run proves that the ADC source, the PL/AIE stream contract, the range
+threshold, the 64-byte DDR bursts, and the interrupt-driven completion path all
+work together.  It does not exercise the 256-point Doppler FFT on hardware,
+because the short-frame path deliberately bypasses it.  The full 256-chirp
+hardware run remains the missing end-to-end evidence.
+
+\section{Analysis Against Objectives}
+\label{sec:analysis}
+
+The results support three conclusions.  First, the fixed-point contract is
+correct: the range path is word-exact, and the AIE Doppler FFT agrees with the
+model to better than one LSB RMS and 0.08\% of peak.  Second, the sparse memory
+strategy works: the range cube is only a few percent occupied, which keeps the
+DDR traffic well below a dense implementation.  Third, the resource footprint
+is small enough to extend: the PL uses well under 1\% of its LUTs and the AIE
+uses three tiles, leaving room for the angle FFT.
+
+The results do not yet demonstrate the full objective.  The angle FFT is not
+implemented, the full 256-chirp hardware run has not completed, and no
+frame-level latency or throughput measurement is available.  The four-chirp
+run is a bring-up result, not a performance result.  The current evidence is
+therefore strong for functional correctness of the range and Doppler arithmetic
+and for the integration of the range path, but incomplete for the complete
+LiDAR pipeline.
+
+\section{Threats to Validity}
+\label{sec:threats}
+
+The main threat is the gap between C simulation and hardware.  The C simulation
+uses the same fixed-point types and stream order, but it does not model DDR
+contention, PL routing delay, or AIE tile scheduling.  The four-chirp hardware
+run closes the control and memory path but not the full frame.  A second threat
+is the synthetic scene: four point targets are enough to check bin mapping and
+thresholding, but not enough to characterise clutter, weak targets, or dense
+scenes.  A third threat is that the resource numbers are post-synthesis for the
+kernels and post-route for the system; they are implementation evidence, not a
+power or thermal measurement.
+
+\chapter{Remaining Tasks}
+\label{ch:remaining}
+
+This chapter separates completed work from the remaining milestones and lists
+the main risks.  The architecture and the range/Doppler arithmetic are in
+place; the remaining work is integration, full-frame validation, and the
+perception stack.
+
+\section{Completed and Pending}
+\label{sec:completed-pending}
+
+\begin{itemize}
+  \item[\textbf{Done}] HLS \texttt{adc\_source} with C simulation and
+        \texttt{.xo} build.
+  \item[\textbf{Done}] HLS central controller with windowing, range consume,
+        persistence, Doppler gather, and Doppler threshold.
+  \item[\textbf{Done}] AIE graph with 2048-point range FFT, adaptive threshold,
+        and 256-point Doppler FFT; \texttt{libadf.a} built.
+  \item[\textbf{Done}] 256-chirp C simulation: exact range cube, exact Doppler
+        window and FFT, four of four targets.
+  \item[\textbf{Done}] Four-chirp hardware emulation with reproducible range
+        fingerprint and interrupt-driven completion.
+  \item[\textbf{Pending}] Full 256-chirp hardware emulation.
+  \item[\textbf{Pending}] 128-point angle FFT, angle gather, and angle cube.
+  \item[\textbf{Pending}] Point-cloud formation, segmentation, and PointConv
+        inference on the PS.
+  \item[\textbf{Pending}] Frame-level latency, throughput, and power
+        measurements.
+\end{itemize}
+
+\section{Remaining Milestones}
+\label{sec:milestones}
+
+\begin{enumerate}
+  \item Close the 256-chirp hardware-emulation run.  Reduce the AIE simulator
+        hang window, keep the sparse DDR backing files, and repackage the boot
+        image after the application change.
+  \item Add the angle path: angle-gather block, third PLIO pair, 128-point AIE
+        FFT, angle threshold, and angle-cube writes.
+  \item Validate the angle cube against the array model in x86 simulation and
+        in hardware emulation.
+  \item Integrate point-cloud formation and the perception stack on the PS.
+  \item Run the full pipeline on the VEK280 board and measure frame latency,
+        throughput, and power.
+  \item Freeze the results, update the figures, and complete the final report.
+\end{enumerate}
+
+\section{Risks and Mitigation}
+\label{sec:risks}
+
+\Cref{tab:risks} lists the main risks.  The highest is the 256-chirp AIE
+simulator teardown, because it has already consumed long runs.  The mitigation
+is to separate functional validation from timing validation: use x86 simulation
+and the four-chirp run for function, and use the board for the full-frame
+measurement once the angle path is in place.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Remaining risks and mitigation.}
+  \label{tab:risks}
+  \small
+  \begin{tabular}{@{}p{4.0cm}p{1.3cm}p{7.4cm}@{}}
+    \hline
+    \textbf{Risk} & \textbf{Level} & \textbf{Mitigation} \\
+    \hline
+    256-chirp AIE simulator teardown & High &
+    Use x86 simulation for function, sparse DDR files, reduced hang window,
+    and move full-frame validation to the board \\
+    Angle FFT integration & Medium &
+    Add one AIE tile and one PLIO pair; reuse the existing FFT wrapper and
+    validate in x86 simulation first \\
+    DDR bandwidth and PS read-back & Medium &
+    Keep the cubes sparse, use 64-byte bursts, and profile the read-back path \\
+    Point-cloud and PointConv data & Medium &
+    Start with a public point-cloud dataset, use transfer learning, and keep
+    the first model small \\
+    Board access and run time & Medium &
+    Schedule board sessions, keep hw\_emu as a fallback, and automate the
+    fingerprints \\
+    Timing closure after extension & Low &
+    Keep the angle path in its own tile and pipeline the gather and threshold \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\section{Realistic Plan}
+\label{sec:plan}
+
+\Cref{tab:plan} gives a relative schedule.  The first two weeks close the
+full-frame run; the next two add and validate the angle path; the following
+four integrate the point cloud and perception stack; the final two are for
+board measurements and writing.  The schedule assumes that the board is
+available for at least one full day per week.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Relative plan for the remaining work.}
+  \label{tab:plan}
+  \small
+  \begin{tabular}{@{}p{2.2cm}p{7.0cm}p{3.6cm}@{}}
+    \hline
+    \textbf{Period} & \textbf{Work} & \textbf{Deliverable} \\
+    \hline
+    Weeks 1--2 & Close 256-chirp hw\_emu; stabilise packaging & Full-frame
+    fingerprint \\
+    Weeks 3--4 & Angle gather, 128-point FFT, angle threshold & Angle cube
+    and validation \\
+    Weeks 5--6 & Point-cloud formation and segmentation & Point-cloud
+    output \\
+    Weeks 7--8 & PointConv training and PS inference & Classified cloud \\
+    Weeks 9--10 & Board measurements and final figures & Results chapter \\
+    Weeks 11--12 & Documentation and defence preparation & Final report \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\end{document}

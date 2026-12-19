@@ -1,0 +1,245 @@
+
+
+================================================================
+== Vitis HLS Report for 'kernel'
+================================================================
+* Date:           Sat Dec  5 12:38:26 2026
+
+* Version:        2026.1 (Build 6493734 on Jun 16 2026)
+* Project:        central-controller-element
+* Solution:       hls (Vitis Kernel Flow Target)
+* Product family: versalaiedge
+* Target device:  xcve2802-vsvh1760-2MP-e-S
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  8.00 ns|  5.453 ns|     2.16 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+----------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval | Pipeline |
+    |   min   |   max   |    min   |    max   | min | max |   Type   |
+    +---------+---------+----------+----------+-----+-----+----------+
+    |        ?|        ?|         ?|         ?|    ?|    ?|  dataflow|
+    +---------+---------+----------+----------+-----+-----+----------+
+
+    + Detail: 
+        * Instance: 
+        +-----------------------------+--------------------------+---------+---------+----------+----------+-----+-----+---------+
+        |                             |                          |  Latency (cycles) |  Latency (absolute) |  Interval | Pipeline|
+        |           Instance          |          Module          |   min   |   max   |    min   |    max   | min | max |   Type  |
+        +-----------------------------+--------------------------+---------+---------+----------+----------+-----+-----+---------+
+        |adc_forward_U0               |adc_forward               |        ?|        ?|         ?|         ?|    ?|    ?|       no|
+        |Block_entry_gmem_wr_proc_U0  |Block_entry_gmem_wr_proc  |        ?|        ?|         ?|         ?|    ?|    ?|       no|
+        |dummy_U0                     |dummy                     |        ?|        ?|         ?|         ?|    ?|    ?|       no|
+        +-----------------------------+--------------------------+---------+---------+----------+----------+-----+-----+---------+
+
+        * Loop: 
+        N/A
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+------+---------+--------+-----+
+|       Name      | BRAM_18K|  DSP |    FF   |   LUT  | URAM|
++-----------------+---------+------+---------+--------+-----+
+|DSP              |        -|     -|        -|       -|    -|
+|Expression       |        -|     -|        0|      14|    -|
+|FIFO             |        0|     -|       97|     232|    0|
+|Instance         |       37|    18|     9563|   40155|    0|
+|Memory           |        -|     -|        -|       -|    -|
+|Multiplexer      |        -|     -|        0|       2|    -|
+|Register         |        -|     -|        5|       -|    -|
++-----------------+---------+------+---------+--------+-----+
+|Total            |       37|    18|     9665|   40403|    0|
++-----------------+---------+------+---------+--------+-----+
+|Available        |     1200|  1312|  1041408|  520704|  264|
++-----------------+---------+------+---------+--------+-----+
+|Utilization (%)  |        3|     1|       ~0|       7|    0|
++-----------------+---------+------+---------+--------+-----+
+
++ Detail: 
+    * Instance: 
+    +-----------------------------+--------------------------+---------+----+------+-------+-----+
+    |           Instance          |          Module          | BRAM_18K| DSP|  FF  |  LUT  | URAM|
+    +-----------------------------+--------------------------+---------+----+------+-------+-----+
+    |Block_entry_gmem_wr_proc_U0  |Block_entry_gmem_wr_proc  |       20|  14|  4708|  36636|    0|
+    |adc_forward_U0               |adc_forward               |        2|   4|   171|    247|    0|
+    |control_s_axi_U              |control_s_axi             |        0|   0|   144|    232|    0|
+    |dummy_U0                     |dummy                     |        0|   0|    17|     49|    0|
+    |gmem_m_axi_U                 |gmem_m_axi                |       15|   0|  4523|   2991|    0|
+    +-----------------------------+--------------------------+---------+----+------+-------+-----+
+    |Total                        |                          |       37|  18|  9563|  40155|    0|
+    +-----------------------------+--------------------------+---------+----+------+-------+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    +-----------------------+---------+----+-----+-----+------+-----+---------+
+    |          Name         | BRAM_18K| FF | LUT | URAM| Depth| Bits| Size:D*B|
+    +-----------------------+---------+----+-----+-----+------+-----+---------+
+    |doppler_mask_stream_U  |        0|  97|  232|    0|   128|   64|     8192|
+    +-----------------------+---------+----+-----+-----+------+-----+---------+
+    |Total                  |        0|  97|  232|    0|   128|   64|     8192|
+    +-----------------------+---------+----+-----+-----+------+-----+---------+
+
+    * Expression: 
+    +----------------------------------------------+----------+----+---+----+------------+------------+
+    |                 Variable Name                | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +----------------------------------------------+----------+----+---+----+------------+------------+
+    |Block_entry_gmem_wr_proc_U0_ap_start          |       and|   0|  0|   2|           1|           1|
+    |adc_forward_U0_ap_start                       |       and|   0|  0|   2|           1|           1|
+    |ap_idle                                       |       and|   0|  0|   2|           1|           1|
+    |ap_sync_done                                  |       and|   0|  0|   2|           1|           1|
+    |ap_sync_ready                                 |       and|   0|  0|   2|           1|           1|
+    |ap_sync_Block_entry_gmem_wr_proc_U0_ap_ready  |        or|   0|  0|   2|           1|           1|
+    |ap_sync_adc_forward_U0_ap_ready               |        or|   0|  0|   2|           1|           1|
+    +----------------------------------------------+----------+----+---+----+------------+------------+
+    |Total                                         |          |   0|  0|  14|           7|           7|
+    +----------------------------------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +--------------------------------------------------+----+-----------+-----+-----------+
+    |                       Name                       | LUT| Input Size| Bits| Total Bits|
+    +--------------------------------------------------+----+-----------+-----+-----------+
+    |ap_sync_reg_Block_entry_gmem_wr_proc_U0_ap_ready  |   1|          2|    1|          2|
+    |ap_sync_reg_adc_forward_U0_ap_ready               |   1|          2|    1|          2|
+    +--------------------------------------------------+----+-----------+-----+-----------+
+    |Total                                             |   2|          4|    2|          4|
+    +--------------------------------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +--------------------------------------------------+---+----+-----+-----------+
+    |                       Name                       | FF| LUT| Bits| Const Bits|
+    +--------------------------------------------------+---+----+-----+-----------+
+    |ap_rst_n_inv                                      |  1|   0|    1|          0|
+    |ap_rst_reg_1                                      |  1|   0|    1|          0|
+    |ap_rst_reg_2                                      |  1|   0|    1|          0|
+    |ap_sync_reg_Block_entry_gmem_wr_proc_U0_ap_ready  |  1|   0|    1|          0|
+    |ap_sync_reg_adc_forward_U0_ap_ready               |  1|   0|    1|          0|
+    +--------------------------------------------------+---+----+-----+-----------+
+    |Total                                             |  5|   0|    5|          0|
+    +--------------------------------------------------+---+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++-----------------------+-----+-----+------------+-------------------+--------------+
+|       RTL Ports       | Dir | Bits|  Protocol  |   Source Object   |    C Type    |
++-----------------------+-----+-----+------------+-------------------+--------------+
+|s_axi_control_AWVALID  |   in|    1|       s_axi|            control|        scalar|
+|s_axi_control_AWREADY  |  out|    1|       s_axi|            control|        scalar|
+|s_axi_control_AWADDR   |   in|    6|       s_axi|            control|        scalar|
+|s_axi_control_WVALID   |   in|    1|       s_axi|            control|        scalar|
+|s_axi_control_WREADY   |  out|    1|       s_axi|            control|        scalar|
+|s_axi_control_WDATA    |   in|   32|       s_axi|            control|        scalar|
+|s_axi_control_WSTRB    |   in|    4|       s_axi|            control|        scalar|
+|s_axi_control_ARVALID  |   in|    1|       s_axi|            control|        scalar|
+|s_axi_control_ARREADY  |  out|    1|       s_axi|            control|        scalar|
+|s_axi_control_ARADDR   |   in|    6|       s_axi|            control|        scalar|
+|s_axi_control_RVALID   |  out|    1|       s_axi|            control|        scalar|
+|s_axi_control_RREADY   |   in|    1|       s_axi|            control|        scalar|
+|s_axi_control_RDATA    |  out|   32|       s_axi|            control|        scalar|
+|s_axi_control_RRESP    |  out|    2|       s_axi|            control|        scalar|
+|s_axi_control_BVALID   |  out|    1|       s_axi|            control|        scalar|
+|s_axi_control_BREADY   |   in|    1|       s_axi|            control|        scalar|
+|s_axi_control_BRESP    |  out|    2|       s_axi|            control|        scalar|
+|ap_clk                 |   in|    1|  ap_ctrl_hs|             kernel|  return value|
+|ap_rst_n               |   in|    1|  ap_ctrl_hs|             kernel|  return value|
+|interrupt              |  out|    1|  ap_ctrl_hs|             kernel|  return value|
+|m_axi_gmem_AWVALID     |  out|    1|       m_axi|               gmem|       pointer|
+|m_axi_gmem_AWREADY     |   in|    1|       m_axi|               gmem|       pointer|
+|m_axi_gmem_AWADDR      |  out|   64|       m_axi|               gmem|       pointer|
+|m_axi_gmem_AWID        |  out|    1|       m_axi|               gmem|       pointer|
+|m_axi_gmem_AWLEN       |  out|    8|       m_axi|               gmem|       pointer|
+|m_axi_gmem_AWSIZE      |  out|    3|       m_axi|               gmem|       pointer|
+|m_axi_gmem_AWBURST     |  out|    2|       m_axi|               gmem|       pointer|
+|m_axi_gmem_AWLOCK      |  out|    2|       m_axi|               gmem|       pointer|
+|m_axi_gmem_AWCACHE     |  out|    4|       m_axi|               gmem|       pointer|
+|m_axi_gmem_AWPROT      |  out|    3|       m_axi|               gmem|       pointer|
+|m_axi_gmem_AWQOS       |  out|    4|       m_axi|               gmem|       pointer|
+|m_axi_gmem_AWREGION    |  out|    4|       m_axi|               gmem|       pointer|
+|m_axi_gmem_AWUSER      |  out|    1|       m_axi|               gmem|       pointer|
+|m_axi_gmem_WVALID      |  out|    1|       m_axi|               gmem|       pointer|
+|m_axi_gmem_WREADY      |   in|    1|       m_axi|               gmem|       pointer|
+|m_axi_gmem_WDATA       |  out|  512|       m_axi|               gmem|       pointer|
+|m_axi_gmem_WSTRB       |  out|   64|       m_axi|               gmem|       pointer|
+|m_axi_gmem_WLAST       |  out|    1|       m_axi|               gmem|       pointer|
+|m_axi_gmem_WID         |  out|    1|       m_axi|               gmem|       pointer|
+|m_axi_gmem_WUSER       |  out|    1|       m_axi|               gmem|       pointer|
+|m_axi_gmem_ARVALID     |  out|    1|       m_axi|               gmem|       pointer|
+|m_axi_gmem_ARREADY     |   in|    1|       m_axi|               gmem|       pointer|
+|m_axi_gmem_ARADDR      |  out|   64|       m_axi|               gmem|       pointer|
+|m_axi_gmem_ARID        |  out|    1|       m_axi|               gmem|       pointer|
+|m_axi_gmem_ARLEN       |  out|    8|       m_axi|               gmem|       pointer|
+|m_axi_gmem_ARSIZE      |  out|    3|       m_axi|               gmem|       pointer|
+|m_axi_gmem_ARBURST     |  out|    2|       m_axi|               gmem|       pointer|
+|m_axi_gmem_ARLOCK      |  out|    2|       m_axi|               gmem|       pointer|
+|m_axi_gmem_ARCACHE     |  out|    4|       m_axi|               gmem|       pointer|
+|m_axi_gmem_ARPROT      |  out|    3|       m_axi|               gmem|       pointer|
+|m_axi_gmem_ARQOS       |  out|    4|       m_axi|               gmem|       pointer|
+|m_axi_gmem_ARREGION    |  out|    4|       m_axi|               gmem|       pointer|
+|m_axi_gmem_ARUSER      |  out|    1|       m_axi|               gmem|       pointer|
+|m_axi_gmem_RVALID      |   in|    1|       m_axi|               gmem|       pointer|
+|m_axi_gmem_RREADY      |  out|    1|       m_axi|               gmem|       pointer|
+|m_axi_gmem_RDATA       |   in|  512|       m_axi|               gmem|       pointer|
+|m_axi_gmem_RLAST       |   in|    1|       m_axi|               gmem|       pointer|
+|m_axi_gmem_RID         |   in|    1|       m_axi|               gmem|       pointer|
+|m_axi_gmem_RUSER       |   in|    1|       m_axi|               gmem|       pointer|
+|m_axi_gmem_RRESP       |   in|    2|       m_axi|               gmem|       pointer|
+|m_axi_gmem_BVALID      |   in|    1|       m_axi|               gmem|       pointer|
+|m_axi_gmem_BREADY      |  out|    1|       m_axi|               gmem|       pointer|
+|m_axi_gmem_BRESP       |   in|    2|       m_axi|               gmem|       pointer|
+|m_axi_gmem_BID         |   in|    1|       m_axi|               gmem|       pointer|
+|m_axi_gmem_BUSER       |   in|    1|       m_axi|               gmem|       pointer|
+|in_adc0_TDATA          |   in|   64|        axis|   in_adc0_V_data_V|       pointer|
+|in_adc0_TKEEP          |   in|    8|        axis|   in_adc0_V_keep_V|       pointer|
+|in_adc0_TSTRB          |   in|    8|        axis|   in_adc0_V_strb_V|       pointer|
+|in_adc0_TLAST          |   in|    1|        axis|   in_adc0_V_last_V|       pointer|
+|in_adc0_TVALID         |   in|    1|        axis|   in_adc0_V_last_V|       pointer|
+|in_adc0_TREADY         |  out|    1|        axis|   in_adc0_V_last_V|       pointer|
+|out_r_00_TDATA         |  out|   32|        axis|  out_r_00_V_data_V|       pointer|
+|out_r_00_TKEEP         |  out|    4|        axis|  out_r_00_V_keep_V|       pointer|
+|out_r_00_TSTRB         |  out|    4|        axis|  out_r_00_V_strb_V|       pointer|
+|out_r_00_TLAST         |  out|    1|        axis|  out_r_00_V_last_V|       pointer|
+|out_r_00_TVALID        |  out|    1|        axis|  out_r_00_V_last_V|       pointer|
+|out_r_00_TREADY        |   in|    1|        axis|  out_r_00_V_last_V|       pointer|
+|in_r_00_TDATA          |   in|   32|        axis|   in_r_00_V_data_V|       pointer|
+|in_r_00_TKEEP          |   in|    4|        axis|   in_r_00_V_keep_V|       pointer|
+|in_r_00_TSTRB          |   in|    4|        axis|   in_r_00_V_strb_V|       pointer|
+|in_r_00_TLAST          |   in|    1|        axis|   in_r_00_V_last_V|       pointer|
+|in_r_00_TVALID         |   in|    1|        axis|   in_r_00_V_last_V|       pointer|
+|in_r_00_TREADY         |  out|    1|        axis|   in_r_00_V_last_V|       pointer|
+|out_d_01_TDATA         |  out|   32|        axis|  out_d_01_V_data_V|       pointer|
+|out_d_01_TKEEP         |  out|    4|        axis|  out_d_01_V_keep_V|       pointer|
+|out_d_01_TSTRB         |  out|    4|        axis|  out_d_01_V_strb_V|       pointer|
+|out_d_01_TLAST         |  out|    1|        axis|  out_d_01_V_last_V|       pointer|
+|out_d_01_TVALID        |  out|    1|        axis|  out_d_01_V_last_V|       pointer|
+|out_d_01_TREADY        |   in|    1|        axis|  out_d_01_V_last_V|       pointer|
+|in_d_01_TDATA          |   in|   32|        axis|   in_d_01_V_data_V|       pointer|
+|in_d_01_TKEEP          |   in|    4|        axis|   in_d_01_V_keep_V|       pointer|
+|in_d_01_TSTRB          |   in|    4|        axis|   in_d_01_V_strb_V|       pointer|
+|in_d_01_TLAST          |   in|    1|        axis|   in_d_01_V_last_V|       pointer|
+|in_d_01_TVALID         |   in|    1|        axis|   in_d_01_V_last_V|       pointer|
+|in_d_01_TREADY         |  out|    1|        axis|   in_d_01_V_last_V|       pointer|
++-----------------------+-----+-----+------------+-------------------+--------------+
+

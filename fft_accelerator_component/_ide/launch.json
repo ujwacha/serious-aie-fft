@@ -12,11 +12,19 @@
       "gdbpath": "${env:XILINX_VITIS}/bin/xgdb",
       "valuesFormatting": "prettyPrinters",
       "autorun": [
-        "python import sys; sys.path.insert(0, \u0027/home/light/FPGA/2026.1/Vitis/tps/lnx64/gcc-8.3.0/share/gcc-8.3.0/python\u0027)",
+        "python import sys; sys.path.insert(0, '/home/utsav/amd/2026.1/Vitis/tps/lnx64/gcc-8.3.0/share/gcc-8.3.0/python')",
         "python from libstdcxx.v6 import printers; printers.register_libstdcxx_printers(None)",
-        "python import sys; sys.path.insert(0, \u0027/home/light/FPGA/2026.1/Vitis/vitis-server/scripts/aie-pretty-printers\u0027)",
-        "source /home/light/FPGA/2026.1/Vitis/vitis-server/scripts/aie-pretty-printers/gdbinit_aie_printers"
-      ]
+        "python import sys; sys.path.insert(0, '/home/utsav/amd/2026.1/Vitis/vitis-server/scripts/aie-pretty-printers')",
+        "source /home/utsav/amd/2026.1/Vitis/vitis-server/scripts/aie-pretty-printers/gdbinit_aie_printers"
+      ],
+      "env": {
+        "LD_LIBRARY_PATH": "/home/utsav/amd/2026.1/Vitis/tps/lnx64/python-3.13.0/lib:/home/utsav/amd/2026.1/Vitis/aietools/tps/lnx64/gcc/lib64/:/home/utsav/amd/2026.1/Vitis/aietools/lib/lnx64.o:/home/utsav/amd/2026.1/Vitis/tps/lnx64/cmake-3.24.2/libs/Ubuntu/24:/home/utsav/amd/2026.1/Vitis/tps/lnx64/cmake-3.24.2/libs/Ubuntu:/home/utsav/amd/2026.1/Vitis/tps/lnx64/cmake-3.24.2/libs:/home/utsav/amd/2026.1/Vitis/lib/lnx64.o/Ubuntu/24:/home/utsav/amd/2026.1/Vitis/lib/lnx64.o/Ubuntu:/home/utsav/amd/2026.1/Vitis/lib/lnx64.o:/home/utsav/amd/2026.1/Vitis/tps/lnx64/python-3.13.0/lib:/home/utsav/amd/2026.1/Vitis/lib/lnx64.o:/home/utsav/amd/2026.1/Vitis/lib/lnx64.o/Ubuntu/24:/home/utsav/amd/2026.1/Vitis/lib/lnx64.o/Ubuntu:/home/utsav/amd/2026.1/Vitis/lib/lnx64.o:/home/utsav/amd/2026.1/Vivado/tps/lnx64/python-3.13.0/lib:/home/utsav/amd/2026.1/Vitis/aietools/lib/lnx64.o",
+        "INPUTDIR": "../..",
+        "OUTPUTDIR": "./x86simulator_output",
+        "ASAN_OPTIONS": "detect_leaks=0",
+        "ASAN_SYMBOLIZER_PATH": "/home/utsav/amd/2026.1/Vitis/aietools/lnx64.o/tools/clang/bin/llvm-symbolizer",
+        "PACKAGEDIR": "./Work"
+      }
     },
     {
       "type": "tcf-debug",

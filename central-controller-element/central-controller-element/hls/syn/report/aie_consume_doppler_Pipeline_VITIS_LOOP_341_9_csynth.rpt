@@ -1,0 +1,171 @@
+
+
+================================================================
+== Vitis HLS Report for 'aie_consume_doppler_Pipeline_VITIS_LOOP_341_9'
+================================================================
+* Date:           Sat Dec  5 12:38:24 2026
+
+* Version:        2026.1 (Build 6493734 on Jun 16 2026)
+* Project:        central-controller-element
+* Solution:       hls (Vitis Kernel Flow Target)
+* Product family: versalaiedge
+* Target device:  xcve2802-vsvh1760-2MP-e-S
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  8.00 ns|  3.288 ns|     2.16 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+-------------------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval |      Pipeline     |
+    |   min   |   max   |    min   |    max   | min | max |        Type       |
+    +---------+---------+----------+----------+-----+-----+-------------------+
+    |      258|      258|  2.064 us|  2.064 us|    0|    0|  loop pipeline stp|
+    +---------+---------+----------+----------+-----+-----+-------------------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +--------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |                    |  Latency (cycles) | Iteration|  Initiation Interval  | Trip |          |
+        |      Loop Name     |   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        +--------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |- VITIS_LOOP_341_9  |      256|      256|         2|          1|          1|   256|       yes|
+        +--------------------+---------+---------+----------+-----------+-----------+------+----------+
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+------+---------+--------+-----+
+|       Name      | BRAM_18K|  DSP |    FF   |   LUT  | URAM|
++-----------------+---------+------+---------+--------+-----+
+|DSP              |        -|     -|        -|       -|    -|
+|Expression       |        -|     -|        0|      26|    -|
+|FIFO             |        -|     -|        -|       -|    -|
+|Instance         |        -|     -|        0|      96|    -|
+|Memory           |        -|     -|        -|       -|    -|
+|Multiplexer      |        -|     -|        0|      34|    -|
+|Register         |        -|     -|       21|       -|    -|
++-----------------+---------+------+---------+--------+-----+
+|Total            |        0|     0|       21|     156|    0|
++-----------------+---------+------+---------+--------+-----+
+|Available        |     1200|  1312|  1041408|  520704|  264|
++-----------------+---------+------+---------+--------+-----+
+|Utilization (%)  |        0|     0|       ~0|      ~0|    0|
++-----------------+---------+------+---------+--------+-----+
+
++ Detail: 
+    * Instance: 
+    +----------------------------+-----------------------+---------+----+---+----+-----+
+    |          Instance          |         Module        | BRAM_18K| DSP| FF| LUT| URAM|
+    +----------------------------+-----------------------+---------+----+---+----+-----+
+    |sparsemux_17_3_32_1_1_U219  |sparsemux_17_3_32_1_1  |        0|   0|  0|  96|    0|
+    +----------------------------+-----------------------+---------+----+---+----+-----+
+    |Total                       |                       |        0|   0|  0|  96|    0|
+    +----------------------------+-----------------------+---------+----+---+----+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +----------------------+----------+----+---+----+------------+------------+
+    |     Variable Name    | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +----------------------+----------+----+---+----+------------+------------+
+    |add_ln341_fu_211_p2   |         +|   0|  0|   9|           9|           1|
+    |add_ln344_fu_341_p2   |         +|   0|  0|  11|          11|           4|
+    |icmp_ln341_fu_217_p2  |      icmp|   0|  0|   4|           9|          10|
+    |ap_enable_pp0         |       xor|   0|  0|   2|           1|           2|
+    +----------------------+----------+----+---+----+------------+------------+
+    |Total                 |          |   0|  0|  26|          30|          17|
+    +----------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +-------------------------+----+-----------+-----+-----------+
+    |           Name          | LUT| Input Size| Bits| Total Bits|
+    +-------------------------+----+-----------+-----+-----------+
+    |ap_done_int              |   1|          2|    1|          2|
+    |ap_enable_reg_pp0_iter1  |   1|          2|    1|          2|
+    |ap_sig_allocacmp_i_8     |  16|          2|    9|         18|
+    |i_fu_82                  |  16|          2|    9|         18|
+    +-------------------------+----+-----------+-----+-----------+
+    |Total                    |  34|          8|   20|         40|
+    +-------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +-------------------------+---+----+-----+-----------+
+    |           Name          | FF| LUT| Bits| Const Bits|
+    +-------------------------+---+----+-----+-----------+
+    |ap_CS_fsm                |  1|   0|    1|          0|
+    |ap_done_reg              |  1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter1  |  1|   0|    1|          0|
+    |i_8_reg_377              |  9|   0|    9|          0|
+    |i_fu_82                  |  9|   0|    9|          0|
+    +-------------------------+---+----+-----+-----------+
+    |Total                    | 21|   0|   21|          0|
+    +-------------------------+---+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++------------------------+-----+-----+------------+-----------------------------------------------+--------------+
+|        RTL Ports       | Dir | Bits|  Protocol  |                 Source Object                 |    C Type    |
++------------------------+-----+-----+------------+-----------------------------------------------+--------------+
+|ap_clk                  |   in|    1|  ap_ctrl_hs|  aie_consume_doppler_Pipeline_VITIS_LOOP_341_9|  return value|
+|ap_rst                  |   in|    1|  ap_ctrl_hs|  aie_consume_doppler_Pipeline_VITIS_LOOP_341_9|  return value|
+|ap_start                |   in|    1|  ap_ctrl_hs|  aie_consume_doppler_Pipeline_VITIS_LOOP_341_9|  return value|
+|ap_done                 |  out|    1|  ap_ctrl_hs|  aie_consume_doppler_Pipeline_VITIS_LOOP_341_9|  return value|
+|ap_idle                 |  out|    1|  ap_ctrl_hs|  aie_consume_doppler_Pipeline_VITIS_LOOP_341_9|  return value|
+|ap_ready                |  out|    1|  ap_ctrl_hs|  aie_consume_doppler_Pipeline_VITIS_LOOP_341_9|  return value|
+|in_data_mag_address0    |  out|    5|   ap_memory|                                    in_data_mag|         array|
+|in_data_mag_ce0         |  out|    1|   ap_memory|                                    in_data_mag|         array|
+|in_data_mag_q0          |   in|   32|   ap_memory|                                    in_data_mag|         array|
+|in_data_mag_1_address0  |  out|    5|   ap_memory|                                  in_data_mag_1|         array|
+|in_data_mag_1_ce0       |  out|    1|   ap_memory|                                  in_data_mag_1|         array|
+|in_data_mag_1_q0        |   in|   32|   ap_memory|                                  in_data_mag_1|         array|
+|in_data_mag_2_address0  |  out|    5|   ap_memory|                                  in_data_mag_2|         array|
+|in_data_mag_2_ce0       |  out|    1|   ap_memory|                                  in_data_mag_2|         array|
+|in_data_mag_2_q0        |   in|   32|   ap_memory|                                  in_data_mag_2|         array|
+|in_data_mag_3_address0  |  out|    5|   ap_memory|                                  in_data_mag_3|         array|
+|in_data_mag_3_ce0       |  out|    1|   ap_memory|                                  in_data_mag_3|         array|
+|in_data_mag_3_q0        |   in|   32|   ap_memory|                                  in_data_mag_3|         array|
+|in_data_mag_4_address0  |  out|    5|   ap_memory|                                  in_data_mag_4|         array|
+|in_data_mag_4_ce0       |  out|    1|   ap_memory|                                  in_data_mag_4|         array|
+|in_data_mag_4_q0        |   in|   32|   ap_memory|                                  in_data_mag_4|         array|
+|in_data_mag_5_address0  |  out|    5|   ap_memory|                                  in_data_mag_5|         array|
+|in_data_mag_5_ce0       |  out|    1|   ap_memory|                                  in_data_mag_5|         array|
+|in_data_mag_5_q0        |   in|   32|   ap_memory|                                  in_data_mag_5|         array|
+|in_data_mag_6_address0  |  out|    5|   ap_memory|                                  in_data_mag_6|         array|
+|in_data_mag_6_ce0       |  out|    1|   ap_memory|                                  in_data_mag_6|         array|
+|in_data_mag_6_q0        |   in|   32|   ap_memory|                                  in_data_mag_6|         array|
+|in_data_mag_7_address0  |  out|    5|   ap_memory|                                  in_data_mag_7|         array|
+|in_data_mag_7_ce0       |  out|    1|   ap_memory|                                  in_data_mag_7|         array|
+|in_data_mag_7_q0        |   in|   32|   ap_memory|                                  in_data_mag_7|         array|
+|dmask_address0          |  out|    9|   ap_memory|                                          dmask|         array|
+|dmask_ce0               |  out|    1|   ap_memory|                                          dmask|         array|
+|dmask_we0               |  out|    1|   ap_memory|                                          dmask|         array|
+|dmask_d0                |  out|   32|   ap_memory|                                          dmask|         array|
++------------------------+-----+-----+------------+-----------------------------------------------+--------------+
+

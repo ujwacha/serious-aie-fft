@@ -1,54 +1,17 @@
 {
   "0": {
     "basicblocks": 1,
-    "calls": "6 5 2 7 3",
+    "calls": "2 7 4 5 1",
     "control_depth": 0,
     "def_use_depth": 1,
     "file": "main.cpp",
     "fileloc": 12,
-    "instructions": 29,
+    "instructions": 25,
     "memory_accesses": 0,
     "name": "kernel",
-    "total_instructions": 1905
+    "total_instructions": 1408
   },
   "1": {
-    "basicblocks": 3,
-    "calls": "",
-    "control_depth": 0,
-    "def_use_depth": 8,
-    "file": "doppler_part.cpp",
-    "fileloc": 127,
-    "instructions": 75,
-    "loads": {
-      "G": 4,
-      "L": 2
-    },
-    "memory_accesses": 10,
-    "name": "doppler_forward_one",
-    "stores": {
-      "L": 2
-    },
-    "total_instructions": 75
-  },
-  "2": {
-    "basicblocks": 13,
-    "calls": "",
-    "control_depth": 2,
-    "def_use_depth": 4,
-    "file": "doppler_part.cpp",
-    "fileloc": 22,
-    "instructions": 44,
-    "loads": {
-      "G": 3
-    },
-    "memory_accesses": 1,
-    "name": "seq_generator",
-    "stores": {
-      "G": 2
-    },
-    "total_instructions": 44
-  },
-  "3": {
     "basicblocks": 6,
     "calls": "",
     "control_depth": 0,
@@ -60,51 +23,14 @@
     "name": "dummy",
     "total_instructions": 13
   },
-  "4": {
-    "basicblocks": 23,
-    "calls": "",
-    "control_depth": 2,
-    "def_use_depth": 20,
-    "file": "doppler_part.cpp",
-    "fileloc": 178,
-    "instructions": 445,
-    "loads": {
-      "L": 57
-    },
-    "memory_accesses": 90,
-    "name": "aie_consume_doppler",
-    "stores": {
-      "L": 34
-    },
-    "total_instructions": 445
-  },
-  "5": {
-    "basicblocks": 20,
-    "calls": "",
-    "control_depth": 4,
-    "def_use_depth": 7,
-    "file": "range_part.cpp",
-    "fileloc": 89,
-    "instructions": 1098,
-    "loads": {
-      "G": 1,
-      "L": 115
-    },
-    "memory_accesses": 238,
-    "name": "aie_range_consume",
-    "stores": {
-      "L": 153
-    },
-    "total_instructions": 1098
-  },
-  "6": {
-    "basicblocks": 8,
+  "2": {
+    "basicblocks": 6,
     "calls": "",
     "control_depth": 0,
     "def_use_depth": 8,
     "file": "range_part.cpp",
     "fileloc": 50,
-    "instructions": 150,
+    "instructions": 141,
     "loads": {
       "G": 4,
       "L": 2
@@ -114,15 +40,51 @@
     "stores": {
       "L": 11
     },
-    "total_instructions": 150
+    "total_instructions": 141
   },
-  "7": {
+  "3": {
+    "basicblocks": 23,
+    "calls": "",
+    "control_depth": 2,
+    "def_use_depth": 20,
+    "file": "doppler_part.cpp",
+    "fileloc": 195,
+    "instructions": 409,
+    "loads": {
+      "L": 56
+    },
+    "memory_accesses": 83,
+    "name": "aie_consume_doppler",
+    "stores": {
+      "L": 29
+    },
+    "total_instructions": 409
+  },
+  "4": {
+    "basicblocks": 17,
+    "calls": "",
+    "control_depth": 2,
+    "def_use_depth": 4,
+    "file": "doppler_part.cpp",
+    "fileloc": 22,
+    "instructions": 53,
+    "loads": {
+      "G": 3
+    },
+    "memory_accesses": 1,
+    "name": "seq_generator",
+    "stores": {
+      "G": 2
+    },
+    "total_instructions": 53
+  },
+  "5": {
     "basicblocks": 10,
-    "calls": "1 4",
+    "calls": "6 3",
     "control_depth": 0,
     "def_use_depth": 3,
     "file": "doppler_part.cpp",
-    "fileloc": 81,
+    "fileloc": 96,
     "instructions": 51,
     "loads": {
       "L": 1
@@ -132,6 +94,43 @@
     "stores": {
       "L": 1
     },
-    "total_instructions": 571
+    "total_instructions": 531
+  },
+  "6": {
+    "basicblocks": 3,
+    "calls": "",
+    "control_depth": 0,
+    "def_use_depth": 8,
+    "file": "doppler_part.cpp",
+    "fileloc": 143,
+    "instructions": 71,
+    "loads": {
+      "G": 4,
+      "L": 2
+    },
+    "memory_accesses": 10,
+    "name": "doppler_forward_one",
+    "stores": {
+      "L": 2
+    },
+    "total_instructions": 71
+  },
+  "7": {
+    "basicblocks": 36,
+    "calls": "",
+    "control_depth": 4,
+    "def_use_depth": 7,
+    "file": "range_part.cpp",
+    "fileloc": 89,
+    "instructions": 645,
+    "loads": {
+      "L": 84
+    },
+    "memory_accesses": 48,
+    "name": "aie_range_consume",
+    "stores": {
+      "L": 26
+    },
+    "total_instructions": 645
   }
 }

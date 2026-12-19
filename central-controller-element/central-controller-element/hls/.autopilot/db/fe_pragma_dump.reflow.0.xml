@@ -1,8 +1,6 @@
 <pragmas>
-<pragma file="src/range_part.cpp" line="54" pragmaType="loop_flatten" parentfunction="adc_forward" off="1"/>
-<pragma file="src/range_part.cpp" line="56" pragmaType="loop_flatten" parentfunction="adc_forward" off="1"/>
-<pragma file="src/range_part.cpp" line="59" pragmaType="pipeline" parentfunction="adc_forward" off="0" ii="1" rewind="0" style=""/>
-<pragma file="src/range_part.cpp" line="60" pragmaType="loop_tripcount" parentfunction="adc_forward" min="1024" max="1024" avg="1024"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_uint<16>::ap_uint" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="operator==" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_range_ref<32, false>::to_uint64" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<32, false>::range" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_range_ref<32, false>::operator unsigned long long" off="0" region="0" recursive="0"/>
@@ -12,23 +10,20 @@
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_uint<16>::ap_uint" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<16, true>::checkOverflowCsim" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<32, false>::ap_int_base" off="0" region="0" recursive="0"/>
-<pragma file="FPGA/2026.1/Vitis/common/technology/autopilot/etc/ap_common.h" line="530" pragmaType="inline" parentfunction="ssdm_int<32, false>::ssdm_int" off="0" region="0" recursive="0"/>
+<pragma file="amd/2026.1/Vitis/common/technology/autopilot/etc/ap_common.h" line="530" pragmaType="inline" parentfunction="ssdm_int<32, false>::ssdm_int" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<16, false>::ap_int_base" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<16, true>::checkOverflowBaseC" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="operator&" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<128, false>::operator[]" off="0" region="0" recursive="0"/>
+<pragma file="amd/2026.1/Vitis/common/technology/autopilot/etc/ap_common.h" line="530" pragmaType="inline" parentfunction="ssdm_int<16, false>::ssdm_int" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<16, false>::checkOverflowBaseC" off="0" region="0" recursive="0"/>
-<pragma file="FPGA/2026.1/Vitis/common/technology/autopilot/etc/ap_common.h" line="530" pragmaType="inline" parentfunction="ssdm_int<16, false>::ssdm_int" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="ap_bit_ref<128, false>::operator=" off="0" region="0" recursive="0"/>
-<pragma file="FPGA/2026.1/Vitis/common/technology/autopilot/etc/ap_common.h" line="522" pragmaType="inline" parentfunction="ssdm_int<16, true>::ssdm_int" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<128, false>::operator[]" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_bit_ref<128, false>::operator bool" off="0" region="0" recursive="0"/>
+<pragma file="amd/2026.1/Vitis/common/technology/autopilot/etc/ap_common.h" line="522" pragmaType="inline" parentfunction="ssdm_int<16, true>::ssdm_int" off="0" region="0" recursive="0"/>
 <pragma file="src/angle_part.cpp" line="16" pragmaType="pipeline" parentfunction="dummy" off="0" ii="1" rewind="0" style=""/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="hls::stream<ap_uint<64>>::read" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<64, false>::range" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="ap_uint<16>::ap_uint" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="operator==" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<32, true>::ap_int_base" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<16, false>::operator==" off="0" region="0" recursive="0"/>
-<pragma file="FPGA/2026.1/Vitis/common/technology/autopilot/etc/ap_common.h" line="522" pragmaType="inline" parentfunction="ssdm_int<32, true>::ssdm_int" off="0" region="0" recursive="0"/>
+<pragma file="amd/2026.1/Vitis/common/technology/autopilot/etc/ap_common.h" line="522" pragmaType="inline" parentfunction="ssdm_int<32, true>::ssdm_int" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<16, false>::ap_int_base" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_range_ref<64, false>::get" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_range_ref<64, false>::ap_range_ref" off="0" region="0" recursive="0"/>
@@ -37,8 +32,8 @@
 <pragma file="" line="0" pragmaType="inline" parentfunction="hls::stream<MaskPacket>::read" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="operator<" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<16, false>::operator unsigned long long" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="operator&" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<128, false>::operator[]" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="ap_bit_ref<128, false>::operator bool" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_uint<16>::ap_uint" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="hls::stream<Addr>::write" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<16, false>::ap_int_base" off="0" region="0" recursive="0"/>
@@ -47,34 +42,35 @@
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<16, false>::to_int" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<128, false>::ap_int_base" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_uint<128>::ap_uint" off="0" region="0" recursive="0"/>
-<pragma file="FPGA/2026.1/Vitis/common/technology/autopilot/etc/ap_common.h" line="530" pragmaType="inline" parentfunction="ssdm_int<128, false>::ssdm_int" off="0" region="0" recursive="0"/>
+<pragma file="amd/2026.1/Vitis/common/technology/autopilot/etc/ap_common.h" line="530" pragmaType="inline" parentfunction="ssdm_int<128, false>::ssdm_int" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<16, false>::operator<" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="hls::stream<MaskPacket>::read" off="0" region="0" recursive="0"/>
-<pragma file="src/doppler_part.cpp" line="98" pragmaType="loop_tripcount" parentfunction="doppler" min="256" max="256" avg="256"/>
-<pragma file="src/doppler_part.cpp" line="104" pragmaType="pipeline" parentfunction="doppler" off="0" ii="-1" rewind="0" style=""/>
-<pragma file="src/doppler_part.cpp" line="105" pragmaType="loop_tripcount" parentfunction="doppler" min="16" max="16" avg="16"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<64, false>::checkOverflowBaseC" off="0" region="0" recursive="0"/>
+<pragma file="src/doppler_part.cpp" line="113" pragmaType="loop_tripcount" parentfunction="doppler" min="256" max="256" avg="256"/>
+<pragma file="src/doppler_part.cpp" line="119" pragmaType="pipeline" parentfunction="doppler" off="0" ii="-1" rewind="0" style=""/>
+<pragma file="src/doppler_part.cpp" line="120" pragmaType="loop_tripcount" parentfunction="doppler" min="16" max="16" avg="16"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="hls::stream<Addr>::read" off="0" region="0" recursive="0"/>
-<pragma file="src/doppler_part.cpp" line="130" pragmaType="pipeline" parentfunction="doppler_forward_one" off="0" ii="1" rewind="0" style=""/>
+<pragma file="src/doppler_part.cpp" line="147" pragmaType="pipeline" parentfunction="doppler_forward_one" off="0" ii="1" rewind="0" style=""/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="operator+" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_uint<16>::ap_uint" off="0" region="0" recursive="0"/>
-<pragma file="src/doppler_part.cpp" line="336" pragmaType="pipeline" parentfunction="aie_consume_doppler" off="0" ii="1" rewind="0" style=""/>
-<pragma file="src/doppler_part.cpp" line="337" pragmaType="loop_tripcount" parentfunction="aie_consume_doppler" min="129" max="129" avg="129"/>
-<pragma file="src/doppler_part.cpp" line="328" pragmaType="pipeline" parentfunction="aie_consume_doppler" off="0" ii="1" rewind="0" style=""/>
-<pragma file="src/doppler_part.cpp" line="329" pragmaType="loop_tripcount" parentfunction="aie_consume_doppler" min="256" max="256" avg="256"/>
-<pragma file="src/doppler_part.cpp" line="297" pragmaType="pipeline" parentfunction="aie_consume_doppler" off="0" ii="1" rewind="0" style=""/>
-<pragma file="src/doppler_part.cpp" line="301" pragmaType="unroll" parentfunction="aie_consume_doppler" factor="-1" skip_exit_check="0"/>
-<pragma file="src/doppler_part.cpp" line="310" pragmaType="unroll" parentfunction="aie_consume_doppler" factor="-1" skip_exit_check="0"/>
-<pragma file="src/doppler_part.cpp" line="246" pragmaType="pipeline" parentfunction="aie_consume_doppler" off="0" ii="2" rewind="0" style=""/>
-<pragma file="src/doppler_part.cpp" line="236" pragmaType="pipeline" parentfunction="aie_consume_doppler" off="0" ii="2" rewind="0" style=""/>
-<pragma file="src/doppler_part.cpp" line="200" pragmaType="pipeline" parentfunction="aie_consume_doppler" off="0" ii="1" rewind="0" style=""/>
-<pragma file="src/doppler_part.cpp" line="189" pragmaType="pipeline" parentfunction="aie_consume_doppler" off="0" ii="1" rewind="0" style=""/>
-<pragma file="src/doppler_part.cpp" line="276" pragmaType="bind_op" parentfunction="aie_consume_doppler" op="12" impl="3" latency="4"/>
-<pragma file="src/doppler_part.cpp" line="280" pragmaType="bind_op" parentfunction="aie_consume_doppler" op="12" impl="3" latency="4"/>
+<pragma file="src/doppler_part.cpp" line="350" pragmaType="pipeline" parentfunction="aie_consume_doppler" off="0" ii="1" rewind="0" style=""/>
+<pragma file="src/doppler_part.cpp" line="351" pragmaType="loop_tripcount" parentfunction="aie_consume_doppler" min="129" max="129" avg="129"/>
+<pragma file="src/doppler_part.cpp" line="342" pragmaType="pipeline" parentfunction="aie_consume_doppler" off="0" ii="1" rewind="0" style=""/>
+<pragma file="src/doppler_part.cpp" line="343" pragmaType="loop_tripcount" parentfunction="aie_consume_doppler" min="256" max="256" avg="256"/>
+<pragma file="src/doppler_part.cpp" line="311" pragmaType="pipeline" parentfunction="aie_consume_doppler" off="0" ii="1" rewind="0" style=""/>
+<pragma file="src/doppler_part.cpp" line="315" pragmaType="unroll" parentfunction="aie_consume_doppler" factor="-1" skip_exit_check="0"/>
+<pragma file="src/doppler_part.cpp" line="324" pragmaType="unroll" parentfunction="aie_consume_doppler" factor="-1" skip_exit_check="0"/>
+<pragma file="src/doppler_part.cpp" line="260" pragmaType="pipeline" parentfunction="aie_consume_doppler" off="0" ii="2" rewind="0" style=""/>
+<pragma file="src/doppler_part.cpp" line="250" pragmaType="pipeline" parentfunction="aie_consume_doppler" off="0" ii="2" rewind="0" style=""/>
+<pragma file="src/doppler_part.cpp" line="214" pragmaType="pipeline" parentfunction="aie_consume_doppler" off="0" ii="1" rewind="0" style=""/>
+<pragma file="src/doppler_part.cpp" line="207" pragmaType="pipeline" parentfunction="aie_consume_doppler" off="0" ii="1" rewind="0" style=""/>
+<pragma file="src/doppler_part.cpp" line="290" pragmaType="bind_op" parentfunction="aie_consume_doppler" op="12" impl="3" latency="4"/>
+<pragma file="src/doppler_part.cpp" line="294" pragmaType="bind_op" parentfunction="aie_consume_doppler" op="12" impl="3" latency="4"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_uint<64>::ap_uint" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="hls::stream<ap_uint<64>>::write" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<64, false>::ap_int_base" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_bit_ref<16, false>::operator=" off="0" region="0" recursive="0"/>
-<pragma file="FPGA/2026.1/Vitis/common/technology/autopilot/etc/ap_common.h" line="530" pragmaType="inline" parentfunction="ssdm_int<64, false>::ssdm_int" off="0" region="0" recursive="0"/>
+<pragma file="amd/2026.1/Vitis/common/technology/autopilot/etc/ap_common.h" line="530" pragmaType="inline" parentfunction="ssdm_int<64, false>::ssdm_int" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="hls::stream<hls::axis<ap_uint<32>>>::read" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="hls::axis<ap_uint<32>>::get_data" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<16, false>::operator[]" off="0" region="0" recursive="0"/>
@@ -88,10 +84,10 @@
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_uint<1>::ap_uint" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<1, false>::ap_int_base" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<4, false>::checkOverflowBaseC" off="0" region="0" recursive="0"/>
-<pragma file="FPGA/2026.1/Vitis/common/technology/autopilot/etc/ap_common.h" line="530" pragmaType="inline" parentfunction="ssdm_int<1, false>::ssdm_int" off="0" region="0" recursive="0"/>
+<pragma file="amd/2026.1/Vitis/common/technology/autopilot/etc/ap_common.h" line="530" pragmaType="inline" parentfunction="ssdm_int<1, false>::ssdm_int" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<4, false>::ap_int_base" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<33, true>::checkOverflowCsim" off="0" region="0" recursive="0"/>
-<pragma file="FPGA/2026.1/Vitis/common/technology/autopilot/etc/ap_common.h" line="530" pragmaType="inline" parentfunction="ssdm_int<4, false>::ssdm_int" off="0" region="0" recursive="0"/>
+<pragma file="amd/2026.1/Vitis/common/technology/autopilot/etc/ap_common.h" line="530" pragmaType="inline" parentfunction="ssdm_int<4, false>::ssdm_int" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<16, false>::ap_int_base" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="hls::axis<ap_uint<64>>::get_user_ptr" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="operator+" off="0" region="0" recursive="0"/>
@@ -99,7 +95,7 @@
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<33, true>::ap_int_base" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<33, true>::ap_int_base" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_int<33>::ap_int" off="0" region="0" recursive="0"/>
-<pragma file="FPGA/2026.1/Vitis/common/technology/autopilot/etc/ap_common.h" line="522" pragmaType="inline" parentfunction="ssdm_int<33, true>::ssdm_int" off="0" region="0" recursive="0"/>
+<pragma file="amd/2026.1/Vitis/common/technology/autopilot/etc/ap_common.h" line="522" pragmaType="inline" parentfunction="ssdm_int<33, true>::ssdm_int" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="hls::stream<hls::axis<ap_uint<32>>>::write" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="hls::stream<Addr>::read" off="0" region="0" recursive="0"/>
 <pragma file="src/range_part.cpp" line="11" pragmaType="pipeline" parentfunction="build_mask_indices" off="0" ii="-1" rewind="0" style=""/>
@@ -108,6 +104,10 @@
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<32, false>::ap_int_base" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<32, false>::operator==" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_range_ref<32, false>::get" off="0" region="0" recursive="0"/>
+<pragma file="src/range_part.cpp" line="53" pragmaType="loop_flatten" parentfunction="adc_forward" off="1"/>
+<pragma file="src/range_part.cpp" line="55" pragmaType="loop_flatten" parentfunction="adc_forward" off="1"/>
+<pragma file="src/range_part.cpp" line="58" pragmaType="pipeline" parentfunction="adc_forward" off="0" ii="1" rewind="0" style=""/>
+<pragma file="src/range_part.cpp" line="59" pragmaType="loop_tripcount" parentfunction="adc_forward" min="1024" max="1024" avg="1024"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="hls::stream<hls::axis<ap_uint<64>>>::read" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_uint<32>::ap_uint" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<32, false>::ap_int_base" off="0" region="0" recursive="0"/>
@@ -117,61 +117,45 @@
 <pragma file="" line="0" pragmaType="inline" parentfunction="hls::axis<ap_uint<64>>::get_last_ptr" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_uint<8>::ap_uint" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<8, false>::ap_int_base" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<16, false>::checkOverflowCsim" off="0" region="0" recursive="0"/>
-<pragma file="FPGA/2026.1/Vitis/common/technology/autopilot/etc/ap_common.h" line="530" pragmaType="inline" parentfunction="ssdm_int<8, false>::ssdm_int" off="0" region="0" recursive="0"/>
-<pragma file="src/range_part.cpp" line="103" pragmaType="pipeline" parentfunction="aie_range_consume" off="0" ii="-1" rewind="0" style=""/>
-<pragma file="src/range_part.cpp" line="113" pragmaType="pipeline" parentfunction="aie_range_consume" off="0" ii="-1" rewind="0" style=""/>
-<pragma file="src/range_part.cpp" line="145" pragmaType="unroll" parentfunction="aie_range_consume" factor="-1" skip_exit_check="0"/>
-<pragma file="src/range_part.cpp" line="126" pragmaType="pipeline" parentfunction="aie_range_consume" off="0" ii="-1" rewind="0" style=""/>
-<pragma file="src/range_part.cpp" line="120" pragmaType="pipeline" parentfunction="aie_range_consume" off="0" ii="-1" rewind="0" style=""/>
-<pragma file="src/range_part.cpp" line="137" pragmaType="pipeline" parentfunction="aie_range_consume" off="0" ii="-1" rewind="0" style=""/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="ap_uint<16>::ap_uint" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="ap_uint<8>::ap_uint" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="ap_uint<16>::ap_uint" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="ap_uint<8>::ap_uint" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="hls::stream<MaskPacket>::write" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<8, false>::ap_int_base" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<8, false>::checkOverflowCsim" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<16, false>::ap_int_base" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<8, false>::checkOverflowBaseC" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<8, false>::ap_int_base" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<16, false>::checkOverflowBaseC" off="0" region="0" recursive="0"/>
+<pragma file="amd/2026.1/Vitis/common/technology/autopilot/etc/ap_common.h" line="530" pragmaType="inline" parentfunction="ssdm_int<8, false>::ssdm_int" off="0" region="0" recursive="0"/>
+<pragma file="src/range_part.cpp" line="103" pragmaType="pipeline" parentfunction="aie_range_consume" off="0" ii="-1" rewind="0" style=""/>
+<pragma file="src/range_part.cpp" line="140" pragmaType="unroll" parentfunction="aie_range_consume" factor="-1" skip_exit_check="0"/>
+<pragma file="src/range_part.cpp" line="121" pragmaType="pipeline" parentfunction="aie_range_consume" off="0" ii="1" rewind="0" style=""/>
+<pragma file="src/range_part.cpp" line="122" pragmaType="loop_tripcount" parentfunction="aie_range_consume" min="16" max="16" avg="16"/>
+<pragma file="src/range_part.cpp" line="131" pragmaType="pipeline" parentfunction="aie_range_consume" off="0" ii="1" rewind="0" style=""/>
+<pragma file="src/range_part.cpp" line="132" pragmaType="loop_tripcount" parentfunction="aie_range_consume" min="16" max="16" avg="16"/>
+<pragma file="src/range_part.cpp" line="118" pragmaType="array_partition" parentfunction="aie_range_consume" dim="1" factor="0" mode="complete" dynamic="0" variable="buf"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_uint<16>::ap_uint" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="hls::stream<MaskPacket>::write" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<16, false>::ap_int_base" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="hls::stream<MaskPacket>::stream" off="0" region="0" recursive="0"/>
-<pragma file="src/main.cpp" line="56" pragmaType="dataflow" parentfunction="kernel" disable_start_propagation="0"/>
-<pragma file="src/main.cpp" line="20" pragmaType="interface" parentfunction="kernel" mode="m_axi" port="mm" bundle="gmem" offset="slave" name="" depth="201326592" num_read_outstanding="-1" num_write_outstanding="-1" max_burst_read_length="-1" max_burst_write_length="-1" latency="-1" max_widen_bitwidth="-1" channel=""/>
-<pragma file="src/main.cpp" line="22" pragmaType="interface" parentfunction="kernel" mode="s_axilite" port="mm" bundle="control" offset="-1" name="" clock="" impl="" register="0"/>
-<pragma file="src/main.cpp" line="23" pragmaType="interface" parentfunction="kernel" mode="axis" port="in_adc0" register="1" register_mode="both" name="" depth="-1"/>
-<pragma file="src/main.cpp" line="24" pragmaType="interface" parentfunction="kernel" mode="axis" port="out_r_00" register="1" register_mode="both" name="" depth="-1"/>
-<pragma file="src/main.cpp" line="25" pragmaType="interface" parentfunction="kernel" mode="axis" port="out_r_01" register="1" register_mode="both" name="" depth="-1"/>
-<pragma file="src/main.cpp" line="26" pragmaType="interface" parentfunction="kernel" mode="axis" port="in_r_00" register="1" register_mode="both" name="" depth="-1"/>
-<pragma file="src/main.cpp" line="27" pragmaType="interface" parentfunction="kernel" mode="axis" port="in_r_01" register="1" register_mode="both" name="" depth="-1"/>
-<pragma file="src/main.cpp" line="28" pragmaType="interface" parentfunction="kernel" mode="axis" port="out_d_02" register="1" register_mode="both" name="" depth="-1"/>
-<pragma file="src/main.cpp" line="29" pragmaType="interface" parentfunction="kernel" mode="axis" port="out_d_03" register="1" register_mode="both" name="" depth="-1"/>
-<pragma file="src/main.cpp" line="30" pragmaType="interface" parentfunction="kernel" mode="axis" port="in_d_02" register="1" register_mode="both" name="" depth="-1"/>
-<pragma file="src/main.cpp" line="31" pragmaType="interface" parentfunction="kernel" mode="axis" port="in_d_03" register="1" register_mode="both" name="" depth="-1"/>
-<pragma file="src/main.cpp" line="32" pragmaType="interface" parentfunction="kernel" mode="s_axilite" port="num_chirps" bundle="control" offset="-1" name="" clock="" impl="" register="0"/>
-<pragma file="src/main.cpp" line="33" pragmaType="interface" parentfunction="kernel" mode="s_axilite" port="" bundle="control" offset="-1" name="" clock="" impl="" register="0"/>
-<pragma file="src/main.cpp" line="35" pragmaType="stream" parentfunction="kernel" depth="1024" type="fifo" variable="in_adc0"/>
-<pragma file="src/main.cpp" line="36" pragmaType="stream" parentfunction="kernel" depth="1024" type="fifo" variable="out_r_00"/>
-<pragma file="src/main.cpp" line="37" pragmaType="stream" parentfunction="kernel" depth="1024" type="fifo" variable="out_r_01"/>
-<pragma file="src/main.cpp" line="38" pragmaType="stream" parentfunction="kernel" depth="1024" type="fifo" variable="in_r_00"/>
-<pragma file="src/main.cpp" line="39" pragmaType="stream" parentfunction="kernel" depth="1024" type="fifo" variable="in_r_01"/>
-<pragma file="src/main.cpp" line="40" pragmaType="stream" parentfunction="kernel" depth="1024" type="fifo" variable="out_d_02"/>
-<pragma file="src/main.cpp" line="41" pragmaType="stream" parentfunction="kernel" depth="1024" type="fifo" variable="out_d_03"/>
-<pragma file="src/main.cpp" line="42" pragmaType="stream" parentfunction="kernel" depth="1024" type="fifo" variable="in_d_02"/>
-<pragma file="src/main.cpp" line="43" pragmaType="stream" parentfunction="kernel" depth="1024" type="fifo" variable="in_d_03"/>
-<pragma file="src/main.cpp" line="53" pragmaType="stream" parentfunction="kernel" depth="128" type="fifo" variable="mask_stream"/>
-<pragma file="src/main.cpp" line="54" pragmaType="stream" parentfunction="kernel" depth="128" type="fifo" variable="idx_stream"/>
-<pragma file="src/main.cpp" line="55" pragmaType="stream" parentfunction="kernel" depth="128" type="fifo" variable="doppler_mask_stream"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="hls::axis<ap_uint<32>>::get_id_ptr" off="0" region="0" recursive="0"/>
+<pragma file="src/main.cpp" line="50" pragmaType="dataflow" parentfunction="kernel" disable_start_propagation="0"/>
+<pragma file="src/main.cpp" line="22" pragmaType="interface" parentfunction="kernel" mode="m_axi" port="mm" bundle="gmem" offset="slave" name="" depth="201326592" num_read_outstanding="-1" num_write_outstanding="-1" max_burst_read_length="-1" max_burst_write_length="-1" latency="-1" max_widen_bitwidth="-1" channel=""/>
+<pragma file="src/main.cpp" line="24" pragmaType="interface" parentfunction="kernel" mode="s_axilite" port="mm" bundle="control" offset="-1" name="" clock="" impl="" register="0"/>
+<pragma file="src/main.cpp" line="25" pragmaType="interface" parentfunction="kernel" mode="axis" port="in_adc0" register="1" register_mode="both" name="" depth="-1"/>
+<pragma file="src/main.cpp" line="26" pragmaType="interface" parentfunction="kernel" mode="axis" port="out_r_00" register="1" register_mode="both" name="" depth="-1"/>
+<pragma file="src/main.cpp" line="27" pragmaType="interface" parentfunction="kernel" mode="axis" port="in_r_00" register="1" register_mode="both" name="" depth="-1"/>
+<pragma file="src/main.cpp" line="28" pragmaType="interface" parentfunction="kernel" mode="axis" port="out_d_01" register="1" register_mode="both" name="" depth="-1"/>
+<pragma file="src/main.cpp" line="29" pragmaType="interface" parentfunction="kernel" mode="axis" port="in_d_01" register="1" register_mode="both" name="" depth="-1"/>
+<pragma file="src/main.cpp" line="30" pragmaType="interface" parentfunction="kernel" mode="s_axilite" port="num_chirps" bundle="control" offset="-1" name="" clock="" impl="" register="0"/>
+<pragma file="src/main.cpp" line="31" pragmaType="interface" parentfunction="kernel" mode="s_axilite" port="" bundle="control" offset="-1" name="" clock="" impl="" register="0"/>
+<pragma file="src/main.cpp" line="33" pragmaType="stream" parentfunction="kernel" depth="1024" type="fifo" variable="in_adc0"/>
+<pragma file="src/main.cpp" line="34" pragmaType="stream" parentfunction="kernel" depth="1024" type="fifo" variable="out_r_00"/>
+<pragma file="src/main.cpp" line="35" pragmaType="stream" parentfunction="kernel" depth="1024" type="fifo" variable="in_r_00"/>
+<pragma file="src/main.cpp" line="36" pragmaType="stream" parentfunction="kernel" depth="1024" type="fifo" variable="out_d_01"/>
+<pragma file="src/main.cpp" line="37" pragmaType="stream" parentfunction="kernel" depth="1024" type="fifo" variable="in_d_01"/>
+<pragma file="src/main.cpp" line="47" pragmaType="stream" parentfunction="kernel" depth="128" type="fifo" variable="mask_stream"/>
+<pragma file="src/main.cpp" line="48" pragmaType="stream" parentfunction="kernel" depth="128" type="fifo" variable="idx_stream"/>
+<pragma file="src/main.cpp" line="49" pragmaType="stream" parentfunction="kernel" depth="128" type="fifo" variable="doppler_mask_stream"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="hls::axis<ap_uint<32>>::get_dest_ptr" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<1, false>::checkOverflowBaseC" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<64, false>::checkOverflowBaseC" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="hls::axis<ap_uint<64>>::get_id_ptr" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="hls::axis<ap_uint<64>>::get_dest_ptr" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<8, false>::checkOverflowBaseC" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="hls::axis<ap_uint<32>>::get_id_ptr" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_range_ref<32, false>::operator=" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_bit_ref<128, false>::operator=" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="hls::stream<Addr>::stream" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="hls::stream<ap_uint<64>>::stream" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="ap_range_ref<32, false>::operator=" off="0" region="0" recursive="0"/>
 </pragmas>

@@ -15,22 +15,24 @@ set hasInterrupt 0
 set DLRegFirstOffset 0
 set DLRegItemOffset 0
 set svuvm_can_support 1
-set cdfgNum 27
+set cdfgNum 28
 set C_modelName {seq_generator}
 set C_modelType { void 0 }
 set ap_memory_interface_dict [dict create]
 set C_modelArgList {
 	{ mask_stream int 160 regular {fifo 0 volatile }  }
 	{ idx_stream int 32 regular {fifo 1 volatile }  }
+	{ num_chirps int 32 regular  }
 }
 set hasAXIMCache 0
 set l_AXIML2Cache [list]
 set AXIMCacheInstDict [dict create]
 set C_modelArgMapList {[ 
 	{ "Name" : "mask_stream", "interface" : "fifo", "bitwidth" : 160, "direction" : "READONLY"} , 
- 	{ "Name" : "idx_stream", "interface" : "fifo", "bitwidth" : 32, "direction" : "WRITEONLY"} ]}
+ 	{ "Name" : "idx_stream", "interface" : "fifo", "bitwidth" : 32, "direction" : "WRITEONLY"} , 
+ 	{ "Name" : "num_chirps", "interface" : "wire", "bitwidth" : 32, "direction" : "READONLY"} ]}
 # RTL Port declarations: 
-set portNum 12
+set portNum 13
 set portList { 
 	{ ap_clk sc_in sc_logic 1 clock -1 } 
 	{ ap_rst sc_in sc_logic 1 reset -1 active_high_sync } 
@@ -44,6 +46,7 @@ set portList {
 	{ idx_stream_din sc_out sc_lv 32 signal 1 } 
 	{ idx_stream_full_n sc_in sc_logic 1 signal 1 } 
 	{ idx_stream_write sc_out sc_logic 1 signal 1 } 
+	{ num_chirps sc_in sc_lv 32 signal 2 } 
 }
 set NewPortList {[ 
 	{ "name": "ap_clk", "direction": "in", "datatype": "sc_logic", "bitwidth":1, "type": "clock", "bundle":{"name": "ap_clk", "role": "default" }} , 
@@ -57,15 +60,17 @@ set NewPortList {[
  	{ "name": "mask_stream_read", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "mask_stream", "role": "read" }} , 
  	{ "name": "idx_stream_din", "direction": "out", "datatype": "sc_lv", "bitwidth":32, "type": "signal", "bundle":{"name": "idx_stream", "role": "din" }} , 
  	{ "name": "idx_stream_full_n", "direction": "in", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "idx_stream", "role": "full_n" }} , 
- 	{ "name": "idx_stream_write", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "idx_stream", "role": "write" }}  ]}
+ 	{ "name": "idx_stream_write", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "idx_stream", "role": "write" }} , 
+ 	{ "name": "num_chirps", "direction": "in", "datatype": "sc_lv", "bitwidth":32, "type": "signal", "bundle":{"name": "num_chirps", "role": "default" }}  ]}
 
 set ArgLastReadFirstWriteLatency {
 	seq_generator {
 		mask_stream {Type I LastRead 1 FirstWrite -1}
 		idx_stream {Type O LastRead -1 FirstWrite 1}
+		num_chirps {Type I LastRead 0 FirstWrite -1}
 		mask_seqs {Type IO LastRead -1 FirstWrite -1}
 		seqs_done {Type IO LastRead -1 FirstWrite -1}}
-	seq_generator_Pipeline_VITIS_LOOP_49_2 {
+	seq_generator_Pipeline_VITIS_LOOP_50_2 {
 		current_mask {Type I LastRead 0 FirstWrite -1}
 		mask_seq {Type I LastRead 0 FirstWrite -1}
 		idx_stream {Type O LastRead -1 FirstWrite 1}}}
@@ -83,4 +88,5 @@ set PipelineEnableSignalInfo {[
 set Spec2ImplPortList { 
 	mask_stream { ap_fifo {  { mask_stream_dout fifo_data_out 0 160 }  { mask_stream_empty_n fifo_status_empty 0 1 }  { mask_stream_read fifo_data_in 1 1 } } }
 	idx_stream { ap_fifo {  { idx_stream_din fifo_data_out 1 32 }  { idx_stream_full_n fifo_status_empty 0 1 }  { idx_stream_write fifo_data_in 1 1 } } }
+	num_chirps { ap_none {  { num_chirps in_data 0 32 } } }
 }

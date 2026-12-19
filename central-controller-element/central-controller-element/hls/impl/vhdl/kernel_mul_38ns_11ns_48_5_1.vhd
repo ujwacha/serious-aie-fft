@@ -25,6 +25,8 @@ port (
     attribute use_dsp : string;
     attribute use_dsp of kernel_mul_38ns_11ns_48_5_1 : entity is "yes";
 
+attribute keep_hierarchy : string;
+attribute keep_hierarchy of kernel_mul_38ns_11ns_48_5_1: entity is "yes";
 end entity;
 
 architecture behav of kernel_mul_38ns_11ns_48_5_1 is

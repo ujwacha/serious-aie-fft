@@ -6,4 +6,4 @@
 # Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 # 
 # ==============================================================
-    exec /home/light/FPGA/2026.1/Vitis/bin/vitis-run --mode hls --tcl run_sim.tcl
+    exec /home/utsav/amd/2026.1/Vitis/bin/vitis-run --mode hls --tcl run_sim.tcl

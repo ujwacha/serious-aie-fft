@@ -1,0 +1,1964 @@
+{
+    "Version": 0.0,
+    "Non-Netlist Instances": [
+        "buf0",
+        "buf1",
+        "buf2",
+        "buf3",
+        "buf4",
+        "buf5",
+        "buf6",
+        "buf7",
+        "buf8",
+        "buf9",
+        "buf10",
+        "sysmem11",
+        "sysmem12",
+        "sysmem13",
+        "PT0",
+        "PT1",
+        "PT2",
+        "net0",
+        "net1",
+        "net2",
+        "net3",
+        "net4",
+        "self5",
+        "self6",
+        "self7",
+        "self8",
+        "self9",
+        "self10",
+        "self11",
+        "self12",
+        "self13",
+        "self14",
+        "self15",
+        "unconstraint_fifo0",
+        "unconstraint_fifo1",
+        "unconstraint_fifo2",
+        "unconstraint_fifo3",
+        "unconstraint_fifo4"
+    ],
+    "Non-Netlist Instance Placement": [
+        {
+            "Name": "buf0",
+            "Site": "AIE_ML_MEMGRP_X19Y1",
+            "Bel": "BANK2"
+        },
+        {
+            "Name": "buf1",
+            "Site": "AIE_ML_MEMGRP_X19Y1",
+            "Bel": "BANK2"
+        },
+        {
+            "Name": "buf2",
+            "Site": "AIE_ML_MEMGRP_X19Y1",
+            "Bel": "BANK2"
+        },
+        {
+            "Name": "buf3",
+            "Site": "AIE_ML_MEMGRP_X19Y1",
+            "Bel": "BANK1"
+        },
+        {
+            "Name": "buf4",
+            "Site": "AIE_ML_MEMGRP_X19Y1",
+            "Bel": "BANK3"
+        },
+        {
+            "Name": "buf5",
+            "Site": "AIE_ML_MEMGRP_X19Y1",
+            "Bel": "BANK0"
+        },
+        {
+            "Name": "buf6",
+            "Site": "AIE_ML_MEMGRP_X19Y1",
+            "Bel": "BANK0"
+        },
+        {
+            "Name": "buf7",
+            "Site": "AIE_ML_MEMGRP_X18Y0",
+            "Bel": "BANK1"
+        },
+        {
+            "Name": "buf8",
+            "Site": "AIE_ML_MEMGRP_X18Y0",
+            "Bel": "BANK3"
+        },
+        {
+            "Name": "buf9",
+            "Site": "AIE_ML_MEMGRP_X18Y0",
+            "Bel": "BANK1"
+        },
+        {
+            "Name": "buf10",
+            "Site": "AIE_ML_MEMGRP_X18Y0",
+            "Bel": "BANK2"
+        },
+        {
+            "Name": "sysmem11",
+            "Site": "AIE_ML_MEMGRP_X19Y1",
+            "Bel": "BANK2"
+        },
+        {
+            "Name": "sysmem12",
+            "Site": "AIE_ML_MEMGRP_X19Y0",
+            "Bel": "BANK0"
+        },
+        {
+            "Name": "sysmem13",
+            "Site": "AIE_ML_MEMGRP_X18Y0",
+            "Bel": "BANK0"
+        },
+        {
+            "Name": "PT0",
+            "Site": "AIE_ML_CORE_X19Y1",
+            "Bel": "CORE"
+        },
+        {
+            "Name": "PT1",
+            "Site": "AIE_ML_CORE_X19Y0",
+            "Bel": "CORE"
+        },
+        {
+            "Name": "PT2",
+            "Site": "AIE_ML_CORE_X18Y0",
+            "Bel": "CORE"
+        }
+    ],
+    "Instance Placement": [
+        {
+            "Name": "mygraph.fft_inst_doppler.FFTstrproc.m_fftKernels[0]",
+            "Site": "AIE_ML_CORE_X18Y0",
+            "Bel": "CORE"
+        },
+        {
+            "Name": "mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]",
+            "Site": "AIE_ML_CORE_X19Y1",
+            "Bel": "CORE"
+        },
+        {
+            "Name": "mygraph.k1",
+            "Site": "AIE_ML_CORE_X19Y0",
+            "Bel": "CORE"
+        },
+        {
+            "Name": "mygraph_tempin0",
+            "Site": "AIE_ML_PL_X18Y0",
+            "Bel": "AIE_ML_PL_S_AXIS_0"
+        },
+        {
+            "Name": "mygraph_tempin1",
+            "Site": "AIE_ML_PL_X17Y0",
+            "Bel": "AIE_ML_PL_S_AXIS_0"
+        },
+        {
+            "Name": "mygraph_tempout0",
+            "Site": "AIE_ML_PL_X18Y0",
+            "Bel": "AIE_ML_PL_M_AXIS_0"
+        },
+        {
+            "Name": "mygraph_tempout1",
+            "Site": "AIE_ML_PL_X17Y0",
+            "Bel": "AIE_ML_PL_M_AXIS_0"
+        }
+    ],
+    "InstTerm Placement": [],
+    "DMAFIFOs Placement": [],
+    "Non-Netlist Instance Links": [
+        {
+            "buf0": [
+                "mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]/fft_lut_tw1024_cint16_half"
+            ]
+        },
+        {
+            "buf1": [
+                "mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]/fft_lut_tw512_cint16"
+            ]
+        },
+        {
+            "buf2": [
+                "mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]/fft_lut_tw256_cint16"
+            ]
+        },
+        {
+            "buf3": [
+                "mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]/fft_2048_tmp1"
+            ]
+        },
+        {
+            "buf4": [
+                "mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]/fft_2048_tmp2"
+            ]
+        },
+        {
+            "buf5": [
+                "mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]/inBuff"
+            ]
+        },
+        {
+            "buf6": [
+                "mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]/outBuff"
+            ]
+        },
+        {
+            "buf7": [
+                "mygraph.fft_inst_doppler.FFTstrproc.m_fftKernels[0]/fft_256_tmp1"
+            ]
+        },
+        {
+            "buf8": [
+                "mygraph.fft_inst_doppler.FFTstrproc.m_fftKernels[0]/fft_256_tmp2"
+            ]
+        },
+        {
+            "buf9": [
+                "mygraph.fft_inst_doppler.FFTstrproc.m_fftKernels[0]/inBuff"
+            ]
+        },
+        {
+            "buf10": [
+                "mygraph.fft_inst_doppler.FFTstrproc.m_fftKernels[0]/outBuff"
+            ]
+        },
+        {
+            "PT0": [
+                "mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]"
+            ]
+        },
+        {
+            "PT1": [
+                "mygraph.k1"
+            ]
+        },
+        {
+            "PT2": [
+                "mygraph.fft_inst_doppler.FFTstrproc.m_fftKernels[0]"
+            ]
+        },
+        {
+            "unconstraint_fifo0": [
+                "mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]/pi0"
+            ]
+        },
+        {
+            "unconstraint_fifo1": [
+                "mygraph.k1/pi0"
+            ]
+        },
+        {
+            "unconstraint_fifo2": [
+                "mygraph.fft_inst_doppler.FFTstrproc.m_fftKernels[0]/pi0"
+            ]
+        },
+        {
+            "unconstraint_fifo3": [
+                "mygraph_tempout1/pi0"
+            ]
+        },
+        {
+            "unconstraint_fifo4": [
+                "mygraph_tempout0/pi0"
+            ]
+        }
+    ],
+    "Non-Netlist Instance Attrs": [
+        {
+            "Name": "buf0",
+            "attrs": [
+                {
+                    "Key": "is_memory_buffer",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "is_port_data_memory_buffer",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "bufferType",
+                    "Val": "STRING lut"
+                },
+                {
+                    "Key": "srcPort",
+                    "Val": "STRING mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]/fft_lut_tw1024_cint16_half"
+                },
+                {
+                    "Key": "srcInstance",
+                    "Val": "STRING mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]"
+                },
+                {
+                    "Key": "dstPort",
+                    "Val": "STRING mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]/fft_lut_tw1024_cint16_half"
+                },
+                {
+                    "Key": "dstInstance",
+                    "Val": "STRING mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]"
+                },
+                {
+                    "Key": "IsPing",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "name",
+                    "Val": "STRING fft_lut_tw1024_cint16_half"
+                },
+                {
+                    "Key": "fabric",
+                    "Val": "STRING me"
+                },
+                {
+                    "Key": "fullSize",
+                    "Val": "INT 2048"
+                },
+                {
+                    "Key": "size",
+                    "Val": "INT 2048"
+                },
+                {
+                    "Key": "dataSplits",
+                    "Val": "STRING_LIST buf0"
+                },
+                {
+                    "Key": "offset",
+                    "Val": "INT 0"
+                },
+                {
+                    "Key": "row",
+                    "Val": "INT 1"
+                },
+                {
+                    "Key": "column",
+                    "Val": "INT 19"
+                }
+            ]
+        },
+        {
+            "Name": "buf1",
+            "attrs": [
+                {
+                    "Key": "is_memory_buffer",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "is_port_data_memory_buffer",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "bufferType",
+                    "Val": "STRING lut"
+                },
+                {
+                    "Key": "srcPort",
+                    "Val": "STRING mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]/fft_lut_tw512_cint16"
+                },
+                {
+                    "Key": "srcInstance",
+                    "Val": "STRING mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]"
+                },
+                {
+                    "Key": "dstPort",
+                    "Val": "STRING mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]/fft_lut_tw512_cint16"
+                },
+                {
+                    "Key": "dstInstance",
+                    "Val": "STRING mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]"
+                },
+                {
+                    "Key": "IsPing",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "name",
+                    "Val": "STRING fft_lut_tw512_cint16"
+                },
+                {
+                    "Key": "fabric",
+                    "Val": "STRING me"
+                },
+                {
+                    "Key": "fullSize",
+                    "Val": "INT 2048"
+                },
+                {
+                    "Key": "size",
+                    "Val": "INT 2048"
+                },
+                {
+                    "Key": "dataSplits",
+                    "Val": "STRING_LIST buf1"
+                },
+                {
+                    "Key": "offset",
+                    "Val": "INT 2048"
+                },
+                {
+                    "Key": "row",
+                    "Val": "INT 1"
+                },
+                {
+                    "Key": "column",
+                    "Val": "INT 19"
+                }
+            ]
+        },
+        {
+            "Name": "buf2",
+            "attrs": [
+                {
+                    "Key": "is_memory_buffer",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "is_port_data_memory_buffer",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "bufferType",
+                    "Val": "STRING lut"
+                },
+                {
+                    "Key": "srcPort",
+                    "Val": "STRING mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]/fft_lut_tw256_cint16"
+                },
+                {
+                    "Key": "srcInstance",
+                    "Val": "STRING mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]"
+                },
+                {
+                    "Key": "dstPort",
+                    "Val": "STRING mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]/fft_lut_tw256_cint16"
+                },
+                {
+                    "Key": "dstInstance",
+                    "Val": "STRING mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]"
+                },
+                {
+                    "Key": "IsPing",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "name",
+                    "Val": "STRING fft_lut_tw256_cint16"
+                },
+                {
+                    "Key": "fabric",
+                    "Val": "STRING me"
+                },
+                {
+                    "Key": "fullSize",
+                    "Val": "INT 1024"
+                },
+                {
+                    "Key": "size",
+                    "Val": "INT 1024"
+                },
+                {
+                    "Key": "dataSplits",
+                    "Val": "STRING_LIST buf2"
+                },
+                {
+                    "Key": "offset",
+                    "Val": "INT 4096"
+                },
+                {
+                    "Key": "row",
+                    "Val": "INT 1"
+                },
+                {
+                    "Key": "column",
+                    "Val": "INT 19"
+                }
+            ]
+        },
+        {
+            "Name": "buf3",
+            "attrs": [
+                {
+                    "Key": "is_memory_buffer",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "is_port_data_memory_buffer",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "bufferType",
+                    "Val": "STRING lut"
+                },
+                {
+                    "Key": "srcPort",
+                    "Val": "STRING mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]/fft_2048_tmp1"
+                },
+                {
+                    "Key": "srcInstance",
+                    "Val": "STRING mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]"
+                },
+                {
+                    "Key": "dstPort",
+                    "Val": "STRING mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]/fft_2048_tmp1"
+                },
+                {
+                    "Key": "dstInstance",
+                    "Val": "STRING mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]"
+                },
+                {
+                    "Key": "IsPing",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "name",
+                    "Val": "STRING fft_2048_tmp1"
+                },
+                {
+                    "Key": "fabric",
+                    "Val": "STRING me"
+                },
+                {
+                    "Key": "fullSize",
+                    "Val": "INT 16384"
+                },
+                {
+                    "Key": "size",
+                    "Val": "INT 16384"
+                },
+                {
+                    "Key": "dataSplits",
+                    "Val": "STRING_LIST buf3"
+                },
+                {
+                    "Key": "offset",
+                    "Val": "INT 0"
+                },
+                {
+                    "Key": "row",
+                    "Val": "INT 1"
+                },
+                {
+                    "Key": "column",
+                    "Val": "INT 19"
+                }
+            ]
+        },
+        {
+            "Name": "buf4",
+            "attrs": [
+                {
+                    "Key": "is_memory_buffer",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "is_port_data_memory_buffer",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "bufferType",
+                    "Val": "STRING lut"
+                },
+                {
+                    "Key": "srcPort",
+                    "Val": "STRING mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]/fft_2048_tmp2"
+                },
+                {
+                    "Key": "srcInstance",
+                    "Val": "STRING mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]"
+                },
+                {
+                    "Key": "dstPort",
+                    "Val": "STRING mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]/fft_2048_tmp2"
+                },
+                {
+                    "Key": "dstInstance",
+                    "Val": "STRING mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]"
+                },
+                {
+                    "Key": "IsPing",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "name",
+                    "Val": "STRING fft_2048_tmp2"
+                },
+                {
+                    "Key": "fabric",
+                    "Val": "STRING me"
+                },
+                {
+                    "Key": "fullSize",
+                    "Val": "INT 16384"
+                },
+                {
+                    "Key": "size",
+                    "Val": "INT 16384"
+                },
+                {
+                    "Key": "dataSplits",
+                    "Val": "STRING_LIST buf4"
+                },
+                {
+                    "Key": "offset",
+                    "Val": "INT 0"
+                },
+                {
+                    "Key": "row",
+                    "Val": "INT 1"
+                },
+                {
+                    "Key": "column",
+                    "Val": "INT 19"
+                }
+            ]
+        },
+        {
+            "Name": "buf5",
+            "attrs": [
+                {
+                    "Key": "is_memory_buffer",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "is_port_data_memory_buffer",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "bufferType",
+                    "Val": "STRING lut"
+                },
+                {
+                    "Key": "srcPort",
+                    "Val": "STRING mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]/inBuff"
+                },
+                {
+                    "Key": "srcInstance",
+                    "Val": "STRING mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]"
+                },
+                {
+                    "Key": "dstPort",
+                    "Val": "STRING mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]/inBuff"
+                },
+                {
+                    "Key": "dstInstance",
+                    "Val": "STRING mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]"
+                },
+                {
+                    "Key": "IsPing",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "name",
+                    "Val": "STRING inBuff"
+                },
+                {
+                    "Key": "fabric",
+                    "Val": "STRING me"
+                },
+                {
+                    "Key": "fullSize",
+                    "Val": "INT 8192"
+                },
+                {
+                    "Key": "size",
+                    "Val": "INT 8192"
+                },
+                {
+                    "Key": "dataSplits",
+                    "Val": "STRING_LIST buf5"
+                },
+                {
+                    "Key": "offset",
+                    "Val": "INT 0"
+                },
+                {
+                    "Key": "row",
+                    "Val": "INT 1"
+                },
+                {
+                    "Key": "column",
+                    "Val": "INT 19"
+                }
+            ]
+        },
+        {
+            "Name": "buf6",
+            "attrs": [
+                {
+                    "Key": "is_memory_buffer",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "is_port_data_memory_buffer",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "bufferType",
+                    "Val": "STRING lut"
+                },
+                {
+                    "Key": "srcPort",
+                    "Val": "STRING mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]/outBuff"
+                },
+                {
+                    "Key": "srcInstance",
+                    "Val": "STRING mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]"
+                },
+                {
+                    "Key": "dstPort",
+                    "Val": "STRING mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]/outBuff"
+                },
+                {
+                    "Key": "dstInstance",
+                    "Val": "STRING mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]"
+                },
+                {
+                    "Key": "IsPing",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "name",
+                    "Val": "STRING outBuff"
+                },
+                {
+                    "Key": "fabric",
+                    "Val": "STRING me"
+                },
+                {
+                    "Key": "fullSize",
+                    "Val": "INT 8192"
+                },
+                {
+                    "Key": "size",
+                    "Val": "INT 8192"
+                },
+                {
+                    "Key": "dataSplits",
+                    "Val": "STRING_LIST buf6"
+                },
+                {
+                    "Key": "offset",
+                    "Val": "INT 8192"
+                },
+                {
+                    "Key": "row",
+                    "Val": "INT 1"
+                },
+                {
+                    "Key": "column",
+                    "Val": "INT 19"
+                }
+            ]
+        },
+        {
+            "Name": "buf7",
+            "attrs": [
+                {
+                    "Key": "is_memory_buffer",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "is_port_data_memory_buffer",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "bufferType",
+                    "Val": "STRING lut"
+                },
+                {
+                    "Key": "srcPort",
+                    "Val": "STRING mygraph.fft_inst_doppler.FFTstrproc.m_fftKernels[0]/fft_256_tmp1"
+                },
+                {
+                    "Key": "srcInstance",
+                    "Val": "STRING mygraph.fft_inst_doppler.FFTstrproc.m_fftKernels[0]"
+                },
+                {
+                    "Key": "dstPort",
+                    "Val": "STRING mygraph.fft_inst_doppler.FFTstrproc.m_fftKernels[0]/fft_256_tmp1"
+                },
+                {
+                    "Key": "dstInstance",
+                    "Val": "STRING mygraph.fft_inst_doppler.FFTstrproc.m_fftKernels[0]"
+                },
+                {
+                    "Key": "IsPing",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "name",
+                    "Val": "STRING fft_256_tmp1"
+                },
+                {
+                    "Key": "fabric",
+                    "Val": "STRING me"
+                },
+                {
+                    "Key": "fullSize",
+                    "Val": "INT 2048"
+                },
+                {
+                    "Key": "size",
+                    "Val": "INT 2048"
+                },
+                {
+                    "Key": "dataSplits",
+                    "Val": "STRING_LIST buf7"
+                },
+                {
+                    "Key": "offset",
+                    "Val": "INT 6400"
+                },
+                {
+                    "Key": "row",
+                    "Val": "INT 0"
+                },
+                {
+                    "Key": "column",
+                    "Val": "INT 18"
+                }
+            ]
+        },
+        {
+            "Name": "buf8",
+            "attrs": [
+                {
+                    "Key": "is_memory_buffer",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "is_port_data_memory_buffer",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "bufferType",
+                    "Val": "STRING lut"
+                },
+                {
+                    "Key": "srcPort",
+                    "Val": "STRING mygraph.fft_inst_doppler.FFTstrproc.m_fftKernels[0]/fft_256_tmp2"
+                },
+                {
+                    "Key": "srcInstance",
+                    "Val": "STRING mygraph.fft_inst_doppler.FFTstrproc.m_fftKernels[0]"
+                },
+                {
+                    "Key": "dstPort",
+                    "Val": "STRING mygraph.fft_inst_doppler.FFTstrproc.m_fftKernels[0]/fft_256_tmp2"
+                },
+                {
+                    "Key": "dstInstance",
+                    "Val": "STRING mygraph.fft_inst_doppler.FFTstrproc.m_fftKernels[0]"
+                },
+                {
+                    "Key": "IsPing",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "name",
+                    "Val": "STRING fft_256_tmp2"
+                },
+                {
+                    "Key": "fabric",
+                    "Val": "STRING me"
+                },
+                {
+                    "Key": "fullSize",
+                    "Val": "INT 2048"
+                },
+                {
+                    "Key": "size",
+                    "Val": "INT 2048"
+                },
+                {
+                    "Key": "dataSplits",
+                    "Val": "STRING_LIST buf8"
+                },
+                {
+                    "Key": "offset",
+                    "Val": "INT 0"
+                },
+                {
+                    "Key": "row",
+                    "Val": "INT 0"
+                },
+                {
+                    "Key": "column",
+                    "Val": "INT 18"
+                }
+            ]
+        },
+        {
+            "Name": "buf9",
+            "attrs": [
+                {
+                    "Key": "is_memory_buffer",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "is_port_data_memory_buffer",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "bufferType",
+                    "Val": "STRING lut"
+                },
+                {
+                    "Key": "srcPort",
+                    "Val": "STRING mygraph.fft_inst_doppler.FFTstrproc.m_fftKernels[0]/inBuff"
+                },
+                {
+                    "Key": "srcInstance",
+                    "Val": "STRING mygraph.fft_inst_doppler.FFTstrproc.m_fftKernels[0]"
+                },
+                {
+                    "Key": "dstPort",
+                    "Val": "STRING mygraph.fft_inst_doppler.FFTstrproc.m_fftKernels[0]/inBuff"
+                },
+                {
+                    "Key": "dstInstance",
+                    "Val": "STRING mygraph.fft_inst_doppler.FFTstrproc.m_fftKernels[0]"
+                },
+                {
+                    "Key": "IsPing",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "name",
+                    "Val": "STRING inBuff"
+                },
+                {
+                    "Key": "fabric",
+                    "Val": "STRING me"
+                },
+                {
+                    "Key": "fullSize",
+                    "Val": "INT 1024"
+                },
+                {
+                    "Key": "size",
+                    "Val": "INT 1024"
+                },
+                {
+                    "Key": "dataSplits",
+                    "Val": "STRING_LIST buf9"
+                },
+                {
+                    "Key": "offset",
+                    "Val": "INT 8448"
+                },
+                {
+                    "Key": "row",
+                    "Val": "INT 0"
+                },
+                {
+                    "Key": "column",
+                    "Val": "INT 18"
+                }
+            ]
+        },
+        {
+            "Name": "buf10",
+            "attrs": [
+                {
+                    "Key": "is_memory_buffer",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "is_port_data_memory_buffer",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "bufferType",
+                    "Val": "STRING lut"
+                },
+                {
+                    "Key": "srcPort",
+                    "Val": "STRING mygraph.fft_inst_doppler.FFTstrproc.m_fftKernels[0]/outBuff"
+                },
+                {
+                    "Key": "srcInstance",
+                    "Val": "STRING mygraph.fft_inst_doppler.FFTstrproc.m_fftKernels[0]"
+                },
+                {
+                    "Key": "dstPort",
+                    "Val": "STRING mygraph.fft_inst_doppler.FFTstrproc.m_fftKernels[0]/outBuff"
+                },
+                {
+                    "Key": "dstInstance",
+                    "Val": "STRING mygraph.fft_inst_doppler.FFTstrproc.m_fftKernels[0]"
+                },
+                {
+                    "Key": "IsPing",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "name",
+                    "Val": "STRING outBuff"
+                },
+                {
+                    "Key": "fabric",
+                    "Val": "STRING me"
+                },
+                {
+                    "Key": "fullSize",
+                    "Val": "INT 1024"
+                },
+                {
+                    "Key": "size",
+                    "Val": "INT 1024"
+                },
+                {
+                    "Key": "dataSplits",
+                    "Val": "STRING_LIST buf10"
+                },
+                {
+                    "Key": "offset",
+                    "Val": "INT 0"
+                },
+                {
+                    "Key": "row",
+                    "Val": "INT 0"
+                },
+                {
+                    "Key": "column",
+                    "Val": "INT 18"
+                }
+            ]
+        },
+        {
+            "Name": "sysmem11",
+            "attrs": [
+                {
+                    "Key": "is_memory_buffer",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "is_partition_reserved_memory",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "stackSize",
+                    "Val": "INT 1024"
+                },
+                {
+                    "Key": "heapSize",
+                    "Val": "INT 10138"
+                },
+                {
+                    "Key": "name",
+                    "Val": "STRING sysmem11"
+                },
+                {
+                    "Key": "fabric",
+                    "Val": "STRING me"
+                },
+                {
+                    "Key": "fullSize",
+                    "Val": "INT 11194"
+                },
+                {
+                    "Key": "size",
+                    "Val": "INT 11194"
+                },
+                {
+                    "Key": "offset",
+                    "Val": "INT 5184"
+                },
+                {
+                    "Key": "row",
+                    "Val": "INT 1"
+                },
+                {
+                    "Key": "column",
+                    "Val": "INT 19"
+                },
+                {
+                    "Key": "accessRow",
+                    "Val": "INT 1"
+                },
+                {
+                    "Key": "accessCol",
+                    "Val": "INT 19"
+                }
+            ]
+        },
+        {
+            "Name": "sysmem12",
+            "attrs": [
+                {
+                    "Key": "is_memory_buffer",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "is_partition_reserved_memory",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "stackSize",
+                    "Val": "INT 1024"
+                },
+                {
+                    "Key": "heapSize",
+                    "Val": "INT 17836"
+                },
+                {
+                    "Key": "name",
+                    "Val": "STRING sysmem12"
+                },
+                {
+                    "Key": "fabric",
+                    "Val": "STRING me"
+                },
+                {
+                    "Key": "fullSize",
+                    "Val": "INT 18892"
+                },
+                {
+                    "Key": "size",
+                    "Val": "INT 18892"
+                },
+                {
+                    "Key": "offset",
+                    "Val": "INT 0"
+                },
+                {
+                    "Key": "row",
+                    "Val": "INT 0"
+                },
+                {
+                    "Key": "column",
+                    "Val": "INT 19"
+                },
+                {
+                    "Key": "accessRow",
+                    "Val": "INT 0"
+                },
+                {
+                    "Key": "accessCol",
+                    "Val": "INT 19"
+                }
+            ]
+        },
+        {
+            "Name": "sysmem13",
+            "attrs": [
+                {
+                    "Key": "is_memory_buffer",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "is_partition_reserved_memory",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "stackSize",
+                    "Val": "INT 1024"
+                },
+                {
+                    "Key": "heapSize",
+                    "Val": "INT 2594"
+                },
+                {
+                    "Key": "name",
+                    "Val": "STRING sysmem13"
+                },
+                {
+                    "Key": "fabric",
+                    "Val": "STRING me"
+                },
+                {
+                    "Key": "fullSize",
+                    "Val": "INT 3650"
+                },
+                {
+                    "Key": "size",
+                    "Val": "INT 3650"
+                },
+                {
+                    "Key": "offset",
+                    "Val": "INT 0"
+                },
+                {
+                    "Key": "row",
+                    "Val": "INT 0"
+                },
+                {
+                    "Key": "column",
+                    "Val": "INT 18"
+                },
+                {
+                    "Key": "accessRow",
+                    "Val": "INT 0"
+                },
+                {
+                    "Key": "accessCol",
+                    "Val": "INT 18"
+                }
+            ]
+        },
+        {
+            "Name": "PT0",
+            "attrs": [
+                {
+                    "Key": "is_partition",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "color",
+                    "Val": "STRING aquamarine"
+                },
+                {
+                    "Key": "weight",
+                    "Val": "DOUBLE 0.699900"
+                },
+                {
+                    "Key": "reservedMem",
+                    "Val": "STRING sysmem11"
+                }
+            ]
+        },
+        {
+            "Name": "PT1",
+            "attrs": [
+                {
+                    "Key": "is_partition",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "color",
+                    "Val": "STRING coral"
+                },
+                {
+                    "Key": "weight",
+                    "Val": "DOUBLE 0.899900"
+                },
+                {
+                    "Key": "reservedMem",
+                    "Val": "STRING sysmem12"
+                }
+            ]
+        },
+        {
+            "Name": "PT2",
+            "attrs": [
+                {
+                    "Key": "is_partition",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "color",
+                    "Val": "STRING cadetblue1"
+                },
+                {
+                    "Key": "weight",
+                    "Val": "DOUBLE 0.699900"
+                },
+                {
+                    "Key": "reservedMem",
+                    "Val": "STRING sysmem13"
+                }
+            ]
+        },
+        {
+            "Name": "net0",
+            "attrs": [
+                {
+                    "Key": "is_edge",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "srcInstance",
+                    "Val": "STRING mygraph_tempin0"
+                },
+                {
+                    "Key": "srcPort",
+                    "Val": "STRING po0"
+                },
+                {
+                    "Key": "dstInstance",
+                    "Val": "STRING mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]"
+                },
+                {
+                    "Key": "dstPort",
+                    "Val": "STRING pi0"
+                },
+                {
+                    "Key": "numLocks",
+                    "Val": "INT 0"
+                },
+                {
+                    "Key": "edgeType",
+                    "Val": "STRING stream"
+                },
+                {
+                    "Key": "ephemeral",
+                    "Val": "BOOL 0"
+                }
+            ]
+        },
+        {
+            "Name": "net1",
+            "attrs": [
+                {
+                    "Key": "is_edge",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "srcInstance",
+                    "Val": "STRING mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]"
+                },
+                {
+                    "Key": "srcPort",
+                    "Val": "STRING po0"
+                },
+                {
+                    "Key": "dstInstance",
+                    "Val": "STRING mygraph.k1"
+                },
+                {
+                    "Key": "dstPort",
+                    "Val": "STRING pi0"
+                },
+                {
+                    "Key": "numLocks",
+                    "Val": "INT 0"
+                },
+                {
+                    "Key": "edgeType",
+                    "Val": "STRING stream"
+                },
+                {
+                    "Key": "ephemeral",
+                    "Val": "BOOL 0"
+                }
+            ]
+        },
+        {
+            "Name": "net2",
+            "attrs": [
+                {
+                    "Key": "is_edge",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "srcInstance",
+                    "Val": "STRING mygraph_tempin1"
+                },
+                {
+                    "Key": "srcPort",
+                    "Val": "STRING po0"
+                },
+                {
+                    "Key": "dstInstance",
+                    "Val": "STRING mygraph.fft_inst_doppler.FFTstrproc.m_fftKernels[0]"
+                },
+                {
+                    "Key": "dstPort",
+                    "Val": "STRING pi0"
+                },
+                {
+                    "Key": "numLocks",
+                    "Val": "INT 0"
+                },
+                {
+                    "Key": "edgeType",
+                    "Val": "STRING stream"
+                },
+                {
+                    "Key": "ephemeral",
+                    "Val": "BOOL 0"
+                }
+            ]
+        },
+        {
+            "Name": "net3",
+            "attrs": [
+                {
+                    "Key": "is_edge",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "srcInstance",
+                    "Val": "STRING mygraph.fft_inst_doppler.FFTstrproc.m_fftKernels[0]"
+                },
+                {
+                    "Key": "srcPort",
+                    "Val": "STRING po0"
+                },
+                {
+                    "Key": "dstInstance",
+                    "Val": "STRING mygraph_tempout1"
+                },
+                {
+                    "Key": "dstPort",
+                    "Val": "STRING pi0"
+                },
+                {
+                    "Key": "numLocks",
+                    "Val": "INT 0"
+                },
+                {
+                    "Key": "edgeType",
+                    "Val": "STRING stream"
+                },
+                {
+                    "Key": "ephemeral",
+                    "Val": "BOOL 0"
+                }
+            ]
+        },
+        {
+            "Name": "net4",
+            "attrs": [
+                {
+                    "Key": "is_edge",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "srcInstance",
+                    "Val": "STRING mygraph.k1"
+                },
+                {
+                    "Key": "srcPort",
+                    "Val": "STRING po0"
+                },
+                {
+                    "Key": "dstInstance",
+                    "Val": "STRING mygraph_tempout0"
+                },
+                {
+                    "Key": "dstPort",
+                    "Val": "STRING pi0"
+                },
+                {
+                    "Key": "numLocks",
+                    "Val": "INT 0"
+                },
+                {
+                    "Key": "edgeType",
+                    "Val": "STRING stream"
+                },
+                {
+                    "Key": "ephemeral",
+                    "Val": "BOOL 0"
+                }
+            ]
+        },
+        {
+            "Name": "self5",
+            "attrs": [
+                {
+                    "Key": "is_edge",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "srcInstance",
+                    "Val": "STRING mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]"
+                },
+                {
+                    "Key": "srcPort",
+                    "Val": "STRING fft_lut_tw1024_cint16_half"
+                },
+                {
+                    "Key": "dstInstance",
+                    "Val": "STRING mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]"
+                },
+                {
+                    "Key": "dstPort",
+                    "Val": "STRING fft_lut_tw1024_cint16_half"
+                },
+                {
+                    "Key": "numLocks",
+                    "Val": "INT 0"
+                },
+                {
+                    "Key": "edgeType",
+                    "Val": "STRING lut"
+                },
+                {
+                    "Key": "dataName",
+                    "Val": "STRING buf0"
+                },
+                {
+                    "Key": "ephemeral",
+                    "Val": "BOOL 1"
+                }
+            ]
+        },
+        {
+            "Name": "self6",
+            "attrs": [
+                {
+                    "Key": "is_edge",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "srcInstance",
+                    "Val": "STRING mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]"
+                },
+                {
+                    "Key": "srcPort",
+                    "Val": "STRING fft_lut_tw512_cint16"
+                },
+                {
+                    "Key": "dstInstance",
+                    "Val": "STRING mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]"
+                },
+                {
+                    "Key": "dstPort",
+                    "Val": "STRING fft_lut_tw512_cint16"
+                },
+                {
+                    "Key": "numLocks",
+                    "Val": "INT 0"
+                },
+                {
+                    "Key": "edgeType",
+                    "Val": "STRING lut"
+                },
+                {
+                    "Key": "dataName",
+                    "Val": "STRING buf1"
+                },
+                {
+                    "Key": "ephemeral",
+                    "Val": "BOOL 1"
+                }
+            ]
+        },
+        {
+            "Name": "self7",
+            "attrs": [
+                {
+                    "Key": "is_edge",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "srcInstance",
+                    "Val": "STRING mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]"
+                },
+                {
+                    "Key": "srcPort",
+                    "Val": "STRING fft_lut_tw256_cint16"
+                },
+                {
+                    "Key": "dstInstance",
+                    "Val": "STRING mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]"
+                },
+                {
+                    "Key": "dstPort",
+                    "Val": "STRING fft_lut_tw256_cint16"
+                },
+                {
+                    "Key": "numLocks",
+                    "Val": "INT 0"
+                },
+                {
+                    "Key": "edgeType",
+                    "Val": "STRING lut"
+                },
+                {
+                    "Key": "dataName",
+                    "Val": "STRING buf2"
+                },
+                {
+                    "Key": "ephemeral",
+                    "Val": "BOOL 1"
+                }
+            ]
+        },
+        {
+            "Name": "self8",
+            "attrs": [
+                {
+                    "Key": "is_edge",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "srcInstance",
+                    "Val": "STRING mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]"
+                },
+                {
+                    "Key": "srcPort",
+                    "Val": "STRING fft_2048_tmp1"
+                },
+                {
+                    "Key": "dstInstance",
+                    "Val": "STRING mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]"
+                },
+                {
+                    "Key": "dstPort",
+                    "Val": "STRING fft_2048_tmp1"
+                },
+                {
+                    "Key": "numLocks",
+                    "Val": "INT 0"
+                },
+                {
+                    "Key": "edgeType",
+                    "Val": "STRING lut"
+                },
+                {
+                    "Key": "dataName",
+                    "Val": "STRING buf3"
+                },
+                {
+                    "Key": "ephemeral",
+                    "Val": "BOOL 1"
+                }
+            ]
+        },
+        {
+            "Name": "self9",
+            "attrs": [
+                {
+                    "Key": "is_edge",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "srcInstance",
+                    "Val": "STRING mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]"
+                },
+                {
+                    "Key": "srcPort",
+                    "Val": "STRING fft_2048_tmp2"
+                },
+                {
+                    "Key": "dstInstance",
+                    "Val": "STRING mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]"
+                },
+                {
+                    "Key": "dstPort",
+                    "Val": "STRING fft_2048_tmp2"
+                },
+                {
+                    "Key": "numLocks",
+                    "Val": "INT 0"
+                },
+                {
+                    "Key": "edgeType",
+                    "Val": "STRING lut"
+                },
+                {
+                    "Key": "dataName",
+                    "Val": "STRING buf4"
+                },
+                {
+                    "Key": "ephemeral",
+                    "Val": "BOOL 1"
+                }
+            ]
+        },
+        {
+            "Name": "self10",
+            "attrs": [
+                {
+                    "Key": "is_edge",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "srcInstance",
+                    "Val": "STRING mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]"
+                },
+                {
+                    "Key": "srcPort",
+                    "Val": "STRING inBuff"
+                },
+                {
+                    "Key": "dstInstance",
+                    "Val": "STRING mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]"
+                },
+                {
+                    "Key": "dstPort",
+                    "Val": "STRING inBuff"
+                },
+                {
+                    "Key": "numLocks",
+                    "Val": "INT 0"
+                },
+                {
+                    "Key": "edgeType",
+                    "Val": "STRING lut"
+                },
+                {
+                    "Key": "dataName",
+                    "Val": "STRING buf5"
+                },
+                {
+                    "Key": "ephemeral",
+                    "Val": "BOOL 1"
+                }
+            ]
+        },
+        {
+            "Name": "self11",
+            "attrs": [
+                {
+                    "Key": "is_edge",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "srcInstance",
+                    "Val": "STRING mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]"
+                },
+                {
+                    "Key": "srcPort",
+                    "Val": "STRING outBuff"
+                },
+                {
+                    "Key": "dstInstance",
+                    "Val": "STRING mygraph.fft_inst_range.FFTstrproc.m_fftKernels[0]"
+                },
+                {
+                    "Key": "dstPort",
+                    "Val": "STRING outBuff"
+                },
+                {
+                    "Key": "numLocks",
+                    "Val": "INT 0"
+                },
+                {
+                    "Key": "edgeType",
+                    "Val": "STRING lut"
+                },
+                {
+                    "Key": "dataName",
+                    "Val": "STRING buf6"
+                },
+                {
+                    "Key": "ephemeral",
+                    "Val": "BOOL 1"
+                }
+            ]
+        },
+        {
+            "Name": "self12",
+            "attrs": [
+                {
+                    "Key": "is_edge",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "srcInstance",
+                    "Val": "STRING mygraph.fft_inst_doppler.FFTstrproc.m_fftKernels[0]"
+                },
+                {
+                    "Key": "srcPort",
+                    "Val": "STRING fft_256_tmp1"
+                },
+                {
+                    "Key": "dstInstance",
+                    "Val": "STRING mygraph.fft_inst_doppler.FFTstrproc.m_fftKernels[0]"
+                },
+                {
+                    "Key": "dstPort",
+                    "Val": "STRING fft_256_tmp1"
+                },
+                {
+                    "Key": "numLocks",
+                    "Val": "INT 0"
+                },
+                {
+                    "Key": "edgeType",
+                    "Val": "STRING lut"
+                },
+                {
+                    "Key": "dataName",
+                    "Val": "STRING buf7"
+                },
+                {
+                    "Key": "ephemeral",
+                    "Val": "BOOL 1"
+                }
+            ]
+        },
+        {
+            "Name": "self13",
+            "attrs": [
+                {
+                    "Key": "is_edge",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "srcInstance",
+                    "Val": "STRING mygraph.fft_inst_doppler.FFTstrproc.m_fftKernels[0]"
+                },
+                {
+                    "Key": "srcPort",
+                    "Val": "STRING fft_256_tmp2"
+                },
+                {
+                    "Key": "dstInstance",
+                    "Val": "STRING mygraph.fft_inst_doppler.FFTstrproc.m_fftKernels[0]"
+                },
+                {
+                    "Key": "dstPort",
+                    "Val": "STRING fft_256_tmp2"
+                },
+                {
+                    "Key": "numLocks",
+                    "Val": "INT 0"
+                },
+                {
+                    "Key": "edgeType",
+                    "Val": "STRING lut"
+                },
+                {
+                    "Key": "dataName",
+                    "Val": "STRING buf8"
+                },
+                {
+                    "Key": "ephemeral",
+                    "Val": "BOOL 1"
+                }
+            ]
+        },
+        {
+            "Name": "self14",
+            "attrs": [
+                {
+                    "Key": "is_edge",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "srcInstance",
+                    "Val": "STRING mygraph.fft_inst_doppler.FFTstrproc.m_fftKernels[0]"
+                },
+                {
+                    "Key": "srcPort",
+                    "Val": "STRING inBuff"
+                },
+                {
+                    "Key": "dstInstance",
+                    "Val": "STRING mygraph.fft_inst_doppler.FFTstrproc.m_fftKernels[0]"
+                },
+                {
+                    "Key": "dstPort",
+                    "Val": "STRING inBuff"
+                },
+                {
+                    "Key": "numLocks",
+                    "Val": "INT 0"
+                },
+                {
+                    "Key": "edgeType",
+                    "Val": "STRING lut"
+                },
+                {
+                    "Key": "dataName",
+                    "Val": "STRING buf9"
+                },
+                {
+                    "Key": "ephemeral",
+                    "Val": "BOOL 1"
+                }
+            ]
+        },
+        {
+            "Name": "self15",
+            "attrs": [
+                {
+                    "Key": "is_edge",
+                    "Val": "BOOL 1"
+                },
+                {
+                    "Key": "srcInstance",
+                    "Val": "STRING mygraph.fft_inst_doppler.FFTstrproc.m_fftKernels[0]"
+                },
+                {
+                    "Key": "srcPort",
+                    "Val": "STRING outBuff"
+                },
+                {
+                    "Key": "dstInstance",
+                    "Val": "STRING mygraph.fft_inst_doppler.FFTstrproc.m_fftKernels[0]"
+                },
+                {
+                    "Key": "dstPort",
+                    "Val": "STRING outBuff"
+                },
+                {
+                    "Key": "numLocks",
+                    "Val": "INT 0"
+                },
+                {
+                    "Key": "edgeType",
+                    "Val": "STRING lut"
+                },
+                {
+                    "Key": "dataName",
+                    "Val": "STRING buf10"
+                },
+                {
+                    "Key": "ephemeral",
+                    "Val": "BOOL 1"
+                }
+            ]
+        },
+        {
+            "Name": "unconstraint_fifo0",
+            "attrs": [
+                {
+                    "Key": "size",
+                    "Val": "INT -1"
+                },
+                {
+                    "Key": "record_type",
+                    "Val": "STRING unspecified_fifo"
+                }
+            ]
+        },
+        {
+            "Name": "unconstraint_fifo1",
+            "attrs": [
+                {
+                    "Key": "size",
+                    "Val": "INT -1"
+                },
+                {
+                    "Key": "record_type",
+                    "Val": "STRING unspecified_fifo"
+                }
+            ]
+        },
+        {
+            "Name": "unconstraint_fifo2",
+            "attrs": [
+                {
+                    "Key": "size",
+                    "Val": "INT -1"
+                },
+                {
+                    "Key": "record_type",
+                    "Val": "STRING unspecified_fifo"
+                }
+            ]
+        },
+        {
+            "Name": "unconstraint_fifo3",
+            "attrs": [
+                {
+                    "Key": "size",
+                    "Val": "INT -1"
+                },
+                {
+                    "Key": "record_type",
+                    "Val": "STRING unspecified_fifo"
+                }
+            ]
+        },
+        {
+            "Name": "unconstraint_fifo4",
+            "attrs": [
+                {
+                    "Key": "size",
+                    "Val": "INT -1"
+                },
+                {
+                    "Key": "record_type",
+                    "Val": "STRING unspecified_fifo"
+                }
+            ]
+        }
+    ],
+    "Netlist Element Attrs": [],
+    "Net Routing": []
+}

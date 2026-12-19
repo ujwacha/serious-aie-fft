@@ -1,7 +1,13 @@
 INFO: [SIM 2] *************** CSIM start ***************
-make: 'csim.exe' is up to date.
+   Compiling ../../../../tb/test.cpp in debug mode
+   Compiling ../../../../src/complex-math.cpp in debug mode
+   Compiling ../../../../src/angle_part.cpp in debug mode
+   Compiling ../../../../src/doppler_part.cpp in debug mode
+   Compiling ../../../../src/range_part.cpp in debug mode
+   Compiling ../../../../src/main.cpp in debug mode
+   Generating csim.exe
 TB: windowed 256 chirps (524288 samples) -> tb/work/windowed{0,1}.txt
-TB: running range AIE (bash /home/light/MajorProject/serious-aie-fft/central-controller-element/tb/run_aie.sh 256)
+TB: running range AIE (bash /home/utsav/major_project/repos/serious-aie-fft/central-controller-element/tb/run_aie.sh 256)
 run_aie: 32/256 chirps
 run_aie: 64/256 chirps
 run_aie: 96/256 chirps
@@ -10,27 +16,30 @@ run_aie: 160/256 chirps
 run_aie: 192/256 chirps
 run_aie: 224/256 chirps
 run_aie: 256/256 chirps
-run_aie: 256 chirps done -> tb/work/aie{0,1}.txt
-TB: range AIE returned 26176 / 23952 words
-TB: python3 /home/light/MajorProject/serious-aie-fft/central-controller-element/tb/rd_test.py --prepare --chirps 256
-  AIE range: 256 chirps, 1 active range block(s)
-  prepared 1 block(s) -> 2048 / 2048 Doppler samples per stream
+run_aie: 256 chirps done -> tb/work/aie0.txt
+TB: range AIE returned 52928 words
+TB: python3 /home/utsav/major_project/repos/serious-aie-fft/central-controller-element/tb/rd_test.py --prepare --chirps 256
+  AIE range: 256 chirps, 6 active range block(s)
+  prepared 6 block(s) -> 12288 / 12288 Doppler samples per stream
 TB: captured 524288 range words and 524288 Doppler words
-TB: python3 /home/light/MajorProject/serious-aie-fft/central-controller-element/tb/rd_test.py --check --chirps 256
+TB: python3 /home/utsav/major_project/repos/serious-aie-fft/central-controller-element/tb/rd_test.py --check --chirps 256
 
 == range-Doppler chain check ==
-  scene  : moving
+  scene  : rd
   chirps : 256 (2048 range x 256 Doppler)
   windowed0: 262144 samples match exactly
   windowed1: 262144 samples match exactly
   range cube: 524288 words match the AIE payload exactly
-  Doppler window: 4096 samples match exactly
-  Doppler FFT: 4096 samples match exactly
-  Doppler cube: 524288 words match the model (1 active block(s))
+  Doppler window: 24576 samples match exactly
+  Doppler FFT: 24576 samples match exactly
+  Doppler cube: 524288 words match the model (6 active block(s))
   targets:
-    ( 300,  64) amp  2.0: peak at ( 300,  64) power 90706601 ok
+    ( 192,   0) amp  2.2: peak at ( 192,   0) power 108987008 ok
+    ( 512,  32) amp  1.8: peak at ( 512,  32) power 73463090 ok
+    ( 900, 200) amp  1.5: peak at ( 900, 200) power 50861000 ok
+    (1500, 128) amp  1.0: peak at (1500, 128) power 22715285 ok
 
   RESULT: PASS
-INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 262144
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 524288
 INFO: [SIM 1] CSim done with 0 errors.
 INFO: [SIM 3] *************** CSIM finish ***************

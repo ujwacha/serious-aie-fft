@@ -15,12 +15,12 @@ set hasInterrupt 0
 set DLRegFirstOffset 0
 set DLRegItemOffset 0
 set svuvm_can_support 1
-set cdfgNum 27
+set cdfgNum 28
 set C_modelName {kernel}
 set C_modelType { void 0 }
 set ap_memory_interface_dict [dict create]
 set C_modelArgList {
-	{ gmem int 32 regular {axi_master 2}  }
+	{ gmem int 512 regular {axi_master 2}  }
 	{ mm int 64 regular {axi_slave 0}  }
 	{ in_adc0_V_data_V int 64 regular {axi_s 0 volatile  { in_adc0 Data } }  }
 	{ in_adc0_V_keep_V int 8 regular {axi_s 0 volatile  { in_adc0 Keep } }  }
@@ -30,41 +30,25 @@ set C_modelArgList {
 	{ out_r_00_V_keep_V int 4 regular {axi_s 1 volatile  { out_r_00 Keep } }  }
 	{ out_r_00_V_strb_V int 4 regular {axi_s 1 volatile  { out_r_00 Strb } }  }
 	{ out_r_00_V_last_V int 1 regular {axi_s 1 volatile  { out_r_00 Last } }  }
-	{ out_r_01_V_data_V int 32 regular {axi_s 1 volatile  { out_r_01 Data } }  }
-	{ out_r_01_V_keep_V int 4 regular {axi_s 1 volatile  { out_r_01 Keep } }  }
-	{ out_r_01_V_strb_V int 4 regular {axi_s 1 volatile  { out_r_01 Strb } }  }
-	{ out_r_01_V_last_V int 1 regular {axi_s 1 volatile  { out_r_01 Last } }  }
 	{ in_r_00_V_data_V int 32 regular {axi_s 0 volatile  { in_r_00 Data } }  }
 	{ in_r_00_V_keep_V int 4 regular {axi_s 0 volatile  { in_r_00 Keep } }  }
 	{ in_r_00_V_strb_V int 4 regular {axi_s 0 volatile  { in_r_00 Strb } }  }
 	{ in_r_00_V_last_V int 1 regular {axi_s 0 volatile  { in_r_00 Last } }  }
-	{ in_r_01_V_data_V int 32 regular {axi_s 0 volatile  { in_r_01 Data } }  }
-	{ in_r_01_V_keep_V int 4 regular {axi_s 0 volatile  { in_r_01 Keep } }  }
-	{ in_r_01_V_strb_V int 4 regular {axi_s 0 volatile  { in_r_01 Strb } }  }
-	{ in_r_01_V_last_V int 1 regular {axi_s 0 volatile  { in_r_01 Last } }  }
-	{ out_d_02_V_data_V int 32 regular {axi_s 1 volatile  { out_d_02 Data } }  }
-	{ out_d_02_V_keep_V int 4 regular {axi_s 1 volatile  { out_d_02 Keep } }  }
-	{ out_d_02_V_strb_V int 4 regular {axi_s 1 volatile  { out_d_02 Strb } }  }
-	{ out_d_02_V_last_V int 1 regular {axi_s 1 volatile  { out_d_02 Last } }  }
-	{ out_d_03_V_data_V int 32 regular {axi_s 1 volatile  { out_d_03 Data } }  }
-	{ out_d_03_V_keep_V int 4 regular {axi_s 1 volatile  { out_d_03 Keep } }  }
-	{ out_d_03_V_strb_V int 4 regular {axi_s 1 volatile  { out_d_03 Strb } }  }
-	{ out_d_03_V_last_V int 1 regular {axi_s 1 volatile  { out_d_03 Last } }  }
-	{ in_d_02_V_data_V int 32 regular {axi_s 0 volatile  { in_d_02 Data } }  }
-	{ in_d_02_V_keep_V int 4 regular {axi_s 0 volatile  { in_d_02 Keep } }  }
-	{ in_d_02_V_strb_V int 4 regular {axi_s 0 volatile  { in_d_02 Strb } }  }
-	{ in_d_02_V_last_V int 1 regular {axi_s 0 volatile  { in_d_02 Last } }  }
-	{ in_d_03_V_data_V int 32 regular {axi_s 0 volatile  { in_d_03 Data } }  }
-	{ in_d_03_V_keep_V int 4 regular {axi_s 0 volatile  { in_d_03 Keep } }  }
-	{ in_d_03_V_strb_V int 4 regular {axi_s 0 volatile  { in_d_03 Strb } }  }
-	{ in_d_03_V_last_V int 1 regular {axi_s 0 volatile  { in_d_03 Last } }  }
+	{ out_d_01_V_data_V int 32 regular {axi_s 1 volatile  { out_d_01 Data } }  }
+	{ out_d_01_V_keep_V int 4 regular {axi_s 1 volatile  { out_d_01 Keep } }  }
+	{ out_d_01_V_strb_V int 4 regular {axi_s 1 volatile  { out_d_01 Strb } }  }
+	{ out_d_01_V_last_V int 1 regular {axi_s 1 volatile  { out_d_01 Last } }  }
+	{ in_d_01_V_data_V int 32 regular {axi_s 0 volatile  { in_d_01 Data } }  }
+	{ in_d_01_V_keep_V int 4 regular {axi_s 0 volatile  { in_d_01 Keep } }  }
+	{ in_d_01_V_strb_V int 4 regular {axi_s 0 volatile  { in_d_01 Strb } }  }
+	{ in_d_01_V_last_V int 1 regular {axi_s 0 volatile  { in_d_01 Last } }  }
 	{ num_chirps int 32 regular {axi_slave 0}  }
 }
 set hasAXIMCache 0
 set l_AXIML2Cache [list]
 set AXIMCacheInstDict [dict create]
 set C_modelArgMapList {[ 
-	{ "Name" : "gmem", "interface" : "axi_master", "bitwidth" : 32, "direction" : "READWRITE", "id_num" : 1, "bitSlice":[ {"cElement": [{"cName": "mm","offset": { "type": "dynamic","port_name": "mm","bundle": "control"},"direction": "READWRITE"}]}]} , 
+	{ "Name" : "gmem", "interface" : "axi_master", "bitwidth" : 512, "direction" : "READWRITE", "id_num" : 1, "bitSlice":[ {"cElement": [{"cName": "mm","offset": { "type": "dynamic","port_name": "mm","bundle": "control"},"direction": "READWRITE"}]}]} , 
  	{ "Name" : "mm", "interface" : "axi_slave", "bundle":"control","type":"ap_none","bitwidth" : 64, "direction" : "READONLY", "offset" : {"in":16}, "offset_end" : {"in":27}} , 
  	{ "Name" : "in_adc0_V_data_V", "interface" : "axis", "bitwidth" : 64, "direction" : "READONLY"} , 
  	{ "Name" : "in_adc0_V_keep_V", "interface" : "axis", "bitwidth" : 8, "direction" : "READONLY"} , 
@@ -74,37 +58,21 @@ set C_modelArgMapList {[
  	{ "Name" : "out_r_00_V_keep_V", "interface" : "axis", "bitwidth" : 4, "direction" : "WRITEONLY"} , 
  	{ "Name" : "out_r_00_V_strb_V", "interface" : "axis", "bitwidth" : 4, "direction" : "WRITEONLY"} , 
  	{ "Name" : "out_r_00_V_last_V", "interface" : "axis", "bitwidth" : 1, "direction" : "WRITEONLY"} , 
- 	{ "Name" : "out_r_01_V_data_V", "interface" : "axis", "bitwidth" : 32, "direction" : "WRITEONLY"} , 
- 	{ "Name" : "out_r_01_V_keep_V", "interface" : "axis", "bitwidth" : 4, "direction" : "WRITEONLY"} , 
- 	{ "Name" : "out_r_01_V_strb_V", "interface" : "axis", "bitwidth" : 4, "direction" : "WRITEONLY"} , 
- 	{ "Name" : "out_r_01_V_last_V", "interface" : "axis", "bitwidth" : 1, "direction" : "WRITEONLY"} , 
  	{ "Name" : "in_r_00_V_data_V", "interface" : "axis", "bitwidth" : 32, "direction" : "READONLY"} , 
  	{ "Name" : "in_r_00_V_keep_V", "interface" : "axis", "bitwidth" : 4, "direction" : "READONLY"} , 
  	{ "Name" : "in_r_00_V_strb_V", "interface" : "axis", "bitwidth" : 4, "direction" : "READONLY"} , 
  	{ "Name" : "in_r_00_V_last_V", "interface" : "axis", "bitwidth" : 1, "direction" : "READONLY"} , 
- 	{ "Name" : "in_r_01_V_data_V", "interface" : "axis", "bitwidth" : 32, "direction" : "READONLY"} , 
- 	{ "Name" : "in_r_01_V_keep_V", "interface" : "axis", "bitwidth" : 4, "direction" : "READONLY"} , 
- 	{ "Name" : "in_r_01_V_strb_V", "interface" : "axis", "bitwidth" : 4, "direction" : "READONLY"} , 
- 	{ "Name" : "in_r_01_V_last_V", "interface" : "axis", "bitwidth" : 1, "direction" : "READONLY"} , 
- 	{ "Name" : "out_d_02_V_data_V", "interface" : "axis", "bitwidth" : 32, "direction" : "WRITEONLY"} , 
- 	{ "Name" : "out_d_02_V_keep_V", "interface" : "axis", "bitwidth" : 4, "direction" : "WRITEONLY"} , 
- 	{ "Name" : "out_d_02_V_strb_V", "interface" : "axis", "bitwidth" : 4, "direction" : "WRITEONLY"} , 
- 	{ "Name" : "out_d_02_V_last_V", "interface" : "axis", "bitwidth" : 1, "direction" : "WRITEONLY"} , 
- 	{ "Name" : "out_d_03_V_data_V", "interface" : "axis", "bitwidth" : 32, "direction" : "WRITEONLY"} , 
- 	{ "Name" : "out_d_03_V_keep_V", "interface" : "axis", "bitwidth" : 4, "direction" : "WRITEONLY"} , 
- 	{ "Name" : "out_d_03_V_strb_V", "interface" : "axis", "bitwidth" : 4, "direction" : "WRITEONLY"} , 
- 	{ "Name" : "out_d_03_V_last_V", "interface" : "axis", "bitwidth" : 1, "direction" : "WRITEONLY"} , 
- 	{ "Name" : "in_d_02_V_data_V", "interface" : "axis", "bitwidth" : 32, "direction" : "READONLY"} , 
- 	{ "Name" : "in_d_02_V_keep_V", "interface" : "axis", "bitwidth" : 4, "direction" : "READONLY"} , 
- 	{ "Name" : "in_d_02_V_strb_V", "interface" : "axis", "bitwidth" : 4, "direction" : "READONLY"} , 
- 	{ "Name" : "in_d_02_V_last_V", "interface" : "axis", "bitwidth" : 1, "direction" : "READONLY"} , 
- 	{ "Name" : "in_d_03_V_data_V", "interface" : "axis", "bitwidth" : 32, "direction" : "READONLY"} , 
- 	{ "Name" : "in_d_03_V_keep_V", "interface" : "axis", "bitwidth" : 4, "direction" : "READONLY"} , 
- 	{ "Name" : "in_d_03_V_strb_V", "interface" : "axis", "bitwidth" : 4, "direction" : "READONLY"} , 
- 	{ "Name" : "in_d_03_V_last_V", "interface" : "axis", "bitwidth" : 1, "direction" : "READONLY"} , 
+ 	{ "Name" : "out_d_01_V_data_V", "interface" : "axis", "bitwidth" : 32, "direction" : "WRITEONLY"} , 
+ 	{ "Name" : "out_d_01_V_keep_V", "interface" : "axis", "bitwidth" : 4, "direction" : "WRITEONLY"} , 
+ 	{ "Name" : "out_d_01_V_strb_V", "interface" : "axis", "bitwidth" : 4, "direction" : "WRITEONLY"} , 
+ 	{ "Name" : "out_d_01_V_last_V", "interface" : "axis", "bitwidth" : 1, "direction" : "WRITEONLY"} , 
+ 	{ "Name" : "in_d_01_V_data_V", "interface" : "axis", "bitwidth" : 32, "direction" : "READONLY"} , 
+ 	{ "Name" : "in_d_01_V_keep_V", "interface" : "axis", "bitwidth" : 4, "direction" : "READONLY"} , 
+ 	{ "Name" : "in_d_01_V_strb_V", "interface" : "axis", "bitwidth" : 4, "direction" : "READONLY"} , 
+ 	{ "Name" : "in_d_01_V_last_V", "interface" : "axis", "bitwidth" : 1, "direction" : "READONLY"} , 
  	{ "Name" : "num_chirps", "interface" : "axi_slave", "bundle":"control","type":"ap_none","bitwidth" : 32, "direction" : "READONLY", "offset" : {"in":28}, "offset_end" : {"in":35}} ]}
 # RTL Port declarations: 
-set portNum 119
+set portNum 95
 set portList { 
 	{ s_axi_control_AWVALID sc_in sc_logic 1 signal -1 } 
 	{ s_axi_control_AWREADY sc_out sc_logic 1 signal -1 } 
@@ -141,8 +109,8 @@ set portList {
 	{ m_axi_gmem_AWUSER sc_out sc_lv 1 signal 0 } 
 	{ m_axi_gmem_WVALID sc_out sc_logic 1 signal 0 } 
 	{ m_axi_gmem_WREADY sc_in sc_logic 1 signal 0 } 
-	{ m_axi_gmem_WDATA sc_out sc_lv 32 signal 0 } 
-	{ m_axi_gmem_WSTRB sc_out sc_lv 4 signal 0 } 
+	{ m_axi_gmem_WDATA sc_out sc_lv 512 signal 0 } 
+	{ m_axi_gmem_WSTRB sc_out sc_lv 64 signal 0 } 
 	{ m_axi_gmem_WLAST sc_out sc_logic 1 signal 0 } 
 	{ m_axi_gmem_WID sc_out sc_lv 1 signal 0 } 
 	{ m_axi_gmem_WUSER sc_out sc_lv 1 signal 0 } 
@@ -161,7 +129,7 @@ set portList {
 	{ m_axi_gmem_ARUSER sc_out sc_lv 1 signal 0 } 
 	{ m_axi_gmem_RVALID sc_in sc_logic 1 signal 0 } 
 	{ m_axi_gmem_RREADY sc_out sc_logic 1 signal 0 } 
-	{ m_axi_gmem_RDATA sc_in sc_lv 32 signal 0 } 
+	{ m_axi_gmem_RDATA sc_in sc_lv 512 signal 0 } 
 	{ m_axi_gmem_RLAST sc_in sc_logic 1 signal 0 } 
 	{ m_axi_gmem_RID sc_in sc_lv 1 signal 0 } 
 	{ m_axi_gmem_RUSER sc_in sc_lv 1 signal 0 } 
@@ -179,52 +147,28 @@ set portList {
 	{ out_r_00_TKEEP sc_out sc_lv 4 signal 7 } 
 	{ out_r_00_TSTRB sc_out sc_lv 4 signal 8 } 
 	{ out_r_00_TLAST sc_out sc_lv 1 signal 9 } 
-	{ out_r_01_TDATA sc_out sc_lv 32 signal 10 } 
-	{ out_r_01_TKEEP sc_out sc_lv 4 signal 11 } 
-	{ out_r_01_TSTRB sc_out sc_lv 4 signal 12 } 
-	{ out_r_01_TLAST sc_out sc_lv 1 signal 13 } 
-	{ in_r_00_TDATA sc_in sc_lv 32 signal 14 } 
-	{ in_r_00_TKEEP sc_in sc_lv 4 signal 15 } 
-	{ in_r_00_TSTRB sc_in sc_lv 4 signal 16 } 
-	{ in_r_00_TLAST sc_in sc_lv 1 signal 17 } 
-	{ in_r_01_TDATA sc_in sc_lv 32 signal 18 } 
-	{ in_r_01_TKEEP sc_in sc_lv 4 signal 19 } 
-	{ in_r_01_TSTRB sc_in sc_lv 4 signal 20 } 
-	{ in_r_01_TLAST sc_in sc_lv 1 signal 21 } 
-	{ out_d_02_TDATA sc_out sc_lv 32 signal 22 } 
-	{ out_d_02_TKEEP sc_out sc_lv 4 signal 23 } 
-	{ out_d_02_TSTRB sc_out sc_lv 4 signal 24 } 
-	{ out_d_02_TLAST sc_out sc_lv 1 signal 25 } 
-	{ out_d_03_TDATA sc_out sc_lv 32 signal 26 } 
-	{ out_d_03_TKEEP sc_out sc_lv 4 signal 27 } 
-	{ out_d_03_TSTRB sc_out sc_lv 4 signal 28 } 
-	{ out_d_03_TLAST sc_out sc_lv 1 signal 29 } 
-	{ in_d_02_TDATA sc_in sc_lv 32 signal 30 } 
-	{ in_d_02_TKEEP sc_in sc_lv 4 signal 31 } 
-	{ in_d_02_TSTRB sc_in sc_lv 4 signal 32 } 
-	{ in_d_02_TLAST sc_in sc_lv 1 signal 33 } 
-	{ in_d_03_TDATA sc_in sc_lv 32 signal 34 } 
-	{ in_d_03_TKEEP sc_in sc_lv 4 signal 35 } 
-	{ in_d_03_TSTRB sc_in sc_lv 4 signal 36 } 
-	{ in_d_03_TLAST sc_in sc_lv 1 signal 37 } 
+	{ in_r_00_TDATA sc_in sc_lv 32 signal 10 } 
+	{ in_r_00_TKEEP sc_in sc_lv 4 signal 11 } 
+	{ in_r_00_TSTRB sc_in sc_lv 4 signal 12 } 
+	{ in_r_00_TLAST sc_in sc_lv 1 signal 13 } 
+	{ out_d_01_TDATA sc_out sc_lv 32 signal 14 } 
+	{ out_d_01_TKEEP sc_out sc_lv 4 signal 15 } 
+	{ out_d_01_TSTRB sc_out sc_lv 4 signal 16 } 
+	{ out_d_01_TLAST sc_out sc_lv 1 signal 17 } 
+	{ in_d_01_TDATA sc_in sc_lv 32 signal 18 } 
+	{ in_d_01_TKEEP sc_in sc_lv 4 signal 19 } 
+	{ in_d_01_TSTRB sc_in sc_lv 4 signal 20 } 
+	{ in_d_01_TLAST sc_in sc_lv 1 signal 21 } 
 	{ in_adc0_TVALID sc_in sc_logic 1 invld 5 } 
 	{ in_adc0_TREADY sc_out sc_logic 1 inacc 5 } 
 	{ out_r_00_TVALID sc_out sc_logic 1 outvld 9 } 
 	{ out_r_00_TREADY sc_in sc_logic 1 outacc 9 } 
-	{ out_r_01_TVALID sc_out sc_logic 1 outvld 13 } 
-	{ out_r_01_TREADY sc_in sc_logic 1 outacc 13 } 
-	{ in_r_00_TVALID sc_in sc_logic 1 invld 17 } 
-	{ in_r_00_TREADY sc_out sc_logic 1 inacc 17 } 
-	{ in_r_01_TVALID sc_in sc_logic 1 invld 21 } 
-	{ in_r_01_TREADY sc_out sc_logic 1 inacc 21 } 
-	{ out_d_02_TVALID sc_out sc_logic 1 outvld 25 } 
-	{ out_d_02_TREADY sc_in sc_logic 1 outacc 25 } 
-	{ out_d_03_TVALID sc_out sc_logic 1 outvld 29 } 
-	{ out_d_03_TREADY sc_in sc_logic 1 outacc 29 } 
-	{ in_d_02_TVALID sc_in sc_logic 1 invld 33 } 
-	{ in_d_02_TREADY sc_out sc_logic 1 inacc 33 } 
-	{ in_d_03_TVALID sc_in sc_logic 1 invld 37 } 
-	{ in_d_03_TREADY sc_out sc_logic 1 inacc 37 } 
+	{ in_r_00_TVALID sc_in sc_logic 1 invld 13 } 
+	{ in_r_00_TREADY sc_out sc_logic 1 inacc 13 } 
+	{ out_d_01_TVALID sc_out sc_logic 1 outvld 17 } 
+	{ out_d_01_TREADY sc_in sc_logic 1 outacc 17 } 
+	{ in_d_01_TVALID sc_in sc_logic 1 invld 21 } 
+	{ in_d_01_TREADY sc_out sc_logic 1 inacc 21 } 
 }
 set NewPortList {[ 
 	{ "name": "s_axi_control_AWADDR", "direction": "in", "datatype": "sc_lv", "bitwidth":6, "type": "signal", "bundle":{"name": "control", "role": "AWADDR" },"address":[{"name":"kernel","role":"start","value":"0","valid_bit":"0"},{"name":"kernel","role":"continue","value":"0","valid_bit":"4"},{"name":"kernel","role":"auto_start","value":"0","valid_bit":"7"},{"name":"mm","role":"data","value":"16"},{"name":"num_chirps","role":"data","value":"28"}] },
@@ -262,8 +206,8 @@ set NewPortList {[
  	{ "name": "m_axi_gmem_AWUSER", "direction": "out", "datatype": "sc_lv", "bitwidth":1, "type": "signal", "bundle":{"name": "gmem", "role": "AWUSER" }} , 
  	{ "name": "m_axi_gmem_WVALID", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "gmem", "role": "WVALID" }} , 
  	{ "name": "m_axi_gmem_WREADY", "direction": "in", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "gmem", "role": "WREADY" }} , 
- 	{ "name": "m_axi_gmem_WDATA", "direction": "out", "datatype": "sc_lv", "bitwidth":32, "type": "signal", "bundle":{"name": "gmem", "role": "WDATA" }} , 
- 	{ "name": "m_axi_gmem_WSTRB", "direction": "out", "datatype": "sc_lv", "bitwidth":4, "type": "signal", "bundle":{"name": "gmem", "role": "WSTRB" }} , 
+ 	{ "name": "m_axi_gmem_WDATA", "direction": "out", "datatype": "sc_lv", "bitwidth":512, "type": "signal", "bundle":{"name": "gmem", "role": "WDATA" }} , 
+ 	{ "name": "m_axi_gmem_WSTRB", "direction": "out", "datatype": "sc_lv", "bitwidth":64, "type": "signal", "bundle":{"name": "gmem", "role": "WSTRB" }} , 
  	{ "name": "m_axi_gmem_WLAST", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "gmem", "role": "WLAST" }} , 
  	{ "name": "m_axi_gmem_WID", "direction": "out", "datatype": "sc_lv", "bitwidth":1, "type": "signal", "bundle":{"name": "gmem", "role": "WID" }} , 
  	{ "name": "m_axi_gmem_WUSER", "direction": "out", "datatype": "sc_lv", "bitwidth":1, "type": "signal", "bundle":{"name": "gmem", "role": "WUSER" }} , 
@@ -282,7 +226,7 @@ set NewPortList {[
  	{ "name": "m_axi_gmem_ARUSER", "direction": "out", "datatype": "sc_lv", "bitwidth":1, "type": "signal", "bundle":{"name": "gmem", "role": "ARUSER" }} , 
  	{ "name": "m_axi_gmem_RVALID", "direction": "in", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "gmem", "role": "RVALID" }} , 
  	{ "name": "m_axi_gmem_RREADY", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "gmem", "role": "RREADY" }} , 
- 	{ "name": "m_axi_gmem_RDATA", "direction": "in", "datatype": "sc_lv", "bitwidth":32, "type": "signal", "bundle":{"name": "gmem", "role": "RDATA" }} , 
+ 	{ "name": "m_axi_gmem_RDATA", "direction": "in", "datatype": "sc_lv", "bitwidth":512, "type": "signal", "bundle":{"name": "gmem", "role": "RDATA" }} , 
  	{ "name": "m_axi_gmem_RLAST", "direction": "in", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "gmem", "role": "RLAST" }} , 
  	{ "name": "m_axi_gmem_RID", "direction": "in", "datatype": "sc_lv", "bitwidth":1, "type": "signal", "bundle":{"name": "gmem", "role": "RID" }} , 
  	{ "name": "m_axi_gmem_RUSER", "direction": "in", "datatype": "sc_lv", "bitwidth":1, "type": "signal", "bundle":{"name": "gmem", "role": "RUSER" }} , 
@@ -300,96 +244,55 @@ set NewPortList {[
  	{ "name": "out_r_00_TKEEP", "direction": "out", "datatype": "sc_lv", "bitwidth":4, "type": "signal", "bundle":{"name": "out_r_00_V_keep_V", "role": "default" }} , 
  	{ "name": "out_r_00_TSTRB", "direction": "out", "datatype": "sc_lv", "bitwidth":4, "type": "signal", "bundle":{"name": "out_r_00_V_strb_V", "role": "default" }} , 
  	{ "name": "out_r_00_TLAST", "direction": "out", "datatype": "sc_lv", "bitwidth":1, "type": "signal", "bundle":{"name": "out_r_00_V_last_V", "role": "default" }} , 
- 	{ "name": "out_r_01_TDATA", "direction": "out", "datatype": "sc_lv", "bitwidth":32, "type": "signal", "bundle":{"name": "out_r_01_V_data_V", "role": "default" }} , 
- 	{ "name": "out_r_01_TKEEP", "direction": "out", "datatype": "sc_lv", "bitwidth":4, "type": "signal", "bundle":{"name": "out_r_01_V_keep_V", "role": "default" }} , 
- 	{ "name": "out_r_01_TSTRB", "direction": "out", "datatype": "sc_lv", "bitwidth":4, "type": "signal", "bundle":{"name": "out_r_01_V_strb_V", "role": "default" }} , 
- 	{ "name": "out_r_01_TLAST", "direction": "out", "datatype": "sc_lv", "bitwidth":1, "type": "signal", "bundle":{"name": "out_r_01_V_last_V", "role": "default" }} , 
  	{ "name": "in_r_00_TDATA", "direction": "in", "datatype": "sc_lv", "bitwidth":32, "type": "signal", "bundle":{"name": "in_r_00_V_data_V", "role": "default" }} , 
  	{ "name": "in_r_00_TKEEP", "direction": "in", "datatype": "sc_lv", "bitwidth":4, "type": "signal", "bundle":{"name": "in_r_00_V_keep_V", "role": "default" }} , 
  	{ "name": "in_r_00_TSTRB", "direction": "in", "datatype": "sc_lv", "bitwidth":4, "type": "signal", "bundle":{"name": "in_r_00_V_strb_V", "role": "default" }} , 
  	{ "name": "in_r_00_TLAST", "direction": "in", "datatype": "sc_lv", "bitwidth":1, "type": "signal", "bundle":{"name": "in_r_00_V_last_V", "role": "default" }} , 
- 	{ "name": "in_r_01_TDATA", "direction": "in", "datatype": "sc_lv", "bitwidth":32, "type": "signal", "bundle":{"name": "in_r_01_V_data_V", "role": "default" }} , 
- 	{ "name": "in_r_01_TKEEP", "direction": "in", "datatype": "sc_lv", "bitwidth":4, "type": "signal", "bundle":{"name": "in_r_01_V_keep_V", "role": "default" }} , 
- 	{ "name": "in_r_01_TSTRB", "direction": "in", "datatype": "sc_lv", "bitwidth":4, "type": "signal", "bundle":{"name": "in_r_01_V_strb_V", "role": "default" }} , 
- 	{ "name": "in_r_01_TLAST", "direction": "in", "datatype": "sc_lv", "bitwidth":1, "type": "signal", "bundle":{"name": "in_r_01_V_last_V", "role": "default" }} , 
- 	{ "name": "out_d_02_TDATA", "direction": "out", "datatype": "sc_lv", "bitwidth":32, "type": "signal", "bundle":{"name": "out_d_02_V_data_V", "role": "default" }} , 
- 	{ "name": "out_d_02_TKEEP", "direction": "out", "datatype": "sc_lv", "bitwidth":4, "type": "signal", "bundle":{"name": "out_d_02_V_keep_V", "role": "default" }} , 
- 	{ "name": "out_d_02_TSTRB", "direction": "out", "datatype": "sc_lv", "bitwidth":4, "type": "signal", "bundle":{"name": "out_d_02_V_strb_V", "role": "default" }} , 
- 	{ "name": "out_d_02_TLAST", "direction": "out", "datatype": "sc_lv", "bitwidth":1, "type": "signal", "bundle":{"name": "out_d_02_V_last_V", "role": "default" }} , 
- 	{ "name": "out_d_03_TDATA", "direction": "out", "datatype": "sc_lv", "bitwidth":32, "type": "signal", "bundle":{"name": "out_d_03_V_data_V", "role": "default" }} , 
- 	{ "name": "out_d_03_TKEEP", "direction": "out", "datatype": "sc_lv", "bitwidth":4, "type": "signal", "bundle":{"name": "out_d_03_V_keep_V", "role": "default" }} , 
- 	{ "name": "out_d_03_TSTRB", "direction": "out", "datatype": "sc_lv", "bitwidth":4, "type": "signal", "bundle":{"name": "out_d_03_V_strb_V", "role": "default" }} , 
- 	{ "name": "out_d_03_TLAST", "direction": "out", "datatype": "sc_lv", "bitwidth":1, "type": "signal", "bundle":{"name": "out_d_03_V_last_V", "role": "default" }} , 
- 	{ "name": "in_d_02_TDATA", "direction": "in", "datatype": "sc_lv", "bitwidth":32, "type": "signal", "bundle":{"name": "in_d_02_V_data_V", "role": "default" }} , 
- 	{ "name": "in_d_02_TKEEP", "direction": "in", "datatype": "sc_lv", "bitwidth":4, "type": "signal", "bundle":{"name": "in_d_02_V_keep_V", "role": "default" }} , 
- 	{ "name": "in_d_02_TSTRB", "direction": "in", "datatype": "sc_lv", "bitwidth":4, "type": "signal", "bundle":{"name": "in_d_02_V_strb_V", "role": "default" }} , 
- 	{ "name": "in_d_02_TLAST", "direction": "in", "datatype": "sc_lv", "bitwidth":1, "type": "signal", "bundle":{"name": "in_d_02_V_last_V", "role": "default" }} , 
- 	{ "name": "in_d_03_TDATA", "direction": "in", "datatype": "sc_lv", "bitwidth":32, "type": "signal", "bundle":{"name": "in_d_03_V_data_V", "role": "default" }} , 
- 	{ "name": "in_d_03_TKEEP", "direction": "in", "datatype": "sc_lv", "bitwidth":4, "type": "signal", "bundle":{"name": "in_d_03_V_keep_V", "role": "default" }} , 
- 	{ "name": "in_d_03_TSTRB", "direction": "in", "datatype": "sc_lv", "bitwidth":4, "type": "signal", "bundle":{"name": "in_d_03_V_strb_V", "role": "default" }} , 
- 	{ "name": "in_d_03_TLAST", "direction": "in", "datatype": "sc_lv", "bitwidth":1, "type": "signal", "bundle":{"name": "in_d_03_V_last_V", "role": "default" }} , 
+ 	{ "name": "out_d_01_TDATA", "direction": "out", "datatype": "sc_lv", "bitwidth":32, "type": "signal", "bundle":{"name": "out_d_01_V_data_V", "role": "default" }} , 
+ 	{ "name": "out_d_01_TKEEP", "direction": "out", "datatype": "sc_lv", "bitwidth":4, "type": "signal", "bundle":{"name": "out_d_01_V_keep_V", "role": "default" }} , 
+ 	{ "name": "out_d_01_TSTRB", "direction": "out", "datatype": "sc_lv", "bitwidth":4, "type": "signal", "bundle":{"name": "out_d_01_V_strb_V", "role": "default" }} , 
+ 	{ "name": "out_d_01_TLAST", "direction": "out", "datatype": "sc_lv", "bitwidth":1, "type": "signal", "bundle":{"name": "out_d_01_V_last_V", "role": "default" }} , 
+ 	{ "name": "in_d_01_TDATA", "direction": "in", "datatype": "sc_lv", "bitwidth":32, "type": "signal", "bundle":{"name": "in_d_01_V_data_V", "role": "default" }} , 
+ 	{ "name": "in_d_01_TKEEP", "direction": "in", "datatype": "sc_lv", "bitwidth":4, "type": "signal", "bundle":{"name": "in_d_01_V_keep_V", "role": "default" }} , 
+ 	{ "name": "in_d_01_TSTRB", "direction": "in", "datatype": "sc_lv", "bitwidth":4, "type": "signal", "bundle":{"name": "in_d_01_V_strb_V", "role": "default" }} , 
+ 	{ "name": "in_d_01_TLAST", "direction": "in", "datatype": "sc_lv", "bitwidth":1, "type": "signal", "bundle":{"name": "in_d_01_V_last_V", "role": "default" }} , 
  	{ "name": "in_adc0_TVALID", "direction": "in", "datatype": "sc_logic", "bitwidth":1, "type": "invld", "bundle":{"name": "in_adc0_V_last_V", "role": "default" }} , 
  	{ "name": "in_adc0_TREADY", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "inacc", "bundle":{"name": "in_adc0_V_last_V", "role": "default" }} , 
  	{ "name": "out_r_00_TVALID", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "outvld", "bundle":{"name": "out_r_00_V_last_V", "role": "default" }} , 
  	{ "name": "out_r_00_TREADY", "direction": "in", "datatype": "sc_logic", "bitwidth":1, "type": "outacc", "bundle":{"name": "out_r_00_V_last_V", "role": "default" }} , 
- 	{ "name": "out_r_01_TVALID", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "outvld", "bundle":{"name": "out_r_01_V_last_V", "role": "default" }} , 
- 	{ "name": "out_r_01_TREADY", "direction": "in", "datatype": "sc_logic", "bitwidth":1, "type": "outacc", "bundle":{"name": "out_r_01_V_last_V", "role": "default" }} , 
  	{ "name": "in_r_00_TVALID", "direction": "in", "datatype": "sc_logic", "bitwidth":1, "type": "invld", "bundle":{"name": "in_r_00_V_last_V", "role": "default" }} , 
  	{ "name": "in_r_00_TREADY", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "inacc", "bundle":{"name": "in_r_00_V_last_V", "role": "default" }} , 
- 	{ "name": "in_r_01_TVALID", "direction": "in", "datatype": "sc_logic", "bitwidth":1, "type": "invld", "bundle":{"name": "in_r_01_V_last_V", "role": "default" }} , 
- 	{ "name": "in_r_01_TREADY", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "inacc", "bundle":{"name": "in_r_01_V_last_V", "role": "default" }} , 
- 	{ "name": "out_d_02_TVALID", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "outvld", "bundle":{"name": "out_d_02_V_last_V", "role": "default" }} , 
- 	{ "name": "out_d_02_TREADY", "direction": "in", "datatype": "sc_logic", "bitwidth":1, "type": "outacc", "bundle":{"name": "out_d_02_V_last_V", "role": "default" }} , 
- 	{ "name": "out_d_03_TVALID", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "outvld", "bundle":{"name": "out_d_03_V_last_V", "role": "default" }} , 
- 	{ "name": "out_d_03_TREADY", "direction": "in", "datatype": "sc_logic", "bitwidth":1, "type": "outacc", "bundle":{"name": "out_d_03_V_last_V", "role": "default" }} , 
- 	{ "name": "in_d_02_TVALID", "direction": "in", "datatype": "sc_logic", "bitwidth":1, "type": "invld", "bundle":{"name": "in_d_02_V_last_V", "role": "default" }} , 
- 	{ "name": "in_d_02_TREADY", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "inacc", "bundle":{"name": "in_d_02_V_last_V", "role": "default" }} , 
- 	{ "name": "in_d_03_TVALID", "direction": "in", "datatype": "sc_logic", "bitwidth":1, "type": "invld", "bundle":{"name": "in_d_03_V_last_V", "role": "default" }} , 
- 	{ "name": "in_d_03_TREADY", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "inacc", "bundle":{"name": "in_d_03_V_last_V", "role": "default" }}  ]}
+ 	{ "name": "out_d_01_TVALID", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "outvld", "bundle":{"name": "out_d_01_V_last_V", "role": "default" }} , 
+ 	{ "name": "out_d_01_TREADY", "direction": "in", "datatype": "sc_logic", "bitwidth":1, "type": "outacc", "bundle":{"name": "out_d_01_V_last_V", "role": "default" }} , 
+ 	{ "name": "in_d_01_TVALID", "direction": "in", "datatype": "sc_logic", "bitwidth":1, "type": "invld", "bundle":{"name": "in_d_01_V_last_V", "role": "default" }} , 
+ 	{ "name": "in_d_01_TREADY", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "inacc", "bundle":{"name": "in_d_01_V_last_V", "role": "default" }}  ]}
 
 set ArgLastReadFirstWriteLatency {
 	kernel {
-		gmem {Type IO LastRead 27 FirstWrite -1}
+		gmem {Type IO LastRead 75 FirstWrite -1}
 		mm {Type I LastRead 1 FirstWrite -1}
 		in_adc0_V_data_V {Type I LastRead 1 FirstWrite -1}
 		in_adc0_V_keep_V {Type I LastRead 1 FirstWrite -1}
 		in_adc0_V_strb_V {Type I LastRead 1 FirstWrite -1}
 		in_adc0_V_last_V {Type I LastRead 1 FirstWrite -1}
-		out_r_00_V_data_V {Type O LastRead -1 FirstWrite 3}
-		out_r_00_V_keep_V {Type O LastRead -1 FirstWrite 3}
-		out_r_00_V_strb_V {Type O LastRead -1 FirstWrite 3}
-		out_r_00_V_last_V {Type O LastRead -1 FirstWrite 3}
-		out_r_01_V_data_V {Type O LastRead -1 FirstWrite 3}
-		out_r_01_V_keep_V {Type O LastRead -1 FirstWrite 3}
-		out_r_01_V_strb_V {Type O LastRead -1 FirstWrite 3}
-		out_r_01_V_last_V {Type O LastRead -1 FirstWrite 3}
-		in_r_00_V_data_V {Type I LastRead 18 FirstWrite -1}
-		in_r_00_V_keep_V {Type I LastRead 18 FirstWrite -1}
-		in_r_00_V_strb_V {Type I LastRead 18 FirstWrite -1}
-		in_r_00_V_last_V {Type I LastRead 18 FirstWrite -1}
-		in_r_01_V_data_V {Type I LastRead 18 FirstWrite -1}
-		in_r_01_V_keep_V {Type I LastRead 18 FirstWrite -1}
-		in_r_01_V_strb_V {Type I LastRead 18 FirstWrite -1}
-		in_r_01_V_last_V {Type I LastRead 18 FirstWrite -1}
-		out_d_02_V_data_V {Type O LastRead -1 FirstWrite 4}
-		out_d_02_V_keep_V {Type O LastRead -1 FirstWrite 4}
-		out_d_02_V_strb_V {Type O LastRead -1 FirstWrite 4}
-		out_d_02_V_last_V {Type O LastRead -1 FirstWrite 4}
-		out_d_03_V_data_V {Type O LastRead -1 FirstWrite 4}
-		out_d_03_V_keep_V {Type O LastRead -1 FirstWrite 4}
-		out_d_03_V_strb_V {Type O LastRead -1 FirstWrite 4}
-		out_d_03_V_last_V {Type O LastRead -1 FirstWrite 4}
-		in_d_02_V_data_V {Type I LastRead 1 FirstWrite -1}
-		in_d_02_V_keep_V {Type I LastRead 1 FirstWrite -1}
-		in_d_02_V_strb_V {Type I LastRead 1 FirstWrite -1}
-		in_d_02_V_last_V {Type I LastRead 1 FirstWrite -1}
-		in_d_03_V_data_V {Type I LastRead 1 FirstWrite -1}
-		in_d_03_V_keep_V {Type I LastRead 1 FirstWrite -1}
-		in_d_03_V_strb_V {Type I LastRead 1 FirstWrite -1}
-		in_d_03_V_last_V {Type I LastRead 1 FirstWrite -1}
+		out_r_00_V_data_V {Type O LastRead -1 FirstWrite 1}
+		out_r_00_V_keep_V {Type O LastRead -1 FirstWrite 1}
+		out_r_00_V_strb_V {Type O LastRead -1 FirstWrite 1}
+		out_r_00_V_last_V {Type O LastRead -1 FirstWrite 1}
+		in_r_00_V_data_V {Type I LastRead 1 FirstWrite -1}
+		in_r_00_V_keep_V {Type I LastRead 1 FirstWrite -1}
+		in_r_00_V_strb_V {Type I LastRead 1 FirstWrite -1}
+		in_r_00_V_last_V {Type I LastRead 1 FirstWrite -1}
+		out_d_01_V_data_V {Type O LastRead -1 FirstWrite 1}
+		out_d_01_V_keep_V {Type O LastRead -1 FirstWrite 1}
+		out_d_01_V_strb_V {Type O LastRead -1 FirstWrite 1}
+		out_d_01_V_last_V {Type O LastRead -1 FirstWrite 1}
+		in_d_01_V_data_V {Type I LastRead 1 FirstWrite -1}
+		in_d_01_V_keep_V {Type I LastRead 1 FirstWrite -1}
+		in_d_01_V_strb_V {Type I LastRead 1 FirstWrite -1}
+		in_d_01_V_last_V {Type I LastRead 1 FirstWrite -1}
 		num_chirps {Type I LastRead 1 FirstWrite -1}
 		hamming_window_2048_real {Type I LastRead -1 FirstWrite -1}
-		agg_tmp1_ids {Type I LastRead -1 FirstWrite -1}
 		mask_seqs {Type IO LastRead -1 FirstWrite -1}
 		seqs_done {Type IO LastRead -1 FirstWrite -1}
 		hamming_window_256_real {Type I LastRead -1 FirstWrite -1}}
@@ -398,212 +301,259 @@ set ArgLastReadFirstWriteLatency {
 		in_adc0_V_keep_V {Type I LastRead 1 FirstWrite -1}
 		in_adc0_V_strb_V {Type I LastRead 1 FirstWrite -1}
 		in_adc0_V_last_V {Type I LastRead 1 FirstWrite -1}
-		out_r_00_V_data_V {Type O LastRead -1 FirstWrite 3}
-		out_r_00_V_keep_V {Type O LastRead -1 FirstWrite 3}
-		out_r_00_V_strb_V {Type O LastRead -1 FirstWrite 3}
-		out_r_00_V_last_V {Type O LastRead -1 FirstWrite 3}
-		out_r_01_V_data_V {Type O LastRead -1 FirstWrite 3}
-		out_r_01_V_keep_V {Type O LastRead -1 FirstWrite 3}
-		out_r_01_V_strb_V {Type O LastRead -1 FirstWrite 3}
-		out_r_01_V_last_V {Type O LastRead -1 FirstWrite 3}
+		out_r_00_V_data_V {Type O LastRead -1 FirstWrite 1}
+		out_r_00_V_keep_V {Type O LastRead -1 FirstWrite 1}
+		out_r_00_V_strb_V {Type O LastRead -1 FirstWrite 1}
+		out_r_00_V_last_V {Type O LastRead -1 FirstWrite 1}
 		num_chirps {Type I LastRead 0 FirstWrite -1}
 		hamming_window_2048_real {Type I LastRead -1 FirstWrite -1}}
-	adc_forward_Pipeline_VITIS_LOOP_58_3 {
+	adc_forward_Pipeline_VITIS_LOOP_57_3 {
 		in_adc0_V_data_V {Type I LastRead 1 FirstWrite -1}
 		in_adc0_V_keep_V {Type I LastRead 1 FirstWrite -1}
 		in_adc0_V_strb_V {Type I LastRead 1 FirstWrite -1}
 		in_adc0_V_last_V {Type I LastRead 1 FirstWrite -1}
-		out_r_00_V_data_V {Type O LastRead -1 FirstWrite 3}
-		out_r_00_V_keep_V {Type O LastRead -1 FirstWrite 3}
-		out_r_00_V_strb_V {Type O LastRead -1 FirstWrite 3}
-		out_r_00_V_last_V {Type O LastRead -1 FirstWrite 3}
-		out_r_01_V_data_V {Type O LastRead -1 FirstWrite 3}
-		out_r_01_V_keep_V {Type O LastRead -1 FirstWrite 3}
-		out_r_01_V_strb_V {Type O LastRead -1 FirstWrite 3}
-		out_r_01_V_last_V {Type O LastRead -1 FirstWrite 3}
+		out_r_00_V_data_V {Type O LastRead -1 FirstWrite 1}
+		out_r_00_V_keep_V {Type O LastRead -1 FirstWrite 1}
+		out_r_00_V_strb_V {Type O LastRead -1 FirstWrite 1}
+		out_r_00_V_last_V {Type O LastRead -1 FirstWrite 1}
 		hamming_window_2048_real {Type I LastRead -1 FirstWrite -1}}
 	Block_entry_gmem_wr_proc {
-		in_r_00_V_data_V {Type I LastRead 18 FirstWrite -1}
-		in_r_00_V_keep_V {Type I LastRead 18 FirstWrite -1}
-		in_r_00_V_strb_V {Type I LastRead 18 FirstWrite -1}
-		in_r_00_V_last_V {Type I LastRead 18 FirstWrite -1}
-		in_r_01_V_data_V {Type I LastRead 18 FirstWrite -1}
-		in_r_01_V_keep_V {Type I LastRead 18 FirstWrite -1}
-		in_r_01_V_strb_V {Type I LastRead 18 FirstWrite -1}
-		in_r_01_V_last_V {Type I LastRead 18 FirstWrite -1}
-		gmem {Type IO LastRead 27 FirstWrite -1}
+		in_r_00_V_data_V {Type I LastRead 1 FirstWrite -1}
+		in_r_00_V_keep_V {Type I LastRead 1 FirstWrite -1}
+		in_r_00_V_strb_V {Type I LastRead 1 FirstWrite -1}
+		in_r_00_V_last_V {Type I LastRead 1 FirstWrite -1}
+		gmem {Type IO LastRead 75 FirstWrite -1}
 		mm {Type I LastRead 1 FirstWrite -1}
 		num_chirps {Type I LastRead 1 FirstWrite -1}
-		out_d_02_V_data_V {Type O LastRead -1 FirstWrite 4}
-		out_d_02_V_keep_V {Type O LastRead -1 FirstWrite 4}
-		out_d_02_V_strb_V {Type O LastRead -1 FirstWrite 4}
-		out_d_02_V_last_V {Type O LastRead -1 FirstWrite 4}
-		out_d_03_V_data_V {Type O LastRead -1 FirstWrite 4}
-		out_d_03_V_keep_V {Type O LastRead -1 FirstWrite 4}
-		out_d_03_V_strb_V {Type O LastRead -1 FirstWrite 4}
-		out_d_03_V_last_V {Type O LastRead -1 FirstWrite 4}
-		in_d_02_V_data_V {Type I LastRead 1 FirstWrite -1}
-		in_d_02_V_keep_V {Type I LastRead 1 FirstWrite -1}
-		in_d_02_V_strb_V {Type I LastRead 1 FirstWrite -1}
-		in_d_02_V_last_V {Type I LastRead 1 FirstWrite -1}
-		in_d_03_V_data_V {Type I LastRead 1 FirstWrite -1}
-		in_d_03_V_keep_V {Type I LastRead 1 FirstWrite -1}
-		in_d_03_V_strb_V {Type I LastRead 1 FirstWrite -1}
-		in_d_03_V_last_V {Type I LastRead 1 FirstWrite -1}
-		doppler_mask_stream {Type O LastRead -1 FirstWrite 2}
-		agg_tmp1_ids {Type I LastRead -1 FirstWrite -1}
+		out_d_01_V_data_V {Type O LastRead -1 FirstWrite 1}
+		out_d_01_V_keep_V {Type O LastRead -1 FirstWrite 1}
+		out_d_01_V_strb_V {Type O LastRead -1 FirstWrite 1}
+		out_d_01_V_last_V {Type O LastRead -1 FirstWrite 1}
+		in_d_01_V_data_V {Type I LastRead 1 FirstWrite -1}
+		in_d_01_V_keep_V {Type I LastRead 1 FirstWrite -1}
+		in_d_01_V_strb_V {Type I LastRead 1 FirstWrite -1}
+		in_d_01_V_last_V {Type I LastRead 1 FirstWrite -1}
+		doppler_mask_stream {Type O LastRead -1 FirstWrite 1}
 		mask_seqs {Type IO LastRead -1 FirstWrite -1}
 		seqs_done {Type IO LastRead -1 FirstWrite -1}
 		hamming_window_256_real {Type I LastRead -1 FirstWrite -1}}
 	aie_range_consume {
-		in_r_00_V_data_V {Type I LastRead 18 FirstWrite -1}
-		in_r_00_V_keep_V {Type I LastRead 18 FirstWrite -1}
-		in_r_00_V_strb_V {Type I LastRead 18 FirstWrite -1}
-		in_r_00_V_last_V {Type I LastRead 18 FirstWrite -1}
-		in_r_01_V_data_V {Type I LastRead 18 FirstWrite -1}
-		in_r_01_V_keep_V {Type I LastRead 18 FirstWrite -1}
-		in_r_01_V_strb_V {Type I LastRead 18 FirstWrite -1}
-		in_r_01_V_last_V {Type I LastRead 18 FirstWrite -1}
-		mask_stream {Type O LastRead -1 FirstWrite 39}
-		gmem {Type O LastRead 20 FirstWrite 4}
+		in_r_00_V_data_V {Type I LastRead 1 FirstWrite -1}
+		in_r_00_V_keep_V {Type I LastRead 1 FirstWrite -1}
+		in_r_00_V_strb_V {Type I LastRead 1 FirstWrite -1}
+		in_r_00_V_last_V {Type I LastRead 1 FirstWrite -1}
+		mask_stream {Type O LastRead -1 FirstWrite 38}
+		gmem {Type O LastRead 3 FirstWrite 2}
 		mm {Type I LastRead 0 FirstWrite -1}
-		num_chirps {Type I LastRead 0 FirstWrite -1}
-		agg_tmp1_ids {Type I LastRead -1 FirstWrite -1}}
+		num_chirps {Type I LastRead 0 FirstWrite -1}}
 	aie_range_consume_Pipeline_VITIS_LOOP_102_3 {
 		in_r_00_V_data_V {Type I LastRead 1 FirstWrite -1}
 		in_r_00_V_keep_V {Type I LastRead 1 FirstWrite -1}
 		in_r_00_V_strb_V {Type I LastRead 1 FirstWrite -1}
 		in_r_00_V_last_V {Type I LastRead 1 FirstWrite -1}
-		mask_head {Type O LastRead -1 FirstWrite 1}
-		in_r_01_V_data_V {Type I LastRead 1 FirstWrite -1}
-		in_r_01_V_keep_V {Type I LastRead 1 FirstWrite -1}
-		in_r_01_V_strb_V {Type I LastRead 1 FirstWrite -1}
-		in_r_01_V_last_V {Type I LastRead 1 FirstWrite -1}}
+		mask_head {Type O LastRead -1 FirstWrite 1}}
 	aie_range_consume_Pipeline_VITIS_LOOP_10_1 {
 		mask_head {Type I LastRead 0 FirstWrite -1}
-		adr_buf {Type O LastRead -1 FirstWrite 2}
-		n_out {Type O LastRead -1 FirstWrite 2}}
-	aie_range_consume_Pipeline_VITIS_LOOP_112_4 {
-		n_reload {Type I LastRead 0 FirstWrite -1}
-		adr_buf {Type I LastRead 0 FirstWrite -1}
-		seq {Type I LastRead 0 FirstWrite -1}
-		zext_ln138 {Type I LastRead 0 FirstWrite -1}
+		adr_buf {Type O LastRead -1 FirstWrite 1}
+		n_out {Type O LastRead -1 FirstWrite 1}}
+	aie_range_consume_Pipeline_VITIS_LOOP_120_5 {
+		in_r_00_V_data_V {Type I LastRead 1 FirstWrite -1}
+		in_r_00_V_keep_V {Type I LastRead 1 FirstWrite -1}
+		in_r_00_V_strb_V {Type I LastRead 1 FirstWrite -1}
+		in_r_00_V_last_V {Type I LastRead 1 FirstWrite -1}
+		buf_15_out {Type O LastRead -1 FirstWrite 0}
+		buf_14_out {Type O LastRead -1 FirstWrite 0}
+		buf_13_out {Type O LastRead -1 FirstWrite 0}
+		buf_12_out {Type O LastRead -1 FirstWrite 0}
+		buf_11_out {Type O LastRead -1 FirstWrite 0}
+		buf_10_out {Type O LastRead -1 FirstWrite 0}
+		buf_9_out {Type O LastRead -1 FirstWrite 0}
+		buf_8_out {Type O LastRead -1 FirstWrite 0}
+		buf_7_out {Type O LastRead -1 FirstWrite 0}
+		buf_6_out {Type O LastRead -1 FirstWrite 0}
+		buf_5_out {Type O LastRead -1 FirstWrite 0}
+		buf_4_out {Type O LastRead -1 FirstWrite 0}
+		buf_3_out {Type O LastRead -1 FirstWrite 0}
+		buf_2_out {Type O LastRead -1 FirstWrite 0}
+		buf_1_out {Type O LastRead -1 FirstWrite 0}
+		buf_out {Type O LastRead -1 FirstWrite 0}}
+	aie_range_consume_Pipeline_VITIS_LOOP_130_6 {
+		buf_reload {Type I LastRead 0 FirstWrite -1}
+		buf_1_reload {Type I LastRead 0 FirstWrite -1}
+		buf_2_reload {Type I LastRead 0 FirstWrite -1}
+		buf_3_reload {Type I LastRead 0 FirstWrite -1}
+		buf_4_reload {Type I LastRead 0 FirstWrite -1}
+		buf_5_reload {Type I LastRead 0 FirstWrite -1}
+		buf_6_reload {Type I LastRead 0 FirstWrite -1}
+		buf_7_reload {Type I LastRead 0 FirstWrite -1}
+		buf_8_reload {Type I LastRead 0 FirstWrite -1}
+		buf_9_reload {Type I LastRead 0 FirstWrite -1}
+		buf_10_reload {Type I LastRead 0 FirstWrite -1}
+		buf_11_reload {Type I LastRead 0 FirstWrite -1}
+		buf_12_reload {Type I LastRead 0 FirstWrite -1}
+		buf_13_reload {Type I LastRead 0 FirstWrite -1}
+		buf_14_reload {Type I LastRead 0 FirstWrite -1}
+		buf_15_reload {Type I LastRead 0 FirstWrite -1}
+		shl_ln2 {Type I LastRead 0 FirstWrite -1}
 		mm {Type I LastRead 0 FirstWrite -1}
-		gmem {Type O LastRead 20 FirstWrite 4}
-		in_r_00_V_data_V {Type I LastRead 18 FirstWrite -1}
-		in_r_00_V_keep_V {Type I LastRead 18 FirstWrite -1}
-		in_r_00_V_strb_V {Type I LastRead 18 FirstWrite -1}
-		in_r_00_V_last_V {Type I LastRead 18 FirstWrite -1}
-		in_r_01_V_data_V {Type I LastRead 18 FirstWrite -1}
-		in_r_01_V_keep_V {Type I LastRead 18 FirstWrite -1}
-		in_r_01_V_strb_V {Type I LastRead 18 FirstWrite -1}
-		in_r_01_V_last_V {Type I LastRead 18 FirstWrite -1}}
+		gmem {Type O LastRead 3 FirstWrite 2}}
 	seq_generator {
 		mask_stream {Type I LastRead 1 FirstWrite -1}
 		idx_stream {Type O LastRead -1 FirstWrite 1}
+		num_chirps {Type I LastRead 0 FirstWrite -1}
 		mask_seqs {Type IO LastRead -1 FirstWrite -1}
 		seqs_done {Type IO LastRead -1 FirstWrite -1}}
-	seq_generator_Pipeline_VITIS_LOOP_49_2 {
+	seq_generator_Pipeline_VITIS_LOOP_50_2 {
 		current_mask {Type I LastRead 0 FirstWrite -1}
 		mask_seq {Type I LastRead 0 FirstWrite -1}
 		idx_stream {Type O LastRead -1 FirstWrite 1}}
 	doppler {
-		gmem {Type IO LastRead 27 FirstWrite -1}
+		gmem {Type IO LastRead 75 FirstWrite -1}
 		mm {Type I LastRead 0 FirstWrite -1}
 		idx_stream {Type I LastRead 1 FirstWrite -1}
-		out_d_02_V_data_V {Type O LastRead -1 FirstWrite 4}
-		out_d_02_V_keep_V {Type O LastRead -1 FirstWrite 4}
-		out_d_02_V_strb_V {Type O LastRead -1 FirstWrite 4}
-		out_d_02_V_last_V {Type O LastRead -1 FirstWrite 4}
-		out_d_03_V_data_V {Type O LastRead -1 FirstWrite 4}
-		out_d_03_V_keep_V {Type O LastRead -1 FirstWrite 4}
-		out_d_03_V_strb_V {Type O LastRead -1 FirstWrite 4}
-		out_d_03_V_last_V {Type O LastRead -1 FirstWrite 4}
-		in_d_02_V_data_V {Type I LastRead 1 FirstWrite -1}
-		in_d_02_V_keep_V {Type I LastRead 1 FirstWrite -1}
-		in_d_02_V_strb_V {Type I LastRead 1 FirstWrite -1}
-		in_d_02_V_last_V {Type I LastRead 1 FirstWrite -1}
-		in_d_03_V_data_V {Type I LastRead 1 FirstWrite -1}
-		in_d_03_V_keep_V {Type I LastRead 1 FirstWrite -1}
-		in_d_03_V_strb_V {Type I LastRead 1 FirstWrite -1}
-		in_d_03_V_last_V {Type I LastRead 1 FirstWrite -1}
-		doppler_mask_stream {Type O LastRead -1 FirstWrite 2}
+		out_d_01_V_data_V {Type O LastRead -1 FirstWrite 1}
+		out_d_01_V_keep_V {Type O LastRead -1 FirstWrite 1}
+		out_d_01_V_strb_V {Type O LastRead -1 FirstWrite 1}
+		out_d_01_V_last_V {Type O LastRead -1 FirstWrite 1}
+		in_d_01_V_data_V {Type I LastRead 1 FirstWrite -1}
+		in_d_01_V_keep_V {Type I LastRead 1 FirstWrite -1}
+		in_d_01_V_strb_V {Type I LastRead 1 FirstWrite -1}
+		in_d_01_V_last_V {Type I LastRead 1 FirstWrite -1}
+		doppler_mask_stream {Type O LastRead -1 FirstWrite 1}
 		hamming_window_256_real {Type I LastRead -1 FirstWrite -1}}
-	doppler_Pipeline_VITIS_LOOP_97_2_VITIS_LOOP_103_3 {
-		window {Type O LastRead -1 FirstWrite 12}
-		zext_ln100 {Type I LastRead 0 FirstWrite -1}
+	doppler_Pipeline_VITIS_LOOP_112_2_VITIS_LOOP_118_3 {
+		zext_ln115 {Type I LastRead 0 FirstWrite -1}
+		window {Type O LastRead -1 FirstWrite 75}
 		mm {Type I LastRead 0 FirstWrite -1}
-		gmem {Type I LastRead 11 FirstWrite -1}}
+		gmem {Type I LastRead 75 FirstWrite -1}}
 	doppler_forward_one {
-		in_adc0 {Type I LastRead 2 FirstWrite -1}
+		in_adc0 {Type I LastRead 1 FirstWrite -1}
 		in_adc0_offset {Type I LastRead 0 FirstWrite -1}
-		out_d_02_V_data_V {Type O LastRead -1 FirstWrite 4}
-		out_d_02_V_keep_V {Type O LastRead -1 FirstWrite 4}
-		out_d_02_V_strb_V {Type O LastRead -1 FirstWrite 4}
-		out_d_02_V_last_V {Type O LastRead -1 FirstWrite 4}
-		out_d_03_V_data_V {Type O LastRead -1 FirstWrite 4}
-		out_d_03_V_keep_V {Type O LastRead -1 FirstWrite 4}
-		out_d_03_V_strb_V {Type O LastRead -1 FirstWrite 4}
-		out_d_03_V_last_V {Type O LastRead -1 FirstWrite 4}
+		out_d_01_V_data_V {Type O LastRead -1 FirstWrite 1}
+		out_d_01_V_keep_V {Type O LastRead -1 FirstWrite 1}
+		out_d_01_V_strb_V {Type O LastRead -1 FirstWrite 1}
+		out_d_01_V_last_V {Type O LastRead -1 FirstWrite 1}
 		hamming_window_256_real {Type I LastRead -1 FirstWrite -1}}
 	aie_consume_doppler {
-		in_d_02_V_data_V {Type I LastRead 1 FirstWrite -1}
-		in_d_02_V_keep_V {Type I LastRead 1 FirstWrite -1}
-		in_d_02_V_strb_V {Type I LastRead 1 FirstWrite -1}
-		in_d_02_V_last_V {Type I LastRead 1 FirstWrite -1}
-		in_d_03_V_data_V {Type I LastRead 1 FirstWrite -1}
-		in_d_03_V_keep_V {Type I LastRead 1 FirstWrite -1}
-		in_d_03_V_strb_V {Type I LastRead 1 FirstWrite -1}
-		in_d_03_V_last_V {Type I LastRead 1 FirstWrite -1}
-		doppler_mask_stream {Type O LastRead -1 FirstWrite 2}
-		gmem {Type O LastRead 27 FirstWrite 11}
+		in_d_01_V_data_V {Type I LastRead 1 FirstWrite -1}
+		in_d_01_V_keep_V {Type I LastRead 1 FirstWrite -1}
+		in_d_01_V_strb_V {Type I LastRead 1 FirstWrite -1}
+		in_d_01_V_last_V {Type I LastRead 1 FirstWrite -1}
+		doppler_mask_stream {Type O LastRead -1 FirstWrite 1}
+		gmem {Type O LastRead 4 FirstWrite 3}
 		mm {Type I LastRead 10 FirstWrite -1}
 		seq {Type I LastRead 10 FirstWrite -1}
 		ind {Type I LastRead 10 FirstWrite -1}}
 	aie_consume_doppler_Pipeline_1 {
-		histogram {Type O LastRead -1 FirstWrite 1}}
-	aie_consume_doppler_Pipeline_VITIS_LOOP_188_1 {
-		in_d_02_V_data_V {Type I LastRead 1 FirstWrite -1}
-		in_d_02_V_keep_V {Type I LastRead 1 FirstWrite -1}
-		in_d_02_V_strb_V {Type I LastRead 1 FirstWrite -1}
-		in_d_02_V_last_V {Type I LastRead 1 FirstWrite -1}
-		in_d_03_V_data_V {Type I LastRead 1 FirstWrite -1}
-		in_d_03_V_keep_V {Type I LastRead 1 FirstWrite -1}
-		in_d_03_V_strb_V {Type I LastRead 1 FirstWrite -1}
-		in_d_03_V_last_V {Type I LastRead 1 FirstWrite -1}
+		histogram {Type O LastRead -1 FirstWrite 0}}
+	aie_consume_doppler_Pipeline_VITIS_LOOP_206_1 {
+		in_data_imag_7 {Type O LastRead -1 FirstWrite 1}
+		in_data_imag_6 {Type O LastRead -1 FirstWrite 1}
+		in_data_imag_5 {Type O LastRead -1 FirstWrite 1}
+		in_data_imag_4 {Type O LastRead -1 FirstWrite 1}
+		in_data_imag_3 {Type O LastRead -1 FirstWrite 1}
+		in_data_imag_2 {Type O LastRead -1 FirstWrite 1}
+		in_data_imag_1 {Type O LastRead -1 FirstWrite 1}
+		in_data_imag {Type O LastRead -1 FirstWrite 1}
+		in_data_real_7 {Type O LastRead -1 FirstWrite 1}
+		in_data_real_6 {Type O LastRead -1 FirstWrite 1}
+		in_data_real_5 {Type O LastRead -1 FirstWrite 1}
+		in_data_real_4 {Type O LastRead -1 FirstWrite 1}
+		in_data_real_3 {Type O LastRead -1 FirstWrite 1}
+		in_data_real_2 {Type O LastRead -1 FirstWrite 1}
+		in_data_real_1 {Type O LastRead -1 FirstWrite 1}
 		in_data_real {Type O LastRead -1 FirstWrite 1}
-		in_data_imag {Type O LastRead -1 FirstWrite 1}}
-	aie_consume_doppler_Pipeline_VITIS_LOOP_199_2 {
+		in_d_01_V_data_V {Type I LastRead 1 FirstWrite -1}
+		in_d_01_V_keep_V {Type I LastRead 1 FirstWrite -1}
+		in_d_01_V_strb_V {Type I LastRead 1 FirstWrite -1}
+		in_d_01_V_last_V {Type I LastRead 1 FirstWrite -1}}
+	aie_consume_doppler_Pipeline_VITIS_LOOP_213_2 {
+		in_data_mag_7 {Type O LastRead -1 FirstWrite 2}
+		in_data_mag_6 {Type O LastRead -1 FirstWrite 2}
+		in_data_mag_5 {Type O LastRead -1 FirstWrite 2}
+		in_data_mag_4 {Type O LastRead -1 FirstWrite 2}
+		in_data_mag_3 {Type O LastRead -1 FirstWrite 2}
+		in_data_mag_2 {Type O LastRead -1 FirstWrite 2}
+		in_data_mag_1 {Type O LastRead -1 FirstWrite 2}
+		in_data_mag {Type O LastRead -1 FirstWrite 2}
 		in_data_real {Type I LastRead 0 FirstWrite -1}
+		in_data_real_1 {Type I LastRead 0 FirstWrite -1}
+		in_data_real_2 {Type I LastRead 0 FirstWrite -1}
+		in_data_real_3 {Type I LastRead 0 FirstWrite -1}
+		in_data_real_4 {Type I LastRead 0 FirstWrite -1}
+		in_data_real_5 {Type I LastRead 0 FirstWrite -1}
+		in_data_real_6 {Type I LastRead 0 FirstWrite -1}
+		in_data_real_7 {Type I LastRead 0 FirstWrite -1}
 		in_data_imag {Type I LastRead 0 FirstWrite -1}
-		in_data_mag {Type O LastRead -1 FirstWrite 4}
-		mean_acc_out {Type O LastRead -1 FirstWrite 3}}
-	aie_consume_doppler_Pipeline_VITIS_LOOP_235_3 {
+		in_data_imag_1 {Type I LastRead 0 FirstWrite -1}
+		in_data_imag_2 {Type I LastRead 0 FirstWrite -1}
+		in_data_imag_3 {Type I LastRead 0 FirstWrite -1}
+		in_data_imag_4 {Type I LastRead 0 FirstWrite -1}
+		in_data_imag_5 {Type I LastRead 0 FirstWrite -1}
+		in_data_imag_6 {Type I LastRead 0 FirstWrite -1}
+		in_data_imag_7 {Type I LastRead 0 FirstWrite -1}
+		mean_acc_out {Type O LastRead -1 FirstWrite 1}}
+	aie_consume_doppler_Pipeline_VITIS_LOOP_249_3 {
 		mean_u {Type I LastRead 0 FirstWrite -1}
-		scale_q24_out {Type O LastRead -1 FirstWrite 0}}
-	aie_consume_doppler_Pipeline_VITIS_LOOP_245_4 {
+		scale_q24_out {Type O LastRead -1 FirstWrite 1}}
+	aie_consume_doppler_Pipeline_VITIS_LOOP_259_4 {
 		in_data_mag {Type I LastRead 0 FirstWrite -1}
-		zext_ln247 {Type I LastRead 0 FirstWrite -1}
-		histogram {Type IO LastRead 6 FirstWrite 8}}
-	aie_consume_doppler_Pipeline_VITIS_LOOP_256_5 {
+		in_data_mag_1 {Type I LastRead 0 FirstWrite -1}
+		in_data_mag_2 {Type I LastRead 0 FirstWrite -1}
+		in_data_mag_3 {Type I LastRead 0 FirstWrite -1}
+		in_data_mag_4 {Type I LastRead 0 FirstWrite -1}
+		in_data_mag_5 {Type I LastRead 0 FirstWrite -1}
+		in_data_mag_6 {Type I LastRead 0 FirstWrite -1}
+		in_data_mag_7 {Type I LastRead 0 FirstWrite -1}
+		zext_ln261 {Type I LastRead 0 FirstWrite -1}
+		histogram {Type IO LastRead 2 FirstWrite 3}}
+	aie_consume_doppler_Pipeline_VITIS_LOOP_270_5 {
 		histogram {Type I LastRead 1 FirstWrite -1}
 		i_9_out {Type O LastRead -1 FirstWrite 2}}
-	aie_consume_doppler_Pipeline_VITIS_LOOP_296_6 {
-		shl_ln2 {Type I LastRead 0 FirstWrite -1}
-		zext_ln296 {Type I LastRead 0 FirstWrite -1}
+	aie_consume_doppler_Pipeline_VITIS_LOOP_310_6 {
+		shl_ln4 {Type I LastRead 0 FirstWrite -1}
+		zext_ln310 {Type I LastRead 0 FirstWrite -1}
 		mm {Type I LastRead 0 FirstWrite -1}
-		in_data_mag {Type I LastRead 8 FirstWrite -1}
+		in_data_mag {Type I LastRead 1 FirstWrite -1}
 		threshold {Type I LastRead 0 FirstWrite -1}
-		in_data_real {Type I LastRead 17 FirstWrite -1}
-		in_data_imag {Type I LastRead 17 FirstWrite -1}
-		gmem {Type O LastRead 27 FirstWrite 11}
-		mask_out {Type O LastRead -1 FirstWrite 15}}
-	aie_consume_doppler_Pipeline_VITIS_LOOP_327_9 {
+		in_data_mag_1 {Type I LastRead 1 FirstWrite -1}
+		in_data_mag_2 {Type I LastRead 1 FirstWrite -1}
+		in_data_mag_3 {Type I LastRead 1 FirstWrite -1}
+		in_data_mag_4 {Type I LastRead 1 FirstWrite -1}
+		in_data_mag_5 {Type I LastRead 1 FirstWrite -1}
+		in_data_mag_6 {Type I LastRead 1 FirstWrite -1}
+		in_data_mag_7 {Type I LastRead 1 FirstWrite -1}
+		in_data_real {Type I LastRead 3 FirstWrite -1}
+		in_data_imag {Type I LastRead 3 FirstWrite -1}
+		in_data_real_1 {Type I LastRead 3 FirstWrite -1}
+		in_data_imag_1 {Type I LastRead 3 FirstWrite -1}
+		in_data_real_2 {Type I LastRead 3 FirstWrite -1}
+		in_data_imag_2 {Type I LastRead 3 FirstWrite -1}
+		in_data_real_3 {Type I LastRead 3 FirstWrite -1}
+		in_data_imag_3 {Type I LastRead 3 FirstWrite -1}
+		in_data_real_4 {Type I LastRead 3 FirstWrite -1}
+		in_data_imag_4 {Type I LastRead 3 FirstWrite -1}
+		in_data_real_5 {Type I LastRead 3 FirstWrite -1}
+		in_data_imag_5 {Type I LastRead 3 FirstWrite -1}
+		in_data_real_6 {Type I LastRead 3 FirstWrite -1}
+		in_data_imag_6 {Type I LastRead 3 FirstWrite -1}
+		in_data_real_7 {Type I LastRead 3 FirstWrite -1}
+		in_data_imag_7 {Type I LastRead 3 FirstWrite -1}
+		gmem {Type O LastRead 4 FirstWrite 3}
+		mask_out {Type O LastRead -1 FirstWrite 76}}
+	aie_consume_doppler_Pipeline_VITIS_LOOP_341_9 {
 		in_data_mag {Type I LastRead 0 FirstWrite -1}
-		dmask {Type O LastRead -1 FirstWrite 2}}
-	aie_consume_doppler_Pipeline_VITIS_LOOP_335_10 {
+		in_data_mag_1 {Type I LastRead 0 FirstWrite -1}
+		in_data_mag_2 {Type I LastRead 0 FirstWrite -1}
+		in_data_mag_3 {Type I LastRead 0 FirstWrite -1}
+		in_data_mag_4 {Type I LastRead 0 FirstWrite -1}
+		in_data_mag_5 {Type I LastRead 0 FirstWrite -1}
+		in_data_mag_6 {Type I LastRead 0 FirstWrite -1}
+		in_data_mag_7 {Type I LastRead 0 FirstWrite -1}
+		dmask {Type O LastRead -1 FirstWrite 1}}
+	aie_consume_doppler_Pipeline_VITIS_LOOP_349_10 {
 		dmask {Type I LastRead 1 FirstWrite -1}
-		doppler_mask_stream {Type O LastRead -1 FirstWrite 2}}
+		doppler_mask_stream {Type O LastRead -1 FirstWrite 1}}
 	dummy {
 		doppler_mask_stream {Type I LastRead 1 FirstWrite -1}}
 	dummy_Pipeline_VITIS_LOOP_15_2 {
@@ -620,7 +570,7 @@ set PipelineEnableSignalInfo {[
 ]}
 
 set Spec2ImplPortList { 
-	gmem { m_axi {  { m_axi_gmem_AWVALID VALID 1 1 }  { m_axi_gmem_AWREADY READY 0 1 }  { m_axi_gmem_AWADDR ADDR 1 64 }  { m_axi_gmem_AWID ID 1 1 }  { m_axi_gmem_AWLEN SIZE 1 8 }  { m_axi_gmem_AWSIZE BURST 1 3 }  { m_axi_gmem_AWBURST LOCK 1 2 }  { m_axi_gmem_AWLOCK CACHE 1 2 }  { m_axi_gmem_AWCACHE PROT 1 4 }  { m_axi_gmem_AWPROT QOS 1 3 }  { m_axi_gmem_AWQOS REGION 1 4 }  { m_axi_gmem_AWREGION USER 1 4 }  { m_axi_gmem_AWUSER DATA 1 1 }  { m_axi_gmem_WVALID VALID 1 1 }  { m_axi_gmem_WREADY READY 0 1 }  { m_axi_gmem_WDATA FIFONUM 1 32 }  { m_axi_gmem_WSTRB STRB 1 4 }  { m_axi_gmem_WLAST LAST 1 1 }  { m_axi_gmem_WID ID 1 1 }  { m_axi_gmem_WUSER DATA 1 1 }  { m_axi_gmem_ARVALID VALID 1 1 }  { m_axi_gmem_ARREADY READY 0 1 }  { m_axi_gmem_ARADDR ADDR 1 64 }  { m_axi_gmem_ARID ID 1 1 }  { m_axi_gmem_ARLEN SIZE 1 8 }  { m_axi_gmem_ARSIZE BURST 1 3 }  { m_axi_gmem_ARBURST LOCK 1 2 }  { m_axi_gmem_ARLOCK CACHE 1 2 }  { m_axi_gmem_ARCACHE PROT 1 4 }  { m_axi_gmem_ARPROT QOS 1 3 }  { m_axi_gmem_ARQOS REGION 1 4 }  { m_axi_gmem_ARREGION USER 1 4 }  { m_axi_gmem_ARUSER DATA 1 1 }  { m_axi_gmem_RVALID VALID 0 1 }  { m_axi_gmem_RREADY READY 1 1 }  { m_axi_gmem_RDATA FIFONUM 0 32 }  { m_axi_gmem_RLAST LAST 0 1 }  { m_axi_gmem_RID ID 0 1 }  { m_axi_gmem_RUSER DATA 0 1 }  { m_axi_gmem_RRESP RESP 0 2 }  { m_axi_gmem_BVALID VALID 0 1 }  { m_axi_gmem_BREADY READY 1 1 }  { m_axi_gmem_BRESP RESP 0 2 }  { m_axi_gmem_BID ID 0 1 }  { m_axi_gmem_BUSER DATA 0 1 } } }
+	gmem { m_axi {  { m_axi_gmem_AWVALID VALID 1 1 }  { m_axi_gmem_AWREADY READY 0 1 }  { m_axi_gmem_AWADDR ADDR 1 64 }  { m_axi_gmem_AWID ID 1 1 }  { m_axi_gmem_AWLEN SIZE 1 8 }  { m_axi_gmem_AWSIZE BURST 1 3 }  { m_axi_gmem_AWBURST LOCK 1 2 }  { m_axi_gmem_AWLOCK CACHE 1 2 }  { m_axi_gmem_AWCACHE PROT 1 4 }  { m_axi_gmem_AWPROT QOS 1 3 }  { m_axi_gmem_AWQOS REGION 1 4 }  { m_axi_gmem_AWREGION USER 1 4 }  { m_axi_gmem_AWUSER DATA 1 1 }  { m_axi_gmem_WVALID VALID 1 1 }  { m_axi_gmem_WREADY READY 0 1 }  { m_axi_gmem_WDATA FIFONUM 1 512 }  { m_axi_gmem_WSTRB STRB 1 64 }  { m_axi_gmem_WLAST LAST 1 1 }  { m_axi_gmem_WID ID 1 1 }  { m_axi_gmem_WUSER DATA 1 1 }  { m_axi_gmem_ARVALID VALID 1 1 }  { m_axi_gmem_ARREADY READY 0 1 }  { m_axi_gmem_ARADDR ADDR 1 64 }  { m_axi_gmem_ARID ID 1 1 }  { m_axi_gmem_ARLEN SIZE 1 8 }  { m_axi_gmem_ARSIZE BURST 1 3 }  { m_axi_gmem_ARBURST LOCK 1 2 }  { m_axi_gmem_ARLOCK CACHE 1 2 }  { m_axi_gmem_ARCACHE PROT 1 4 }  { m_axi_gmem_ARPROT QOS 1 3 }  { m_axi_gmem_ARQOS REGION 1 4 }  { m_axi_gmem_ARREGION USER 1 4 }  { m_axi_gmem_ARUSER DATA 1 1 }  { m_axi_gmem_RVALID VALID 0 1 }  { m_axi_gmem_RREADY READY 1 1 }  { m_axi_gmem_RDATA FIFONUM 0 512 }  { m_axi_gmem_RLAST LAST 0 1 }  { m_axi_gmem_RID ID 0 1 }  { m_axi_gmem_RUSER DATA 0 1 }  { m_axi_gmem_RRESP RESP 0 2 }  { m_axi_gmem_BVALID VALID 0 1 }  { m_axi_gmem_BREADY READY 1 1 }  { m_axi_gmem_BRESP RESP 0 2 }  { m_axi_gmem_BID ID 0 1 }  { m_axi_gmem_BUSER DATA 0 1 } } }
 	in_adc0_V_data_V { axis {  { in_adc0_TDATA in_data 0 64 } } }
 	in_adc0_V_keep_V { axis {  { in_adc0_TKEEP in_data 0 8 } } }
 	in_adc0_V_strb_V { axis {  { in_adc0_TSTRB in_data 0 8 } } }
@@ -629,34 +579,18 @@ set Spec2ImplPortList {
 	out_r_00_V_keep_V { axis {  { out_r_00_TKEEP out_data 1 4 } } }
 	out_r_00_V_strb_V { axis {  { out_r_00_TSTRB out_data 1 4 } } }
 	out_r_00_V_last_V { axis {  { out_r_00_TLAST out_data 1 1 }  { out_r_00_TVALID out_vld 1 1 }  { out_r_00_TREADY out_acc 0 1 } } }
-	out_r_01_V_data_V { axis {  { out_r_01_TDATA out_data 1 32 } } }
-	out_r_01_V_keep_V { axis {  { out_r_01_TKEEP out_data 1 4 } } }
-	out_r_01_V_strb_V { axis {  { out_r_01_TSTRB out_data 1 4 } } }
-	out_r_01_V_last_V { axis {  { out_r_01_TLAST out_data 1 1 }  { out_r_01_TVALID out_vld 1 1 }  { out_r_01_TREADY out_acc 0 1 } } }
 	in_r_00_V_data_V { axis {  { in_r_00_TDATA in_data 0 32 } } }
 	in_r_00_V_keep_V { axis {  { in_r_00_TKEEP in_data 0 4 } } }
 	in_r_00_V_strb_V { axis {  { in_r_00_TSTRB in_data 0 4 } } }
 	in_r_00_V_last_V { axis {  { in_r_00_TLAST in_data 0 1 }  { in_r_00_TVALID in_vld 0 1 }  { in_r_00_TREADY in_acc 1 1 } } }
-	in_r_01_V_data_V { axis {  { in_r_01_TDATA in_data 0 32 } } }
-	in_r_01_V_keep_V { axis {  { in_r_01_TKEEP in_data 0 4 } } }
-	in_r_01_V_strb_V { axis {  { in_r_01_TSTRB in_data 0 4 } } }
-	in_r_01_V_last_V { axis {  { in_r_01_TLAST in_data 0 1 }  { in_r_01_TVALID in_vld 0 1 }  { in_r_01_TREADY in_acc 1 1 } } }
-	out_d_02_V_data_V { axis {  { out_d_02_TDATA out_data 1 32 } } }
-	out_d_02_V_keep_V { axis {  { out_d_02_TKEEP out_data 1 4 } } }
-	out_d_02_V_strb_V { axis {  { out_d_02_TSTRB out_data 1 4 } } }
-	out_d_02_V_last_V { axis {  { out_d_02_TLAST out_data 1 1 }  { out_d_02_TVALID out_vld 1 1 }  { out_d_02_TREADY out_acc 0 1 } } }
-	out_d_03_V_data_V { axis {  { out_d_03_TDATA out_data 1 32 } } }
-	out_d_03_V_keep_V { axis {  { out_d_03_TKEEP out_data 1 4 } } }
-	out_d_03_V_strb_V { axis {  { out_d_03_TSTRB out_data 1 4 } } }
-	out_d_03_V_last_V { axis {  { out_d_03_TLAST out_data 1 1 }  { out_d_03_TVALID out_vld 1 1 }  { out_d_03_TREADY out_acc 0 1 } } }
-	in_d_02_V_data_V { axis {  { in_d_02_TDATA in_data 0 32 } } }
-	in_d_02_V_keep_V { axis {  { in_d_02_TKEEP in_data 0 4 } } }
-	in_d_02_V_strb_V { axis {  { in_d_02_TSTRB in_data 0 4 } } }
-	in_d_02_V_last_V { axis {  { in_d_02_TLAST in_data 0 1 }  { in_d_02_TVALID in_vld 0 1 }  { in_d_02_TREADY in_acc 1 1 } } }
-	in_d_03_V_data_V { axis {  { in_d_03_TDATA in_data 0 32 } } }
-	in_d_03_V_keep_V { axis {  { in_d_03_TKEEP in_data 0 4 } } }
-	in_d_03_V_strb_V { axis {  { in_d_03_TSTRB in_data 0 4 } } }
-	in_d_03_V_last_V { axis {  { in_d_03_TLAST in_data 0 1 }  { in_d_03_TVALID in_vld 0 1 }  { in_d_03_TREADY in_acc 1 1 } } }
+	out_d_01_V_data_V { axis {  { out_d_01_TDATA out_data 1 32 } } }
+	out_d_01_V_keep_V { axis {  { out_d_01_TKEEP out_data 1 4 } } }
+	out_d_01_V_strb_V { axis {  { out_d_01_TSTRB out_data 1 4 } } }
+	out_d_01_V_last_V { axis {  { out_d_01_TLAST out_data 1 1 }  { out_d_01_TVALID out_vld 1 1 }  { out_d_01_TREADY out_acc 0 1 } } }
+	in_d_01_V_data_V { axis {  { in_d_01_TDATA in_data 0 32 } } }
+	in_d_01_V_keep_V { axis {  { in_d_01_TKEEP in_data 0 4 } } }
+	in_d_01_V_strb_V { axis {  { in_d_01_TSTRB in_data 0 4 } } }
+	in_d_01_V_last_V { axis {  { in_d_01_TLAST in_data 0 1 }  { in_d_01_TVALID in_vld 0 1 }  { in_d_01_TREADY in_acc 1 1 } } }
 }
 
 set maxi_interface_dict [dict create]
@@ -668,12 +602,12 @@ set fifoSchedulingInfoList {
 
 # RTL bus port read request latency information:
 set busReadReqLatencyList { 
-	{ gmem 1 }
+	{ gmem 64 }
 }
 
 # RTL bus port write response latency information:
 set busWriteResLatencyList { 
-	{ gmem 1 }
+	{ gmem 64 }
 }
 
 # RTL array port load latency information:

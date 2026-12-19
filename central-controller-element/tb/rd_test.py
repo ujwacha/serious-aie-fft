@@ -17,7 +17,8 @@ The file layout matches the testbench:
 
     adc.txt              one chirp per 2048 lines, 256 chirps
     windowed{0,1}.txt    HLS range-window output, even/odd samples
-    aie{0,1}.txt         AIE 2048-point range FFT output, even/odd samples
+    aie0.txt             AIE 2048-point range FFT output, single stream:
+                         64 mask words then every kept block, in order
     dop_win{0,1}.txt     HLS Doppler-window output, even/odd samples
     dop_win_exp{0,1}.txt expected Doppler-window output
     doppler{0,1}.txt     256-point Doppler FFT input, even/odd samples
@@ -150,9 +151,12 @@ def frame_threshold(spec: list[complex]) -> int:
     """Reproduce aie_consume_doppler()'s per-frame threshold exactly.
 
     The kernel computes mean power, a 64-bin histogram over [0, 4*mean], the
-    median bin, and the median power at the bin centre, then scales it by the
-    8.393 dB power margin.  The C++ code mixes int, double and float, so the
-    rounding/truncation is reproduced step by step.
+    median bin, and then the threshold in pure integer fixed point:
+
+        threshold = (2*median_bin + 1) * mean * 884 >> 12
+
+    where 884/4096 is the 8.393 dB margin divided by 32.  This matches
+    doppler_part.cpp bit for bit.
     """
     powers = [min(int(v.real) * int(v.real) + int(v.imag) * int(v.imag),
                   INT32_MAX) for v in spec]
@@ -172,12 +176,11 @@ def frame_threshold(spec: list[complex]) -> int:
             median_bin = i
             break
 
-    # int32_t bin_width  = (4.0 * mean) / 64.0;          // double -> int32
-    # int32_t median_mag = (median_bin + 0.5f) * bin_width; // float -> int32
-    # int32_t threshold  = median_mag * kThrMagMult;       // float -> int32
-    bin_width = int((4.0 * mean) / 64.0)
-    median_power = int(f32(f32(median_bin + 0.5) * f32(bin_width)))
-    return int(f32(f32(median_power) * f32(THRESHOLD_MARGIN)))
+    mean_u = mean if mean > 0 else 1
+    thr_q12 = 884                       # round(6.9072 / 32 * 4096)
+    a = median_bin * 2 + 1              # 1 .. 127
+    thr64 = (a * mean_u * thr_q12) >> 12
+    return min(thr64, 0xFFFFFFFF)
 
 
 def apply_window(frame: list[complex], win: list[int]) -> list[complex]:
@@ -311,44 +314,32 @@ def load_aie_range(chirps: int):
     Returns cube[chirp][range] and the per-chirp 128-bit block masks.
     """
     out0 = read_iq(WORK / "aie0.txt")
-    out1 = read_iq(WORK / "aie1.txt")
     cube = [[0j] * N_RANGE for _ in range(chirps)]
     masks: list[list[bool]] = []
-    o0 = o1 = 0
+    o0 = 0
 
     for c in range(chirps):
-        if o0 + 64 > len(out0) or o1 + 64 > len(out1):
+        if o0 + 64 > len(out0):
             raise SystemExit(f"AIE range output truncated at chirp {c}")
         flags = []
         for word in out0[o0:o0 + 64]:
             flags.append(word.real != 0)
             flags.append(word.imag != 0)
         masks.append(flags)
+        o0 += 64
 
-        kept = sum(flags)
-        n0 = 64 + ((kept + 1) // 2) * BLOCK
-        n1 = 64 + (kept // 2) * BLOCK
-        seg0 = out0[o0:o0 + n0]
-        seg1 = out1[o1:o1 + n1]
-        if len(seg0) != n0 or len(seg1) != n1:
-            raise SystemExit(f"AIE range stream misaligned at chirp {c}")
-
-        cur0 = cur1 = 64
-        turn = 0
+        # Single AIE-ML stream: every kept block follows the mask, in
+        # ascending block order, with no even/odd alternation.
         for block, keep in enumerate(flags):
             if not keep:
                 continue
-            got = seg0[cur0:cur0 + BLOCK] if turn == 0 else seg1[cur1:cur1 + BLOCK]
-            if turn == 0:
-                cur0 += BLOCK
-            else:
-                cur1 += BLOCK
-            turn ^= 1
+            got = out0[o0:o0 + BLOCK]
+            if len(got) != BLOCK:
+                raise SystemExit(f"AIE range stream misaligned at chirp {c}")
+            o0 += BLOCK
             base = block * BLOCK
             for j, value in enumerate(got):
                 cube[c][base + j] = value
-        o0 += n0
-        o1 += n1
 
     return cube, masks
 

@@ -258,14 +258,6 @@ unsigned int ap_apatb_out_r_00_V_strb_V_cap_bc;
 static AESL_RUNTIME_BC __xlx_out_r_00_V_strb_V_V_size_Reader("../tv/stream_size/stream_size_out_out_r_00_V_strb_V.dat");
 unsigned int ap_apatb_out_r_00_V_last_V_cap_bc;
 static AESL_RUNTIME_BC __xlx_out_r_00_V_last_V_V_size_Reader("../tv/stream_size/stream_size_out_out_r_00_V_last_V.dat");
-unsigned int ap_apatb_out_r_01_V_data_V_cap_bc;
-static AESL_RUNTIME_BC __xlx_out_r_01_V_data_V_V_size_Reader("../tv/stream_size/stream_size_out_out_r_01_V_data_V.dat");
-unsigned int ap_apatb_out_r_01_V_keep_V_cap_bc;
-static AESL_RUNTIME_BC __xlx_out_r_01_V_keep_V_V_size_Reader("../tv/stream_size/stream_size_out_out_r_01_V_keep_V.dat");
-unsigned int ap_apatb_out_r_01_V_strb_V_cap_bc;
-static AESL_RUNTIME_BC __xlx_out_r_01_V_strb_V_V_size_Reader("../tv/stream_size/stream_size_out_out_r_01_V_strb_V.dat");
-unsigned int ap_apatb_out_r_01_V_last_V_cap_bc;
-static AESL_RUNTIME_BC __xlx_out_r_01_V_last_V_V_size_Reader("../tv/stream_size/stream_size_out_out_r_01_V_last_V.dat");
 unsigned int ap_apatb_in_r_00_V_data_V_cap_bc;
 static AESL_RUNTIME_BC __xlx_in_r_00_V_data_V_V_size_Reader("../tv/stream_size/stream_size_in_in_r_00_V_data_V.dat");
 unsigned int ap_apatb_in_r_00_V_keep_V_cap_bc;
@@ -274,58 +266,35 @@ unsigned int ap_apatb_in_r_00_V_strb_V_cap_bc;
 static AESL_RUNTIME_BC __xlx_in_r_00_V_strb_V_V_size_Reader("../tv/stream_size/stream_size_in_in_r_00_V_strb_V.dat");
 unsigned int ap_apatb_in_r_00_V_last_V_cap_bc;
 static AESL_RUNTIME_BC __xlx_in_r_00_V_last_V_V_size_Reader("../tv/stream_size/stream_size_in_in_r_00_V_last_V.dat");
-unsigned int ap_apatb_in_r_01_V_data_V_cap_bc;
-static AESL_RUNTIME_BC __xlx_in_r_01_V_data_V_V_size_Reader("../tv/stream_size/stream_size_in_in_r_01_V_data_V.dat");
-unsigned int ap_apatb_in_r_01_V_keep_V_cap_bc;
-static AESL_RUNTIME_BC __xlx_in_r_01_V_keep_V_V_size_Reader("../tv/stream_size/stream_size_in_in_r_01_V_keep_V.dat");
-unsigned int ap_apatb_in_r_01_V_strb_V_cap_bc;
-static AESL_RUNTIME_BC __xlx_in_r_01_V_strb_V_V_size_Reader("../tv/stream_size/stream_size_in_in_r_01_V_strb_V.dat");
-unsigned int ap_apatb_in_r_01_V_last_V_cap_bc;
-static AESL_RUNTIME_BC __xlx_in_r_01_V_last_V_V_size_Reader("../tv/stream_size/stream_size_in_in_r_01_V_last_V.dat");
-unsigned int ap_apatb_out_d_02_V_data_V_cap_bc;
-static AESL_RUNTIME_BC __xlx_out_d_02_V_data_V_V_size_Reader("../tv/stream_size/stream_size_out_out_d_02_V_data_V.dat");
-unsigned int ap_apatb_out_d_02_V_keep_V_cap_bc;
-static AESL_RUNTIME_BC __xlx_out_d_02_V_keep_V_V_size_Reader("../tv/stream_size/stream_size_out_out_d_02_V_keep_V.dat");
-unsigned int ap_apatb_out_d_02_V_strb_V_cap_bc;
-static AESL_RUNTIME_BC __xlx_out_d_02_V_strb_V_V_size_Reader("../tv/stream_size/stream_size_out_out_d_02_V_strb_V.dat");
-unsigned int ap_apatb_out_d_02_V_last_V_cap_bc;
-static AESL_RUNTIME_BC __xlx_out_d_02_V_last_V_V_size_Reader("../tv/stream_size/stream_size_out_out_d_02_V_last_V.dat");
-unsigned int ap_apatb_out_d_03_V_data_V_cap_bc;
-static AESL_RUNTIME_BC __xlx_out_d_03_V_data_V_V_size_Reader("../tv/stream_size/stream_size_out_out_d_03_V_data_V.dat");
-unsigned int ap_apatb_out_d_03_V_keep_V_cap_bc;
-static AESL_RUNTIME_BC __xlx_out_d_03_V_keep_V_V_size_Reader("../tv/stream_size/stream_size_out_out_d_03_V_keep_V.dat");
-unsigned int ap_apatb_out_d_03_V_strb_V_cap_bc;
-static AESL_RUNTIME_BC __xlx_out_d_03_V_strb_V_V_size_Reader("../tv/stream_size/stream_size_out_out_d_03_V_strb_V.dat");
-unsigned int ap_apatb_out_d_03_V_last_V_cap_bc;
-static AESL_RUNTIME_BC __xlx_out_d_03_V_last_V_V_size_Reader("../tv/stream_size/stream_size_out_out_d_03_V_last_V.dat");
-unsigned int ap_apatb_in_d_02_V_data_V_cap_bc;
-static AESL_RUNTIME_BC __xlx_in_d_02_V_data_V_V_size_Reader("../tv/stream_size/stream_size_in_in_d_02_V_data_V.dat");
-unsigned int ap_apatb_in_d_02_V_keep_V_cap_bc;
-static AESL_RUNTIME_BC __xlx_in_d_02_V_keep_V_V_size_Reader("../tv/stream_size/stream_size_in_in_d_02_V_keep_V.dat");
-unsigned int ap_apatb_in_d_02_V_strb_V_cap_bc;
-static AESL_RUNTIME_BC __xlx_in_d_02_V_strb_V_V_size_Reader("../tv/stream_size/stream_size_in_in_d_02_V_strb_V.dat");
-unsigned int ap_apatb_in_d_02_V_last_V_cap_bc;
-static AESL_RUNTIME_BC __xlx_in_d_02_V_last_V_V_size_Reader("../tv/stream_size/stream_size_in_in_d_02_V_last_V.dat");
-unsigned int ap_apatb_in_d_03_V_data_V_cap_bc;
-static AESL_RUNTIME_BC __xlx_in_d_03_V_data_V_V_size_Reader("../tv/stream_size/stream_size_in_in_d_03_V_data_V.dat");
-unsigned int ap_apatb_in_d_03_V_keep_V_cap_bc;
-static AESL_RUNTIME_BC __xlx_in_d_03_V_keep_V_V_size_Reader("../tv/stream_size/stream_size_in_in_d_03_V_keep_V.dat");
-unsigned int ap_apatb_in_d_03_V_strb_V_cap_bc;
-static AESL_RUNTIME_BC __xlx_in_d_03_V_strb_V_V_size_Reader("../tv/stream_size/stream_size_in_in_d_03_V_strb_V.dat");
-unsigned int ap_apatb_in_d_03_V_last_V_cap_bc;
-static AESL_RUNTIME_BC __xlx_in_d_03_V_last_V_V_size_Reader("../tv/stream_size/stream_size_in_in_d_03_V_last_V.dat");
+unsigned int ap_apatb_out_d_01_V_data_V_cap_bc;
+static AESL_RUNTIME_BC __xlx_out_d_01_V_data_V_V_size_Reader("../tv/stream_size/stream_size_out_out_d_01_V_data_V.dat");
+unsigned int ap_apatb_out_d_01_V_keep_V_cap_bc;
+static AESL_RUNTIME_BC __xlx_out_d_01_V_keep_V_V_size_Reader("../tv/stream_size/stream_size_out_out_d_01_V_keep_V.dat");
+unsigned int ap_apatb_out_d_01_V_strb_V_cap_bc;
+static AESL_RUNTIME_BC __xlx_out_d_01_V_strb_V_V_size_Reader("../tv/stream_size/stream_size_out_out_d_01_V_strb_V.dat");
+unsigned int ap_apatb_out_d_01_V_last_V_cap_bc;
+static AESL_RUNTIME_BC __xlx_out_d_01_V_last_V_V_size_Reader("../tv/stream_size/stream_size_out_out_d_01_V_last_V.dat");
+unsigned int ap_apatb_in_d_01_V_data_V_cap_bc;
+static AESL_RUNTIME_BC __xlx_in_d_01_V_data_V_V_size_Reader("../tv/stream_size/stream_size_in_in_d_01_V_data_V.dat");
+unsigned int ap_apatb_in_d_01_V_keep_V_cap_bc;
+static AESL_RUNTIME_BC __xlx_in_d_01_V_keep_V_V_size_Reader("../tv/stream_size/stream_size_in_in_d_01_V_keep_V.dat");
+unsigned int ap_apatb_in_d_01_V_strb_V_cap_bc;
+static AESL_RUNTIME_BC __xlx_in_d_01_V_strb_V_V_size_Reader("../tv/stream_size/stream_size_in_in_d_01_V_strb_V.dat");
+unsigned int ap_apatb_in_d_01_V_last_V_cap_bc;
+static AESL_RUNTIME_BC __xlx_in_d_01_V_last_V_V_size_Reader("../tv/stream_size/stream_size_in_in_d_01_V_last_V.dat");
 using hls::sim::Byte;
-extern "C" void kernel(Byte<4>*, long long, volatile void *, volatile void *, volatile void *, volatile void *, volatile void *, volatile void *, volatile void *, volatile void *, volatile void *, volatile void *, volatile void *, volatile void *, volatile void *, volatile void *, volatile void *, volatile void *, volatile void *, volatile void *, volatile void *, volatile void *, volatile void *, volatile void *, volatile void *, volatile void *, volatile void *, volatile void *, volatile void *, volatile void *, volatile void *, volatile void *, volatile void *, volatile void *, volatile void *, volatile void *, volatile void *, volatile void *, int);
-extern "C" void apatb_kernel_hw(volatile void * __xlx_apatb_param_mm, volatile void * __xlx_apatb_param_in_adc0_V_data_V, volatile void * __xlx_apatb_param_in_adc0_V_keep_V, volatile void * __xlx_apatb_param_in_adc0_V_strb_V, volatile void * __xlx_apatb_param_in_adc0_V_last_V, volatile void * __xlx_apatb_param_out_r_00_V_data_V, volatile void * __xlx_apatb_param_out_r_00_V_keep_V, volatile void * __xlx_apatb_param_out_r_00_V_strb_V, volatile void * __xlx_apatb_param_out_r_00_V_last_V, volatile void * __xlx_apatb_param_out_r_01_V_data_V, volatile void * __xlx_apatb_param_out_r_01_V_keep_V, volatile void * __xlx_apatb_param_out_r_01_V_strb_V, volatile void * __xlx_apatb_param_out_r_01_V_last_V, volatile void * __xlx_apatb_param_in_r_00_V_data_V, volatile void * __xlx_apatb_param_in_r_00_V_keep_V, volatile void * __xlx_apatb_param_in_r_00_V_strb_V, volatile void * __xlx_apatb_param_in_r_00_V_last_V, volatile void * __xlx_apatb_param_in_r_01_V_data_V, volatile void * __xlx_apatb_param_in_r_01_V_keep_V, volatile void * __xlx_apatb_param_in_r_01_V_strb_V, volatile void * __xlx_apatb_param_in_r_01_V_last_V, volatile void * __xlx_apatb_param_out_d_02_V_data_V, volatile void * __xlx_apatb_param_out_d_02_V_keep_V, volatile void * __xlx_apatb_param_out_d_02_V_strb_V, volatile void * __xlx_apatb_param_out_d_02_V_last_V, volatile void * __xlx_apatb_param_out_d_03_V_data_V, volatile void * __xlx_apatb_param_out_d_03_V_keep_V, volatile void * __xlx_apatb_param_out_d_03_V_strb_V, volatile void * __xlx_apatb_param_out_d_03_V_last_V, volatile void * __xlx_apatb_param_in_d_02_V_data_V, volatile void * __xlx_apatb_param_in_d_02_V_keep_V, volatile void * __xlx_apatb_param_in_d_02_V_strb_V, volatile void * __xlx_apatb_param_in_d_02_V_last_V, volatile void * __xlx_apatb_param_in_d_03_V_data_V, volatile void * __xlx_apatb_param_in_d_03_V_keep_V, volatile void * __xlx_apatb_param_in_d_03_V_strb_V, volatile void * __xlx_apatb_param_in_d_03_V_last_V, int __xlx_apatb_param_num_chirps) {
+struct __cosim_s64__ { char data[64]; };
+extern "C" void kernel(Byte<64>*, long long, volatile void *, volatile void *, volatile void *, volatile void *, volatile void *, volatile void *, volatile void *, volatile void *, volatile void *, volatile void *, volatile void *, volatile void *, volatile void *, volatile void *, volatile void *, volatile void *, volatile void *, volatile void *, volatile void *, volatile void *, int);
+extern "C" void apatb_kernel_hw(volatile void * __xlx_apatb_param_mm, volatile void * __xlx_apatb_param_in_adc0_V_data_V, volatile void * __xlx_apatb_param_in_adc0_V_keep_V, volatile void * __xlx_apatb_param_in_adc0_V_strb_V, volatile void * __xlx_apatb_param_in_adc0_V_last_V, volatile void * __xlx_apatb_param_out_r_00_V_data_V, volatile void * __xlx_apatb_param_out_r_00_V_keep_V, volatile void * __xlx_apatb_param_out_r_00_V_strb_V, volatile void * __xlx_apatb_param_out_r_00_V_last_V, volatile void * __xlx_apatb_param_in_r_00_V_data_V, volatile void * __xlx_apatb_param_in_r_00_V_keep_V, volatile void * __xlx_apatb_param_in_r_00_V_strb_V, volatile void * __xlx_apatb_param_in_r_00_V_last_V, volatile void * __xlx_apatb_param_out_d_01_V_data_V, volatile void * __xlx_apatb_param_out_d_01_V_keep_V, volatile void * __xlx_apatb_param_out_d_01_V_strb_V, volatile void * __xlx_apatb_param_out_d_01_V_last_V, volatile void * __xlx_apatb_param_in_d_01_V_data_V, volatile void * __xlx_apatb_param_in_d_01_V_keep_V, volatile void * __xlx_apatb_param_in_d_01_V_strb_V, volatile void * __xlx_apatb_param_in_d_01_V_last_V, int __xlx_apatb_param_num_chirps) {
 using hls::sim::createStream;
   // Collect __xlx_mm__tmp_vec
-std::vector<Byte<4>> __xlx_mm__tmp_vec;
-for (size_t i = 0; i < 201326592; ++i){
-__xlx_mm__tmp_vec.push_back(((Byte<4>*)__xlx_apatb_param_mm)[i]);
+std::vector<Byte<64>> __xlx_mm__tmp_vec;
+for (size_t i = 0; i < 12582912; ++i){
+__xlx_mm__tmp_vec.push_back(((Byte<64>*)__xlx_apatb_param_mm)[i]);
 }
-  int __xlx_size_param_mm = 201326592;
+  int __xlx_size_param_mm = 12582912;
   int __xlx_offset_param_mm = 0;
-  int __xlx_offset_byte_param_mm = 0*4;
+  int __xlx_offset_byte_param_mm = 0*64;
 auto* sin_adc0_V_data_V = createStream((hls::stream<long long>*)__xlx_apatb_param_in_adc0_V_data_V);
 auto* sin_adc0_V_keep_V = createStream((hls::stream<char>*)__xlx_apatb_param_in_adc0_V_keep_V);
 auto* sin_adc0_V_strb_V = createStream((hls::stream<char>*)__xlx_apatb_param_in_adc0_V_strb_V);
@@ -346,75 +315,35 @@ auto* sout_r_00_V_strb_V = createStream((hls::stream<char>*)__xlx_apatb_param_ou
   ap_apatb_out_r_00_V_last_V_cap_bc = __xlx_out_r_00_V_last_V_V_size_Reader.read_size();
   char* __xlx_out_r_00_V_last_V_input_buffer= new char[ap_apatb_out_r_00_V_last_V_cap_bc];
 auto* sout_r_00_V_last_V = createStream((hls::stream<char>*)__xlx_apatb_param_out_r_00_V_last_V);
-  //Create input buffer for out_r_01_V_data_V
-  ap_apatb_out_r_01_V_data_V_cap_bc = __xlx_out_r_01_V_data_V_V_size_Reader.read_size();
-  int* __xlx_out_r_01_V_data_V_input_buffer= new int[ap_apatb_out_r_01_V_data_V_cap_bc];
-auto* sout_r_01_V_data_V = createStream((hls::stream<int>*)__xlx_apatb_param_out_r_01_V_data_V);
-  //Create input buffer for out_r_01_V_keep_V
-  ap_apatb_out_r_01_V_keep_V_cap_bc = __xlx_out_r_01_V_keep_V_V_size_Reader.read_size();
-  char* __xlx_out_r_01_V_keep_V_input_buffer= new char[ap_apatb_out_r_01_V_keep_V_cap_bc];
-auto* sout_r_01_V_keep_V = createStream((hls::stream<char>*)__xlx_apatb_param_out_r_01_V_keep_V);
-  //Create input buffer for out_r_01_V_strb_V
-  ap_apatb_out_r_01_V_strb_V_cap_bc = __xlx_out_r_01_V_strb_V_V_size_Reader.read_size();
-  char* __xlx_out_r_01_V_strb_V_input_buffer= new char[ap_apatb_out_r_01_V_strb_V_cap_bc];
-auto* sout_r_01_V_strb_V = createStream((hls::stream<char>*)__xlx_apatb_param_out_r_01_V_strb_V);
-  //Create input buffer for out_r_01_V_last_V
-  ap_apatb_out_r_01_V_last_V_cap_bc = __xlx_out_r_01_V_last_V_V_size_Reader.read_size();
-  char* __xlx_out_r_01_V_last_V_input_buffer= new char[ap_apatb_out_r_01_V_last_V_cap_bc];
-auto* sout_r_01_V_last_V = createStream((hls::stream<char>*)__xlx_apatb_param_out_r_01_V_last_V);
 auto* sin_r_00_V_data_V = createStream((hls::stream<int>*)__xlx_apatb_param_in_r_00_V_data_V);
 auto* sin_r_00_V_keep_V = createStream((hls::stream<char>*)__xlx_apatb_param_in_r_00_V_keep_V);
 auto* sin_r_00_V_strb_V = createStream((hls::stream<char>*)__xlx_apatb_param_in_r_00_V_strb_V);
 auto* sin_r_00_V_last_V = createStream((hls::stream<char>*)__xlx_apatb_param_in_r_00_V_last_V);
-auto* sin_r_01_V_data_V = createStream((hls::stream<int>*)__xlx_apatb_param_in_r_01_V_data_V);
-auto* sin_r_01_V_keep_V = createStream((hls::stream<char>*)__xlx_apatb_param_in_r_01_V_keep_V);
-auto* sin_r_01_V_strb_V = createStream((hls::stream<char>*)__xlx_apatb_param_in_r_01_V_strb_V);
-auto* sin_r_01_V_last_V = createStream((hls::stream<char>*)__xlx_apatb_param_in_r_01_V_last_V);
-  //Create input buffer for out_d_02_V_data_V
-  ap_apatb_out_d_02_V_data_V_cap_bc = __xlx_out_d_02_V_data_V_V_size_Reader.read_size();
-  int* __xlx_out_d_02_V_data_V_input_buffer= new int[ap_apatb_out_d_02_V_data_V_cap_bc];
-auto* sout_d_02_V_data_V = createStream((hls::stream<int>*)__xlx_apatb_param_out_d_02_V_data_V);
-  //Create input buffer for out_d_02_V_keep_V
-  ap_apatb_out_d_02_V_keep_V_cap_bc = __xlx_out_d_02_V_keep_V_V_size_Reader.read_size();
-  char* __xlx_out_d_02_V_keep_V_input_buffer= new char[ap_apatb_out_d_02_V_keep_V_cap_bc];
-auto* sout_d_02_V_keep_V = createStream((hls::stream<char>*)__xlx_apatb_param_out_d_02_V_keep_V);
-  //Create input buffer for out_d_02_V_strb_V
-  ap_apatb_out_d_02_V_strb_V_cap_bc = __xlx_out_d_02_V_strb_V_V_size_Reader.read_size();
-  char* __xlx_out_d_02_V_strb_V_input_buffer= new char[ap_apatb_out_d_02_V_strb_V_cap_bc];
-auto* sout_d_02_V_strb_V = createStream((hls::stream<char>*)__xlx_apatb_param_out_d_02_V_strb_V);
-  //Create input buffer for out_d_02_V_last_V
-  ap_apatb_out_d_02_V_last_V_cap_bc = __xlx_out_d_02_V_last_V_V_size_Reader.read_size();
-  char* __xlx_out_d_02_V_last_V_input_buffer= new char[ap_apatb_out_d_02_V_last_V_cap_bc];
-auto* sout_d_02_V_last_V = createStream((hls::stream<char>*)__xlx_apatb_param_out_d_02_V_last_V);
-  //Create input buffer for out_d_03_V_data_V
-  ap_apatb_out_d_03_V_data_V_cap_bc = __xlx_out_d_03_V_data_V_V_size_Reader.read_size();
-  int* __xlx_out_d_03_V_data_V_input_buffer= new int[ap_apatb_out_d_03_V_data_V_cap_bc];
-auto* sout_d_03_V_data_V = createStream((hls::stream<int>*)__xlx_apatb_param_out_d_03_V_data_V);
-  //Create input buffer for out_d_03_V_keep_V
-  ap_apatb_out_d_03_V_keep_V_cap_bc = __xlx_out_d_03_V_keep_V_V_size_Reader.read_size();
-  char* __xlx_out_d_03_V_keep_V_input_buffer= new char[ap_apatb_out_d_03_V_keep_V_cap_bc];
-auto* sout_d_03_V_keep_V = createStream((hls::stream<char>*)__xlx_apatb_param_out_d_03_V_keep_V);
-  //Create input buffer for out_d_03_V_strb_V
-  ap_apatb_out_d_03_V_strb_V_cap_bc = __xlx_out_d_03_V_strb_V_V_size_Reader.read_size();
-  char* __xlx_out_d_03_V_strb_V_input_buffer= new char[ap_apatb_out_d_03_V_strb_V_cap_bc];
-auto* sout_d_03_V_strb_V = createStream((hls::stream<char>*)__xlx_apatb_param_out_d_03_V_strb_V);
-  //Create input buffer for out_d_03_V_last_V
-  ap_apatb_out_d_03_V_last_V_cap_bc = __xlx_out_d_03_V_last_V_V_size_Reader.read_size();
-  char* __xlx_out_d_03_V_last_V_input_buffer= new char[ap_apatb_out_d_03_V_last_V_cap_bc];
-auto* sout_d_03_V_last_V = createStream((hls::stream<char>*)__xlx_apatb_param_out_d_03_V_last_V);
-auto* sin_d_02_V_data_V = createStream((hls::stream<int>*)__xlx_apatb_param_in_d_02_V_data_V);
-auto* sin_d_02_V_keep_V = createStream((hls::stream<char>*)__xlx_apatb_param_in_d_02_V_keep_V);
-auto* sin_d_02_V_strb_V = createStream((hls::stream<char>*)__xlx_apatb_param_in_d_02_V_strb_V);
-auto* sin_d_02_V_last_V = createStream((hls::stream<char>*)__xlx_apatb_param_in_d_02_V_last_V);
-auto* sin_d_03_V_data_V = createStream((hls::stream<int>*)__xlx_apatb_param_in_d_03_V_data_V);
-auto* sin_d_03_V_keep_V = createStream((hls::stream<char>*)__xlx_apatb_param_in_d_03_V_keep_V);
-auto* sin_d_03_V_strb_V = createStream((hls::stream<char>*)__xlx_apatb_param_in_d_03_V_strb_V);
-auto* sin_d_03_V_last_V = createStream((hls::stream<char>*)__xlx_apatb_param_in_d_03_V_last_V);
+  //Create input buffer for out_d_01_V_data_V
+  ap_apatb_out_d_01_V_data_V_cap_bc = __xlx_out_d_01_V_data_V_V_size_Reader.read_size();
+  int* __xlx_out_d_01_V_data_V_input_buffer= new int[ap_apatb_out_d_01_V_data_V_cap_bc];
+auto* sout_d_01_V_data_V = createStream((hls::stream<int>*)__xlx_apatb_param_out_d_01_V_data_V);
+  //Create input buffer for out_d_01_V_keep_V
+  ap_apatb_out_d_01_V_keep_V_cap_bc = __xlx_out_d_01_V_keep_V_V_size_Reader.read_size();
+  char* __xlx_out_d_01_V_keep_V_input_buffer= new char[ap_apatb_out_d_01_V_keep_V_cap_bc];
+auto* sout_d_01_V_keep_V = createStream((hls::stream<char>*)__xlx_apatb_param_out_d_01_V_keep_V);
+  //Create input buffer for out_d_01_V_strb_V
+  ap_apatb_out_d_01_V_strb_V_cap_bc = __xlx_out_d_01_V_strb_V_V_size_Reader.read_size();
+  char* __xlx_out_d_01_V_strb_V_input_buffer= new char[ap_apatb_out_d_01_V_strb_V_cap_bc];
+auto* sout_d_01_V_strb_V = createStream((hls::stream<char>*)__xlx_apatb_param_out_d_01_V_strb_V);
+  //Create input buffer for out_d_01_V_last_V
+  ap_apatb_out_d_01_V_last_V_cap_bc = __xlx_out_d_01_V_last_V_V_size_Reader.read_size();
+  char* __xlx_out_d_01_V_last_V_input_buffer= new char[ap_apatb_out_d_01_V_last_V_cap_bc];
+auto* sout_d_01_V_last_V = createStream((hls::stream<char>*)__xlx_apatb_param_out_d_01_V_last_V);
+auto* sin_d_01_V_data_V = createStream((hls::stream<int>*)__xlx_apatb_param_in_d_01_V_data_V);
+auto* sin_d_01_V_keep_V = createStream((hls::stream<char>*)__xlx_apatb_param_in_d_01_V_keep_V);
+auto* sin_d_01_V_strb_V = createStream((hls::stream<char>*)__xlx_apatb_param_in_d_01_V_strb_V);
+auto* sin_d_01_V_last_V = createStream((hls::stream<char>*)__xlx_apatb_param_in_d_01_V_last_V);
   // DUT call
-  kernel(__xlx_mm__tmp_vec.data(), __xlx_offset_byte_param_mm, sin_adc0_V_data_V->data<long long>(), sin_adc0_V_keep_V->data<char>(), sin_adc0_V_strb_V->data<char>(), sin_adc0_V_last_V->data<char>(), sout_r_00_V_data_V->data<int>(), sout_r_00_V_keep_V->data<char>(), sout_r_00_V_strb_V->data<char>(), sout_r_00_V_last_V->data<char>(), sout_r_01_V_data_V->data<int>(), sout_r_01_V_keep_V->data<char>(), sout_r_01_V_strb_V->data<char>(), sout_r_01_V_last_V->data<char>(), sin_r_00_V_data_V->data<int>(), sin_r_00_V_keep_V->data<char>(), sin_r_00_V_strb_V->data<char>(), sin_r_00_V_last_V->data<char>(), sin_r_01_V_data_V->data<int>(), sin_r_01_V_keep_V->data<char>(), sin_r_01_V_strb_V->data<char>(), sin_r_01_V_last_V->data<char>(), sout_d_02_V_data_V->data<int>(), sout_d_02_V_keep_V->data<char>(), sout_d_02_V_strb_V->data<char>(), sout_d_02_V_last_V->data<char>(), sout_d_03_V_data_V->data<int>(), sout_d_03_V_keep_V->data<char>(), sout_d_03_V_strb_V->data<char>(), sout_d_03_V_last_V->data<char>(), sin_d_02_V_data_V->data<int>(), sin_d_02_V_keep_V->data<char>(), sin_d_02_V_strb_V->data<char>(), sin_d_02_V_last_V->data<char>(), sin_d_03_V_data_V->data<int>(), sin_d_03_V_keep_V->data<char>(), sin_d_03_V_strb_V->data<char>(), sin_d_03_V_last_V->data<char>(), __xlx_apatb_param_num_chirps);
+  kernel(__xlx_mm__tmp_vec.data(), __xlx_offset_byte_param_mm, sin_adc0_V_data_V->data<long long>(), sin_adc0_V_keep_V->data<char>(), sin_adc0_V_strb_V->data<char>(), sin_adc0_V_last_V->data<char>(), sout_r_00_V_data_V->data<int>(), sout_r_00_V_keep_V->data<char>(), sout_r_00_V_strb_V->data<char>(), sout_r_00_V_last_V->data<char>(), sin_r_00_V_data_V->data<int>(), sin_r_00_V_keep_V->data<char>(), sin_r_00_V_strb_V->data<char>(), sin_r_00_V_last_V->data<char>(), sout_d_01_V_data_V->data<int>(), sout_d_01_V_keep_V->data<char>(), sout_d_01_V_strb_V->data<char>(), sout_d_01_V_last_V->data<char>(), sin_d_01_V_data_V->data<int>(), sin_d_01_V_keep_V->data<char>(), sin_d_01_V_strb_V->data<char>(), sin_d_01_V_last_V->data<char>(), __xlx_apatb_param_num_chirps);
 // print __xlx_apatb_param_mm
 for (size_t i = 0; i < __xlx_size_param_mm; ++i) {
-((Byte<4>*)__xlx_apatb_param_mm)[i] = __xlx_mm__tmp_vec[__xlx_offset_param_mm+i];
+((Byte<64>*)__xlx_apatb_param_mm)[i] = __xlx_mm__tmp_vec[__xlx_offset_param_mm+i];
 }
 sin_adc0_V_data_V->transfer((hls::stream<long long>*)__xlx_apatb_param_in_adc0_V_data_V);
 sin_adc0_V_keep_V->transfer((hls::stream<char>*)__xlx_apatb_param_in_adc0_V_keep_V);
@@ -424,32 +353,16 @@ sout_r_00_V_data_V->transfer((hls::stream<int>*)__xlx_apatb_param_out_r_00_V_dat
 sout_r_00_V_keep_V->transfer((hls::stream<char>*)__xlx_apatb_param_out_r_00_V_keep_V);
 sout_r_00_V_strb_V->transfer((hls::stream<char>*)__xlx_apatb_param_out_r_00_V_strb_V);
 sout_r_00_V_last_V->transfer((hls::stream<char>*)__xlx_apatb_param_out_r_00_V_last_V);
-sout_r_01_V_data_V->transfer((hls::stream<int>*)__xlx_apatb_param_out_r_01_V_data_V);
-sout_r_01_V_keep_V->transfer((hls::stream<char>*)__xlx_apatb_param_out_r_01_V_keep_V);
-sout_r_01_V_strb_V->transfer((hls::stream<char>*)__xlx_apatb_param_out_r_01_V_strb_V);
-sout_r_01_V_last_V->transfer((hls::stream<char>*)__xlx_apatb_param_out_r_01_V_last_V);
 sin_r_00_V_data_V->transfer((hls::stream<int>*)__xlx_apatb_param_in_r_00_V_data_V);
 sin_r_00_V_keep_V->transfer((hls::stream<char>*)__xlx_apatb_param_in_r_00_V_keep_V);
 sin_r_00_V_strb_V->transfer((hls::stream<char>*)__xlx_apatb_param_in_r_00_V_strb_V);
 sin_r_00_V_last_V->transfer((hls::stream<char>*)__xlx_apatb_param_in_r_00_V_last_V);
-sin_r_01_V_data_V->transfer((hls::stream<int>*)__xlx_apatb_param_in_r_01_V_data_V);
-sin_r_01_V_keep_V->transfer((hls::stream<char>*)__xlx_apatb_param_in_r_01_V_keep_V);
-sin_r_01_V_strb_V->transfer((hls::stream<char>*)__xlx_apatb_param_in_r_01_V_strb_V);
-sin_r_01_V_last_V->transfer((hls::stream<char>*)__xlx_apatb_param_in_r_01_V_last_V);
-sout_d_02_V_data_V->transfer((hls::stream<int>*)__xlx_apatb_param_out_d_02_V_data_V);
-sout_d_02_V_keep_V->transfer((hls::stream<char>*)__xlx_apatb_param_out_d_02_V_keep_V);
-sout_d_02_V_strb_V->transfer((hls::stream<char>*)__xlx_apatb_param_out_d_02_V_strb_V);
-sout_d_02_V_last_V->transfer((hls::stream<char>*)__xlx_apatb_param_out_d_02_V_last_V);
-sout_d_03_V_data_V->transfer((hls::stream<int>*)__xlx_apatb_param_out_d_03_V_data_V);
-sout_d_03_V_keep_V->transfer((hls::stream<char>*)__xlx_apatb_param_out_d_03_V_keep_V);
-sout_d_03_V_strb_V->transfer((hls::stream<char>*)__xlx_apatb_param_out_d_03_V_strb_V);
-sout_d_03_V_last_V->transfer((hls::stream<char>*)__xlx_apatb_param_out_d_03_V_last_V);
-sin_d_02_V_data_V->transfer((hls::stream<int>*)__xlx_apatb_param_in_d_02_V_data_V);
-sin_d_02_V_keep_V->transfer((hls::stream<char>*)__xlx_apatb_param_in_d_02_V_keep_V);
-sin_d_02_V_strb_V->transfer((hls::stream<char>*)__xlx_apatb_param_in_d_02_V_strb_V);
-sin_d_02_V_last_V->transfer((hls::stream<char>*)__xlx_apatb_param_in_d_02_V_last_V);
-sin_d_03_V_data_V->transfer((hls::stream<int>*)__xlx_apatb_param_in_d_03_V_data_V);
-sin_d_03_V_keep_V->transfer((hls::stream<char>*)__xlx_apatb_param_in_d_03_V_keep_V);
-sin_d_03_V_strb_V->transfer((hls::stream<char>*)__xlx_apatb_param_in_d_03_V_strb_V);
-sin_d_03_V_last_V->transfer((hls::stream<char>*)__xlx_apatb_param_in_d_03_V_last_V);
+sout_d_01_V_data_V->transfer((hls::stream<int>*)__xlx_apatb_param_out_d_01_V_data_V);
+sout_d_01_V_keep_V->transfer((hls::stream<char>*)__xlx_apatb_param_out_d_01_V_keep_V);
+sout_d_01_V_strb_V->transfer((hls::stream<char>*)__xlx_apatb_param_out_d_01_V_strb_V);
+sout_d_01_V_last_V->transfer((hls::stream<char>*)__xlx_apatb_param_out_d_01_V_last_V);
+sin_d_01_V_data_V->transfer((hls::stream<int>*)__xlx_apatb_param_in_d_01_V_data_V);
+sin_d_01_V_keep_V->transfer((hls::stream<char>*)__xlx_apatb_param_in_d_01_V_keep_V);
+sin_d_01_V_strb_V->transfer((hls::stream<char>*)__xlx_apatb_param_in_d_01_V_strb_V);
+sin_d_01_V_last_V->transfer((hls::stream<char>*)__xlx_apatb_param_in_d_01_V_last_V);
 }

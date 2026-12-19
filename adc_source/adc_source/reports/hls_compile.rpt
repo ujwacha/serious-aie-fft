@@ -1,0 +1,184 @@
+
+
+================================================================
+== Synthesis Summary Report of 'adc_source'
+================================================================
++ General Information: 
+    * Date:           Wed Dec  2 11:11:52 2026
+    * Version:        2026.1 (Build 6493734 on Jun 16 2026)
+    * Project:        adc_source
+    * Solution:       hls (Vitis Kernel Flow Target)
+    * Product family: versalaiedge
+    * Target device:  xcve2802-vsvh1760-2MP-e-S
+    
+
+* Performance & Resource Estimates: 
++------------------------------------+------+---------------+----------+---------+--------+----------+---------+-----------+------+---------+----+------------+------------+-----+
+|               Modules              | Issue|               | Iteration|         |  Trip  |          |       Latency       |      |         |    |            |            |     |
+|               & Loops              | Type | Violation Type|  Latency | Interval|  Count | Pipelined| (cycles)|    (ns)   | Slack|  BRAM   | DSP|     FF     |     LUT    | URAM|
++------------------------------------+------+---------------+----------+---------+--------+----------+---------+-----------+------+---------+----+------------+------------+-----+
+|+ adc_source                        |     -|              -|         -|   262218|       -|    rewind|   262221|  2.622e+06|  4.97|  2 (~0%)|   -|  1682 (~0%)|  1576 (~0%)|    -|
+| o VITIS_LOOP_22_1_VITIS_LOOP_28_2  |     -|              -|        77|        1|  262144|       yes|   262219|  2.622e+06|  7.30|        -|   -|           -|           -|    -|
++------------------------------------+------+---------------+----------+---------+--------+----------+---------+-----------+------+---------+----+------------+------------+-----+
+    Name Prefix: '+' for module, 'o' for loop, '*' for dataflow
+
+
+================================================================
+== HW Interfaces
+================================================================
+* M_AXI
++------------+------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+| Interface  | Read/Write | Data Width | Address Width | Latency | Offset | Register | Max Widen | Max Read     | Max Write    | Num Read    | Num Write   | Resource Estimate |
+|            |            | (SW->HW)   |               |         |        |          | Bitwidth  | Burst Length | Burst Length | Outstanding | Outstanding |                   |
++------------+------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+| m_axi_gmem | READ_ONLY  | 64 -> 64   | 64            | 64      | slave  | 0        | 512       | 16           | 16           | 16          | 16          | BRAM=2            |
++------------+------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+
+* S_AXILITE Interfaces
++---------------+------------+---------------+--------+----------+
+| Interface     | Data Width | Address Width | Offset | Register |
++---------------+------------+---------------+--------+----------+
+| s_axi_control | 32         | 6             | 16     | 0        |
++---------------+------------+---------------+--------+----------+
+
+* S_AXILITE Registers
++---------------+------------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+| Interface     | Register   | Offset | Width | Access | Description                      | Bit Fields                                                           |
++---------------+------------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+| s_axi_control | CTRL       | 0x00   | 32    | RW     | Control signals                  | 0=AP_START 1=AP_DONE 2=AP_IDLE 3=AP_READY 7=AUTO_RESTART 9=INTERRUPT |
+| s_axi_control | GIER       | 0x04   | 32    | RW     | Global Interrupt Enable Register | 0=Enable                                                             |
+| s_axi_control | IP_IER     | 0x08   | 32    | RW     | IP Interrupt Enable Register     | 0=CHAN0_INT_EN 1=CHAN1_INT_EN                                        |
+| s_axi_control | IP_ISR     | 0x0c   | 32    | RW     | IP Interrupt Status Register     | 0=CHAN0_INT_ST 1=CHAN1_INT_ST                                        |
+| s_axi_control | mm_1       | 0x10   | 32    | W      | Data signal of mm                |                                                                      |
+| s_axi_control | mm_2       | 0x14   | 32    | W      | Data signal of mm                |                                                                      |
+| s_axi_control | num_chirps | 0x1c   | 32    | W      | Data signal of num_chirps        |                                                                      |
++---------------+------------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+
+* AXIS
++-----------+-----------+---------------+-------+-------+-------+--------+-------+--------+
+| Interface | Direction | Register Mode | TDATA | TKEEP | TLAST | TREADY | TSTRB | TVALID |
++-----------+-----------+---------------+-------+-------+-------+--------+-------+--------+
+| out_adc   | out       | both          | 64    | 8     | 1     | 1      | 8     | 1      |
++-----------+-----------+---------------+-------+-------+-------+--------+-------+--------+
+
+* TOP LEVEL CONTROL
++-----------+------------+-----------+
+| Interface | Type       | Ports     |
++-----------+------------+-----------+
+| ap_clk    | clock      | ap_clk    |
+| ap_rst_n  | reset      | ap_rst_n  |
+| interrupt | interrupt  | interrupt |
+| ap_ctrl   | ap_ctrl_hs |           |
++-----------+------------+-----------+
+
+
+================================================================
+== SW I/O Information
+================================================================
+* Top Function Arguments
++------------+-----------+------------------------------------------------------------------------------+
+| Argument   | Direction | Datatype                                                                     |
++------------+-----------+------------------------------------------------------------------------------+
+| mm         | in        | ap_uint<64>*                                                                 |
+| out_adc    | out       | stream<hls::axis<ap_uint<64>, 0UL, 0UL, 0UL, (unsigned char)'8', false>, 0>& |
+| num_chirps | in        | unsigned int                                                                 |
++------------+-----------+------------------------------------------------------------------------------+
+
+* SW-to-HW Mapping
++------------+---------------+-----------+----------+--------------------------------------+
+| Argument   | HW Interface  | HW Type   | HW Usage | HW Info                              |
++------------+---------------+-----------+----------+--------------------------------------+
+| mm         | m_axi_gmem    | interface |          | channel=0                            |
+| mm         | s_axi_control | register  | offset   | name=mm_1 offset=0x10 range=32       |
+| mm         | s_axi_control | register  | offset   | name=mm_2 offset=0x14 range=32       |
+| out_adc    | out_adc       | interface |          |                                      |
+| num_chirps | s_axi_control | register  |          | name=num_chirps offset=0x1c range=32 |
++------------+---------------+-----------+----------+--------------------------------------+
+
+
+================================================================
+== M_AXI Burst Information
+================================================================
+ Note: All burst requests might be further partitioned into multiple requests during RTL generation based on max_read_burst_length or max_write_burst_length settings.
+
+* Inferred Burst Summary
++--------------+-----------+----------+-------+-----------------+--------------------------+
+| HW Interface | Direction | Length   | Width | Loop            | Loop Location            |
++--------------+-----------+----------+-------+-----------------+--------------------------+
+| m_axi_gmem   | read      | variable | 64    | VITIS_LOOP_28_2 | src/adc_source.cpp:28:22 |
++--------------+-----------+----------+-------+-----------------+--------------------------+
+
+* All M_AXI Variable Accesses
++--------------+----------+--------------------------+-----------+--------------+----------+-----------------+--------------------------+------------+----------------------------------------+
+| HW Interface | Variable | Access Location          | Direction | Burst Status | Length   | Loop            | Loop Location            | Resolution | Problem                                |
++--------------+----------+--------------------------+-----------+--------------+----------+-----------------+--------------------------+------------+----------------------------------------+
+| m_axi_gmem   | mm       | src/adc_source.cpp:32:14 | read      | Widen Fail   |          | VITIS_LOOP_28_2 | src/adc_source.cpp:28:22 | 214-235    | Start index of the access is unaligned |
+| m_axi_gmem   | mm       | src/adc_source.cpp:32:14 | read      | Inferred     | variable | VITIS_LOOP_22_1 | src/adc_source.cpp:22:20 |            |                                        |
++--------------+----------+--------------------------+-----------+--------------+----------+-----------------+--------------------------+------------+----------------------------------------+
+
+    * Resolution URL: docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=XXX-YYY.html (replace XXX-YYY with column value)
+
+================================================================
+== Bind Op Report
+================================================================
++------------------------------+-----+--------+-------------+--------+----------+---------+
+| Name                         | DSP | Pragma | Variable    | Op     | Impl     | Latency |
++------------------------------+-----+--------+-------------+--------+----------+---------+
+| + adc_source                 | 0   |        |             |        |          |         |
+|   icmp_ln22_fu_176_p2        |     |        | icmp_ln22   | setne  | auto     | 0       |
+|   empty_fu_190_p3            |     |        | empty       | select | auto_sel | 0       |
+|   icmp_ln22_1_fu_211_p2      |     |        | icmp_ln22_1 | seteq  | auto     | 0       |
+|   add_ln22_fu_217_p2         |     |        | add_ln22    | add    | fabric   | 0       |
+|   icmp_ln28_fu_263_p2        |     |        | icmp_ln28   | seteq  | auto     | 0       |
+|   select_ln22_fu_269_p3      |     |        | select_ln22 | select | auto_sel | 0       |
+|   out_adc_TLAST_int_regslice |     |        | icmp_ln34   | seteq  | auto     | 0       |
+|   add_ln28_fu_286_p2         |     |        | add_ln28    | add    | fabric   | 0       |
++------------------------------+-----+--------+-------------+--------+----------+---------+
+
+
+================================================================
+== Storage Report
+================================================================
++-------------------+-----------+-----------+------+------+--------+--------+----------+------+---------+------------------+
+| Name              | Usage     | Type      | BRAM | URAM | CE_REG | Pragma | Variable | Impl | Latency | Bitwidth, Depth, |
+|                   |           |           |      |      |        |        |          |      |         | Banks            |
++-------------------+-----------+-----------+------+------+--------+--------+----------+------+---------+------------------+
+| + adc_source      |           |           | 2    | 0    |        |        |          |      |         |                  |
+|   control_s_axi_U | interface | s_axilite |      |      |        |        |          |      |         |                  |
+|   gmem_m_axi_U    | interface | m_axi     | 2    |      |        |        |          |      |         |                  |
++-------------------+-----------+-----------+------+------+--------+--------+----------+------+---------+------------------+
+
+
+================================================================
+== Pragma Report
+================================================================
+* Inferred Pragmas
++--------------+---------+---------------------------------------------------------------------------------------+--------------------------------+
+| Type         | Options | Location                                                                              | Inferred From                  |
++--------------+---------+---------------------------------------------------------------------------------------+--------------------------------+
+| LOOP_FLATTEN |         | loop VITIS_LOOP_28_2 (src/adc_source.cpp:28:22) in adc_source (src/adc_source.cpp:28) | pipeline src/adc_source.cpp:29 |
++--------------+---------+---------------------------------------------------------------------------------------+--------------------------------+
+
+* Implemented Pragmas
++----------------+----------------------------+---------------------------------------+
+| Type           | Options                    | Location                              |
++----------------+----------------------------+---------------------------------------+
+| LOOP_TRIPCOUNT | max=256 min=256 avg=256    | in adc_source (src/adc_source.cpp:23) |
+| LOOP_TRIPCOUNT | max=1024 min=1024 avg=1024 | in adc_source (src/adc_source.cpp:30) |
++----------------+----------------------------+---------------------------------------+
+
+* Valid Pragma Syntax
++----------------+-------------------------------------------------------------+---------------------------------------+
+| Type           | Options                                                     | Location                              |
++----------------+-------------------------------------------------------------+---------------------------------------+
+| INTERFACE      | m_axi port = mm offset = slave bundle = gmem depth = 262144 | in adc_source (src/adc_source.cpp:15) |
+| INTERFACE      | s_axilite port = mm bundle = control                        | in adc_source (src/adc_source.cpp:17) |
+| INTERFACE      | axis port = out_adc                                         | in adc_source (src/adc_source.cpp:18) |
+| INTERFACE      | s_axilite port = num_chirps bundle = control                | in adc_source (src/adc_source.cpp:19) |
+| INTERFACE      | s_axilite port = return bundle = control                    | in adc_source (src/adc_source.cpp:20) |
+| LOOP_TRIPCOUNT | min = 256 max = 256                                         | in adc_source (src/adc_source.cpp:23) |
+| PIPELINE       | II = 1                                                      | in adc_source (src/adc_source.cpp:29) |
+| LOOP_TRIPCOUNT | min = 1024 max = 1024                                       | in adc_source (src/adc_source.cpp:30) |
++----------------+-------------------------------------------------------------+---------------------------------------+
+
+

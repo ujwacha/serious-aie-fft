@@ -1,46 +1,61 @@
   **** HLS Build v2026.1 6493734
-INFO: [HLS 200-2005] Using work_dir /home/light/MajorProject/serious-aie-fft/central-controller-element/central-controller-element 
-INFO: [HLS 200-2176] Writing Vitis IDE component file /home/light/MajorProject/serious-aie-fft/central-controller-element/central-controller-element/vitis-comp.json
-INFO: [HLS 200-10] Creating and opening component '/home/light/MajorProject/serious-aie-fft/central-controller-element/central-controller-element'.
+INFO: [HLS 200-2005] Using work_dir /home/utsav/major_project/repos/serious-aie-fft/central-controller-element/central-controller-element 
+INFO: [HLS 200-2176] Writing Vitis IDE component file /home/utsav/major_project/repos/serious-aie-fft/central-controller-element/central-controller-element/vitis-comp.json
+INFO: [HLS 200-10] Creating and opening component '/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/central-controller-element'.
 INFO: [HLS 200-2174] Applying component config ini file hls_config.cfg
-INFO: [HLS 200-1465] Applying config ini 'syn.file=./src/main.h' from hls_config.cfg(8)
-INFO: [HLS 200-10] Adding design file '/home/light/MajorProject/serious-aie-fft/central-controller-element/src/main.h' to the project
-INFO: [HLS 200-1465] Applying config ini 'syn.file=./src/main.cpp' from hls_config.cfg(9)
-INFO: [HLS 200-10] Adding design file '/home/light/MajorProject/serious-aie-fft/central-controller-element/src/main.cpp' to the project
-INFO: [HLS 200-1465] Applying config ini 'syn.file=./src/range_part.h' from hls_config.cfg(10)
-INFO: [HLS 200-10] Adding design file '/home/light/MajorProject/serious-aie-fft/central-controller-element/src/range_part.h' to the project
-INFO: [HLS 200-1465] Applying config ini 'syn.file=./src/range_part.cpp' from hls_config.cfg(11)
-INFO: [HLS 200-10] Adding design file '/home/light/MajorProject/serious-aie-fft/central-controller-element/src/range_part.cpp' to the project
-INFO: [HLS 200-1465] Applying config ini 'syn.file=./src/doppler_part.h' from hls_config.cfg(12)
-INFO: [HLS 200-10] Adding design file '/home/light/MajorProject/serious-aie-fft/central-controller-element/src/doppler_part.h' to the project
-INFO: [HLS 200-1465] Applying config ini 'syn.file=./src/doppler_part.cpp' from hls_config.cfg(13)
-INFO: [HLS 200-10] Adding design file '/home/light/MajorProject/serious-aie-fft/central-controller-element/src/doppler_part.cpp' to the project
-INFO: [HLS 200-1465] Applying config ini 'syn.file=./src/angle_part.h' from hls_config.cfg(14)
-INFO: [HLS 200-10] Adding design file '/home/light/MajorProject/serious-aie-fft/central-controller-element/src/angle_part.h' to the project
-INFO: [HLS 200-1465] Applying config ini 'syn.file=./src/angle_part.cpp' from hls_config.cfg(15)
-INFO: [HLS 200-10] Adding design file '/home/light/MajorProject/serious-aie-fft/central-controller-element/src/angle_part.cpp' to the project
-INFO: [HLS 200-1465] Applying config ini 'syn.file=./src/complex-math.h' from hls_config.cfg(16)
-INFO: [HLS 200-10] Adding design file '/home/light/MajorProject/serious-aie-fft/central-controller-element/src/complex-math.h' to the project
-INFO: [HLS 200-1465] Applying config ini 'syn.file=./src/complex-math.cpp' from hls_config.cfg(17)
-INFO: [HLS 200-10] Adding design file '/home/light/MajorProject/serious-aie-fft/central-controller-element/src/complex-math.cpp' to the project
-INFO: [HLS 200-1465] Applying config ini 'syn.file=./src/hamming.h' from hls_config.cfg(18)
-INFO: [HLS 200-10] Adding design file '/home/light/MajorProject/serious-aie-fft/central-controller-element/src/hamming.h' to the project
-INFO: [HLS 200-1465] Applying config ini 'tb.file=./tb/test.cpp' from hls_config.cfg(20)
-INFO: [HLS 200-10] Adding test bench file '/home/light/MajorProject/serious-aie-fft/central-controller-element/tb/test.cpp' to the project
-INFO: [HLS 200-1465] Applying config ini 'syn.top=kernel' from hls_config.cfg(19)
-INFO: [HLS 200-1465] Applying config ini 'part=xa7z030fbg484-1I' from hls_config.cfg(1)
-INFO: [HLS 200-1611] Setting target device to 'xa7z030-fbg484-1I'
-INFO: [HLS 200-1465] Applying config ini 'clock=8' from hls_config.cfg(21)
+INFO: [HLS 200-1465] Applying config ini 'syn.file=./src/main.h' from hls_config.cfg(10)
+INFO: [HLS 200-10] Adding design file '/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/main.h' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=./src/main.cpp' from hls_config.cfg(11)
+INFO: [HLS 200-10] Adding design file '/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/main.cpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=./src/range_part.h' from hls_config.cfg(12)
+INFO: [HLS 200-10] Adding design file '/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/range_part.h' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=./src/range_part.cpp' from hls_config.cfg(13)
+INFO: [HLS 200-10] Adding design file '/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/range_part.cpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=./src/doppler_part.h' from hls_config.cfg(14)
+INFO: [HLS 200-10] Adding design file '/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/doppler_part.h' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=./src/doppler_part.cpp' from hls_config.cfg(15)
+INFO: [HLS 200-10] Adding design file '/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/doppler_part.cpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=./src/angle_part.h' from hls_config.cfg(16)
+INFO: [HLS 200-10] Adding design file '/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/angle_part.h' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=./src/angle_part.cpp' from hls_config.cfg(17)
+INFO: [HLS 200-10] Adding design file '/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/angle_part.cpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=./src/complex-math.h' from hls_config.cfg(18)
+INFO: [HLS 200-10] Adding design file '/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/complex-math.h' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=./src/complex-math.cpp' from hls_config.cfg(19)
+INFO: [HLS 200-10] Adding design file '/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/complex-math.cpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=./src/hamming.h' from hls_config.cfg(20)
+INFO: [HLS 200-10] Adding design file '/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/hamming.h' to the project
+INFO: [HLS 200-1465] Applying config ini 'tb.file=./tb/test.cpp' from hls_config.cfg(22)
+INFO: [HLS 200-10] Adding test bench file '/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/tb/test.cpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.top=kernel' from hls_config.cfg(21)
+INFO: [HLS 200-1465] Applying config ini 'flow_target=vitis' from hls_config.cfg(6)
+INFO: [HLS 200-1505] Using flow_target 'vitis'
+Resolution: For help on HLS 200-1505 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+WARNING: [HLS 200-2149] The 'flow_target' option is deprecated and will be removed in a future release. For 'vitis' value see below messsages for equivalent options.
+INFO: [HLS 200-435] Setting 'flow_target=vitis' configuration: config_interface -default_axi=1
+INFO: [HLS 200-435] Setting 'flow_target=vitis' configuration: config_interface -m_axi_latency=64
+INFO: [HLS 200-435] Setting 'flow_target=vitis' configuration: config_interface -m_axi_alignment_byte_size=64
+INFO: [HLS 200-435] Setting 'flow_target=vitis' configuration: config_interface -m_axi_max_widen_bitwidth=512
+INFO: [HLS 200-435] Setting 'flow_target=vitis' configuration: config_rtl -register_reset_num=3
+INFO: [HLS 200-1465] Applying config ini 'part=xcve2802-vsvh1760-2MP-e-S' from hls_config.cfg(1)
+INFO: [HLS 200-1611] Setting target device to 'xcve2802-vsvh1760-2MP-e-S'
+INFO: [HLS 200-1465] Applying config ini 'clock=8' from hls_config.cfg(23)
 INFO: [SYN 201-201] Setting up clock 'default' with a period of 8ns.
-INFO: [HLS 200-1465] Applying config ini 'package.output.format=ip_catalog' from hls_config.cfg(5)
-INFO: [HLS 200-1465] Applying config ini 'syn.interface.default_axi=0' from hls_config.cfg(7)
-INFO: [HLS 200-2176] Writing Vitis IDE component file /home/light/MajorProject/serious-aie-fft/central-controller-element/central-controller-element/vitis-comp.json
+INFO: [HLS 200-1465] Applying config ini 'package.output.format=xo' from hls_config.cfg(7)
+INFO: [HLS 200-1465] Applying config ini 'syn.interface.default_axi=0' from hls_config.cfg(9)
+INFO: [HLS 200-2176] Writing Vitis IDE component file /home/utsav/major_project/repos/serious-aie-fft/central-controller-element/central-controller-element/vitis-comp.json
 INFO: [SIM 211-2] *************** CSIM start ***************
 INFO: [HLS 200-2191] C-Simulation will use clang-16 as the compiler
 INFO: [HLS 200-2036] Building debug C Simulation binaries
-make: 'csim.exe' is up to date.
+   Compiling ../../../../tb/test.cpp in debug mode
+   Compiling ../../../../src/complex-math.cpp in debug mode
+   Compiling ../../../../src/angle_part.cpp in debug mode
+   Compiling ../../../../src/doppler_part.cpp in debug mode
+   Compiling ../../../../src/range_part.cpp in debug mode
+   Compiling ../../../../src/main.cpp in debug mode
+   Generating csim.exe
 TB: windowed 256 chirps (524288 samples) -> tb/work/windowed{0,1}.txt
-TB: running range AIE (bash /home/light/MajorProject/serious-aie-fft/central-controller-element/tb/run_aie.sh 256)
+TB: running range AIE (bash /home/utsav/major_project/repos/serious-aie-fft/central-controller-element/tb/run_aie.sh 256)
 run_aie: 32/256 chirps
 run_aie: 64/256 chirps
 run_aie: 96/256 chirps
@@ -49,29 +64,32 @@ run_aie: 160/256 chirps
 run_aie: 192/256 chirps
 run_aie: 224/256 chirps
 run_aie: 256/256 chirps
-run_aie: 256 chirps done -> tb/work/aie{0,1}.txt
-TB: range AIE returned 26176 / 23952 words
-TB: python3 /home/light/MajorProject/serious-aie-fft/central-controller-element/tb/rd_test.py --prepare --chirps 256
-  AIE range: 256 chirps, 1 active range block(s)
-  prepared 1 block(s) -> 2048 / 2048 Doppler samples per stream
+run_aie: 256 chirps done -> tb/work/aie0.txt
+TB: range AIE returned 52928 words
+TB: python3 /home/utsav/major_project/repos/serious-aie-fft/central-controller-element/tb/rd_test.py --prepare --chirps 256
+  AIE range: 256 chirps, 6 active range block(s)
+  prepared 6 block(s) -> 12288 / 12288 Doppler samples per stream
 TB: captured 524288 range words and 524288 Doppler words
-TB: python3 /home/light/MajorProject/serious-aie-fft/central-controller-element/tb/rd_test.py --check --chirps 256
+TB: python3 /home/utsav/major_project/repos/serious-aie-fft/central-controller-element/tb/rd_test.py --check --chirps 256
 
 == range-Doppler chain check ==
-  scene  : moving
+  scene  : rd
   chirps : 256 (2048 range x 256 Doppler)
   windowed0: 262144 samples match exactly
   windowed1: 262144 samples match exactly
   range cube: 524288 words match the AIE payload exactly
-  Doppler window: 4096 samples match exactly
-  Doppler FFT: 4096 samples match exactly
-  Doppler cube: 524288 words match the model (1 active block(s))
+  Doppler window: 24576 samples match exactly
+  Doppler FFT: 24576 samples match exactly
+  Doppler cube: 524288 words match the model (6 active block(s))
   targets:
-    ( 300,  64) amp  2.0: peak at ( 300,  64) power 90706601 ok
+    ( 192,   0) amp  2.2: peak at ( 192,   0) power 108987008 ok
+    ( 512,  32) amp  1.8: peak at ( 512,  32) power 73463090 ok
+    ( 900, 200) amp  1.5: peak at ( 900, 200) power 50861000 ok
+    (1500, 128) amp  1.0: peak at (1500, 128) power 22715285 ok
 
   RESULT: PASS
-INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 262144
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 524288
 INFO: [SIM 211-1] CSim done with 0 errors.
 INFO: [SIM 211-3] *************** CSIM finish ***************
-INFO: [HLS 200-112] Total CPU user time: 70.43 seconds. Total CPU system time: 20.84 seconds. Total elapsed time: 81.41 seconds; peak allocated memory: 376.398 MB.
-INFO: [vitis-run 60-791] Total elapsed time: 0h 1m 25s
+INFO: [HLS 200-112] Total CPU user time: 125.95 seconds. Total CPU system time: 17.59 seconds. Total elapsed time: 136.16 seconds; peak allocated memory: 312.070 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 2m 20s

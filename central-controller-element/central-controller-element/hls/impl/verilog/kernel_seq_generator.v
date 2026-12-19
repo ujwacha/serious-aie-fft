@@ -19,16 +19,15 @@ module kernel_seq_generator (
         mask_stream_read,
         idx_stream_din,
         idx_stream_full_n,
-        idx_stream_write
+        idx_stream_write,
+        num_chirps
 );
 
-parameter    ap_ST_fsm_state1 = 7'd1;
-parameter    ap_ST_fsm_state2 = 7'd2;
-parameter    ap_ST_fsm_state3 = 7'd4;
-parameter    ap_ST_fsm_state4 = 7'd8;
-parameter    ap_ST_fsm_state5 = 7'd16;
-parameter    ap_ST_fsm_state6 = 7'd32;
-parameter    ap_ST_fsm_state7 = 7'd64;
+parameter    ap_ST_fsm_state1 = 5'd1;
+parameter    ap_ST_fsm_state2 = 5'd2;
+parameter    ap_ST_fsm_state3 = 5'd4;
+parameter    ap_ST_fsm_state4 = 5'd8;
+parameter    ap_ST_fsm_state5 = 5'd16;
 
 input   ap_clk;
 input   ap_rst;
@@ -42,75 +41,83 @@ output   mask_stream_read;
 output  [31:0] idx_stream_din;
 input   idx_stream_full_n;
 output   idx_stream_write;
+input  [31:0] num_chirps;
 
 reg ap_done;
 reg ap_idle;
 reg ap_ready;
-reg mask_stream_read;
 reg[31:0] idx_stream_din;
 reg idx_stream_write;
 
-(* fsm_encoding = "none" *) reg   [6:0] ap_CS_fsm;
+(* fsm_encoding = "none" *) reg   [4:0] ap_CS_fsm;
 wire    ap_CS_fsm_state1;
 wire   [127:0] mask_seqs_q0;
 reg   [127:0] seqs_done;
 reg    mask_stream_blk_n;
 wire    ap_CS_fsm_state2;
 reg    idx_stream_blk_n;
-wire    ap_CS_fsm_state7;
-reg   [159:0] mask_stream_read_reg_213;
-wire   [127:0] mask_mask_fu_103_p1;
-reg   [127:0] mask_mask_reg_218;
-reg   [15:0] mask_seq_reg_223;
-wire   [0:0] icmp_ln31_fu_137_p2;
-reg   [0:0] icmp_ln31_reg_229;
-wire   [0:0] icmp_ln32_fu_143_p2;
-reg   [0:0] icmp_ln32_reg_233;
-wire   [0:0] icmp_ln41_fu_149_p2;
-reg   [0:0] icmp_ln41_reg_238;
-reg   [6:0] mask_seqs_addr_reg_242;
-wire    ap_CS_fsm_state3;
-wire   [127:0] and_ln37_fu_159_p3;
-reg   [127:0] and_ln37_reg_247;
-wire    ap_CS_fsm_state4;
-wire   [127:0] current_mask_fu_166_p2;
-reg   [127:0] current_mask_reg_252;
 wire    ap_CS_fsm_state5;
-wire    grp_seq_generator_Pipeline_VITIS_LOOP_49_2_fu_91_ap_start;
-wire    grp_seq_generator_Pipeline_VITIS_LOOP_49_2_fu_91_ap_done;
-wire    grp_seq_generator_Pipeline_VITIS_LOOP_49_2_fu_91_ap_idle;
-wire    grp_seq_generator_Pipeline_VITIS_LOOP_49_2_fu_91_ap_ready;
-wire   [31:0] grp_seq_generator_Pipeline_VITIS_LOOP_49_2_fu_91_idx_stream_din;
-wire    grp_seq_generator_Pipeline_VITIS_LOOP_49_2_fu_91_idx_stream_write;
-reg    grp_seq_generator_Pipeline_VITIS_LOOP_49_2_fu_91_ap_start_reg;
-wire    ap_CS_fsm_state6;
-wire   [63:0] zext_ln35_fu_155_p1;
-wire   [127:0] tmp_1_fu_181_p4;
+reg   [0:0] icmp_ln66_reg_290;
+reg   [0:0] icmp_ln67_reg_335;
+wire   [0:0] icmp_ln66_fu_137_p2;
+reg   [159:0] mask_stream_read_reg_294;
+wire   [127:0] mask_mask_fu_145_p1;
+reg   [127:0] mask_mask_reg_299;
+wire   [15:0] mask_seq_fu_149_p4;
+reg   [15:0] mask_seq_reg_304;
+reg   [15:0] mask_chirp_reg_309;
+wire   [0:0] icmp_ln32_fu_179_p2;
+reg   [0:0] icmp_ln32_reg_316;
+reg   [6:0] mask_seqs_addr_reg_320;
+wire   [127:0] current_mask_fu_207_p2;
+reg   [127:0] current_mask_reg_326;
+wire    ap_CS_fsm_state3;
+wire   [0:0] icmp_ln42_fu_221_p2;
+reg   [0:0] icmp_ln42_reg_331;
+wire   [0:0] icmp_ln67_fu_276_p2;
+wire    ap_CS_fsm_state4;
+wire    grp_seq_generator_Pipeline_VITIS_LOOP_50_2_fu_111_ap_start;
+wire    grp_seq_generator_Pipeline_VITIS_LOOP_50_2_fu_111_ap_done;
+wire    grp_seq_generator_Pipeline_VITIS_LOOP_50_2_fu_111_ap_idle;
+wire    grp_seq_generator_Pipeline_VITIS_LOOP_50_2_fu_111_ap_ready;
+wire   [31:0] grp_seq_generator_Pipeline_VITIS_LOOP_50_2_fu_111_idx_stream_din;
+wire    grp_seq_generator_Pipeline_VITIS_LOOP_50_2_fu_111_idx_stream_write;
+reg    grp_seq_generator_Pipeline_VITIS_LOOP_50_2_fu_111_ap_start_reg;
+wire   [63:0] zext_ln36_fu_185_p1;
+wire   [127:0] tmp_2_fu_235_p4;
+reg    mask_stream_read_local;
+reg    ap_predicate_op54_write_state5;
+reg    ap_predicate_op57_write_state5;
+reg    ap_block_state5;
+reg    idx_stream_write_local;
 reg    mask_seqs_ce0_local;
 reg   [6:0] mask_seqs_address0_local;
 reg    mask_seqs_we0_local;
-wire   [8:0] tmp_fu_127_p4;
-wire   [15:0] mask_chirp_fu_117_p4;
-wire   [6:0] tmp_1_fu_181_p2;
-wire   [0:0] trunc_ln71_fu_209_p1;
-reg   [6:0] ap_NS_fsm;
+wire   [23:0] tmp_fu_127_p4;
+wire   [8:0] tmp_1_fu_169_p4;
+wire   [0:0] icmp_ln33_fu_194_p2;
+wire   [127:0] and_ln38_fu_199_p3;
+wire   [6:0] tmp_2_fu_235_p2;
+wire   [16:0] zext_ln67_fu_263_p1;
+wire   [16:0] add_ln67_fu_266_p2;
+wire   [31:0] zext_ln67_1_fu_272_p1;
+reg    ap_predicate_op40_call_state4;
+reg    ap_block_state4_on_subcall_done;
+wire   [0:0] trunc_ln86_fu_281_p1;
+reg   [4:0] ap_NS_fsm;
 reg    ap_ST_fsm_state1_blk;
 reg    ap_ST_fsm_state2_blk;
 wire    ap_ST_fsm_state3_blk;
-wire    ap_ST_fsm_state4_blk;
-wire    ap_ST_fsm_state5_blk;
-reg    ap_predicate_op35_call_state6;
-reg    ap_block_state6_on_subcall_done;
-reg    ap_ST_fsm_state6_blk;
-reg    ap_ST_fsm_state7_blk;
-wire   [127:0] tmp_1_fu_181_p0;
+reg    ap_ST_fsm_state4_blk;
+reg    ap_ST_fsm_state5_blk;
+wire   [127:0] tmp_2_fu_235_p0;
 wire    ap_ce_reg;
 
 // power-on initialization
 initial begin
-#0 ap_CS_fsm = 7'd1;
+#0 ap_CS_fsm = 5'd1;
 #0 seqs_done = 128'd0;
-#0 grp_seq_generator_Pipeline_VITIS_LOOP_49_2_fu_91_ap_start_reg = 1'b0;
+#0 grp_seq_generator_Pipeline_VITIS_LOOP_50_2_fu_111_ap_start_reg = 1'b0;
 end
 
 kernel_seq_generator_mask_seqs_RAM_AUTO_1R1W #(
@@ -123,32 +130,32 @@ mask_seqs_U(
     .address0(mask_seqs_address0_local),
     .ce0(mask_seqs_ce0_local),
     .we0(mask_seqs_we0_local),
-    .d0(current_mask_fu_166_p2),
+    .d0(current_mask_fu_207_p2),
     .q0(mask_seqs_q0)
 );
 
-kernel_seq_generator_Pipeline_VITIS_LOOP_49_2 grp_seq_generator_Pipeline_VITIS_LOOP_49_2_fu_91(
+kernel_seq_generator_Pipeline_VITIS_LOOP_50_2 grp_seq_generator_Pipeline_VITIS_LOOP_50_2_fu_111(
     .ap_clk(ap_clk),
     .ap_rst(ap_rst),
-    .ap_start(grp_seq_generator_Pipeline_VITIS_LOOP_49_2_fu_91_ap_start),
-    .ap_done(grp_seq_generator_Pipeline_VITIS_LOOP_49_2_fu_91_ap_done),
-    .ap_idle(grp_seq_generator_Pipeline_VITIS_LOOP_49_2_fu_91_ap_idle),
-    .ap_ready(grp_seq_generator_Pipeline_VITIS_LOOP_49_2_fu_91_ap_ready),
-    .idx_stream_din(grp_seq_generator_Pipeline_VITIS_LOOP_49_2_fu_91_idx_stream_din),
+    .ap_start(grp_seq_generator_Pipeline_VITIS_LOOP_50_2_fu_111_ap_start),
+    .ap_done(grp_seq_generator_Pipeline_VITIS_LOOP_50_2_fu_111_ap_done),
+    .ap_idle(grp_seq_generator_Pipeline_VITIS_LOOP_50_2_fu_111_ap_idle),
+    .ap_ready(grp_seq_generator_Pipeline_VITIS_LOOP_50_2_fu_111_ap_ready),
+    .idx_stream_din(grp_seq_generator_Pipeline_VITIS_LOOP_50_2_fu_111_idx_stream_din),
     .idx_stream_full_n(idx_stream_full_n),
-    .idx_stream_write(grp_seq_generator_Pipeline_VITIS_LOOP_49_2_fu_91_idx_stream_write),
-    .current_mask(current_mask_reg_252),
-    .mask_seq(mask_seq_reg_223)
+    .idx_stream_write(grp_seq_generator_Pipeline_VITIS_LOOP_50_2_fu_111_idx_stream_write),
+    .current_mask(current_mask_reg_326),
+    .mask_seq(mask_seq_reg_304)
 );
 
 kernel_bitset_128ns_128ns_7ns_1s_128_1_1 #(
     .DATAWIDTH( 128 ),
     .ADDRWIDTH( 7 ))
-bitset_128ns_128ns_7ns_1s_128_1_1_U90(
+bitset_128ns_128ns_7ns_1s_128_1_1_U96(
     .din(seqs_done),
-    .sel(tmp_1_fu_181_p2),
+    .sel(tmp_2_fu_235_p2),
     .value(1'd1),
-    .dout(tmp_1_fu_181_p4)
+    .dout(tmp_2_fu_235_p4)
 );
 
 always @ (posedge ap_clk) begin
@@ -161,48 +168,49 @@ end
 
 always @ (posedge ap_clk) begin
     if (ap_rst == 1'b1) begin
-        grp_seq_generator_Pipeline_VITIS_LOOP_49_2_fu_91_ap_start_reg <= 1'b0;
+        grp_seq_generator_Pipeline_VITIS_LOOP_50_2_fu_111_ap_start_reg <= 1'b0;
     end else begin
-        if (((icmp_ln41_reg_238 == 1'd1) & (1'b1 == ap_CS_fsm_state5))) begin
-            grp_seq_generator_Pipeline_VITIS_LOOP_49_2_fu_91_ap_start_reg <= 1'b1;
-        end else if ((grp_seq_generator_Pipeline_VITIS_LOOP_49_2_fu_91_ap_ready == 1'b1)) begin
-            grp_seq_generator_Pipeline_VITIS_LOOP_49_2_fu_91_ap_start_reg <= 1'b0;
+        if (((icmp_ln42_fu_221_p2 == 1'd1) & (1'b1 == ap_CS_fsm_state3))) begin
+            grp_seq_generator_Pipeline_VITIS_LOOP_50_2_fu_111_ap_start_reg <= 1'b1;
+        end else if ((grp_seq_generator_Pipeline_VITIS_LOOP_50_2_fu_111_ap_ready == 1'b1)) begin
+            grp_seq_generator_Pipeline_VITIS_LOOP_50_2_fu_111_ap_start_reg <= 1'b0;
         end
     end
 end
 
 always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state4)) begin
-        and_ln37_reg_247 <= and_ln37_fu_159_p3;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state5)) begin
-        current_mask_reg_252 <= current_mask_fu_166_p2;
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        current_mask_reg_326 <= current_mask_fu_207_p2;
+        icmp_ln42_reg_331 <= icmp_ln42_fu_221_p2;
     end
 end
 
 always @ (posedge ap_clk) begin
     if ((1'b1 == ap_CS_fsm_state2)) begin
-        icmp_ln31_reg_229 <= icmp_ln31_fu_137_p2;
-        icmp_ln32_reg_233 <= icmp_ln32_fu_143_p2;
-        icmp_ln41_reg_238 <= icmp_ln41_fu_149_p2;
-        mask_mask_reg_218 <= mask_mask_fu_103_p1;
-        mask_seq_reg_223 <= {{mask_stream_dout[143:128]}};
-        mask_stream_read_reg_213 <= mask_stream_dout;
+        icmp_ln32_reg_316 <= icmp_ln32_fu_179_p2;
+        mask_chirp_reg_309 <= {{mask_stream_dout[159:144]}};
+        mask_mask_reg_299 <= mask_mask_fu_145_p1;
+        mask_seq_reg_304 <= {{mask_stream_dout[143:128]}};
+        mask_seqs_addr_reg_320 <= zext_ln36_fu_185_p1;
+        mask_stream_read_reg_294 <= mask_stream_dout;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state3)) begin
-        mask_seqs_addr_reg_242 <= zext_ln35_fu_155_p1;
+    if ((1'b1 == ap_CS_fsm_state1)) begin
+        icmp_ln66_reg_290 <= icmp_ln66_fu_137_p2;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((icmp_ln41_reg_238 == 1'd1) & (1'b1 == ap_CS_fsm_state5))) begin
-        seqs_done <= tmp_1_fu_181_p4;
+    if ((1'b1 == ap_CS_fsm_state4)) begin
+        icmp_ln67_reg_335 <= icmp_ln67_fu_276_p2;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((icmp_ln42_fu_221_p2 == 1'd1) & (1'b1 == ap_CS_fsm_state3))) begin
+        seqs_done <= tmp_2_fu_235_p4;
     end
 end
 
@@ -224,28 +232,24 @@ end
 
 assign ap_ST_fsm_state3_blk = 1'b0;
 
-assign ap_ST_fsm_state4_blk = 1'b0;
-
-assign ap_ST_fsm_state5_blk = 1'b0;
-
 always @ (*) begin
-    if ((1'b1 == ap_block_state6_on_subcall_done)) begin
-        ap_ST_fsm_state6_blk = 1'b1;
+    if ((1'b1 == ap_block_state4_on_subcall_done)) begin
+        ap_ST_fsm_state4_blk = 1'b1;
     end else begin
-        ap_ST_fsm_state6_blk = 1'b0;
+        ap_ST_fsm_state4_blk = 1'b0;
     end
 end
 
 always @ (*) begin
-    if ((idx_stream_full_n == 1'b0)) begin
-        ap_ST_fsm_state7_blk = 1'b1;
+    if ((1'b1 == ap_block_state5)) begin
+        ap_ST_fsm_state5_blk = 1'b1;
     end else begin
-        ap_ST_fsm_state7_blk = 1'b0;
+        ap_ST_fsm_state5_blk = 1'b0;
     end
 end
 
 always @ (*) begin
-    if ((((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b0)) | ((idx_stream_full_n == 1'b1) & (1'b1 == ap_CS_fsm_state7)))) begin
+    if ((((1'b1 == ap_CS_fsm_state5) & (1'b0 == ap_block_state5)) | ((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b0)))) begin
         ap_done = 1'b1;
     end else begin
         ap_done = 1'b0;
@@ -261,7 +265,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((idx_stream_full_n == 1'b1) & (1'b1 == ap_CS_fsm_state7))) begin
+    if (((1'b1 == ap_CS_fsm_state5) & (1'b0 == ap_block_state5))) begin
         ap_ready = 1'b1;
     end else begin
         ap_ready = 1'b0;
@@ -269,7 +273,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state7)) begin
+    if ((((icmp_ln67_reg_335 == 1'd0) & (icmp_ln66_reg_290 == 1'd1) & (1'b1 == ap_CS_fsm_state5)) | ((1'b1 == ap_CS_fsm_state5) & ((icmp_ln67_reg_335 == 1'd1) | (icmp_ln66_reg_290 == 1'd0))))) begin
         idx_stream_blk_n = idx_stream_full_n;
     end else begin
         idx_stream_blk_n = 1'b1;
@@ -277,37 +281,41 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((idx_stream_full_n == 1'b1) & (1'b1 == ap_CS_fsm_state7))) begin
+    if (((icmp_ln42_reg_331 == 1'd1) & (icmp_ln32_reg_316 == 1'd1) & (1'b1 == ap_CS_fsm_state4))) begin
+        idx_stream_din = grp_seq_generator_Pipeline_VITIS_LOOP_50_2_fu_111_idx_stream_din;
+    end else begin
         idx_stream_din = 32'd65535;
-    end else if (((icmp_ln41_reg_238 == 1'd1) & (icmp_ln31_reg_229 == 1'd1) & (1'b1 == ap_CS_fsm_state6))) begin
-        idx_stream_din = grp_seq_generator_Pipeline_VITIS_LOOP_49_2_fu_91_idx_stream_din;
-    end else begin
-        idx_stream_din = grp_seq_generator_Pipeline_VITIS_LOOP_49_2_fu_91_idx_stream_din;
     end
 end
 
 always @ (*) begin
-    if (((idx_stream_full_n == 1'b1) & (1'b1 == ap_CS_fsm_state7))) begin
-        idx_stream_write = 1'b1;
-    end else if (((icmp_ln41_reg_238 == 1'd1) & (icmp_ln31_reg_229 == 1'd1) & (1'b1 == ap_CS_fsm_state6))) begin
-        idx_stream_write = grp_seq_generator_Pipeline_VITIS_LOOP_49_2_fu_91_idx_stream_write;
+    if (((icmp_ln42_reg_331 == 1'd1) & (icmp_ln32_reg_316 == 1'd1) & (1'b1 == ap_CS_fsm_state4))) begin
+        idx_stream_write = grp_seq_generator_Pipeline_VITIS_LOOP_50_2_fu_111_idx_stream_write;
     end else begin
-        idx_stream_write = 1'b0;
+        idx_stream_write = idx_stream_write_local;
     end
 end
 
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state5)) begin
-        mask_seqs_address0_local = mask_seqs_addr_reg_242;
-    end else if ((1'b1 == ap_CS_fsm_state3)) begin
-        mask_seqs_address0_local = zext_ln35_fu_155_p1;
+    if ((((icmp_ln67_reg_335 == 1'd0) & (icmp_ln66_reg_290 == 1'd1) & (1'b1 == ap_CS_fsm_state5) & (1'b0 == ap_block_state5)) | ((1'b1 == ap_CS_fsm_state5) & (1'b0 == ap_block_state5) & ((icmp_ln67_reg_335 == 1'd1) | (icmp_ln66_reg_290 == 1'd0))))) begin
+        idx_stream_write_local = 1'b1;
+    end else begin
+        idx_stream_write_local = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        mask_seqs_address0_local = mask_seqs_addr_reg_320;
+    end else if (((icmp_ln32_fu_179_p2 == 1'd1) & (1'b1 == ap_CS_fsm_state2))) begin
+        mask_seqs_address0_local = zext_ln36_fu_185_p1;
     end else begin
         mask_seqs_address0_local = 'bx;
     end
 end
 
 always @ (*) begin
-    if (((1'b1 == ap_CS_fsm_state5) | (1'b1 == ap_CS_fsm_state3))) begin
+    if (((1'b1 == ap_CS_fsm_state3) | ((icmp_ln32_fu_179_p2 == 1'd1) & (mask_stream_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state2)))) begin
         mask_seqs_ce0_local = 1'b1;
     end else begin
         mask_seqs_ce0_local = 1'b0;
@@ -315,7 +323,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state5)) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
         mask_seqs_we0_local = 1'b1;
     end else begin
         mask_seqs_we0_local = 1'b0;
@@ -332,9 +340,9 @@ end
 
 always @ (*) begin
     if (((mask_stream_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state2))) begin
-        mask_stream_read = 1'b1;
+        mask_stream_read_local = 1'b1;
     end else begin
-        mask_stream_read = 1'b0;
+        mask_stream_read_local = 1'b0;
     end
 end
 
@@ -348,9 +356,9 @@ always @ (*) begin
             end
         end
         ap_ST_fsm_state2 : begin
-            if (((icmp_ln31_fu_137_p2 == 1'd0) & (mask_stream_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state2))) begin
-                ap_NS_fsm = ap_ST_fsm_state6;
-            end else if (((icmp_ln31_fu_137_p2 == 1'd1) & (mask_stream_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state2))) begin
+            if (((icmp_ln32_fu_179_p2 == 1'd0) & (mask_stream_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state2))) begin
+                ap_NS_fsm = ap_ST_fsm_state4;
+            end else if (((icmp_ln32_fu_179_p2 == 1'd1) & (mask_stream_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state2))) begin
                 ap_NS_fsm = ap_ST_fsm_state3;
             end else begin
                 ap_NS_fsm = ap_ST_fsm_state2;
@@ -360,25 +368,19 @@ always @ (*) begin
             ap_NS_fsm = ap_ST_fsm_state4;
         end
         ap_ST_fsm_state4 : begin
-            ap_NS_fsm = ap_ST_fsm_state5;
-        end
-        ap_ST_fsm_state5 : begin
-            ap_NS_fsm = ap_ST_fsm_state6;
-        end
-        ap_ST_fsm_state6 : begin
-            if (((1'b0 == ap_block_state6_on_subcall_done) & (1'b1 == ap_CS_fsm_state6) & (trunc_ln71_fu_209_p1 == 1'd0))) begin
+            if (((1'b1 == ap_CS_fsm_state4) & (1'b0 == ap_block_state4_on_subcall_done) & (((icmp_ln66_reg_290 == 1'd0) & (trunc_ln86_fu_281_p1 == 1'd0)) | ((icmp_ln67_fu_276_p2 == 1'd1) & (trunc_ln86_fu_281_p1 == 1'd0))))) begin
                 ap_NS_fsm = ap_ST_fsm_state2;
-            end else if (((1'b0 == ap_block_state6_on_subcall_done) & (1'b1 == ap_CS_fsm_state6) & (trunc_ln71_fu_209_p1 == 1'd1))) begin
-                ap_NS_fsm = ap_ST_fsm_state7;
+            end else if (((1'b1 == ap_CS_fsm_state4) & (1'b0 == ap_block_state4_on_subcall_done) & ((trunc_ln86_fu_281_p1 == 1'd1) | ((icmp_ln67_fu_276_p2 == 1'd0) & (icmp_ln66_reg_290 == 1'd1))))) begin
+                ap_NS_fsm = ap_ST_fsm_state5;
             end else begin
-                ap_NS_fsm = ap_ST_fsm_state6;
+                ap_NS_fsm = ap_ST_fsm_state4;
             end
         end
-        ap_ST_fsm_state7 : begin
-            if (((idx_stream_full_n == 1'b1) & (1'b1 == ap_CS_fsm_state7))) begin
+        ap_ST_fsm_state5 : begin
+            if (((1'b1 == ap_CS_fsm_state5) & (1'b0 == ap_block_state5))) begin
                 ap_NS_fsm = ap_ST_fsm_state1;
             end else begin
-                ap_NS_fsm = ap_ST_fsm_state7;
+                ap_NS_fsm = ap_ST_fsm_state5;
             end
         end
         default : begin
@@ -387,7 +389,9 @@ always @ (*) begin
     endcase
 end
 
-assign and_ln37_fu_159_p3 = ((icmp_ln32_reg_233[0:0] == 1'b1) ? 128'd340282366920938463463374607431768211455 : mask_seqs_q0);
+assign add_ln67_fu_266_p2 = (zext_ln67_fu_263_p1 + 17'd1);
+
+assign and_ln38_fu_199_p3 = ((icmp_ln33_fu_194_p2[0:0] == 1'b1) ? 128'd340282366920938463463374607431768211455 : mask_seqs_q0);
 
 assign ap_CS_fsm_state1 = ap_CS_fsm[32'd0];
 
@@ -399,38 +403,58 @@ assign ap_CS_fsm_state4 = ap_CS_fsm[32'd3];
 
 assign ap_CS_fsm_state5 = ap_CS_fsm[32'd4];
 
-assign ap_CS_fsm_state6 = ap_CS_fsm[32'd5];
-
-assign ap_CS_fsm_state7 = ap_CS_fsm[32'd6];
-
 always @ (*) begin
-    ap_block_state6_on_subcall_done = ((grp_seq_generator_Pipeline_VITIS_LOOP_49_2_fu_91_ap_done == 1'b0) & (ap_predicate_op35_call_state6 == 1'b1));
+    ap_block_state4_on_subcall_done = ((ap_predicate_op40_call_state4 == 1'b1) & (grp_seq_generator_Pipeline_VITIS_LOOP_50_2_fu_111_ap_done == 1'b0));
 end
 
 always @ (*) begin
-    ap_predicate_op35_call_state6 = ((icmp_ln41_reg_238 == 1'd1) & (icmp_ln31_reg_229 == 1'd1));
+    ap_block_state5 = (((idx_stream_full_n == 1'b0) & (ap_predicate_op57_write_state5 == 1'b1)) | ((idx_stream_full_n == 1'b0) & (ap_predicate_op54_write_state5 == 1'b1)));
 end
 
-assign current_mask_fu_166_p2 = (mask_mask_reg_218 & and_ln37_reg_247);
+always @ (*) begin
+    ap_predicate_op40_call_state4 = ((icmp_ln42_reg_331 == 1'd1) & (icmp_ln32_reg_316 == 1'd1));
+end
 
-assign grp_seq_generator_Pipeline_VITIS_LOOP_49_2_fu_91_ap_start = grp_seq_generator_Pipeline_VITIS_LOOP_49_2_fu_91_ap_start_reg;
+always @ (*) begin
+    ap_predicate_op54_write_state5 = ((icmp_ln67_reg_335 == 1'd1) | (icmp_ln66_reg_290 == 1'd0));
+end
 
-assign icmp_ln31_fu_137_p2 = ((tmp_fu_127_p4 == 9'd0) ? 1'b1 : 1'b0);
+always @ (*) begin
+    ap_predicate_op57_write_state5 = ((icmp_ln67_reg_335 == 1'd0) & (icmp_ln66_reg_290 == 1'd1));
+end
 
-assign icmp_ln32_fu_143_p2 = ((mask_chirp_fu_117_p4 == 16'd0) ? 1'b1 : 1'b0);
+assign current_mask_fu_207_p2 = (mask_mask_reg_299 & and_ln38_fu_199_p3);
 
-assign icmp_ln41_fu_149_p2 = ((mask_chirp_fu_117_p4 == 16'd255) ? 1'b1 : 1'b0);
+assign grp_seq_generator_Pipeline_VITIS_LOOP_50_2_fu_111_ap_start = grp_seq_generator_Pipeline_VITIS_LOOP_50_2_fu_111_ap_start_reg;
 
-assign mask_chirp_fu_117_p4 = {{mask_stream_dout[159:144]}};
+assign icmp_ln32_fu_179_p2 = ((tmp_1_fu_169_p4 == 9'd0) ? 1'b1 : 1'b0);
 
-assign mask_mask_fu_103_p1 = mask_stream_dout[127:0];
+assign icmp_ln33_fu_194_p2 = ((mask_chirp_reg_309 == 16'd0) ? 1'b1 : 1'b0);
 
-assign tmp_1_fu_181_p2 = {{mask_stream_read_reg_213[134:128]}};
+assign icmp_ln42_fu_221_p2 = ((mask_chirp_reg_309 == 16'd255) ? 1'b1 : 1'b0);
 
-assign tmp_fu_127_p4 = {{mask_stream_dout[143:135]}};
+assign icmp_ln66_fu_137_p2 = ((tmp_fu_127_p4 == 24'd0) ? 1'b1 : 1'b0);
 
-assign trunc_ln71_fu_209_p1 = seqs_done[0:0];
+assign icmp_ln67_fu_276_p2 = ((zext_ln67_1_fu_272_p1 < num_chirps) ? 1'b1 : 1'b0);
 
-assign zext_ln35_fu_155_p1 = mask_seq_reg_223;
+assign mask_mask_fu_145_p1 = mask_stream_dout[127:0];
+
+assign mask_seq_fu_149_p4 = {{mask_stream_dout[143:128]}};
+
+assign mask_stream_read = mask_stream_read_local;
+
+assign tmp_1_fu_169_p4 = {{mask_stream_dout[143:135]}};
+
+assign tmp_2_fu_235_p2 = {{mask_stream_read_reg_294[134:128]}};
+
+assign tmp_fu_127_p4 = {{num_chirps[31:8]}};
+
+assign trunc_ln86_fu_281_p1 = seqs_done[0:0];
+
+assign zext_ln36_fu_185_p1 = mask_seq_fu_149_p4;
+
+assign zext_ln67_1_fu_272_p1 = add_ln67_fu_266_p2;
+
+assign zext_ln67_fu_263_p1 = mask_chirp_reg_309;
 
 endmodule //kernel_seq_generator

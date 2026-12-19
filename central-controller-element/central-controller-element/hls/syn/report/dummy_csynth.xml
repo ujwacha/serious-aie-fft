@@ -6,8 +6,8 @@
 
 <UserAssignments>
 <unit>ns</unit>
-<ProductFamily>azynq</ProductFamily>
-<Part>xa7z030-fbg484-1I</Part>
+<ProductFamily>versalaiedge</ProductFamily>
+<Part>xcve2802-vsvh1760-2MP-e-S</Part>
 <TopModelName>dummy</TopModelName>
 <TargetClockPeriod>8.00</TargetClockPeriod>
 <ClockUncertainty>2.16</ClockUncertainty>
@@ -17,7 +17,7 @@
 <PipelineType>no</PipelineType>
 <SummaryOfTimingAnalysis>
 <unit>ns</unit>
-<EstimatedClockPeriod>5.091</EstimatedClockPeriod>
+<EstimatedClockPeriod>1.450</EstimatedClockPeriod>
 </SummaryOfTimingAnalysis>
 <SummaryOfOverallLatency>
 <unit>clock cycles</unit>
@@ -62,17 +62,17 @@
 <AreaEstimates>
 <Resources>
 <FF>17</FF>
-<LUT>161</LUT>
+<LUT>49</LUT>
 <BRAM_18K>0</BRAM_18K>
 <DSP>0</DSP>
 <URAM>0</URAM>
 </Resources>
 <AvailableResources>
-<BRAM_18K>530</BRAM_18K>
-<DSP>400</DSP>
-<FF>157200</FF>
-<LUT>78600</LUT>
-<URAM>0</URAM>
+<BRAM_18K>1200</BRAM_18K>
+<DSP>1312</DSP>
+<FF>1041408</FF>
+<LUT>520704</LUT>
+<URAM>264</URAM>
 </AvailableResources>
 </AreaEstimates>
 

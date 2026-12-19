@@ -43,7 +43,15 @@ else
 fi
 
 BUILD="$PROJECT/build/x86sim"
-SETTINGS="$HOME/FPGA/2026.1/Vitis/settings64.sh"
+SETTINGS=""
+for candidate in \
+    "$HOME/FPGA/2026.1/Vitis/settings64.sh" \
+    "$HOME/amd/2026.1/Vitis/settings64.sh"; do
+    if [ -f "$candidate" ]; then
+        SETTINGS="$candidate"
+        break
+    fi
+done
 CONTAINER="myubuntu"
 
 # FFT functional test (generates data/temp_input0.txt and checks the output).
@@ -61,12 +69,21 @@ if [ -z "${CONTAINER_ID:-}" ] && [ -z "${DISTROBOX_ENTER_PATH:-}" ]; then
         exec distrobox enter "$CONTAINER" -- bash -lc \
             'cd "$1" || exit 1; shift; exec bash ./x86sim.sh "$@"' _ "$HERE" "$@"
     fi
-    echo "error: not inside distrobox '$CONTAINER' and 'distrobox' not found" >&2
-    exit 1
+    # No distrobox: fall back to a host Vitis install if one is present.
+    if [ -n "$SETTINGS" ]; then
+        # shellcheck disable=SC1090
+        source "$SETTINGS" >/dev/null 2>&1 || true
+    fi
+    if ! command -v aiecompiler >/dev/null 2>&1; then
+        echo "error: not inside distrobox '$CONTAINER', 'distrobox' not found," >&2
+        echo "       and aiecompiler is not on PATH" >&2
+        exit 1
+    fi
+    echo "warning: distrobox '$CONTAINER' not found; running on the host" >&2
 fi
 
 # ---- make sure the Vitis tools are on PATH (inside the container) ----------
-if ! command -v aiecompiler >/dev/null 2>&1 && [ -f "$SETTINGS" ]; then
+if ! command -v aiecompiler >/dev/null 2>&1 && [ -n "$SETTINGS" ]; then
     # shellcheck disable=SC1090
     source "$SETTINGS" >/dev/null 2>&1 || true
 fi

@@ -1,0 +1,655 @@
+
+
+================================================================
+== Synthesis Summary Report of 'kernel'
+================================================================
++ General Information: 
+    * Date:           Sat Dec  5 12:38:27 2026
+    * Version:        2026.1 (Build 6493734 on Jun 16 2026)
+    * Project:        central-controller-element
+    * Solution:       hls (Vitis Kernel Flow Target)
+    * Product family: versalaiedge
+    * Target device:  xcve2802-vsvh1760-2MP-e-S
+    
+
+* Performance & Resource Estimates: 
++----------------------------------------------------------+------+-------------------+----------+---------+------+----------+---------+-----------+------+----------+----------+------------+------------+-----+
+|                          Modules                         | Issue|                   | Iteration|         | Trip |          |       Latency       |      |          |          |            |            |     |
+|                          & Loops                         | Type |   Violation Type  |  Latency | Interval| Count| Pipelined| (cycles)|    (ns)   | Slack|   BRAM   |    DSP   |     FF     |     LUT    | URAM|
++----------------------------------------------------------+------+-------------------+----------+---------+------+----------+---------+-----------+------+----------+----------+------------+------------+-----+
+|+ kernel*                                                 |     -|                  -|         -|        -|     -|  dataflow|        -|          -|  0.39|   37 (3%)|   18 (1%)|  9665 (~0%)|  40409 (7%)|    -|
+| + adc_forward                                            |     -|                  -|         -|        -|     -|        no|        -|          -|  1.29|   2 (~0%)|   4 (~0%)|   171 (~0%)|   247 (~0%)|    -|
+|  o VITIS_LOOP_52_1                                       |     -|                  -|      2052|        -|     -|        no|        -|          -|  5.84|         -|         -|           -|           -|    -|
+|   + adc_forward_Pipeline_VITIS_LOOP_57_3                 |     -|                  -|         -|     2050|     -|       yes|     2050|  1.640e+04|  1.29|   2 (~0%)|   4 (~0%)|    60 (~0%)|   112 (~0%)|    -|
+|    o VITIS_LOOP_57_3                                     |    II|  Memory Dependency|         3|        2|  1024|       yes|     2048|  1.638e+04|  5.84|         -|         -|           -|           -|    -|
+| + Block_entry_gmem_wr_proc                               |     -|                  -|         -|        -|     -|        no|        -|          -|  0.39|   20 (1%)|   14 (1%)|  4708 (~0%)|  36642 (7%)|    -|
+|  + aie_range_consume                                     |     -|                  -|         -|        -|     -|        no|        -|          -|  2.29|         -|         -|  1285 (~0%)|  4124 (~0%)|    -|
+|   o VITIS_LOOP_92_1                                      |     -|                  -|         -|        -|     -|        no|        -|          -|  5.84|         -|         -|           -|           -|    -|
+|    + aie_range_consume_Pipeline_VITIS_LOOP_102_3         |     -|                  -|         -|       66|     -|       yes|       66|    528.000|  3.57|         -|         -|    17 (~0%)|    34 (~0%)|    -|
+|     o VITIS_LOOP_102_3                                   |     -|                  -|         2|        1|    64|       yes|       64|    512.000|  5.84|         -|         -|           -|           -|    -|
+|    + aie_range_consume_Pipeline_VITIS_LOOP_10_1          |     -|                  -|         -|      131|     -|       yes|      131|  1.048e+03|  2.68|         -|         -|   123 (~0%)|   297 (~0%)|    -|
+|     o VITIS_LOOP_10_1                                    |     -|                  -|         3|        2|    64|       yes|      129|  1.032e+03|  5.84|         -|         -|           -|           -|    -|
+|    o VITIS_LOOP_113_4                                    |     -|                  -|       115|        -|     -|        no|        -|          -|  5.84|         -|         -|           -|           -|    -|
+|     + aie_range_consume_Pipeline_VITIS_LOOP_120_5        |     -|                  -|         -|       18|     -|       yes|       18|    144.000|  4.46|         -|         -|   524 (~0%)|    32 (~0%)|    -|
+|      o VITIS_LOOP_120_5                                  |     -|                  -|         2|        1|    16|       yes|       16|    128.000|  5.84|         -|         -|           -|           -|    -|
+|     + aie_range_consume_Pipeline_VITIS_LOOP_130_6        |     -|                  -|         -|       93|     -|       yes|       93|    744.000|  2.29|         -|         -|   172 (~0%)|  2624 (~0%)|    -|
+|      o VITIS_LOOP_130_6                                  |     -|                  -|        77|        1|    16|       yes|       91|    728.000|  5.84|         -|         -|           -|           -|    -|
+|  + seq_generator                                         |     -|                  -|         -|        -|     -|        no|        -|          -|  2.60|   4 (~0%)|         -|   612 (~0%)|   588 (~0%)|    -|
+|   o VITIS_LOOP_29_1                                      |     -|                  -|       133|        -|     -|        no|        -|          -|  5.84|         -|         -|           -|           -|    -|
+|    + seq_generator_Pipeline_VITIS_LOOP_50_2              |     -|                  -|         -|      130|     -|       yes|      130|  1.040e+03|  4.29|         -|         -|    19 (~0%)|    79 (~0%)|    -|
+|     o VITIS_LOOP_50_2                                    |     -|                  -|         2|        1|   128|       yes|      128|  1.024e+03|  5.84|         -|         -|           -|           -|    -|
+|  + doppler                                               |     -|                  -|         -|        -|     -|        no|        -|          -|  0.39|  11 (~0%)|   14 (1%)|  2563 (~0%)|   5979 (1%)|    -|
+|   o VITIS_LOOP_106_1                                     |     -|                  -|     31439|        -|     -|        no|        -|          -|  5.84|         -|         -|           -|           -|    -|
+|    + doppler_Pipeline_VITIS_LOOP_112_2_VITIS_LOOP_118_3  |     -|                  -|         -|     4172|     -|       yes|     4172|  3.338e+04|  0.77|         -|         -|   228 (~0%)|  2526 (~0%)|    -|
+|     o VITIS_LOOP_112_2_VITIS_LOOP_118_3                  |     -|                  -|        76|        1|  4096|       yes|     4170|  3.336e+04|  5.84|         -|         -|           -|           -|    -|
+|    o VITIS_LOOP_129_4                                    |     -|                  -|      1704|        -|    16|        no|    27264|  2.181e+05|  5.84|         -|         -|           -|           -|    -|
+|     + doppler_forward_one                                |     -|                  -|         -|      258|     -|       yes|      258|  2.064e+03|  1.29|   1 (~0%)|   4 (~0%)|    55 (~0%)|   107 (~0%)|    -|
+|      o VITIS_LOOP_146_1                                  |    II|  Memory Dependency|         3|        2|   128|       yes|      256|  2.048e+03|  5.84|         -|         -|           -|           -|    -|
+|     + aie_consume_doppler                                |     -|                  -|         -|     1702|     -|        no|     1702|  1.362e+04|  0.39|   2 (~0%)|  10 (~0%)|  2108 (~0%)|  3157 (~0%)|    -|
+|      + aie_consume_doppler_Pipeline_1                    |     -|                  -|         -|       66|     -|       yes|       66|    528.000|  3.47|         -|         -|     9 (~0%)|    28 (~0%)|    -|
+|       o Loop 1                                           |     -|                  -|         1|        1|    64|       yes|       64|    512.000|  5.84|         -|         -|           -|           -|    -|
+|      + aie_consume_doppler_Pipeline_VITIS_LOOP_206_1     |     -|                  -|         -|      258|     -|       yes|      258|  2.064e+03|  4.36|         -|         -|    20 (~0%)|    52 (~0%)|    -|
+|       o VITIS_LOOP_206_1                                 |     -|                  -|         2|        1|   256|       yes|      256|  2.048e+03|  5.84|         -|         -|           -|           -|    -|
+|      + aie_consume_doppler_Pipeline_VITIS_LOOP_213_2     |     -|                  -|         -|      259|     -|       yes|      259|  2.072e+03|  1.59|         -|   2 (~0%)|   205 (~0%)|   343 (~0%)|    -|
+|       o VITIS_LOOP_213_2                                 |     -|                  -|         3|        1|   256|       yes|      257|  2.056e+03|  5.84|         -|         -|           -|           -|    -|
+|      + aie_consume_doppler_Pipeline_VITIS_LOOP_249_3     |     -|                  -|         -|       31|     -|       yes|       31|    248.000|  3.59|         -|         -|   102 (~0%)|   192 (~0%)|    -|
+|       o VITIS_LOOP_249_3                                 |     -|                  -|         1|        1|    29|       yes|       29|    232.000|  5.84|         -|         -|           -|           -|    -|
+|      + aie_consume_doppler_Pipeline_VITIS_LOOP_259_4     |     -|                  -|         -|      515|     -|       yes|      515|  4.120e+03|  0.39|         -|   4 (~0%)|   193 (~0%)|   405 (~0%)|    -|
+|       o VITIS_LOOP_259_4                                 |     -|                  -|         4|        2|   256|       yes|      513|  4.104e+03|  5.84|         -|         -|           -|           -|    -|
+|      + aie_consume_doppler_Pipeline_VITIS_LOOP_270_5     |     -|                  -|         -|      132|     -|        no|      132|  1.056e+03|  2.69|         -|         -|    60 (~0%)|   112 (~0%)|    -|
+|       o VITIS_LOOP_270_5                                 |     -|                  -|         2|        2|    64|       yes|      129|  1.032e+03|  5.84|         -|         -|           -|           -|    -|
+|      + aie_consume_doppler_Pipeline_VITIS_LOOP_310_6     |     -|                  -|         -|       94|     -|       yes|       94|    752.000|  2.29|         -|         -|   239 (~0%)|   618 (~0%)|    -|
+|       o VITIS_LOOP_310_6                                 |     -|                  -|        78|        1|    16|       yes|       92|    736.000|  5.84|         -|         -|           -|           -|    -|
+|      + aie_consume_doppler_Pipeline_VITIS_LOOP_341_9     |     -|                  -|         -|      258|     -|       yes|      258|  2.064e+03|  2.55|         -|         -|    21 (~0%)|   156 (~0%)|    -|
+|       o VITIS_LOOP_341_9                                 |     -|                  -|         2|        1|   256|       yes|      256|  2.048e+03|  5.84|         -|         -|           -|           -|    -|
+|      + aie_consume_doppler_Pipeline_VITIS_LOOP_349_10    |     -|                  -|         -|      131|     -|       yes|      131|  1.048e+03|  3.39|         -|         -|    11 (~0%)|    34 (~0%)|    -|
+|       o VITIS_LOOP_349_10                                |     -|                  -|         2|        1|   129|       yes|      129|  1.032e+03|  5.84|         -|         -|           -|           -|    -|
+| + dummy                                                  |     -|                  -|         -|        -|     -|        no|        -|          -|  4.39|         -|         -|    17 (~0%)|    49 (~0%)|    -|
+|  o VITIS_LOOP_9_1                                        |     -|                  -|       133|        -|     -|        no|        -|          -|  5.84|         -|         -|           -|           -|    -|
+|   + dummy_Pipeline_VITIS_LOOP_15_2                       |     -|                  -|         -|      130|     -|       yes|      130|  1.040e+03|  4.39|         -|         -|    11 (~0%)|    34 (~0%)|    -|
+|    o VITIS_LOOP_15_2                                     |     -|                  -|         2|        1|   128|       yes|      128|  1.024e+03|  5.84|         -|         -|           -|           -|    -|
++----------------------------------------------------------+------+-------------------+----------+---------+------+----------+---------+-----------+------+----------+----------+------------+------------+-----+
+    II Violation Information: docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-880.html
+    Name Prefix: '+' for module, 'o' for loop, '*' for dataflow
+
+
+================================================================
+== HW Interfaces
+================================================================
+* M_AXI
++------------+------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+| Interface  | Read/Write | Data Width | Address Width | Latency | Offset | Register | Max Widen | Max Read     | Max Write    | Num Read    | Num Write   | Resource Estimate |
+|            |            | (SW->HW)   |               |         |        |          | Bitwidth  | Burst Length | Burst Length | Outstanding | Outstanding |                   |
++------------+------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+| m_axi_gmem | READ_WRITE | 32 -> 512  | 64            | 64      | slave  | 0        | 512       | 16           | 16           | 16          | 16          | BRAM=15           |
++------------+------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+
+* S_AXILITE Interfaces
++---------------+------------+---------------+--------+----------+
+| Interface     | Data Width | Address Width | Offset | Register |
++---------------+------------+---------------+--------+----------+
+| s_axi_control | 32         | 6             | 16     | 0        |
++---------------+------------+---------------+--------+----------+
+
+* S_AXILITE Registers
++---------------+------------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+| Interface     | Register   | Offset | Width | Access | Description                      | Bit Fields                                                           |
++---------------+------------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+| s_axi_control | CTRL       | 0x00   | 32    | RW     | Control signals                  | 0=AP_START 1=AP_DONE 2=AP_IDLE 3=AP_READY 7=AUTO_RESTART 9=INTERRUPT |
+| s_axi_control | GIER       | 0x04   | 32    | RW     | Global Interrupt Enable Register | 0=Enable                                                             |
+| s_axi_control | IP_IER     | 0x08   | 32    | RW     | IP Interrupt Enable Register     | 0=CHAN0_INT_EN 1=CHAN1_INT_EN                                        |
+| s_axi_control | IP_ISR     | 0x0c   | 32    | RW     | IP Interrupt Status Register     | 0=CHAN0_INT_ST 1=CHAN1_INT_ST                                        |
+| s_axi_control | mm_1       | 0x10   | 32    | W      | Data signal of mm                |                                                                      |
+| s_axi_control | mm_2       | 0x14   | 32    | W      | Data signal of mm                |                                                                      |
+| s_axi_control | num_chirps | 0x1c   | 32    | W      | Data signal of num_chirps        |                                                                      |
++---------------+------------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+
+* AXIS
++-----------+-----------+---------------+-------+-------+-------+--------+-------+--------+
+| Interface | Direction | Register Mode | TDATA | TKEEP | TLAST | TREADY | TSTRB | TVALID |
++-----------+-----------+---------------+-------+-------+-------+--------+-------+--------+
+| in_adc0   | in        | both          | 64    | 8     | 1     | 1      | 8     | 1      |
+| in_d_01   | in        | both          | 32    | 4     | 1     | 1      | 4     | 1      |
+| in_r_00   | in        | both          | 32    | 4     | 1     | 1      | 4     | 1      |
+| out_d_01  | out       | both          | 32    | 4     | 1     | 1      | 4     | 1      |
+| out_r_00  | out       | both          | 32    | 4     | 1     | 1      | 4     | 1      |
++-----------+-----------+---------------+-------+-------+-------+--------+-------+--------+
+
+* TOP LEVEL CONTROL
++-----------+------------+-----------+
+| Interface | Type       | Ports     |
++-----------+------------+-----------+
+| ap_clk    | clock      | ap_clk    |
+| ap_rst_n  | reset      | ap_rst_n  |
+| interrupt | interrupt  | interrupt |
+| ap_ctrl   | ap_ctrl_hs |           |
++-----------+------------+-----------+
+
+
+================================================================
+== SW I/O Information
+================================================================
+* Top Function Arguments
++------------+-----------+------------------------------------------------------------------------------+
+| Argument   | Direction | Datatype                                                                     |
++------------+-----------+------------------------------------------------------------------------------+
+| mm         | inout     | ap_uint<32>*                                                                 |
+| in_adc0    | in        | stream<hls::axis<ap_uint<64>, 0UL, 0UL, 0UL, (unsigned char)'8', false>, 0>& |
+| out_r_00   | out       | stream<hls::axis<ap_uint<32>, 0UL, 0UL, 0UL, (unsigned char)'8', false>, 0>& |
+| in_r_00    | in        | stream<hls::axis<ap_uint<32>, 0UL, 0UL, 0UL, (unsigned char)'8', false>, 0>& |
+| out_d_01   | out       | stream<hls::axis<ap_uint<32>, 0UL, 0UL, 0UL, (unsigned char)'8', false>, 0>& |
+| in_d_01    | in        | stream<hls::axis<ap_uint<32>, 0UL, 0UL, 0UL, (unsigned char)'8', false>, 0>& |
+| num_chirps | in        | unsigned int                                                                 |
++------------+-----------+------------------------------------------------------------------------------+
+
+* SW-to-HW Mapping
++------------+---------------+-----------+----------+--------------------------------------+
+| Argument   | HW Interface  | HW Type   | HW Usage | HW Info                              |
++------------+---------------+-----------+----------+--------------------------------------+
+| mm         | m_axi_gmem    | interface |          | channel=0                            |
+| mm         | s_axi_control | register  | offset   | name=mm_1 offset=0x10 range=32       |
+| mm         | s_axi_control | register  | offset   | name=mm_2 offset=0x14 range=32       |
+| in_adc0    | in_adc0       | interface |          |                                      |
+| out_r_00   | out_r_00      | interface |          |                                      |
+| in_r_00    | in_r_00       | interface |          |                                      |
+| out_d_01   | out_d_01      | interface |          |                                      |
+| in_d_01    | in_d_01       | interface |          |                                      |
+| num_chirps | s_axi_control | register  |          | name=num_chirps offset=0x1c range=32 |
++------------+---------------+-----------+----------+--------------------------------------+
+
+
+================================================================
+== M_AXI Burst Information
+================================================================
+ Note: All burst requests might be further partitioned into multiple requests during RTL generation based on max_read_burst_length or max_write_burst_length settings.
+
+* All M_AXI Variable Accesses
++--------------+----------+-----------------------------+-----------+--------------+--------+------------------+-----------------------------+------------+---------------------------------------------------------------------------------------------+
+| HW Interface | Variable | Access Location             | Direction | Burst Status | Length | Loop             | Loop Location               | Resolution | Problem                                                                                     |
++--------------+----------+-----------------------------+-----------+--------------+--------+------------------+-----------------------------+------------+---------------------------------------------------------------------------------------------+
+| m_axi_gmem   | mm       | src/doppler_part.cpp:122:22 | read      | Inferred     | 16     | VITIS_LOOP_118_3 | src/doppler_part.cpp:118:25 |            |                                                                                             |
+| m_axi_gmem   | mm       | src/doppler_part.cpp:325:16 | write     | Inferred     | 16     | VITIS_LOOP_310_6 | src/doppler_part.cpp:310:21 |            |                                                                                             |
+| m_axi_gmem   | mm       | src/range_part.cpp:133:18   | read      | Fail         |        |                  |                             |            | Inferred burst reverted due to burst accesses data width is different from m_axi port width |
+| m_axi_gmem   | mm       | src/range_part.cpp:133:18   | write     | Fail         |        |                  |                             |            | Inferred burst reverted due to burst accesses data width is different from m_axi port width |
+| m_axi_gmem   | mm       | src/range_part.cpp:133:18   | write     | Widened      | 1      |                  |                             |            |                                                                                             |
+| m_axi_gmem   | mm       | src/range_part.cpp:133:18   | read      | Widen Fail   |        | VITIS_LOOP_118_3 | src/doppler_part.cpp:118:25 | 214-307    | Could not widen since type i32 size is greater than or equal to alignment 4(bytes)          |
+| m_axi_gmem   | mm       | src/range_part.cpp:133:18   | write     | Widen Fail   |        | VITIS_LOOP_130_6 | src/range_part.cpp:130:27   | 214-307    | Could not widen since type i32 size is greater than or equal to alignment 4(bytes)          |
+| m_axi_gmem   | mm       | src/range_part.cpp:133:18   | write     | Fail         |        | VITIS_LOOP_310_6 | src/doppler_part.cpp:310:21 | 214-232    | Access call is in the conditional branch                                                    |
+| m_axi_gmem   | mm       | src/range_part.cpp:133:18   | read      | Fail         |        | VITIS_LOOP_112_2 | src/doppler_part.cpp:112:23 | 214-230    | Stride is incompatible                                                                      |
+| m_axi_gmem   | mm       | src/range_part.cpp:133:18   | write     | Fail         |        | VITIS_LOOP_113_4 | src/range_part.cpp:113:25   | 214-229    | Could not analyze pattern                                                                   |
+| m_axi_gmem   | mm       | src/range_part.cpp:133:18   | write     | Inferred     | 16     | VITIS_LOOP_130_6 | src/range_part.cpp:130:27   |            |                                                                                             |
++--------------+----------+-----------------------------+-----------+--------------+--------+------------------+-----------------------------+------------+---------------------------------------------------------------------------------------------+
+
+    * Resolution URL: docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=XXX-YYY.html (replace XXX-YYY with column value)
+
+================================================================
+== Bind Op Report
+================================================================
++---------------------------------------------------------+-----+--------+---------------+-----------+--------------------------+---------+
+| Name                                                    | DSP | Pragma | Variable      | Op        | Impl                     | Latency |
++---------------------------------------------------------+-----+--------+---------------+-----------+--------------------------+---------+
+| + kernel                                                | 18  |        |               |           |                          |         |
+|  + adc_forward                                          | 4   |        |               |           |                          |         |
+|    c_4_fu_90_p2                                         |     |        | c_4           | add       | fabric                   | 0       |
+|    icmp_ln52_fu_96_p2                                   |     |        | icmp_ln52     | seteq     | auto                     | 0       |
+|   + adc_forward_Pipeline_VITIS_LOOP_57_3                | 4   |        |               |           |                          |         |
+|     add_ln57_fu_156_p2                                  |     |        | add_ln57      | add       | fabric                   | 0       |
+|     icmp_ln57_fu_162_p2                                 |     |        | icmp_ln57     | seteq     | auto                     | 0       |
+|     mul_16s_15ns_31_1_1_U1                              | 1   |        | mul_ln19      | mul       | auto                     | 0       |
+|     mul_16s_15ns_31_1_1_U2                              | 1   |        | mul_ln20      | mul       | auto                     | 0       |
+|     mul_16s_15ns_31_1_1_U3                              | 1   |        | mul_ln19_2    | mul       | auto                     | 0       |
+|     mul_16s_15ns_31_1_1_U4                              | 1   |        | mul_ln20_2    | mul       | auto                     | 0       |
+|  + Block_entry_gmem_wr_proc                             | 14  |        |               |           |                          |         |
+|   + aie_range_consume                                   | 0   |        |               |           |                          |         |
+|     c_2_fu_967_p2                                       |     |        | c_2           | add       | fabric                   | 0       |
+|     icmp_ln92_fu_973_p2                                 |     |        | icmp_ln92     | seteq     | auto                     | 0       |
+|     add_ln113_fu_1044_p2                                |     |        | add_ln113     | add       | fabric                   | 0       |
+|     icmp_ln113_fu_1050_p2                               |     |        | icmp_ln113    | seteq     | auto                     | 0       |
+|     add_ln130_fu_1141_p2                                |     |        | add_ln130     | add       | fabric                   | 0       |
+|     icmp_ln141_fu_1159_p2                               |     |        | icmp_ln141    | seteq     | auto                     | 0       |
+|     grp_fu_939_p2                                       |     |        | icmp_ln142    | seteq     | auto                     | 0       |
+|     icmp_ln141_1_fu_1169_p2                             |     |        | icmp_ln141_1  | seteq     | auto                     | 0       |
+|     grp_fu_953_p2                                       |     |        | icmp_ln142_1  | seteq     | auto                     | 0       |
+|     icmp_ln141_2_fu_1185_p2                             |     |        | icmp_ln141_2  | seteq     | auto                     | 0       |
+|     grp_fu_939_p2                                       |     |        | icmp_ln142_2  | seteq     | auto                     | 0       |
+|     icmp_ln141_3_fu_1195_p2                             |     |        | icmp_ln141_3  | seteq     | auto                     | 0       |
+|     grp_fu_953_p2                                       |     |        | icmp_ln142_3  | seteq     | auto                     | 0       |
+|     icmp_ln141_4_fu_1211_p2                             |     |        | icmp_ln141_4  | seteq     | auto                     | 0       |
+|     grp_fu_939_p2                                       |     |        | icmp_ln142_4  | seteq     | auto                     | 0       |
+|     icmp_ln141_5_fu_1221_p2                             |     |        | icmp_ln141_5  | seteq     | auto                     | 0       |
+|     grp_fu_953_p2                                       |     |        | icmp_ln142_5  | seteq     | auto                     | 0       |
+|     icmp_ln141_6_fu_1237_p2                             |     |        | icmp_ln141_6  | seteq     | auto                     | 0       |
+|     grp_fu_939_p2                                       |     |        | icmp_ln142_6  | seteq     | auto                     | 0       |
+|     icmp_ln141_7_fu_1247_p2                             |     |        | icmp_ln141_7  | seteq     | auto                     | 0       |
+|     grp_fu_953_p2                                       |     |        | icmp_ln142_7  | seteq     | auto                     | 0       |
+|     icmp_ln141_8_fu_1263_p2                             |     |        | icmp_ln141_8  | seteq     | auto                     | 0       |
+|     grp_fu_939_p2                                       |     |        | icmp_ln142_8  | seteq     | auto                     | 0       |
+|     icmp_ln141_9_fu_1273_p2                             |     |        | icmp_ln141_9  | seteq     | auto                     | 0       |
+|     grp_fu_953_p2                                       |     |        | icmp_ln142_9  | seteq     | auto                     | 0       |
+|     icmp_ln141_10_fu_1289_p2                            |     |        | icmp_ln141_10 | seteq     | auto                     | 0       |
+|     grp_fu_939_p2                                       |     |        | icmp_ln142_10 | seteq     | auto                     | 0       |
+|     icmp_ln141_11_fu_1299_p2                            |     |        | icmp_ln141_11 | seteq     | auto                     | 0       |
+|     grp_fu_953_p2                                       |     |        | icmp_ln142_11 | seteq     | auto                     | 0       |
+|     icmp_ln141_12_fu_1315_p2                            |     |        | icmp_ln141_12 | seteq     | auto                     | 0       |
+|     grp_fu_939_p2                                       |     |        | icmp_ln142_12 | seteq     | auto                     | 0       |
+|     icmp_ln141_13_fu_1325_p2                            |     |        | icmp_ln141_13 | seteq     | auto                     | 0       |
+|     grp_fu_953_p2                                       |     |        | icmp_ln142_13 | seteq     | auto                     | 0       |
+|     icmp_ln141_14_fu_1341_p2                            |     |        | icmp_ln141_14 | seteq     | auto                     | 0       |
+|     grp_fu_939_p2                                       |     |        | icmp_ln142_14 | seteq     | auto                     | 0       |
+|     icmp_ln141_15_fu_1351_p2                            |     |        | icmp_ln141_15 | seteq     | auto                     | 0       |
+|     grp_fu_953_p2                                       |     |        | icmp_ln142_15 | seteq     | auto                     | 0       |
+|     icmp_ln141_16_fu_1367_p2                            |     |        | icmp_ln141_16 | seteq     | auto                     | 0       |
+|     grp_fu_939_p2                                       |     |        | icmp_ln142_16 | seteq     | auto                     | 0       |
+|     icmp_ln141_17_fu_1377_p2                            |     |        | icmp_ln141_17 | seteq     | auto                     | 0       |
+|     grp_fu_953_p2                                       |     |        | icmp_ln142_17 | seteq     | auto                     | 0       |
+|     icmp_ln141_18_fu_1393_p2                            |     |        | icmp_ln141_18 | seteq     | auto                     | 0       |
+|     grp_fu_939_p2                                       |     |        | icmp_ln142_18 | seteq     | auto                     | 0       |
+|     icmp_ln141_19_fu_1403_p2                            |     |        | icmp_ln141_19 | seteq     | auto                     | 0       |
+|     grp_fu_953_p2                                       |     |        | icmp_ln142_19 | seteq     | auto                     | 0       |
+|     icmp_ln141_20_fu_1419_p2                            |     |        | icmp_ln141_20 | seteq     | auto                     | 0       |
+|     grp_fu_939_p2                                       |     |        | icmp_ln142_20 | seteq     | auto                     | 0       |
+|     icmp_ln141_21_fu_1429_p2                            |     |        | icmp_ln141_21 | seteq     | auto                     | 0       |
+|     grp_fu_953_p2                                       |     |        | icmp_ln142_21 | seteq     | auto                     | 0       |
+|     icmp_ln141_22_fu_1445_p2                            |     |        | icmp_ln141_22 | seteq     | auto                     | 0       |
+|     grp_fu_939_p2                                       |     |        | icmp_ln142_22 | seteq     | auto                     | 0       |
+|     icmp_ln141_23_fu_1455_p2                            |     |        | icmp_ln141_23 | seteq     | auto                     | 0       |
+|     grp_fu_953_p2                                       |     |        | icmp_ln142_23 | seteq     | auto                     | 0       |
+|     icmp_ln141_24_fu_1471_p2                            |     |        | icmp_ln141_24 | seteq     | auto                     | 0       |
+|     grp_fu_939_p2                                       |     |        | icmp_ln142_24 | seteq     | auto                     | 0       |
+|     icmp_ln141_25_fu_1481_p2                            |     |        | icmp_ln141_25 | seteq     | auto                     | 0       |
+|     grp_fu_953_p2                                       |     |        | icmp_ln142_25 | seteq     | auto                     | 0       |
+|     icmp_ln141_26_fu_1497_p2                            |     |        | icmp_ln141_26 | seteq     | auto                     | 0       |
+|     grp_fu_939_p2                                       |     |        | icmp_ln142_26 | seteq     | auto                     | 0       |
+|     icmp_ln141_27_fu_1507_p2                            |     |        | icmp_ln141_27 | seteq     | auto                     | 0       |
+|     grp_fu_953_p2                                       |     |        | icmp_ln142_27 | seteq     | auto                     | 0       |
+|     icmp_ln141_28_fu_1523_p2                            |     |        | icmp_ln141_28 | seteq     | auto                     | 0       |
+|     grp_fu_939_p2                                       |     |        | icmp_ln142_28 | seteq     | auto                     | 0       |
+|     icmp_ln141_29_fu_1533_p2                            |     |        | icmp_ln141_29 | seteq     | auto                     | 0       |
+|     grp_fu_953_p2                                       |     |        | icmp_ln142_29 | seteq     | auto                     | 0       |
+|     icmp_ln141_30_fu_1549_p2                            |     |        | icmp_ln141_30 | seteq     | auto                     | 0       |
+|     grp_fu_939_p2                                       |     |        | icmp_ln142_30 | seteq     | auto                     | 0       |
+|     icmp_ln141_31_fu_1559_p2                            |     |        | icmp_ln141_31 | seteq     | auto                     | 0       |
+|     grp_fu_953_p2                                       |     |        | icmp_ln142_31 | seteq     | auto                     | 0       |
+|     icmp_ln141_32_fu_1575_p2                            |     |        | icmp_ln141_32 | seteq     | auto                     | 0       |
+|     grp_fu_939_p2                                       |     |        | icmp_ln142_32 | seteq     | auto                     | 0       |
+|     icmp_ln141_33_fu_1585_p2                            |     |        | icmp_ln141_33 | seteq     | auto                     | 0       |
+|     grp_fu_953_p2                                       |     |        | icmp_ln142_33 | seteq     | auto                     | 0       |
+|     icmp_ln141_34_fu_1601_p2                            |     |        | icmp_ln141_34 | seteq     | auto                     | 0       |
+|     grp_fu_939_p2                                       |     |        | icmp_ln142_34 | seteq     | auto                     | 0       |
+|     icmp_ln141_35_fu_1611_p2                            |     |        | icmp_ln141_35 | seteq     | auto                     | 0       |
+|     grp_fu_953_p2                                       |     |        | icmp_ln142_35 | seteq     | auto                     | 0       |
+|     icmp_ln141_36_fu_1627_p2                            |     |        | icmp_ln141_36 | seteq     | auto                     | 0       |
+|     grp_fu_939_p2                                       |     |        | icmp_ln142_36 | seteq     | auto                     | 0       |
+|     icmp_ln141_37_fu_1637_p2                            |     |        | icmp_ln141_37 | seteq     | auto                     | 0       |
+|     grp_fu_953_p2                                       |     |        | icmp_ln142_37 | seteq     | auto                     | 0       |
+|     icmp_ln141_38_fu_1653_p2                            |     |        | icmp_ln141_38 | seteq     | auto                     | 0       |
+|     grp_fu_939_p2                                       |     |        | icmp_ln142_38 | seteq     | auto                     | 0       |
+|     icmp_ln141_39_fu_1663_p2                            |     |        | icmp_ln141_39 | seteq     | auto                     | 0       |
+|     grp_fu_953_p2                                       |     |        | icmp_ln142_39 | seteq     | auto                     | 0       |
+|     icmp_ln141_40_fu_1679_p2                            |     |        | icmp_ln141_40 | seteq     | auto                     | 0       |
+|     grp_fu_939_p2                                       |     |        | icmp_ln142_40 | seteq     | auto                     | 0       |
+|     icmp_ln141_41_fu_1689_p2                            |     |        | icmp_ln141_41 | seteq     | auto                     | 0       |
+|     grp_fu_953_p2                                       |     |        | icmp_ln142_41 | seteq     | auto                     | 0       |
+|     icmp_ln141_42_fu_1705_p2                            |     |        | icmp_ln141_42 | seteq     | auto                     | 0       |
+|     grp_fu_939_p2                                       |     |        | icmp_ln142_42 | seteq     | auto                     | 0       |
+|     icmp_ln141_43_fu_1715_p2                            |     |        | icmp_ln141_43 | seteq     | auto                     | 0       |
+|     grp_fu_953_p2                                       |     |        | icmp_ln142_43 | seteq     | auto                     | 0       |
+|     icmp_ln141_44_fu_1731_p2                            |     |        | icmp_ln141_44 | seteq     | auto                     | 0       |
+|     grp_fu_939_p2                                       |     |        | icmp_ln142_44 | seteq     | auto                     | 0       |
+|     icmp_ln141_45_fu_1741_p2                            |     |        | icmp_ln141_45 | seteq     | auto                     | 0       |
+|     grp_fu_953_p2                                       |     |        | icmp_ln142_45 | seteq     | auto                     | 0       |
+|     icmp_ln141_46_fu_1757_p2                            |     |        | icmp_ln141_46 | seteq     | auto                     | 0       |
+|     grp_fu_939_p2                                       |     |        | icmp_ln142_46 | seteq     | auto                     | 0       |
+|     icmp_ln141_47_fu_1767_p2                            |     |        | icmp_ln141_47 | seteq     | auto                     | 0       |
+|     grp_fu_953_p2                                       |     |        | icmp_ln142_47 | seteq     | auto                     | 0       |
+|     icmp_ln141_48_fu_1783_p2                            |     |        | icmp_ln141_48 | seteq     | auto                     | 0       |
+|     grp_fu_939_p2                                       |     |        | icmp_ln142_48 | seteq     | auto                     | 0       |
+|     icmp_ln141_49_fu_1793_p2                            |     |        | icmp_ln141_49 | seteq     | auto                     | 0       |
+|     grp_fu_953_p2                                       |     |        | icmp_ln142_49 | seteq     | auto                     | 0       |
+|     icmp_ln141_50_fu_1809_p2                            |     |        | icmp_ln141_50 | seteq     | auto                     | 0       |
+|     grp_fu_939_p2                                       |     |        | icmp_ln142_50 | seteq     | auto                     | 0       |
+|     icmp_ln141_51_fu_1819_p2                            |     |        | icmp_ln141_51 | seteq     | auto                     | 0       |
+|     grp_fu_953_p2                                       |     |        | icmp_ln142_51 | seteq     | auto                     | 0       |
+|     icmp_ln141_52_fu_1835_p2                            |     |        | icmp_ln141_52 | seteq     | auto                     | 0       |
+|     grp_fu_939_p2                                       |     |        | icmp_ln142_52 | seteq     | auto                     | 0       |
+|     icmp_ln141_53_fu_1845_p2                            |     |        | icmp_ln141_53 | seteq     | auto                     | 0       |
+|     grp_fu_953_p2                                       |     |        | icmp_ln142_53 | seteq     | auto                     | 0       |
+|     icmp_ln141_54_fu_1861_p2                            |     |        | icmp_ln141_54 | seteq     | auto                     | 0       |
+|     grp_fu_939_p2                                       |     |        | icmp_ln142_54 | seteq     | auto                     | 0       |
+|     icmp_ln141_55_fu_1871_p2                            |     |        | icmp_ln141_55 | seteq     | auto                     | 0       |
+|     grp_fu_953_p2                                       |     |        | icmp_ln142_55 | seteq     | auto                     | 0       |
+|     icmp_ln141_56_fu_1887_p2                            |     |        | icmp_ln141_56 | seteq     | auto                     | 0       |
+|     grp_fu_939_p2                                       |     |        | icmp_ln142_56 | seteq     | auto                     | 0       |
+|     icmp_ln141_57_fu_1897_p2                            |     |        | icmp_ln141_57 | seteq     | auto                     | 0       |
+|     grp_fu_953_p2                                       |     |        | icmp_ln142_57 | seteq     | auto                     | 0       |
+|     icmp_ln141_58_fu_1913_p2                            |     |        | icmp_ln141_58 | seteq     | auto                     | 0       |
+|     grp_fu_939_p2                                       |     |        | icmp_ln142_58 | seteq     | auto                     | 0       |
+|     icmp_ln141_59_fu_1923_p2                            |     |        | icmp_ln141_59 | seteq     | auto                     | 0       |
+|     grp_fu_953_p2                                       |     |        | icmp_ln142_59 | seteq     | auto                     | 0       |
+|     icmp_ln141_60_fu_1939_p2                            |     |        | icmp_ln141_60 | seteq     | auto                     | 0       |
+|     grp_fu_939_p2                                       |     |        | icmp_ln142_60 | seteq     | auto                     | 0       |
+|     icmp_ln141_61_fu_1949_p2                            |     |        | icmp_ln141_61 | seteq     | auto                     | 0       |
+|     grp_fu_953_p2                                       |     |        | icmp_ln142_61 | seteq     | auto                     | 0       |
+|     icmp_ln141_62_fu_1965_p2                            |     |        | icmp_ln141_62 | seteq     | auto                     | 0       |
+|     grp_fu_939_p2                                       |     |        | icmp_ln142_62 | seteq     | auto                     | 0       |
+|     icmp_ln141_63_fu_1975_p2                            |     |        | icmp_ln141_63 | seteq     | auto                     | 0       |
+|     grp_fu_953_p2                                       |     |        | icmp_ln142_63 | seteq     | auto                     | 0       |
+|    + aie_range_consume_Pipeline_VITIS_LOOP_102_3        | 0   |        |               |           |                          |         |
+|      add_ln102_fu_87_p2                                 |     |        | add_ln102     | add       | fabric                   | 0       |
+|      icmp_ln102_fu_93_p2                                |     |        | icmp_ln102    | seteq     | auto                     | 0       |
+|    + aie_range_consume_Pipeline_VITIS_LOOP_10_1         | 0   |        |               |           |                          |         |
+|      add_ln10_fu_144_p2                                 |     |        | add_ln10      | add       | fabric                   | 0       |
+|      icmp_ln10_fu_150_p2                                |     |        | icmp_ln10     | seteq     | auto                     | 0       |
+|      icmp_ln15_fu_178_p2                                |     |        | icmp_ln15     | seteq     | auto                     | 0       |
+|      n_6_fu_215_p2                                      |     |        | n_6           | add       | fabric                   | 0       |
+|      icmp_ln18_fu_209_p2                                |     |        | icmp_ln18     | seteq     | auto                     | 0       |
+|      n_7_fu_247_p2                                      |     |        | n_7           | add       | fabric                   | 0       |
+|      accum_2_fu_270_p2                                  |     |        | accum_2       | add       | fabric                   | 0       |
+|    + aie_range_consume_Pipeline_VITIS_LOOP_120_5        | 0   |        |               |           |                          |         |
+|      add_ln120_fu_310_p2                                |     |        | add_ln120     | add       | fabric                   | 0       |
+|      icmp_ln120_fu_316_p2                               |     |        | icmp_ln120    | seteq     | auto                     | 0       |
+|    + aie_range_consume_Pipeline_VITIS_LOOP_130_6        | 0   |        |               |           |                          |         |
+|      add_ln130_fu_281_p2                                |     |        | add_ln130     | add       | fabric                   | 0       |
+|      icmp_ln130_fu_287_p2                               |     |        | icmp_ln130    | seteq     | auto                     | 0       |
+|      sparsemux_33_4_32_1_1_U60                          |     |        | tmp_s         | sparsemux | compactencoding_dontcare | 0       |
+|      add_ln133_1_fu_313_p2                              |     |        | add_ln133_1   | add       | fabric                   | 0       |
+|      add_ln133_fu_322_p2                                |     |        | add_ln133     | add       | fabric                   | 0       |
+|      m_axi_gmem_0_WSTRB                                 |     |        | shl_ln133     | shl       | auto_pipe                | 0       |
+|      m_axi_gmem_0_WDATA                                 |     |        | shl_ln133_1   | shl       | auto_pipe                | 0       |
+|   + seq_generator                                       | 0   |        |               |           |                          |         |
+|     icmp_ln66_fu_137_p2                                 |     |        | icmp_ln66     | seteq     | auto                     | 0       |
+|     icmp_ln32_fu_179_p2                                 |     |        | icmp_ln32     | seteq     | auto                     | 0       |
+|     icmp_ln33_fu_194_p2                                 |     |        | icmp_ln33     | seteq     | auto                     | 0       |
+|     and_ln38_fu_199_p3                                  |     |        | and_ln38      | select    | auto_sel                 | 0       |
+|     current_mask_fu_207_p2                              |     |        | current_mask  | and       | auto                     | 0       |
+|     icmp_ln42_fu_221_p2                                 |     |        | icmp_ln42     | seteq     | auto                     | 0       |
+|     bitset_128ns_128ns_7ns_1s_128_1_1_U96               |     |        | tmp_2         | bitset    | auto                     | 0       |
+|     add_ln67_fu_266_p2                                  |     |        | add_ln67      | add       | fabric                   | 0       |
+|     icmp_ln67_fu_276_p2                                 |     |        | icmp_ln67     | setlt     | auto                     | 0       |
+|    + seq_generator_Pipeline_VITIS_LOOP_50_2             | 0   |        |               |           |                          |         |
+|      i_2_fu_79_p2                                       |     |        | i_2           | add       | fabric                   | 0       |
+|      icmp_ln50_fu_85_p2                                 |     |        | icmp_ln50     | seteq     | auto                     | 0       |
+|      bitselect_1ns_128ns_7ns_1_1_1_U91                  |     |        | tmp           | bitselect | auto                     | 0       |
+|   + doppler                                             | 14  |        |               |           |                          |         |
+|     icmp_ln108_fu_193_p2                                |     |        | icmp_ln108    | seteq     | auto                     | 0       |
+|     b_1_fu_261_p2                                       |     |        | b_1           | add       | fabric                   | 0       |
+|     icmp_ln129_fu_267_p2                                |     |        | icmp_ln129    | seteq     | auto                     | 0       |
+|     add_ln132_fu_282_p2                                 |     |        | add_ln132     | add       | fabric                   | 0       |
+|    + doppler_Pipeline_VITIS_LOOP_112_2_VITIS_LOOP_118_3 | 0   |        |               |           |                          |         |
+|      add_ln112_1_fu_163_p2                              |     |        | add_ln112_1   | add       | fabric                   | 0       |
+|      icmp_ln112_fu_169_p2                               |     |        | icmp_ln112    | seteq     | auto                     | 0       |
+|      icmp_ln118_fu_186_p2                               |     |        | icmp_ln118    | seteq     | auto                     | 0       |
+|      select_ln112_fu_192_p3                             |     |        | select_ln112  | select    | auto_sel                 | 0       |
+|      empty_fu_204_p3                                    |     |        | empty         | select    | auto_sel                 | 0       |
+|      add_ln112_fu_212_p2                                |     |        | add_ln112     | add       | fabric                   | 0       |
+|      add_ln115_fu_238_p2                                |     |        | add_ln115     | add       | fabric                   | 0       |
+|      add_ln122_2_fu_259_p2                              |     |        | add_ln122_2   | add       | fabric                   | 0       |
+|      add_ln122_1_fu_277_p2                              |     |        | add_ln122_1   | add       | fabric                   | 0       |
+|      add_ln122_fu_287_p2                                |     |        | add_ln122     | add       | fabric                   | 0       |
+|      lshr_ln122_fu_358_p2                               |     |        | lshr_ln122    | lshr      | auto_pipe                | 0       |
+|      add_ln118_fu_325_p2                                |     |        | add_ln118     | add       | fabric                   | 0       |
+|    + doppler_forward_one                                | 4   |        |               |           |                          |         |
+|      add_ln146_fu_187_p2                                |     |        | add_ln146     | add       | fabric                   | 0       |
+|      add_ln150_fu_202_p2                                |     |        | add_ln150     | add       | fabric                   | 0       |
+|      mul_16s_15ns_31_1_1_U106                           | 1   |        | mul_ln19      | mul       | auto                     | 0       |
+|      mul_16s_15ns_31_1_1_U107                           | 1   |        | mul_ln20      | mul       | auto                     | 0       |
+|      mul_16s_15ns_31_1_1_U108                           | 1   |        | mul_ln19_1    | mul       | auto                     | 0       |
+|      mul_16s_15ns_31_1_1_U109                           | 1   |        | mul_ln20_1    | mul       | auto                     | 0       |
+|    + aie_consume_doppler                                | 10  |        |               |           |                          |         |
+|      icmp_ln240_fu_595_p2                               |     |        | icmp_ln240    | setlt     | auto                     | 0       |
+|      mean_u_fu_601_p3                                   |     |        | mean_u        | select    | auto_sel                 | 0       |
+|      mul_31ns_7ns_38_5_1_U231                           | 2   | yes    | a_mean        | mul       | dsp                      | 4       |
+|      mul_38ns_11ns_48_5_1_U232                          | 2   | yes    | thr_prod      | mul       | dsp                      | 4       |
+|      icmp_ln299_fu_687_p2                               |     |        | icmp_ln299    | setne     | auto                     | 0       |
+|      threshold_fu_703_p3                                |     |        | threshold     | select    | auto_sel                 | 0       |
+|     + aie_consume_doppler_Pipeline_1                    | 0   |        |               |           |                          |         |
+|       empty_70_fu_50_p2                                 |     |        | empty_70      | add       | fabric                   | 0       |
+|       exitcond653_fu_56_p2                              |     |        | exitcond653   | seteq     | auto                     | 0       |
+|     + aie_consume_doppler_Pipeline_VITIS_LOOP_206_1     | 0   |        |               |           |                          |         |
+|       add_ln206_fu_342_p2                               |     |        | add_ln206     | add       | fabric                   | 0       |
+|       icmp_ln206_fu_348_p2                              |     |        | icmp_ln206    | seteq     | auto                     | 0       |
+|     + aie_consume_doppler_Pipeline_VITIS_LOOP_213_2     | 2   |        |               |           |                          |         |
+|       add_ln213_fu_451_p2                               |     |        | add_ln213     | add       | fabric                   | 0       |
+|       icmp_ln213_fu_457_p2                              |     |        | icmp_ln213    | seteq     | auto                     | 0       |
+|       sparsemux_17_3_16_1_1_U138                        |     |        | tmp           | sparsemux | compactencoding_dontcare | 0       |
+|       sparsemux_17_3_16_1_1_U139                        |     |        | tmp_s         | sparsemux | compactencoding_dontcare | 0       |
+|       mul_16s_16s_32_1_1_U140                           | 1   |        | mul_ln219     | mul       | auto                     | 0       |
+|       mul_16s_16s_32_1_1_U141                           | 1   |        | mul_ln219_1   | mul       | auto                     | 0       |
+|       add_ln219_fu_712_p2                               |     |        | add_ln219     | add       | fabric                   | 0       |
+|       power64_fu_716_p2                                 |     |        | power64       | add       | fabric                   | 0       |
+|       icmp_ln220_fu_732_p2                              |     |        | icmp_ln220    | seteq     | auto                     | 0       |
+|       power_fu_738_p3                                   |     |        | power         | select    | auto_sel                 | 0       |
+|       mean_acc_1_fu_786_p2                              |     |        | mean_acc_1    | add       | fabric                   | 0       |
+|     + aie_consume_doppler_Pipeline_VITIS_LOOP_249_3     | 0   |        |               |           |                          |         |
+|       i_10_fu_89_p2                                     |     |        | i_10          | add       | fabric                   | 0       |
+|       icmp_ln249_fu_95_p2                               |     |        | icmp_ln249    | seteq     | auto                     | 0       |
+|       icmp_ln251_fu_107_p2                              |     |        | icmp_ln251    | seteq     | auto                     | 0       |
+|       icmp_ln253_fu_143_p2                              |     |        | icmp_ln253    | setlt     | auto                     | 0       |
+|       xor_ln253_fu_148_p2                               |     |        | xor_ln253     | xor       | auto                     | 0       |
+|       div_rem_2_fu_154_p2                               |     |        | div_rem_2     | sub       | fabric                   | 0       |
+|       div_rem_3_fu_167_p3                               |     |        | div_rem_3     | select    | auto_sel                 | 0       |
+|       scale_q24_3_fu_175_p3                             |     |        | scale_q24_3   | select    | auto_sel                 | 0       |
+|     + aie_consume_doppler_Pipeline_VITIS_LOOP_259_4     | 4   |        |               |           |                          |         |
+|       add_ln259_fu_255_p2                               |     |        | add_ln259     | add       | fabric                   | 0       |
+|       icmp_ln259_fu_261_p2                              |     |        | icmp_ln259    | seteq     | auto                     | 0       |
+|       sparsemux_17_3_32_1_1_U172                        |     |        | tmp_s         | sparsemux | compactencoding_dontcare | 0       |
+|       mul_32ns_32ns_64_1_1_U171                         | 4   |        | mul_ln261     | mul       | auto                     | 0       |
+|       icmp_ln262_fu_401_p2                              |     |        | icmp_ln262    | setne     | auto                     | 0       |
+|       bin_fu_406_p3                                     |     |        | bin           | select    | auto_sel                 | 0       |
+|       addr_cmp_fu_425_p2                                |     |        | addr_cmp      | seteq     | auto                     | 0       |
+|       reuse_select_fu_439_p3                            |     |        | reuse_select  | select    | auto_sel                 | 0       |
+|       add_ln263_fu_446_p2                               |     |        | add_ln263     | add       | fabric                   | 0       |
+|     + aie_consume_doppler_Pipeline_VITIS_LOOP_270_5     | 0   |        |               |           |                          |         |
+|       icmp_ln270_fu_100_p2                              |     |        | icmp_ln270    | seteq     | auto                     | 0       |
+|       add_ln270_fu_106_p2                               |     |        | add_ln270     | add       | fabric                   | 0       |
+|       sum_1_fu_124_p2                                   |     |        | sum_1         | add       | fabric                   | 0       |
+|       icmp_ln272_fu_130_p2                              |     |        | icmp_ln272    | setgt     | auto                     | 0       |
+|     + aie_consume_doppler_Pipeline_VITIS_LOOP_310_6     | 0   |        |               |           |                          |         |
+|       add_ln310_fu_837_p2                               |     |        | add_ln310     | add       | fabric                   | 0       |
+|       icmp_ln310_fu_843_p2                              |     |        | icmp_ln310    | seteq     | auto                     | 0       |
+|       add_ln316_fu_1145_p2                              |     |        | add_ln316     | add       | fabric                   | 0       |
+|       add_ln316_1_fu_1173_p2                            |     |        | add_ln316_1   | add       | fabric                   | 0       |
+|       keep_fu_960_p2                                    |     |        | keep          | setgt     | auto                     | 0       |
+|       icmp_ln316_fu_965_p2                              |     |        | icmp_ln316    | setgt     | auto                     | 0       |
+|       icmp_ln316_1_fu_970_p2                            |     |        | icmp_ln316_1  | setgt     | auto                     | 0       |
+|       icmp_ln316_2_fu_975_p2                            |     |        | icmp_ln316_2  | setgt     | auto                     | 0       |
+|       icmp_ln316_3_fu_980_p2                            |     |        | icmp_ln316_3  | setgt     | auto                     | 0       |
+|       icmp_ln316_4_fu_985_p2                            |     |        | icmp_ln316_4  | setgt     | auto                     | 0       |
+|       icmp_ln316_5_fu_990_p2                            |     |        | icmp_ln316_5  | setgt     | auto                     | 0       |
+|       icmp_ln316_6_fu_995_p2                            |     |        | icmp_ln316_6  | setgt     | auto                     | 0       |
+|       icmp_ln316_7_fu_1000_p2                           |     |        | icmp_ln316_7  | setgt     | auto                     | 0       |
+|       icmp_ln316_8_fu_1005_p2                           |     |        | icmp_ln316_8  | setgt     | auto                     | 0       |
+|       icmp_ln316_9_fu_1010_p2                           |     |        | icmp_ln316_9  | setgt     | auto                     | 0       |
+|       icmp_ln316_10_fu_1015_p2                          |     |        | icmp_ln316_10 | setgt     | auto                     | 0       |
+|       icmp_ln316_11_fu_1020_p2                          |     |        | icmp_ln316_11 | setgt     | auto                     | 0       |
+|       icmp_ln316_12_fu_1025_p2                          |     |        | icmp_ln316_12 | setgt     | auto                     | 0       |
+|       icmp_ln316_13_fu_1030_p2                          |     |        | icmp_ln316_13 | setgt     | auto                     | 0       |
+|       icmp_ln316_14_fu_1035_p2                          |     |        | icmp_ln316_14 | setgt     | auto                     | 0       |
+|       or_ln316_fu_1040_p2                               |     |        | or_ln316      | or        | auto                     | 0       |
+|       or_ln316_1_fu_1046_p2                             |     |        | or_ln316_1    | or        | auto                     | 0       |
+|       or_ln316_2_fu_1052_p2                             |     |        | or_ln316_2    | or        | auto                     | 0       |
+|       or_ln316_3_fu_1058_p2                             |     |        | or_ln316_3    | or        | auto                     | 0       |
+|       or_ln316_4_fu_1064_p2                             |     |        | or_ln316_4    | or        | auto                     | 0       |
+|       or_ln316_5_fu_1070_p2                             |     |        | or_ln316_5    | or        | auto                     | 0       |
+|       or_ln316_6_fu_1076_p2                             |     |        | or_ln316_6    | or        | auto                     | 0       |
+|       or_ln316_7_fu_1082_p2                             |     |        | or_ln316_7    | or        | auto                     | 0       |
+|       or_ln316_8_fu_1088_p2                             |     |        | or_ln316_8    | or        | auto                     | 0       |
+|       or_ln316_9_fu_1094_p2                             |     |        | or_ln316_9    | or        | auto                     | 0       |
+|       or_ln316_10_fu_1100_p2                            |     |        | or_ln316_10   | or        | auto                     | 0       |
+|       or_ln316_11_fu_1106_p2                            |     |        | or_ln316_11   | or        | auto                     | 0       |
+|       or_ln316_12_fu_1112_p2                            |     |        | or_ln316_12   | or        | auto                     | 0       |
+|       or_ln316_13_fu_1118_p2                            |     |        | or_ln316_13   | or        | auto                     | 0       |
+|       keep_1_fu_1124_p2                                 |     |        | keep_1        | or        | auto                     | 0       |
+|       bitset_16ns_16ns_4ns_1ns_16_1_1_U187              |     |        | mask_1        | bitset    | auto                     | 0       |
+|     + aie_consume_doppler_Pipeline_VITIS_LOOP_341_9     | 0   |        |               |           |                          |         |
+|       add_ln341_fu_211_p2                               |     |        | add_ln341     | add       | fabric                   | 0       |
+|       icmp_ln341_fu_217_p2                              |     |        | icmp_ln341    | seteq     | auto                     | 0       |
+|       sparsemux_17_3_32_1_1_U219                        |     |        | tmp_s         | sparsemux | compactencoding_dontcare | 0       |
+|       add_ln344_fu_341_p2                               |     |        | add_ln344     | add       | fabric                   | 0       |
+|     + aie_consume_doppler_Pipeline_VITIS_LOOP_349_10    | 0   |        |               |           |                          |         |
+|       add_ln349_fu_88_p2                                |     |        | add_ln349     | add       | fabric                   | 0       |
+|       icmp_ln349_fu_94_p2                               |     |        | icmp_ln349    | seteq     | auto                     | 0       |
+|  + dummy                                                | 0   |        |               |           |                          |         |
+|    icmp_ln12_fu_40_p2                                   |     |        | icmp_ln12     | seteq     | auto                     | 0       |
+|   + dummy_Pipeline_VITIS_LOOP_15_2                      | 0   |        |               |           |                          |         |
+|     icmp_ln15_fu_48_p2                                  |     |        | icmp_ln15     | seteq     | auto                     | 0       |
+|     i_4_fu_54_p2                                        |     |        | i_4           | add       | fabric                   | 0       |
++---------------------------------------------------------+-----+--------+---------------+-----------+--------------------------+---------+
+
+
+================================================================
+== Storage Report
+================================================================
++------------------------------------------+--------------+-----------+------+------+--------+--------+--------------------------+--------+---------+------------------+
+| Name                                     | Usage        | Type      | BRAM | URAM | CE_REG | Pragma | Variable                 | Impl   | Latency | Bitwidth, Depth, |
+|                                          |              |           |      |      |        |        |                          |        |         | Banks            |
++------------------------------------------+--------------+-----------+------+------+--------+--------+--------------------------+--------+---------+------------------+
+| + kernel                                 |              |           | 37   | 0    |        |        |                          |        |         |                  |
+|   control_s_axi_U                        | interface    | s_axilite |      |      |        |        |                          |        |         |                  |
+|   gmem_m_axi_U                           | interface    | m_axi     | 15   |      |        |        |                          |        |         |                  |
+|   doppler_mask_stream_U                  | fifo channel | stream    |      |      | N      |        | doppler_mask_stream      | memory | 0       | 64, 128, 1       |
+|  + adc_forward                           |              |           | 2    | 0    |        |        |                          |        |         |                  |
+|   + adc_forward_Pipeline_VITIS_LOOP_57_3 |              |           | 2    | 0    |        |        |                          |        |         |                  |
+|     hamming_window_2048_real_U           | rom_1p       |           | 2    |      | N      |        | hamming_window_2048_real | auto   | 1       | 15, 2048, 1      |
+|  + Block_entry_gmem_wr_proc              |              |           | 20   | 0    |        |        |                          |        |         |                  |
+|    idx_stream_fifo_U                     | fifo array   |           |      |      | N      |        | idx_stream               | memory | 0       | 32, 128, 1       |
+|    mask_stream_fifo_U                    | fifo array   |           | 5    |      | N      |        | mask_stream              | memory | 0       | 160, 128, 1      |
+|   + aie_range_consume                    |              |           | 0    | 0    |        |        |                          |        |         |                  |
+|     mask_head_U                          | ram_2p array |           |      |      | N      |        | mask_head                | auto   | 1       | 32, 64, 1        |
+|     adr_buf_U                            | ram_1p array |           |      |      | N      |        | adr_buf                  | auto   | 1       | 12, 128, 1       |
+|   + seq_generator                        |              |           | 4    | 0    |        |        |                          |        |         |                  |
+|     mask_seqs_U                          | ram_1p       |           | 4    |      | N      |        | mask_seqs                | auto   | 1       | 128, 128, 1      |
+|   + doppler                              |              |           | 11   | 0    |        |        |                          |        |         |                  |
+|     window_U                             | ram_2p array |           | 8    |      | N      |        | window                   | auto   | 1       | 32, 4096, 1      |
+|    + doppler_forward_one                 |              |           | 1    | 0    |        |        |                          |        |         |                  |
+|      hamming_window_256_real_U           | rom_1p       |           | 1    |      | N      |        | hamming_window_256_real  | auto   | 1       | 15, 256, 1       |
+|    + aie_consume_doppler                 |              |           | 2    | 0    |        |        |                          |        |         |                  |
+|      dmask_U                             | ram_2p array |           | 2    |      | N      |        | dmask                    | auto   | 1       | 32, 258, 1       |
+|      histogram_U                         | ram_1p array |           |      |      | N      |        | histogram                | auto   | 1       | 32, 64, 1        |
+|      in_data_real_U                      | ram_2p array |           |      |      | N      |        | in_data_real             | auto   | 1       | 16, 32, 1        |
+|      in_data_real_1_U                    | ram_2p array |           |      |      | N      |        | in_data_real_1           | auto   | 1       | 16, 32, 1        |
+|      in_data_real_2_U                    | ram_2p array |           |      |      | N      |        | in_data_real_2           | auto   | 1       | 16, 32, 1        |
+|      in_data_real_3_U                    | ram_2p array |           |      |      | N      |        | in_data_real_3           | auto   | 1       | 16, 32, 1        |
+|      in_data_real_4_U                    | ram_2p array |           |      |      | N      |        | in_data_real_4           | auto   | 1       | 16, 32, 1        |
+|      in_data_real_5_U                    | ram_2p array |           |      |      | N      |        | in_data_real_5           | auto   | 1       | 16, 32, 1        |
+|      in_data_real_6_U                    | ram_2p array |           |      |      | N      |        | in_data_real_6           | auto   | 1       | 16, 32, 1        |
+|      in_data_real_7_U                    | ram_2p array |           |      |      | N      |        | in_data_real_7           | auto   | 1       | 16, 32, 1        |
+|      in_data_imag_U                      | ram_2p array |           |      |      | N      |        | in_data_imag             | auto   | 1       | 16, 32, 1        |
+|      in_data_imag_1_U                    | ram_2p array |           |      |      | N      |        | in_data_imag_1           | auto   | 1       | 16, 32, 1        |
+|      in_data_imag_2_U                    | ram_2p array |           |      |      | N      |        | in_data_imag_2           | auto   | 1       | 16, 32, 1        |
+|      in_data_imag_3_U                    | ram_2p array |           |      |      | N      |        | in_data_imag_3           | auto   | 1       | 16, 32, 1        |
+|      in_data_imag_4_U                    | ram_2p array |           |      |      | N      |        | in_data_imag_4           | auto   | 1       | 16, 32, 1        |
+|      in_data_imag_5_U                    | ram_2p array |           |      |      | N      |        | in_data_imag_5           | auto   | 1       | 16, 32, 1        |
+|      in_data_imag_6_U                    | ram_2p array |           |      |      | N      |        | in_data_imag_6           | auto   | 1       | 16, 32, 1        |
+|      in_data_imag_7_U                    | ram_2p array |           |      |      | N      |        | in_data_imag_7           | auto   | 1       | 16, 32, 1        |
+|      in_data_mag_U                       | ram_2p array |           |      |      | N      |        | in_data_mag              | auto   | 1       | 32, 32, 1        |
+|      in_data_mag_1_U                     | ram_2p array |           |      |      | N      |        | in_data_mag_1            | auto   | 1       | 32, 32, 1        |
+|      in_data_mag_2_U                     | ram_2p array |           |      |      | N      |        | in_data_mag_2            | auto   | 1       | 32, 32, 1        |
+|      in_data_mag_3_U                     | ram_2p array |           |      |      | N      |        | in_data_mag_3            | auto   | 1       | 32, 32, 1        |
+|      in_data_mag_4_U                     | ram_2p array |           |      |      | N      |        | in_data_mag_4            | auto   | 1       | 32, 32, 1        |
+|      in_data_mag_5_U                     | ram_2p array |           |      |      | N      |        | in_data_mag_5            | auto   | 1       | 32, 32, 1        |
+|      in_data_mag_6_U                     | ram_2p array |           |      |      | N      |        | in_data_mag_6            | auto   | 1       | 32, 32, 1        |
+|      in_data_mag_7_U                     | ram_2p array |           |      |      | N      |        | in_data_mag_7            | auto   | 1       | 32, 32, 1        |
++------------------------------------------+--------------+-----------+------+------+--------+--------+--------------------------+--------+---------+------------------+
+
+
+================================================================
+== Pragma Report
+================================================================
+* Ignored Pragmas
++--------------+----------------------------------+---------------------------------------------------+------------------------------------------------------------------+
+| Type         | Options                          | Location                                          | Messages                                                         |
++--------------+----------------------------------+---------------------------------------------------+------------------------------------------------------------------+
+| UNROLL       |                                  | in aie_consume_doppler (src/doppler_part.cpp:315) | Not implemented                                                  |
+| UNROLL       |                                  | in aie_consume_doppler (src/doppler_part.cpp:324) | Not implemented                                                  |
+| STREAM       | variable = in_adc0 depth = 1024  | in kernel (src/main.cpp:33)                       | The stream pragma on function argument, in 'call' is unsupported |
+|              |                                  |                                                   | Not implemented                                                  |
+| STREAM       | variable = out_r_00 depth = 1024 | in kernel (src/main.cpp:34)                       | The stream pragma on function argument, in 'call' is unsupported |
+|              |                                  |                                                   | Not implemented                                                  |
+| STREAM       | variable = in_r_00 depth = 1024  | in kernel (src/main.cpp:35)                       | The stream pragma on function argument, in 'call' is unsupported |
+|              |                                  |                                                   | Not implemented                                                  |
+| STREAM       | variable = out_d_01 depth = 1024 | in kernel (src/main.cpp:36)                       | The stream pragma on function argument, in 'call' is unsupported |
+|              |                                  |                                                   | Not implemented                                                  |
+| STREAM       | variable = in_d_01 depth = 1024  | in kernel (src/main.cpp:37)                       | The stream pragma on function argument, in 'call' is unsupported |
+|              |                                  |                                                   | Not implemented                                                  |
+| LOOP_FLATTEN | off                              | in adc_forward (src/range_part.cpp:53)            | Not implemented                                                  |
+| LOOP_FLATTEN | off                              | in adc_forward (src/range_part.cpp:55)            | Not implemented                                                  |
++--------------+----------------------------------+---------------------------------------------------+------------------------------------------------------------------+
+
+* Inferred Pragmas
++-----------------+--------------------------------------------------+-------------------------------------------------------------------------------------------------------+-----------------------------------+
+| Type            | Options                                          | Location                                                                                              | Inferred From                     |
++-----------------+--------------------------------------------------+-------------------------------------------------------------------------------------------------------+-----------------------------------+
+| LOOP_FLATTEN    | off                                              | loop VITIS_LOOP_9_1 (src/angle_part.cpp:9:19) in dummy (src/angle_part.cpp:9)                         | pipeline src/angle_part.cpp:16    |
+| LOOP_FLATTEN    |                                                  | loop VITIS_LOOP_118_3 (src/doppler_part.cpp:118:25) in doppler (src/doppler_part.cpp:118)             | pipeline src/doppler_part.cpp:119 |
+| ARRAY_PARTITION | dim=1 type=cyclic factor=8 variable=in_data.imag | variable in_data.imag in aie_consume_doppler (src/doppler_part.cpp:201)                               | pipeline src/doppler_part.cpp:311 |
+| ARRAY_PARTITION | dim=1 type=cyclic factor=8 variable=in_data_mag  | variable in_data_mag in aie_consume_doppler (src/doppler_part.cpp:202)                                | pipeline src/doppler_part.cpp:311 |
+| PIPELINE        |                                                  | loop VITIS_LOOP_270_5 (src/doppler_part.cpp:270:21) in aie_consume_doppler (src/doppler_part.cpp:270) | syn.compile.pipeline_loops=64     |
+| PIPELINE        |                                                  | loop VITIS_LOOP_50_2 (src/doppler_part.cpp:50:26) in seq_generator (src/doppler_part.cpp:50)          | syn.compile.pipeline_loops=64     |
++-----------------+--------------------------------------------------+-------------------------------------------------------------------------------------------------------+-----------------------------------+
+
+* Implemented Pragmas
++-----------------+--------------------------------------------------+------------------------------------------------------------------------------+
+| Type            | Options                                          | Location                                                                     |
++-----------------+--------------------------------------------------+------------------------------------------------------------------------------+
+| LOOP_TRIPCOUNT  | max=256 min=256 avg=256                          | in doppler (src/doppler_part.cpp:113)                                        |
+| LOOP_TRIPCOUNT  | max=16 min=16 avg=16                             | in doppler (src/doppler_part.cpp:120)                                        |
+| LOOP_TRIPCOUNT  | max=256 min=256 avg=256                          | in aie_consume_doppler_pipeline_vitis_loop_341_9 (src/doppler_part.cpp:343)  |
+| LOOP_TRIPCOUNT  | max=129 min=129 avg=129                          | in aie_consume_doppler_pipeline_vitis_loop_349_10 (src/doppler_part.cpp:351) |
+| STREAM          | variable=mask_stream type=fifo depth=128         | in kernel (src/main.cpp:47)                                                  |
+| STREAM          | variable=idx_stream type=fifo depth=128          | in kernel (src/main.cpp:48)                                                  |
+| STREAM          | variable=doppler_mask_stream type=fifo depth=128 | in kernel (src/main.cpp:49)                                                  |
+| DATAFLOW        |                                                  | in kernel (src/main.cpp:50)                                                  |
+| LOOP_TRIPCOUNT  | max=1024 min=1024 avg=1024                       | in adc_forward_pipeline_vitis_loop_57_3 (src/range_part.cpp:59)              |
+| ARRAY_PARTITION | dim=1 type=complete variable=buf                 | in aie_range_consume (src/range_part.cpp:118)                                |
+| LOOP_TRIPCOUNT  | max=16 min=16 avg=16                             | in aie_range_consume_pipeline_vitis_loop_120_5 (src/range_part.cpp:122)      |
+| LOOP_TRIPCOUNT  | max=16 min=16 avg=16                             | in aie_range_consume_pipeline_vitis_loop_130_6 (src/range_part.cpp:132)      |
+| UNROLL          |                                                  | in aie_range_consume (src/range_part.cpp:140)                                |
++-----------------+--------------------------------------------------+------------------------------------------------------------------------------+
+
+* Valid Pragma Syntax
++-----------------+----------------------------------------------------------------+---------------------------------------------------+
+| Type            | Options                                                        | Location                                          |
++-----------------+----------------------------------------------------------------+---------------------------------------------------+
+| PIPELINE        | II = 1                                                         | in dummy (src/angle_part.cpp:16)                  |
+| LOOP_TRIPCOUNT  | min = 256 max = 256                                            | in doppler (src/doppler_part.cpp:113)             |
+| PIPELINE        |                                                                | in doppler (src/doppler_part.cpp:119)             |
+| LOOP_TRIPCOUNT  | min = 16 max = 16                                              | in doppler (src/doppler_part.cpp:120)             |
+| PIPELINE        | II = 1                                                         | in doppler_forward_one (src/doppler_part.cpp:147) |
+| PIPELINE        | II = 1                                                         | in aie_consume_doppler (src/doppler_part.cpp:207) |
+| PIPELINE        | II = 1                                                         | in aie_consume_doppler (src/doppler_part.cpp:214) |
+| PIPELINE        | II = 2                                                         | in aie_consume_doppler (src/doppler_part.cpp:250) |
+| PIPELINE        | II = 2                                                         | in aie_consume_doppler (src/doppler_part.cpp:260) |
+| BIND_OP         | variable = a_mean op = mul impl = dsp latency = 4              | in aie_consume_doppler (src/doppler_part.cpp:290) |
+| BIND_OP         | variable = thr_prod op = mul impl = dsp latency = 4            | in aie_consume_doppler (src/doppler_part.cpp:294) |
+| PIPELINE        | II = 1                                                         | in aie_consume_doppler (src/doppler_part.cpp:311) |
+| PIPELINE        | II = 1                                                         | in aie_consume_doppler (src/doppler_part.cpp:342) |
+| LOOP_TRIPCOUNT  | min = 256 max = 256                                            | in aie_consume_doppler (src/doppler_part.cpp:343) |
+| PIPELINE        | II = 1                                                         | in aie_consume_doppler (src/doppler_part.cpp:350) |
+| LOOP_TRIPCOUNT  | min = 129 max = 129                                            | in aie_consume_doppler (src/doppler_part.cpp:351) |
+| INTERFACE       | m_axi port = mm offset = slave bundle = gmem depth = 201326592 | in kernel (src/main.cpp:22)                       |
+| INTERFACE       | s_axilite port = mm bundle = control                           | in kernel (src/main.cpp:24)                       |
+| INTERFACE       | axis port = in_adc0                                            | in kernel (src/main.cpp:25)                       |
+| INTERFACE       | axis port = out_r_00                                           | in kernel (src/main.cpp:26)                       |
+| INTERFACE       | axis port = in_r_00                                            | in kernel (src/main.cpp:27)                       |
+| INTERFACE       | axis port = out_d_01                                           | in kernel (src/main.cpp:28)                       |
+| INTERFACE       | axis port = in_d_01                                            | in kernel (src/main.cpp:29)                       |
+| INTERFACE       | s_axilite port = num_chirps bundle = control                   | in kernel (src/main.cpp:30)                       |
+| INTERFACE       | s_axilite port = return bundle = control                       | in kernel (src/main.cpp:31)                       |
+| STREAM          | variable = mask_stream depth = 128                             | in kernel (src/main.cpp:47)                       |
+| STREAM          | variable = idx_stream depth = 128                              | in kernel (src/main.cpp:48)                       |
+| STREAM          | variable = doppler_mask_stream depth = 128                     | in kernel (src/main.cpp:49)                       |
+| DATAFLOW        |                                                                | in kernel (src/main.cpp:50)                       |
+| PIPELINE        |                                                                | in build_mask_indices (src/range_part.cpp:11)     |
+| PIPELINE        | II = 1                                                         | in adc_forward (src/range_part.cpp:58)            |
+| LOOP_TRIPCOUNT  | min = 1024 max = 1024                                          | in adc_forward (src/range_part.cpp:59)            |
+| PIPELINE        |                                                                | in aie_range_consume (src/range_part.cpp:103)     |
+| ARRAY_PARTITION | variable = buf complete dim = 1                                | in aie_range_consume (src/range_part.cpp:118)     |
+| PIPELINE        | II = 1                                                         | in aie_range_consume (src/range_part.cpp:121)     |
+| LOOP_TRIPCOUNT  | min = 16 max = 16                                              | in aie_range_consume (src/range_part.cpp:122)     |
+| PIPELINE        | II = 1                                                         | in aie_range_consume (src/range_part.cpp:131)     |
+| LOOP_TRIPCOUNT  | min = 16 max = 16                                              | in aie_range_consume (src/range_part.cpp:132)     |
+| UNROLL          |                                                                | in aie_range_consume (src/range_part.cpp:140)     |
++-----------------+----------------------------------------------------------------+---------------------------------------------------+
+
+

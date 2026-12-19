@@ -15,7 +15,6 @@ module kernel_aie_range_consume_Pipeline_VITIS_LOOP_102_3 (
         ap_idle,
         ap_ready,
         in_r_00_TVALID,
-        in_r_01_TVALID,
         in_r_00_TDATA,
         in_r_00_TREADY,
         in_r_00_TKEEP,
@@ -24,12 +23,7 @@ module kernel_aie_range_consume_Pipeline_VITIS_LOOP_102_3 (
         mask_head_address0,
         mask_head_ce0,
         mask_head_we0,
-        mask_head_d0,
-        in_r_01_TDATA,
-        in_r_01_TREADY,
-        in_r_01_TKEEP,
-        in_r_01_TSTRB,
-        in_r_01_TLAST
+        mask_head_d0
 );
 
 parameter    ap_ST_fsm_pp0_stage0 = 1'd1;
@@ -41,7 +35,6 @@ output   ap_done;
 output   ap_idle;
 output   ap_ready;
 input   in_r_00_TVALID;
-input   in_r_01_TVALID;
 input  [31:0] in_r_00_TDATA;
 output   in_r_00_TREADY;
 input  [3:0] in_r_00_TKEEP;
@@ -51,44 +44,31 @@ output  [5:0] mask_head_address0;
 output   mask_head_ce0;
 output   mask_head_we0;
 output  [31:0] mask_head_d0;
-input  [31:0] in_r_01_TDATA;
-output   in_r_01_TREADY;
-input  [3:0] in_r_01_TKEEP;
-input  [3:0] in_r_01_TSTRB;
-input  [0:0] in_r_01_TLAST;
 
 reg ap_idle;
 reg in_r_00_TREADY;
-reg in_r_01_TREADY;
 
 (* fsm_encoding = "none" *) reg   [0:0] ap_CS_fsm;
 wire    ap_CS_fsm_pp0_stage0;
 wire    ap_enable_reg_pp0_iter0;
 reg    ap_enable_reg_pp0_iter1;
 reg    ap_idle_pp0;
-reg    ap_block_pp0_stage0_subdone_grp1_done_reg;
-reg    ap_block_pp0_stage0_subdone_grp1;
 reg    ap_block_pp0_stage0_subdone;
-reg    ap_block_pp0_stage0_subdone_grp2_done_reg;
-reg    ap_block_pp0_stage0_subdone_grp2;
-wire   [0:0] icmp_ln102_fu_109_p2;
+wire   [0:0] icmp_ln102_fu_93_p2;
 reg    ap_condition_exit_pp0_iter0_stage0;
 wire    ap_loop_exit_ready;
 reg    ap_ready_int;
 reg    in_r_00_TDATA_blk_n;
 wire    ap_block_pp0_stage0_grp1;
-reg    in_r_01_TDATA_blk_n;
-wire    ap_block_pp0_stage0_grp2;
-reg   [6:0] i_6_reg_142;
+reg   [6:0] i_6_reg_128;
 reg    ap_block_pp0_stage0_11001;
-wire   [63:0] zext_ln102_fu_126_p1;
-reg   [6:0] i_fu_60;
-wire   [6:0] add_ln102_fu_115_p2;
+wire   [63:0] zext_ln102_fu_104_p1;
+reg   [6:0] i_fu_50;
+wire   [6:0] add_ln102_fu_87_p2;
 wire    ap_loop_init;
 reg   [6:0] ap_sig_allocacmp_i_6;
 wire    ap_block_pp0_stage0;
 reg    ap_block_pp0_stage0_11001_grp1;
-reg    ap_block_pp0_stage0_11001_grp2;
 reg    mask_head_we0_local;
 reg    mask_head_ce0_local;
 reg    ap_done_reg;
@@ -105,9 +85,7 @@ wire    ap_ce_reg;
 initial begin
 #0 ap_CS_fsm = 1'd1;
 #0 ap_enable_reg_pp0_iter1 = 1'b0;
-#0 ap_block_pp0_stage0_subdone_grp1_done_reg = 1'b0;
-#0 ap_block_pp0_stage0_subdone_grp2_done_reg = 1'b0;
-#0 i_fu_60 = 7'd0;
+#0 i_fu_50 = 7'd0;
 #0 ap_done_reg = 1'b0;
 end
 
@@ -131,30 +109,6 @@ always @ (posedge ap_clk) begin
         ap_CS_fsm <= ap_ST_fsm_pp0_stage0;
     end else begin
         ap_CS_fsm <= ap_NS_fsm;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if (ap_rst == 1'b1) begin
-        ap_block_pp0_stage0_subdone_grp1_done_reg <= 1'b0;
-    end else begin
-        if ((1'b0 == ap_block_pp0_stage0_subdone)) begin
-            ap_block_pp0_stage0_subdone_grp1_done_reg <= 1'b0;
-        end else if ((1'b0 == ap_block_pp0_stage0_subdone_grp1)) begin
-            ap_block_pp0_stage0_subdone_grp1_done_reg <= 1'b1;
-        end
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if (ap_rst == 1'b1) begin
-        ap_block_pp0_stage0_subdone_grp2_done_reg <= 1'b0;
-    end else begin
-        if ((1'b0 == ap_block_pp0_stage0_subdone)) begin
-            ap_block_pp0_stage0_subdone_grp2_done_reg <= 1'b0;
-        end else if ((1'b0 == ap_block_pp0_stage0_subdone_grp2)) begin
-            ap_block_pp0_stage0_subdone_grp2_done_reg <= 1'b1;
-        end
     end
 end
 
@@ -184,22 +138,22 @@ end
 
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        if (((icmp_ln102_fu_109_p2 == 1'd0) & (ap_enable_reg_pp0_iter0 == 1'b1))) begin
-            i_fu_60 <= add_ln102_fu_115_p2;
+        if (((icmp_ln102_fu_93_p2 == 1'd0) & (ap_enable_reg_pp0_iter0 == 1'b1))) begin
+            i_fu_50 <= add_ln102_fu_87_p2;
         end else if ((ap_loop_init == 1'b1)) begin
-            i_fu_60 <= 7'd0;
+            i_fu_50 <= 7'd0;
         end
     end
 end
 
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        i_6_reg_142 <= ap_sig_allocacmp_i_6;
+        i_6_reg_128 <= ap_sig_allocacmp_i_6;
     end
 end
 
 always @ (*) begin
-    if (((icmp_ln102_fu_109_p2 == 1'd1) & (1'b0 == ap_block_pp0_stage0_subdone) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+    if (((icmp_ln102_fu_93_p2 == 1'd1) & (1'b0 == ap_block_pp0_stage0_subdone) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         ap_condition_exit_pp0_iter0_stage0 = 1'b1;
     end else begin
         ap_condition_exit_pp0_iter0_stage0 = 1'b0;
@@ -239,15 +193,15 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0) & (1'b1 == ap_CS_fsm_pp0_stage0) & (ap_loop_init == 1'b1))) begin
+    if (((ap_loop_init == 1'b1) & (1'b0 == ap_block_pp0_stage0) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         ap_sig_allocacmp_i_6 = 7'd0;
     end else begin
-        ap_sig_allocacmp_i_6 = i_fu_60;
+        ap_sig_allocacmp_i_6 = i_fu_50;
     end
 end
 
 always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_grp1) & (1'b0 == ap_block_pp0_stage0_subdone_grp1_done_reg) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+    if (((1'b0 == ap_block_pp0_stage0_grp1) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         in_r_00_TDATA_blk_n = in_r_00_TVALID;
     end else begin
         in_r_00_TDATA_blk_n = 1'b1;
@@ -255,7 +209,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_subdone_grp1_done_reg) & (1'b0 == ap_block_pp0_stage0_11001_grp1) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001_grp1) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         in_r_00_TREADY = 1'b1;
     end else begin
         in_r_00_TREADY = 1'b0;
@@ -263,23 +217,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_grp2) & (1'b0 == ap_block_pp0_stage0_subdone_grp2_done_reg) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        in_r_01_TDATA_blk_n = in_r_01_TVALID;
-    end else begin
-        in_r_01_TDATA_blk_n = 1'b1;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_subdone_grp2_done_reg) & (1'b0 == ap_block_pp0_stage0_11001_grp2) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        in_r_01_TREADY = 1'b1;
-    end else begin
-        in_r_01_TREADY = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_subdone_grp1_done_reg) & (1'b0 == ap_block_pp0_stage0_11001_grp1) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001_grp1) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         mask_head_ce0_local = 1'b1;
     end else begin
         mask_head_ce0_local = 1'b0;
@@ -287,7 +225,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_subdone_grp1_done_reg) & (1'b0 == ap_block_pp0_stage0_11001_grp1) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001_grp1) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         mask_head_we0_local = 1'b1;
     end else begin
         mask_head_we0_local = 1'b0;
@@ -305,38 +243,24 @@ always @ (*) begin
     endcase
 end
 
-assign add_ln102_fu_115_p2 = (ap_sig_allocacmp_i_6 + 7'd1);
+assign add_ln102_fu_87_p2 = (ap_sig_allocacmp_i_6 + 7'd1);
 
 assign ap_CS_fsm_pp0_stage0 = ap_CS_fsm[32'd0];
 
 assign ap_block_pp0_stage0 = ~(1'b1 == 1'b1);
 
 always @ (*) begin
-    ap_block_pp0_stage0_11001 = ((ap_enable_reg_pp0_iter1 == 1'b1) & (((1'b0 == ap_block_pp0_stage0_subdone_grp2_done_reg) & (in_r_01_TVALID == 1'b0)) | ((1'b0 == ap_block_pp0_stage0_subdone_grp1_done_reg) & (in_r_00_TVALID == 1'b0))));
+    ap_block_pp0_stage0_11001 = ((in_r_00_TVALID == 1'b0) & (ap_enable_reg_pp0_iter1 == 1'b1));
 end
 
 always @ (*) begin
-    ap_block_pp0_stage0_11001_grp1 = ((1'b0 == ap_block_pp0_stage0_subdone_grp1_done_reg) & (in_r_00_TVALID == 1'b0) & (ap_enable_reg_pp0_iter1 == 1'b1));
-end
-
-always @ (*) begin
-    ap_block_pp0_stage0_11001_grp2 = ((1'b0 == ap_block_pp0_stage0_subdone_grp2_done_reg) & (in_r_01_TVALID == 1'b0) & (ap_enable_reg_pp0_iter1 == 1'b1));
+    ap_block_pp0_stage0_11001_grp1 = ((in_r_00_TVALID == 1'b0) & (ap_enable_reg_pp0_iter1 == 1'b1));
 end
 
 assign ap_block_pp0_stage0_grp1 = ~(1'b1 == 1'b1);
 
-assign ap_block_pp0_stage0_grp2 = ~(1'b1 == 1'b1);
-
 always @ (*) begin
-    ap_block_pp0_stage0_subdone = ((ap_enable_reg_pp0_iter1 == 1'b1) & (((1'b0 == ap_block_pp0_stage0_subdone_grp2_done_reg) & (in_r_01_TVALID == 1'b0)) | ((1'b0 == ap_block_pp0_stage0_subdone_grp1_done_reg) & (in_r_00_TVALID == 1'b0))));
-end
-
-always @ (*) begin
-    ap_block_pp0_stage0_subdone_grp1 = ((1'b0 == ap_block_pp0_stage0_subdone_grp1_done_reg) & (in_r_00_TVALID == 1'b0) & (ap_enable_reg_pp0_iter1 == 1'b1));
-end
-
-always @ (*) begin
-    ap_block_pp0_stage0_subdone_grp2 = ((1'b0 == ap_block_pp0_stage0_subdone_grp2_done_reg) & (in_r_01_TVALID == 1'b0) & (ap_enable_reg_pp0_iter1 == 1'b1));
+    ap_block_pp0_stage0_subdone = ((in_r_00_TVALID == 1'b0) & (ap_enable_reg_pp0_iter1 == 1'b1));
 end
 
 assign ap_done = ap_done_sig;
@@ -349,9 +273,9 @@ assign ap_loop_exit_ready = ap_condition_exit_pp0_iter0_stage0;
 
 assign ap_ready = ap_ready_sig;
 
-assign icmp_ln102_fu_109_p2 = ((ap_sig_allocacmp_i_6 == 7'd64) ? 1'b1 : 1'b0);
+assign icmp_ln102_fu_93_p2 = ((ap_sig_allocacmp_i_6 == 7'd64) ? 1'b1 : 1'b0);
 
-assign mask_head_address0 = zext_ln102_fu_126_p1;
+assign mask_head_address0 = zext_ln102_fu_104_p1;
 
 assign mask_head_ce0 = mask_head_ce0_local;
 
@@ -359,6 +283,6 @@ assign mask_head_d0 = in_r_00_TDATA;
 
 assign mask_head_we0 = mask_head_we0_local;
 
-assign zext_ln102_fu_126_p1 = i_6_reg_142;
+assign zext_ln102_fu_104_p1 = i_6_reg_128;
 
 endmodule //kernel_aie_range_consume_Pipeline_VITIS_LOOP_102_3

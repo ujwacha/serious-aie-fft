@@ -18,24 +18,24 @@ extern ap_uint<16>   chirp_ind[TOTAL_SEQUENCES];
 /* Turn the per-chirp mask packets into the range indices that need a Doppler
  * pass.  mask_in is the internal stream produced by aie_consume_one(). */
 void seq_generator(hls::stream<MaskPacket> &mask_in,
-                   hls::stream<Addr> &idx_out);
+                   hls::stream<Addr> &idx_out,
+                   unsigned int num_chirps);
 
-/* Window one range bin's 256 chirps and send them to the AIE 256-point FFT. */
-void doppler_forward_one(ap_uint<32> *in_adc0, hls::stream<pkt> &out_d_02,
-                         hls::stream<pkt> &out_d_03);
+/* Window one range bin's 256 chirps and send them to the AIE 256-point FFT on
+ * a single 32-bit stream, in natural order (x[2i] then x[2i+1]). */
+void doppler_forward_one(ap_uint<32> *in_adc0, hls::stream<pkt> &out_d_01);
 
 /* Run the Doppler stage for each range index arriving on idx_in, reading the
- * range-FFT frame from mm. */
+ * range-FFT frame from mm.  The AIE FFT is fed and drained on one 32-bit
+ * stream per direction. */
 void doppler(ap_uint<32> *mm, hls::stream<Addr> &idx_in,
-             hls::stream<pkt> &out_d_02, hls::stream<pkt> &out_d_03,
-             hls::stream<pkt> &in_d_02, hls::stream<pkt> &in_d_03,
+             hls::stream<pkt> &out_d_01, hls::stream<pkt> &in_d_01,
              hls::stream<ap_uint<64>> &mask_stream);
 
 /* Consume one Doppler-FFT frame: histogram/median/threshold on the magnitudes,
  * write the kept bins to mm, and emit the keep mask, sequence and range index
  * on mask_stream for the CFAR stage. */
-void aie_consume_doppler(hls::stream<pkt> &in_d_02,
-                         hls::stream<pkt> &in_d_03,
+void aie_consume_doppler(hls::stream<pkt> &in_d_01,
                          hls::stream<ap_uint<64>> &mask_stream,
                          ap_uint<32> *mm, ap_uint<16> seq, ap_uint<16> ind);
 

@@ -1,0 +1,192 @@
+
+
+================================================================
+== Vitis HLS Report for 'aie_range_consume_Pipeline_VITIS_LOOP_120_5'
+================================================================
+* Date:           Sat Dec  5 12:38:16 2026
+
+* Version:        2026.1 (Build 6493734 on Jun 16 2026)
+* Project:        central-controller-element
+* Solution:       hls (Vitis Kernel Flow Target)
+* Product family: versalaiedge
+* Target device:  xcve2802-vsvh1760-2MP-e-S
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  8.00 ns|  1.383 ns|     2.16 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+-------------------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval |      Pipeline     |
+    |   min   |   max   |    min   |    max   | min | max |        Type       |
+    +---------+---------+----------+----------+-----+-----+-------------------+
+    |       18|       18|  0.144 us|  0.144 us|    0|    0|  loop pipeline stp|
+    +---------+---------+----------+----------+-----+-----+-------------------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +--------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |                    |  Latency (cycles) | Iteration|  Initiation Interval  | Trip |          |
+        |      Loop Name     |   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        +--------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |- VITIS_LOOP_120_5  |       16|       16|         2|          1|          1|    16|       yes|
+        +--------------------+---------+---------+----------+-----------+-----------+------+----------+
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+------+---------+--------+-----+
+|       Name      | BRAM_18K|  DSP |    FF   |   LUT  | URAM|
++-----------------+---------+------+---------+--------+-----+
+|DSP              |        -|     -|        -|       -|    -|
+|Expression       |        -|     -|        0|      13|    -|
+|FIFO             |        -|     -|        -|       -|    -|
+|Instance         |        -|     -|        -|       -|    -|
+|Memory           |        -|     -|        -|       -|    -|
+|Multiplexer      |        -|     -|        0|      19|    -|
+|Register         |        -|     -|      524|       -|    -|
++-----------------+---------+------+---------+--------+-----+
+|Total            |        0|     0|      524|      32|    0|
++-----------------+---------+------+---------+--------+-----+
+|Available        |     1200|  1312|  1041408|  520704|  264|
++-----------------+---------+------+---------+--------+-----+
+|Utilization (%)  |        0|     0|       ~0|      ~0|    0|
++-----------------+---------+------+---------+--------+-----+
+
++ Detail: 
+    * Instance: 
+    N/A
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +--------------------------------+----------+----+---+----+------------+------------+
+    |          Variable Name         | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +--------------------------------+----------+----+---+----+------------+------------+
+    |add_ln120_fu_310_p2             |         +|   0|  0|   6|           5|           1|
+    |ap_block_pp0_stage0_01001_grp1  |       and|   0|  0|   2|           1|           1|
+    |icmp_ln120_fu_316_p2            |      icmp|   0|  0|   3|           5|           6|
+    |ap_enable_pp0                   |       xor|   0|  0|   2|           1|           2|
+    +--------------------------------+----------+----+---+----+------------+------------+
+    |Total                           |          |   0|  0|  13|          12|          10|
+    +--------------------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +-------------------------+----+-----------+-----+-----------+
+    |           Name          | LUT| Input Size| Bits| Total Bits|
+    +-------------------------+----+-----------+-----+-----------+
+    |ap_done_int              |   1|          2|    1|          2|
+    |ap_enable_reg_pp0_iter1  |   1|          2|    1|          2|
+    |ap_sig_allocacmp_j_2     |   8|          2|    5|         10|
+    |in_r_00_TDATA_blk_n      |   1|          2|    1|          2|
+    |j_fu_110                 |   8|          2|    5|         10|
+    +-------------------------+----+-----------+-----+-----------+
+    |Total                    |  19|         10|   13|         26|
+    +-------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +-------------------------+----+----+-----+-----------+
+    |           Name          | FF | LUT| Bits| Const Bits|
+    +-------------------------+----+----+-----+-----------+
+    |ap_CS_fsm                |   1|   0|    1|          0|
+    |ap_done_reg              |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter1  |   1|   0|    1|          0|
+    |buf_10_fu_154            |  32|   0|   32|          0|
+    |buf_11_fu_158            |  32|   0|   32|          0|
+    |buf_12_fu_162            |  32|   0|   32|          0|
+    |buf_13_fu_166            |  32|   0|   32|          0|
+    |buf_14_fu_170            |  32|   0|   32|          0|
+    |buf_15_fu_174            |  32|   0|   32|          0|
+    |buf_1_fu_118             |  32|   0|   32|          0|
+    |buf_2_fu_122             |  32|   0|   32|          0|
+    |buf_3_fu_126             |  32|   0|   32|          0|
+    |buf_4_fu_130             |  32|   0|   32|          0|
+    |buf_5_fu_134             |  32|   0|   32|          0|
+    |buf_6_fu_138             |  32|   0|   32|          0|
+    |buf_7_fu_142             |  32|   0|   32|          0|
+    |buf_8_fu_146             |  32|   0|   32|          0|
+    |buf_9_fu_150             |  32|   0|   32|          0|
+    |buf_fu_114               |  32|   0|   32|          0|
+    |j_fu_110                 |   5|   0|    5|          0|
+    |trunc_ln120_reg_619      |   4|   0|    4|          0|
+    +-------------------------+----+----+-----+-----------+
+    |Total                    | 524|   0|  524|          0|
+    +-------------------------+----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++-------------------+-----+-----+------------+---------------------------------------------+--------------+
+|     RTL Ports     | Dir | Bits|  Protocol  |                Source Object                |    C Type    |
++-------------------+-----+-----+------------+---------------------------------------------+--------------+
+|ap_clk             |   in|    1|  ap_ctrl_hs|  aie_range_consume_Pipeline_VITIS_LOOP_120_5|  return value|
+|ap_rst             |   in|    1|  ap_ctrl_hs|  aie_range_consume_Pipeline_VITIS_LOOP_120_5|  return value|
+|ap_start           |   in|    1|  ap_ctrl_hs|  aie_range_consume_Pipeline_VITIS_LOOP_120_5|  return value|
+|ap_done            |  out|    1|  ap_ctrl_hs|  aie_range_consume_Pipeline_VITIS_LOOP_120_5|  return value|
+|ap_idle            |  out|    1|  ap_ctrl_hs|  aie_range_consume_Pipeline_VITIS_LOOP_120_5|  return value|
+|ap_ready           |  out|    1|  ap_ctrl_hs|  aie_range_consume_Pipeline_VITIS_LOOP_120_5|  return value|
+|in_r_00_TVALID     |   in|    1|        axis|                             in_r_00_V_data_V|       pointer|
+|in_r_00_TDATA      |   in|   32|        axis|                             in_r_00_V_data_V|       pointer|
+|in_r_00_TREADY     |  out|    1|        axis|                             in_r_00_V_last_V|       pointer|
+|in_r_00_TLAST      |   in|    1|        axis|                             in_r_00_V_last_V|       pointer|
+|in_r_00_TKEEP      |   in|    4|        axis|                             in_r_00_V_keep_V|       pointer|
+|in_r_00_TSTRB      |   in|    4|        axis|                             in_r_00_V_strb_V|       pointer|
+|buf_15_out         |  out|   32|      ap_vld|                                   buf_15_out|       pointer|
+|buf_15_out_ap_vld  |  out|    1|      ap_vld|                                   buf_15_out|       pointer|
+|buf_14_out         |  out|   32|      ap_vld|                                   buf_14_out|       pointer|
+|buf_14_out_ap_vld  |  out|    1|      ap_vld|                                   buf_14_out|       pointer|
+|buf_13_out         |  out|   32|      ap_vld|                                   buf_13_out|       pointer|
+|buf_13_out_ap_vld  |  out|    1|      ap_vld|                                   buf_13_out|       pointer|
+|buf_12_out         |  out|   32|      ap_vld|                                   buf_12_out|       pointer|
+|buf_12_out_ap_vld  |  out|    1|      ap_vld|                                   buf_12_out|       pointer|
+|buf_11_out         |  out|   32|      ap_vld|                                   buf_11_out|       pointer|
+|buf_11_out_ap_vld  |  out|    1|      ap_vld|                                   buf_11_out|       pointer|
+|buf_10_out         |  out|   32|      ap_vld|                                   buf_10_out|       pointer|
+|buf_10_out_ap_vld  |  out|    1|      ap_vld|                                   buf_10_out|       pointer|
+|buf_9_out          |  out|   32|      ap_vld|                                    buf_9_out|       pointer|
+|buf_9_out_ap_vld   |  out|    1|      ap_vld|                                    buf_9_out|       pointer|
+|buf_8_out          |  out|   32|      ap_vld|                                    buf_8_out|       pointer|
+|buf_8_out_ap_vld   |  out|    1|      ap_vld|                                    buf_8_out|       pointer|
+|buf_7_out          |  out|   32|      ap_vld|                                    buf_7_out|       pointer|
+|buf_7_out_ap_vld   |  out|    1|      ap_vld|                                    buf_7_out|       pointer|
+|buf_6_out          |  out|   32|      ap_vld|                                    buf_6_out|       pointer|
+|buf_6_out_ap_vld   |  out|    1|      ap_vld|                                    buf_6_out|       pointer|
+|buf_5_out          |  out|   32|      ap_vld|                                    buf_5_out|       pointer|
+|buf_5_out_ap_vld   |  out|    1|      ap_vld|                                    buf_5_out|       pointer|
+|buf_4_out          |  out|   32|      ap_vld|                                    buf_4_out|       pointer|
+|buf_4_out_ap_vld   |  out|    1|      ap_vld|                                    buf_4_out|       pointer|
+|buf_3_out          |  out|   32|      ap_vld|                                    buf_3_out|       pointer|
+|buf_3_out_ap_vld   |  out|    1|      ap_vld|                                    buf_3_out|       pointer|
+|buf_2_out          |  out|   32|      ap_vld|                                    buf_2_out|       pointer|
+|buf_2_out_ap_vld   |  out|    1|      ap_vld|                                    buf_2_out|       pointer|
+|buf_1_out          |  out|   32|      ap_vld|                                    buf_1_out|       pointer|
+|buf_1_out_ap_vld   |  out|    1|      ap_vld|                                    buf_1_out|       pointer|
+|buf_out            |  out|   32|      ap_vld|                                      buf_out|       pointer|
+|buf_out_ap_vld     |  out|    1|      ap_vld|                                      buf_out|       pointer|
++-------------------+-----+-----+------------+---------------------------------------------+--------------+
+

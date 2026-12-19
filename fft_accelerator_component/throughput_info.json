@@ -1,0 +1,24 @@
+{
+    "plio_throughput": {
+        "port0": {
+            "port name": "mygraph_tempin0",
+            "Type": "IN",
+            "Throughput": "1250.610650 MBps"
+        },
+        "port1": {
+            "port name": "mygraph_tempin1",
+            "Type": "IN",
+            "Throughput": "1254.901961 MBps"
+        },
+        "port2": {
+            "port name": "mygraph_tempout0",
+            "Type": "OUT",
+            "Throughput": "346.866378 MBps"
+        },
+        "port3": {
+            "port name": "mygraph_tempout1",
+            "Type": "OUT",
+            "Throughput": "1256.133464 MBps"
+        }
+    }
+}

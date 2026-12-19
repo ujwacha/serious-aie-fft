@@ -1,0 +1,74 @@
+{
+  "name": "platform",
+  "type": "PLATFORM",
+  "configuration": {
+    "description": "",
+    "xsa": "/home/utsav/major_project/repos/serious-aie-fft/system_project/build/hw/hw_link/binary_container_1.xsa",
+    "xsaPathInPlatform": "platform/hw/binary_container_1.xsa",
+    "emulationXsa": "/home/utsav/major_project/repos/serious-aie-fft/system_project/build/hw_emu/hw_link/binary_container_1.xsa",
+    "emulationXsaPathInPlatform": "platform/hw_emu/binary_container_1.xsa",
+    "isCustomFSBL": false,
+    "fsblPath": "",
+    "pmufwElf": "",
+    "flow": "EMBEDDED_VPP_LINK_GENERATED",
+    "processorsMap": {
+      "psv_cortexa72_0": "psv_cortexa72",
+      "psv_cortexa72_1": "psv_cortexa72",
+      "psv_cortexr5_0": "psv_cortexr5",
+      "psv_cortexr5_1": "psv_cortexr5",
+      "psv_pmc_0": "psv_pmc",
+      "psv_psm_0": "psv_psm",
+      "ai_engine": "ai_engine"
+    },
+    "supportedOS": [
+      "aie_runtime",
+      "linux",
+      "standalone",
+      "freertos"
+    ],
+    "supportedFamily": "versal",
+    "stdGenHookList": [
+      {
+        "key": "VITIS_SDT_REPO",
+        "value": ""
+      },
+      {
+        "key": "VITIS_SDT_BOARD_DTS",
+        "value": ""
+      },
+      {
+        "key": "VITIS_SDT_INCLUDE_DTS",
+        "value": ""
+      },
+      {
+        "key": "-dt_overlay",
+        "value": "0"
+      },
+      {
+        "key": "custom_dtsi",
+        "value": ""
+      }
+    ],
+    "componentType": "PLATFORM",
+    "domains": [
+      {
+        "name": "standalone_psv_cortexa72_0",
+        "displayName": "standalone_psv_cortexa72_0",
+        "processor": "psv_cortexa72_0",
+        "cpuType": "cortex-a72",
+        "cpuInstance": "psv_cortexa72_0",
+        "os": "standalone",
+        "architecture": "UNKNOWN_ARCH",
+        "appTemplate": "empty_application",
+        "isBootDomain": false,
+        "qemuData": "resources/standalone_psv_cortexa72_0/qemu",
+        "qemuArgsFile": "resources/standalone_psv_cortexa72_0/qemu/qemu_args.txt",
+        "pmcQemuArgsFile": "resources/standalone_psv_cortexa72_0/qemu/pmc_args.txt",
+        "isBSPGenReq": false
+      }
+    ],
+    "emptyToolchainConfiguration": []
+  },
+  "useSysrootToolchain": false,
+  "templateFlow": "VITIS"
+}

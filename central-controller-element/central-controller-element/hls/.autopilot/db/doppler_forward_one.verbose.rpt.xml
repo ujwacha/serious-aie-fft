@@ -1,13 +1,13 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'doppler_forward_one'" level="0">
-<item name = "Date">Sat Nov 14 14:52:49 2026
+<item name = "Date">Sat Dec  5 12:38:21 2026
 </item>
 <item name = "Version">2026.1 (Build 6493734 on Jun 16 2026)</item>
 <item name = "Project">central-controller-element</item>
-<item name = "Solution">hls</item>
-<item name = "Product family">azynq</item>
-<item name = "Target device">xa7z030-fbg484-1I</item>
+<item name = "Solution">hls (Vitis Kernel Flow Target)</item>
+<item name = "Product family">versalaiedge</item>
+<item name = "Target device">xcve2802-vsvh1760-2MP-e-S</item>
 </section>
 
 <section name = "Performance Estimates" level="0">
@@ -15,7 +15,7 @@
 <section name = "" level="1">
 <item name = "Summary"><table name="" hasTotal="0">
 <keys size="4">Clock, Target, Estimated, Uncertainty</keys>
-<column name="ap_clk">8.00 ns, 5.580 ns, 2.16 ns</column>
+<column name="ap_clk">8.00 ns, 4.549 ns, 2.16 ns</column>
 </table>
 </item>
 </section>
@@ -24,7 +24,7 @@
 <section name = "" level="1">
 <item name = "Summary"><table name="" hasTotal="0">
 <keys size="8">, min, max, min, max, min, max, Type</keys>
-<column name="">133, 133, 1.064 us, 1.064 us, 0, 0, loop pipeline stp</column>
+<column name="">258, 258, 2.064 us, 2.064 us, 0, 0, loop pipeline stp</column>
 </table>
 </item>
 <item name = "Detail">
@@ -35,7 +35,7 @@
 </item>
 <item name = "Loop"><table name="" hasTotal="0">
 <keys size="8">Loop Name, min, max, Latency, achieved, target, Count, Pipelined</keys>
-<column name="- VITIS_LOOP_129_1">131, 131, 5, 1, 1, 128, yes</column>
+<column name="- VITIS_LOOP_146_1">256, 256, 3, 2, 1, 128, yes</column>
 </table>
 </item>
 </section>
@@ -48,24 +48,24 @@
 <item name = "Summary"><table name="" hasTotal="1">
 <keys size="6">Name, BRAM_18K, DSP, FF, LUT, URAM</keys>
 <column name="DSP">-, -, -, -, -</column>
-<column name="Expression">-, -, 0, 32, -</column>
+<column name="Expression">-, -, 0, 29, -</column>
 <column name="FIFO">-, -, -, -, -</column>
-<column name="Instance">-, 4, 0, 24, -</column>
+<column name="Instance">-, 4, 0, 0, -</column>
 <column name="Memory">1, -, 0, 0, -</column>
-<column name="Multiplexer">-, -, 0, 54, -</column>
-<column name="Register">-, -, 189, -, -</column>
-<specialColumn name="Available">530, 400, 157200, 78600, 0</specialColumn>
-<specialColumn name="Utilization (%)">~0, 1, ~0, ~0, 0</specialColumn>
+<column name="Multiplexer">-, -, 0, 78, -</column>
+<column name="Register">-, -, 55, -, -</column>
+<specialColumn name="Available">1200, 1312, 1041408, 520704, 264</specialColumn>
+<specialColumn name="Utilization (%)">~0, ~0, ~0, ~0, 0</specialColumn>
 </table>
 </item>
 <item name = "Detail">
 <section name = "" level="1">
 <item name = "Instance"><table name="" hasTotal="1">
 <keys size="7">Instance, Module, BRAM_18K, DSP, FF, LUT, URAM</keys>
-<column name="mul_16s_15ns_31_1_1_U99">mul_16s_15ns_31_1_1, 0, 1, 0, 6, 0</column>
-<column name="mul_16s_15ns_31_1_1_U100">mul_16s_15ns_31_1_1, 0, 1, 0, 6, 0</column>
-<column name="mul_16s_15ns_31_1_1_U101">mul_16s_15ns_31_1_1, 0, 1, 0, 6, 0</column>
-<column name="mul_16s_15ns_31_1_1_U102">mul_16s_15ns_31_1_1, 0, 1, 0, 6, 0</column>
+<column name="mul_16s_15ns_31_1_1_U106">mul_16s_15ns_31_1_1, 0, 1, 0, 0, 0</column>
+<column name="mul_16s_15ns_31_1_1_U107">mul_16s_15ns_31_1_1, 0, 1, 0, 0, 0</column>
+<column name="mul_16s_15ns_31_1_1_U108">mul_16s_15ns_31_1_1, 0, 1, 0, 0, 0</column>
+<column name="mul_16s_15ns_31_1_1_U109">mul_16s_15ns_31_1_1, 0, 1, 0, 0, 0</column>
 </table>
 </item>
 <item name = "DSP"><table name="" hasTotal="0">
@@ -83,47 +83,40 @@
 </item>
 <item name = "Expression"><table name="" hasTotal="1">
 <keys size="7">Variable Name, Operation, DSP, FF, LUT, Bitwidth P0, Bitwidth P1</keys>
-<column name="add_ln129_fu_220_p2">+, 0, 0, 14, 9, 2</column>
-<column name="add_ln133_fu_238_p2">+, 0, 0, 12, 12, 12</column>
-<column name="ap_block_pp0_stage0_01001_grp1">and, 0, 0, 2, 1, 1</column>
-<column name="ap_block_state5_pp0_stage0_iter4_grp1">or, 0, 0, 2, 1, 1</column>
+<column name="add_ln146_fu_187_p2">+, 0, 0, 9, 9, 2</column>
+<column name="add_ln150_fu_202_p2">+, 0, 0, 12, 12, 12</column>
+<column name="ap_block_pp0_stage0_01001">and, 0, 0, 2, 1, 1</column>
+<column name="ap_block_pp0_stage1_01001_grp1">and, 0, 0, 2, 1, 1</column>
+<column name="ap_block_state2_pp0_stage1_iter0_grp1">and, 0, 0, 2, 1, 1</column>
 <column name="ap_enable_pp0">xor, 0, 0, 2, 1, 2</column>
 </table>
 </item>
 <item name = "Multiplexer"><table name="" hasTotal="1">
 <keys size="5">Name, LUT, Input Size, Bits, Total Bits</keys>
-<column name="ap_done_int">9, 2, 1, 2</column>
-<column name="ap_enable_reg_pp0_iter1">9, 2, 1, 2</column>
-<column name="ap_sig_allocacmp_i_5">9, 2, 9, 18</column>
-<column name="i_fu_98">9, 2, 9, 18</column>
-<column name="out_d_02_TDATA_blk_n">9, 2, 1, 2</column>
-<column name="out_d_03_TDATA_blk_n">9, 2, 1, 2</column>
+<column name="ap_NS_fsm">1, 3, 1, 3</column>
+<column name="ap_done_int">1, 2, 1, 2</column>
+<column name="ap_enable_reg_pp0_iter0">1, 2, 1, 2</column>
+<column name="ap_enable_reg_pp0_iter0_reg">1, 2, 1, 2</column>
+<column name="ap_enable_reg_pp0_iter1">1, 2, 1, 2</column>
+<column name="ap_sig_allocacmp_i_5">16, 2, 9, 18</column>
+<column name="hamming_window_256_real_address0_local">8, 3, 8, 24</column>
+<column name="i_fu_88">16, 2, 9, 18</column>
+<column name="out_d_01_TDATA">32, 3, 32, 96</column>
+<column name="out_d_01_TDATA_blk_n">1, 2, 1, 2</column>
 </table>
 </item>
 <item name = "Register"><table name="" hasTotal="1">
 <keys size="5">Name, FF, LUT, Bits, Const Bits</keys>
-<column name="ap_CS_fsm">1, 0, 1, 0</column>
+<column name="ap_CS_fsm">2, 0, 2, 0</column>
+<column name="ap_block_pp0_stage1_subdone_grp0_done_reg">1, 0, 1, 0</column>
 <column name="ap_done_reg">1, 0, 1, 0</column>
+<column name="ap_enable_reg_pp0_iter0_reg">1, 0, 1, 0</column>
 <column name="ap_enable_reg_pp0_iter1">1, 0, 1, 0</column>
-<column name="ap_enable_reg_pp0_iter2">1, 0, 1, 0</column>
-<column name="ap_enable_reg_pp0_iter3">1, 0, 1, 0</column>
-<column name="ap_enable_reg_pp0_iter4">1, 0, 1, 0</column>
-<column name="ap_loop_exit_ready_pp0_iter1_reg">1, 0, 1, 0</column>
-<column name="ap_loop_exit_ready_pp0_iter2_reg">1, 0, 1, 0</column>
-<column name="ap_loop_exit_ready_pp0_iter3_reg">1, 0, 1, 0</column>
-<column name="b_real_1_reg_477">15, 0, 15, 0</column>
-<column name="b_real_reg_472">15, 0, 15, 0</column>
-<column name="c_imag_2_reg_457">16, 0, 16, 0</column>
 <column name="c_imag_3_reg_467">16, 0, 16, 0</column>
-<column name="c_real_2_reg_452">16, 0, 16, 0</column>
 <column name="c_real_3_reg_462">16, 0, 16, 0</column>
-<column name="i_5_reg_421">9, 0, 9, 0</column>
-<column name="i_fu_98">9, 0, 9, 0</column>
-<column name="r_imag_1_reg_497">16, 0, 16, 0</column>
-<column name="r_imag_reg_487">16, 0, 16, 0</column>
-<column name="r_real_1_reg_492">16, 0, 16, 0</column>
-<column name="r_real_reg_482">16, 0, 16, 0</column>
-<column name="tmp_reg_416">4, 0, 12, 8</column>
+<column name="i_fu_88">9, 0, 9, 0</column>
+<column name="tmp_2_reg_447">7, 0, 7, 0</column>
+<column name="tmp_4_reg_438">1, 0, 1, 0</column>
 </table>
 </item>
 </section>
@@ -139,10 +132,8 @@
 <column name="ap_done">out, 1, ap_ctrl_hs, doppler_forward_one, return value</column>
 <column name="ap_idle">out, 1, ap_ctrl_hs, doppler_forward_one, return value</column>
 <column name="ap_ready">out, 1, ap_ctrl_hs, doppler_forward_one, return value</column>
-<column name="out_d_02_TREADY">in, 1, axis, out_d_02_V_data_V, pointer</column>
-<column name="out_d_02_TDATA">out, 32, axis, out_d_02_V_data_V, pointer</column>
-<column name="out_d_03_TREADY">in, 1, axis, out_d_03_V_data_V, pointer</column>
-<column name="out_d_03_TDATA">out, 32, axis, out_d_03_V_data_V, pointer</column>
+<column name="out_d_01_TREADY">in, 1, axis, out_d_01_V_data_V, pointer</column>
+<column name="out_d_01_TDATA">out, 32, axis, out_d_01_V_data_V, pointer</column>
 <column name="in_adc0_address0">out, 12, ap_memory, in_adc0, array</column>
 <column name="in_adc0_ce0">out, 1, ap_memory, in_adc0, array</column>
 <column name="in_adc0_q0">in, 32, ap_memory, in_adc0, array</column>
@@ -150,14 +141,10 @@
 <column name="in_adc0_ce1">out, 1, ap_memory, in_adc0, array</column>
 <column name="in_adc0_q1">in, 32, ap_memory, in_adc0, array</column>
 <column name="in_adc0_offset">in, 4, ap_none, in_adc0_offset, scalar</column>
-<column name="out_d_02_TVALID">out, 1, axis, out_d_02_V_last_V, pointer</column>
-<column name="out_d_02_TLAST">out, 1, axis, out_d_02_V_last_V, pointer</column>
-<column name="out_d_02_TKEEP">out, 4, axis, out_d_02_V_keep_V, pointer</column>
-<column name="out_d_02_TSTRB">out, 4, axis, out_d_02_V_strb_V, pointer</column>
-<column name="out_d_03_TVALID">out, 1, axis, out_d_03_V_last_V, pointer</column>
-<column name="out_d_03_TLAST">out, 1, axis, out_d_03_V_last_V, pointer</column>
-<column name="out_d_03_TKEEP">out, 4, axis, out_d_03_V_keep_V, pointer</column>
-<column name="out_d_03_TSTRB">out, 4, axis, out_d_03_V_strb_V, pointer</column>
+<column name="out_d_01_TVALID">out, 1, axis, out_d_01_V_last_V, pointer</column>
+<column name="out_d_01_TLAST">out, 1, axis, out_d_01_V_last_V, pointer</column>
+<column name="out_d_01_TKEEP">out, 4, axis, out_d_01_V_keep_V, pointer</column>
+<column name="out_d_01_TSTRB">out, 4, axis, out_d_01_V_strb_V, pointer</column>
 </table>
 </item>
 </section>

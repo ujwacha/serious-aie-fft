@@ -3,13 +3,13 @@
 ================================================================
 == Vitis HLS Report for 'doppler'
 ================================================================
-* Date:           Sat Nov 14 14:52:50 2026
+* Date:           Sat Dec  5 12:38:25 2026
 
 * Version:        2026.1 (Build 6493734 on Jun 16 2026)
 * Project:        central-controller-element
-* Solution:       hls
-* Product family: azynq
-* Target device:  xa7z030-fbg484-1I
+* Solution:       hls (Vitis Kernel Flow Target)
+* Product family: versalaiedge
+* Target device:  xcve2802-vsvh1760-2MP-e-S
 
 
 ================================================================
@@ -20,7 +20,7 @@
     +--------+---------+----------+------------+
     |  Clock |  Target | Estimated| Uncertainty|
     +--------+---------+----------+------------+
-    |ap_clk  |  8.00 ns|  7.026 ns|     2.16 ns|
+    |ap_clk  |  8.00 ns|  5.453 ns|     2.16 ns|
     +--------+---------+----------+------------+
 
 + Latency: 
@@ -34,22 +34,22 @@
 
     + Detail: 
         * Instance: 
-        +--------------------------------------------------------------+---------------------------------------------------+---------+---------+-----------+-----------+------+------+-------------------+
-        |                                                              |                                                   |  Latency (cycles) |   Latency (absolute)  |   Interval  |      Pipeline     |
-        |                           Instance                           |                       Module                      |   min   |   max   |    min    |    max    |  min |  max |        Type       |
-        +--------------------------------------------------------------+---------------------------------------------------+---------+---------+-----------+-----------+------+------+-------------------+
-        |grp_doppler_Pipeline_VITIS_LOOP_97_2_VITIS_LOOP_103_3_fu_163  |doppler_Pipeline_VITIS_LOOP_97_2_VITIS_LOOP_103_3  |     4109|     4109|  32.872 us|  32.872 us|     0|     0|  loop pipeline stp|
-        |grp_doppler_forward_one_fu_172                                |doppler_forward_one                                |      133|      133|   1.064 us|   1.064 us|     0|     0|  loop pipeline stp|
-        |grp_aie_consume_doppler_fu_196                                |aie_consume_doppler                                |     1665|     1858|  13.320 us|  14.864 us|  1665|  1858|                 no|
-        +--------------------------------------------------------------+---------------------------------------------------+---------+---------+-----------+-----------+------+------+-------------------+
+        +---------------------------------------------------------------+----------------------------------------------------+---------+---------+-----------+-----------+------+------+-------------------+
+        |                                                               |                                                    |  Latency (cycles) |   Latency (absolute)  |   Interval  |      Pipeline     |
+        |                            Instance                           |                       Module                       |   min   |   max   |    min    |    max    |  min |  max |        Type       |
+        +---------------------------------------------------------------+----------------------------------------------------+---------+---------+-----------+-----------+------+------+-------------------+
+        |grp_doppler_Pipeline_VITIS_LOOP_112_2_VITIS_LOOP_118_3_fu_143  |doppler_Pipeline_VITIS_LOOP_112_2_VITIS_LOOP_118_3  |     4172|     4172|  33.376 us|  33.376 us|     0|     0|  loop pipeline stp|
+        |grp_doppler_forward_one_fu_152                                 |doppler_forward_one                                 |      258|      258|   2.064 us|   2.064 us|     0|     0|  loop pipeline stp|
+        |grp_aie_consume_doppler_fu_168                                 |aie_consume_doppler                                 |     1573|     1702|  12.584 us|  13.616 us|  1573|  1702|                 no|
+        +---------------------------------------------------------------+----------------------------------------------------+---------+---------+-----------+-----------+------+------+-------------------+
 
         * Loop: 
         +---------------------+---------+---------+---------------+-----------+-----------+------+----------+
         |                     |  Latency (cycles) |   Iteration   |  Initiation Interval  | Trip |          |
         |      Loop Name      |   min   |   max   |    Latency    |  achieved |   target  | Count| Pipelined|
         +---------------------+---------+---------+---------------+-----------+-----------+------+----------+
-        |- VITIS_LOOP_91_1    |        ?|        ?|  30784 ~ 33872|          -|          -|     ?|        no|
-        | + VITIS_LOOP_113_4  |    26672|    29760|    1667 ~ 1860|          -|          -|    16|        no|
+        |- VITIS_LOOP_106_1   |        ?|        ?|  29375 ~ 31439|          -|          -|     ?|        no|
+        | + VITIS_LOOP_129_4  |    25200|    27264|    1575 ~ 1704|          -|          -|    16|        no|
         +---------------------+---------+---------+---------------+-----------+-----------+------+----------+
 
 
@@ -58,35 +58,35 @@
 == Utilization Estimates
 ================================================================
 * Summary: 
-+-----------------+---------+-----+--------+-------+-----+
-|       Name      | BRAM_18K| DSP |   FF   |  LUT  | URAM|
-+-----------------+---------+-----+--------+-------+-----+
-|DSP              |        -|    -|       -|      -|    -|
-|Expression       |        -|    -|       0|     79|    -|
-|FIFO             |        -|    -|       -|      -|    -|
-|Instance         |        9|   14|    2725|   3643|    0|
-|Memory           |        8|    -|       0|      0|    0|
-|Multiplexer      |        -|    -|       0|    268|    -|
-|Register         |        -|    -|     182|      -|    -|
-+-----------------+---------+-----+--------+-------+-----+
-|Total            |       17|   14|    2907|   3990|    0|
-+-----------------+---------+-----+--------+-------+-----+
-|Available        |      530|  400|  157200|  78600|    0|
-+-----------------+---------+-----+--------+-------+-----+
-|Utilization (%)  |        3|    3|       1|      5|    0|
-+-----------------+---------+-----+--------+-------+-----+
++-----------------+---------+------+---------+--------+-----+
+|       Name      | BRAM_18K|  DSP |    FF   |   LUT  | URAM|
++-----------------+---------+------+---------+--------+-----+
+|DSP              |        -|     -|        -|       -|    -|
+|Expression       |        -|     -|        0|      38|    -|
+|FIFO             |        -|     -|        -|       -|    -|
+|Instance         |        3|    14|     2391|    5786|    0|
+|Memory           |        8|     -|        0|       0|    0|
+|Multiplexer      |        -|     -|        0|     151|    -|
+|Register         |        -|     -|      172|       -|    -|
++-----------------+---------+------+---------+--------+-----+
+|Total            |       11|    14|     2563|    5975|    0|
++-----------------+---------+------+---------+--------+-----+
+|Available        |     1200|  1312|  1041408|  520704|  264|
++-----------------+---------+------+---------+--------+-----+
+|Utilization (%)  |       ~0|     1|       ~0|       1|    0|
++-----------------+---------+------+---------+--------+-----+
 
 + Detail: 
     * Instance: 
-    +--------------------------------------------------------------+---------------------------------------------------+---------+----+------+------+-----+
-    |                           Instance                           |                       Module                      | BRAM_18K| DSP|  FF  |  LUT | URAM|
-    +--------------------------------------------------------------+---------------------------------------------------+---------+----+------+------+-----+
-    |grp_aie_consume_doppler_fu_196                                |aie_consume_doppler                                |        8|  10|  2171|  3162|    0|
-    |grp_doppler_Pipeline_VITIS_LOOP_97_2_VITIS_LOOP_103_3_fu_163  |doppler_Pipeline_VITIS_LOOP_97_2_VITIS_LOOP_103_3  |        0|   0|   365|   371|    0|
-    |grp_doppler_forward_one_fu_172                                |doppler_forward_one                                |        1|   4|   189|   110|    0|
-    +--------------------------------------------------------------+---------------------------------------------------+---------+----+------+------+-----+
-    |Total                                                         |                                                   |        9|  14|  2725|  3643|    0|
-    +--------------------------------------------------------------+---------------------------------------------------+---------+----+------+------+-----+
+    +---------------------------------------------------------------+----------------------------------------------------+---------+----+------+------+-----+
+    |                            Instance                           |                       Module                       | BRAM_18K| DSP|  FF  |  LUT | URAM|
+    +---------------------------------------------------------------+----------------------------------------------------+---------+----+------+------+-----+
+    |grp_aie_consume_doppler_fu_168                                 |aie_consume_doppler                                 |        2|  10|  2108|  3155|    0|
+    |grp_doppler_Pipeline_VITIS_LOOP_112_2_VITIS_LOOP_118_3_fu_143  |doppler_Pipeline_VITIS_LOOP_112_2_VITIS_LOOP_118_3  |        0|   0|   228|  2524|    0|
+    |grp_doppler_forward_one_fu_152                                 |doppler_forward_one                                 |        1|   4|    55|   107|    0|
+    +---------------------------------------------------------------+----------------------------------------------------+---------+----+------+------+-----+
+    |Total                                                          |                                                    |        3|  14|  2391|  5786|    0|
+    +---------------------------------------------------------------+----------------------------------------------------+---------+----+------+------+-----+
 
     * DSP: 
     N/A
@@ -107,76 +107,68 @@
     +------------------------------------------------+----------+----+---+----+------------+------------+
     |                  Variable Name                 | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
     +------------------------------------------------+----------+----+---+----+------------+------------+
-    |add_ln116_fu_329_p2                             |         +|   0|  0|  23|          16|          16|
-    |b_1_fu_314_p2                                   |         +|   0|  0|  13|           5|           1|
-    |grp_doppler_forward_one_fu_172_out_d_02_TREADY  |       and|   0|  0|   2|           1|           1|
-    |grp_doppler_forward_one_fu_172_out_d_03_TREADY  |       and|   0|  0|   2|           1|           1|
-    |icmp_ln113_fu_308_p2                            |      icmp|   0|  0|  14|           5|           6|
-    |icmp_ln93_fu_227_p2                             |      icmp|   0|  0|  23|          16|           2|
+    |add_ln132_fu_282_p2                             |         +|   0|  0|  16|          16|          16|
+    |b_1_fu_261_p2                                   |         +|   0|  0|   6|           5|           1|
+    |grp_doppler_forward_one_fu_152_out_d_01_TREADY  |       and|   0|  0|   2|           1|           1|
+    |icmp_ln108_fu_193_p2                            |      icmp|   0|  0|   7|          16|           2|
+    |icmp_ln129_fu_267_p2                            |      icmp|   0|  0|   3|           5|           6|
+    |ap_block_state2                                 |        or|   0|  0|   2|           1|           1|
     |ap_block_state5_on_subcall_done                 |        or|   0|  0|   2|           1|           1|
     +------------------------------------------------+----------+----+---+----+------------+------------+
-    |Total                                           |          |   0|  0|  79|          45|          28|
+    |Total                                           |          |   0|  0|  38|          45|          28|
     +------------------------------------------------+----------+----+---+----+------------+------------+
 
     * Multiplexer: 
     +---------------------------+----+-----------+-----+-----------+
     |            Name           | LUT| Input Size| Bits| Total Bits|
     +---------------------------+----+-----------+-----+-----------+
-    |ap_NS_fsm                  |  37|          7|    1|          7|
-    |b_reg_152                  |   9|          2|    5|         10|
-    |doppler_mask_stream_blk_n  |   9|          2|    1|          2|
-    |doppler_mask_stream_din    |   9|          2|   64|        128|
-    |doppler_mask_stream_write  |  14|          3|    1|          3|
-    |idx_stream_blk_n           |   9|          2|    1|          2|
-    |in_d_02_TREADY             |   9|          2|    1|          2|
-    |in_d_03_TREADY             |   9|          2|    1|          2|
-    |m_axi_gmem_0_ARVALID       |   9|          2|    1|          2|
-    |m_axi_gmem_0_AWVALID       |   9|          2|    1|          2|
-    |m_axi_gmem_0_BREADY        |   9|          2|    1|          2|
-    |m_axi_gmem_0_RREADY        |   9|          2|    1|          2|
-    |m_axi_gmem_0_WVALID        |   9|          2|    1|          2|
-    |out_d_02_TDATA             |   9|          2|   32|         64|
-    |out_d_02_TKEEP             |   9|          2|    4|          8|
-    |out_d_02_TLAST             |   9|          2|    1|          2|
-    |out_d_02_TSTRB             |   9|          2|    4|          8|
-    |out_d_03_TDATA             |   9|          2|   32|         64|
-    |out_d_03_TKEEP             |   9|          2|    4|          8|
-    |out_d_03_TLAST             |   9|          2|    1|          2|
-    |out_d_03_TSTRB             |   9|          2|    4|          8|
-    |window_address0            |  14|          3|   12|         36|
-    |window_ce0                 |  14|          3|    1|          3|
-    |window_ce1                 |   9|          2|    1|          2|
-    |window_we0                 |   9|          2|    1|          2|
+    |ap_NS_fsm                  |   3|          6|    1|          6|
+    |b_reg_132                  |   8|          2|    5|         10|
+    |doppler_mask_stream_blk_n  |   1|          2|    1|          2|
+    |doppler_mask_stream_din    |  63|          2|   64|        128|
+    |doppler_mask_stream_write  |   1|          2|    1|          2|
+    |idx_stream_blk_n           |   1|          2|    1|          2|
+    |in_d_01_TREADY             |   1|          2|    1|          2|
+    |m_axi_gmem_0_ARVALID       |   1|          2|    1|          2|
+    |m_axi_gmem_0_AWVALID       |   1|          2|    1|          2|
+    |m_axi_gmem_0_BREADY        |   1|          2|    1|          2|
+    |m_axi_gmem_0_RREADY        |   1|          2|    1|          2|
+    |m_axi_gmem_0_WVALID        |   1|          2|    1|          2|
+    |out_d_01_TDATA             |  32|          2|   32|         64|
+    |out_d_01_TKEEP             |   8|          2|    4|          8|
+    |out_d_01_TLAST             |   1|          2|    1|          2|
+    |out_d_01_TSTRB             |   8|          2|    4|          8|
+    |window_address0            |  16|          3|   12|         36|
+    |window_ce0                 |   1|          3|    1|          3|
+    |window_ce1                 |   1|          2|    1|          2|
+    |window_we0                 |   1|          2|    1|          2|
     +---------------------------+----+-----------+-----+-----------+
-    |Total                      | 268|         58|  177|        373|
+    |Total                      | 151|         46|  135|        287|
     +---------------------------+----+-----------+-----+-----------+
 
     * Register: 
-    +---------------------------------------------------------------------------+----+----+-----+-----------+
-    |                                    Name                                   | FF | LUT| Bits| Const Bits|
-    +---------------------------------------------------------------------------+----+----+-----+-----------+
-    |a_index_reg_341                                                            |  16|   0|   16|          0|
-    |a_seq_reg_349                                                              |  16|   0|   16|          0|
-    |add_ln116_reg_372                                                          |  16|   0|   16|          0|
-    |ap_CS_fsm                                                                  |   6|   0|    6|          0|
-    |b_1_reg_362                                                                |   5|   0|    5|          0|
-    |b_reg_152                                                                  |   5|   0|    5|          0|
-    |grp_aie_consume_doppler_fu_196_ap_start_reg                                |   1|   0|    1|          0|
-    |grp_doppler_Pipeline_VITIS_LOOP_97_2_VITIS_LOOP_103_3_fu_163_ap_start_reg  |   1|   0|    1|          0|
-    |grp_doppler_forward_one_fu_172_ap_start_reg                                |   1|   0|    1|          0|
-    |out_d_02_TDATA_reg                                                         |  32|   0|   32|          0|
-    |out_d_02_TKEEP_reg                                                         |   4|   0|    4|          0|
-    |out_d_02_TLAST_reg                                                         |   1|   0|    1|          0|
-    |out_d_02_TSTRB_reg                                                         |   4|   0|    4|          0|
-    |out_d_03_TDATA_reg                                                         |  32|   0|   32|          0|
-    |out_d_03_TKEEP_reg                                                         |   4|   0|    4|          0|
-    |out_d_03_TLAST_reg                                                         |   1|   0|    1|          0|
-    |out_d_03_TSTRB_reg                                                         |   4|   0|    4|          0|
-    |tmp_1_reg_354                                                              |  29|   0|   32|          3|
-    |trunc_ln113_reg_367                                                        |   4|   0|    4|          0|
-    +---------------------------------------------------------------------------+----+----+-----+-----------+
-    |Total                                                                      | 182|   0|  185|          3|
-    +---------------------------------------------------------------------------+----+----+-----+-----------+
+    +----------------------------------------------------------------------------+----+----+-----+-----------+
+    |                                    Name                                    | FF | LUT| Bits| Const Bits|
+    +----------------------------------------------------------------------------+----+----+-----+-----------+
+    |a_index_reg_299                                                             |  16|   0|   16|          0|
+    |a_seq_reg_312                                                               |  16|   0|   16|          0|
+    |add_ln132_reg_330                                                           |  16|   0|   16|          0|
+    |ap_CS_fsm                                                                   |   5|   0|    5|          0|
+    |b_1_reg_317                                                                 |   5|   0|    5|          0|
+    |b_reg_132                                                                   |   5|   0|    5|          0|
+    |grp_aie_consume_doppler_fu_168_ap_start_reg                                 |   1|   0|    1|          0|
+    |grp_doppler_Pipeline_VITIS_LOOP_112_2_VITIS_LOOP_118_3_fu_143_ap_start_reg  |   1|   0|    1|          0|
+    |grp_doppler_forward_one_fu_152_ap_start_reg                                 |   1|   0|    1|          0|
+    |idx_stream_read_reg_294                                                     |  32|   0|   32|          0|
+    |out_d_01_TDATA_reg                                                          |  32|   0|   32|          0|
+    |out_d_01_TKEEP_reg                                                          |   4|   0|    4|          0|
+    |out_d_01_TLAST_reg                                                          |   1|   0|    1|          0|
+    |out_d_01_TSTRB_reg                                                          |   4|   0|    4|          0|
+    |tmp_1_reg_307                                                               |  29|   0|   32|          3|
+    |trunc_ln129_reg_325                                                         |   4|   0|    4|          0|
+    +----------------------------------------------------------------------------+----+----+-----+-----------+
+    |Total                                                                       | 172|   0|  175|          3|
+    +----------------------------------------------------------------------------+----+----+-----+-----------+
 
 
 
@@ -208,8 +200,8 @@
 |m_axi_gmem_0_AWUSER                 |  out|    1|       m_axi|                 gmem|       pointer|
 |m_axi_gmem_0_WVALID                 |  out|    1|       m_axi|                 gmem|       pointer|
 |m_axi_gmem_0_WREADY                 |   in|    1|       m_axi|                 gmem|       pointer|
-|m_axi_gmem_0_WDATA                  |  out|   32|       m_axi|                 gmem|       pointer|
-|m_axi_gmem_0_WSTRB                  |  out|    4|       m_axi|                 gmem|       pointer|
+|m_axi_gmem_0_WDATA                  |  out|  512|       m_axi|                 gmem|       pointer|
+|m_axi_gmem_0_WSTRB                  |  out|   64|       m_axi|                 gmem|       pointer|
 |m_axi_gmem_0_WLAST                  |  out|    1|       m_axi|                 gmem|       pointer|
 |m_axi_gmem_0_WID                    |  out|    1|       m_axi|                 gmem|       pointer|
 |m_axi_gmem_0_WUSER                  |  out|    1|       m_axi|                 gmem|       pointer|
@@ -228,7 +220,7 @@
 |m_axi_gmem_0_ARUSER                 |  out|    1|       m_axi|                 gmem|       pointer|
 |m_axi_gmem_0_RVALID                 |   in|    1|       m_axi|                 gmem|       pointer|
 |m_axi_gmem_0_RREADY                 |  out|    1|       m_axi|                 gmem|       pointer|
-|m_axi_gmem_0_RDATA                  |   in|   32|       m_axi|                 gmem|       pointer|
+|m_axi_gmem_0_RDATA                  |   in|  512|       m_axi|                 gmem|       pointer|
 |m_axi_gmem_0_RLAST                  |   in|    1|       m_axi|                 gmem|       pointer|
 |m_axi_gmem_0_RID                    |   in|    1|       m_axi|                 gmem|       pointer|
 |m_axi_gmem_0_RFIFONUM               |   in|    9|       m_axi|                 gmem|       pointer|
@@ -243,30 +235,18 @@
 |idx_stream_dout                     |   in|   32|     ap_fifo|           idx_stream|       pointer|
 |idx_stream_empty_n                  |   in|    1|     ap_fifo|           idx_stream|       pointer|
 |idx_stream_read                     |  out|    1|     ap_fifo|           idx_stream|       pointer|
-|out_d_02_TDATA                      |  out|   32|        axis|    out_d_02_V_data_V|       pointer|
-|out_d_02_TVALID                     |  out|    1|        axis|    out_d_02_V_last_V|       pointer|
-|out_d_02_TREADY                     |   in|    1|        axis|    out_d_02_V_last_V|       pointer|
-|out_d_02_TLAST                      |  out|    1|        axis|    out_d_02_V_last_V|       pointer|
-|out_d_02_TKEEP                      |  out|    4|        axis|    out_d_02_V_keep_V|       pointer|
-|out_d_02_TSTRB                      |  out|    4|        axis|    out_d_02_V_strb_V|       pointer|
-|out_d_03_TDATA                      |  out|   32|        axis|    out_d_03_V_data_V|       pointer|
-|out_d_03_TVALID                     |  out|    1|        axis|    out_d_03_V_last_V|       pointer|
-|out_d_03_TREADY                     |   in|    1|        axis|    out_d_03_V_last_V|       pointer|
-|out_d_03_TLAST                      |  out|    1|        axis|    out_d_03_V_last_V|       pointer|
-|out_d_03_TKEEP                      |  out|    4|        axis|    out_d_03_V_keep_V|       pointer|
-|out_d_03_TSTRB                      |  out|    4|        axis|    out_d_03_V_strb_V|       pointer|
-|in_d_02_TDATA                       |   in|   32|        axis|     in_d_02_V_data_V|       pointer|
-|in_d_02_TVALID                      |   in|    1|        axis|     in_d_02_V_last_V|       pointer|
-|in_d_02_TREADY                      |  out|    1|        axis|     in_d_02_V_last_V|       pointer|
-|in_d_02_TLAST                       |   in|    1|        axis|     in_d_02_V_last_V|       pointer|
-|in_d_02_TKEEP                       |   in|    4|        axis|     in_d_02_V_keep_V|       pointer|
-|in_d_02_TSTRB                       |   in|    4|        axis|     in_d_02_V_strb_V|       pointer|
-|in_d_03_TDATA                       |   in|   32|        axis|     in_d_03_V_data_V|       pointer|
-|in_d_03_TVALID                      |   in|    1|        axis|     in_d_03_V_last_V|       pointer|
-|in_d_03_TREADY                      |  out|    1|        axis|     in_d_03_V_last_V|       pointer|
-|in_d_03_TLAST                       |   in|    1|        axis|     in_d_03_V_last_V|       pointer|
-|in_d_03_TKEEP                       |   in|    4|        axis|     in_d_03_V_keep_V|       pointer|
-|in_d_03_TSTRB                       |   in|    4|        axis|     in_d_03_V_strb_V|       pointer|
+|out_d_01_TDATA                      |  out|   32|        axis|    out_d_01_V_data_V|       pointer|
+|out_d_01_TVALID                     |  out|    1|        axis|    out_d_01_V_last_V|       pointer|
+|out_d_01_TREADY                     |   in|    1|        axis|    out_d_01_V_last_V|       pointer|
+|out_d_01_TLAST                      |  out|    1|        axis|    out_d_01_V_last_V|       pointer|
+|out_d_01_TKEEP                      |  out|    4|        axis|    out_d_01_V_keep_V|       pointer|
+|out_d_01_TSTRB                      |  out|    4|        axis|    out_d_01_V_strb_V|       pointer|
+|in_d_01_TDATA                       |   in|   32|        axis|     in_d_01_V_data_V|       pointer|
+|in_d_01_TVALID                      |   in|    1|        axis|     in_d_01_V_last_V|       pointer|
+|in_d_01_TREADY                      |  out|    1|        axis|     in_d_01_V_last_V|       pointer|
+|in_d_01_TLAST                       |   in|    1|        axis|     in_d_01_V_last_V|       pointer|
+|in_d_01_TKEEP                       |   in|    4|        axis|     in_d_01_V_keep_V|       pointer|
+|in_d_01_TSTRB                       |   in|    4|        axis|     in_d_01_V_strb_V|       pointer|
 |doppler_mask_stream_din             |  out|   64|     ap_fifo|  doppler_mask_stream|       pointer|
 |doppler_mask_stream_full_n          |   in|    1|     ap_fifo|  doppler_mask_stream|       pointer|
 |doppler_mask_stream_write           |  out|    1|     ap_fifo|  doppler_mask_stream|       pointer|

@@ -1,6 +1,6 @@
 <ENTRY>
 {
- "thisFile": "/home/light/MajorProject/serious-aie-fft/central-controller-element/central-controller-element/central-controller-element.hlscompile_summary",
+ "thisFile": "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/central-controller-element/central-controller-element.hlscompile_summary",
  "connectId": "",
  "serverToken": "",
  "timestamp": "0"
@@ -9,39 +9,39 @@
 <ENTRY>
 {
  "type": "ET_CmdStep",
- "dateTimestamp": "Sat Nov 14 14:51:15 2026",
- "timestampMillis": "1794647175704",
+ "dateTimestamp": "Sat Dec  5 12:36:46 2026",
+ "timestampMillis": "1796453506355",
  "buildStep": {
-  "cmdId": "99e693a4-042d-4477-9510-81fb5d568f2c",
+  "cmdId": "da0c6265-210e-4c0c-9c96-5bf8496ffe96",
   "name": "v++",
-  "logFile": "/home/light/MajorProject/serious-aie-fft/central-controller-element/central-controller-element/logs/central-controller-element.steps.log",
-  "commandLine": "/home/light/FPGA/2026.1/Vitis/bin/unwrapped/lnx64.o/v++  -c --mode hls --config /home/light/MajorProject/serious-aie-fft/central-controller-element/hls_config.cfg --work_dir central-controller-element ",
+  "logFile": "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/central-controller-element/logs/central-controller-element.steps.log",
+  "commandLine": "/home/utsav/amd/2026.1/Vitis/bin/unwrapped/lnx64.o/v++  -c --mode hls --config hls_config.cfg --work_dir central-controller-element ",
   "args": [
    "-c",
    "--mode",
    "hls",
    "--config",
-   "/home/light/MajorProject/serious-aie-fft/central-controller-element/hls_config.cfg",
+   "hls_config.cfg",
    "--work_dir",
    "central-controller-element"
   ],
   "iniFiles": [
    {
-    "path": "/home/light/MajorProject/serious-aie-fft/central-controller-element/hls_config.cfg",
-    "content": "part=xa7z030fbg484-1I\n# part=xa7z020clg484-1Q\n\n[hls]\npackage.output.format=ip_catalog\npackage.output.syn=false\nsyn.interface.default_axi=0\nsyn.file=./src/main.h\nsyn.file=./src/main.cpp\nsyn.file=./src/range_part.h\nsyn.file=./src/range_part.cpp\nsyn.file=./src/doppler_part.h\nsyn.file=./src/doppler_part.cpp\nsyn.file=./src/angle_part.h\nsyn.file=./src/angle_part.cpp\nsyn.file=./src/complex-math.h\nsyn.file=./src/complex-math.cpp\nsyn.file=./src/hamming.h\nsyn.top=kernel\ntb.file=./tb/test.cpp\nclock=8"
+    "path": "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/hls_config.cfg",
+    "content": "part=xcve2802-vsvh1760-2MP-e-S\n# part=xa7z030fbg484-1I\n# part=xa7z020clg484-1Q\n\n[hls]\nflow_target=vitis\npackage.output.format=xo\npackage.output.syn=false\nsyn.interface.default_axi=0\nsyn.file=./src/main.h\nsyn.file=./src/main.cpp\nsyn.file=./src/range_part.h\nsyn.file=./src/range_part.cpp\nsyn.file=./src/doppler_part.h\nsyn.file=./src/doppler_part.cpp\nsyn.file=./src/angle_part.h\nsyn.file=./src/angle_part.cpp\nsyn.file=./src/complex-math.h\nsyn.file=./src/complex-math.cpp\nsyn.file=./src/hamming.h\nsyn.top=kernel\ntb.file=./tb/test.cpp\nclock=8"
    }
   ],
-  "cwd": "/home/light/MajorProject/serious-aie-fft/central-controller-element"
+  "cwd": "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element"
  }
 }
 </ENTRY>
 <ENTRY>
 {
  "type": "ET_Status",
- "dateTimestamp": "Sat Nov 14 14:51:15 2026",
- "timestampMillis": "1794647175704",
+ "dateTimestamp": "Sat Dec  5 12:36:46 2026",
+ "timestampMillis": "1796453506355",
  "status": {
-  "cmdId": "99e693a4-042d-4477-9510-81fb5d568f2c",
+  "cmdId": "da0c6265-210e-4c0c-9c96-5bf8496ffe96",
   "state": "CS_RUNNING"
  }
 }
@@ -49,8 +49,8 @@
 <ENTRY>
 {
  "type": "ET_FlowMetaData",
- "dateTimestamp": "Sat Nov 14 14:51:20 2026",
- "timestampMillis": "1794647180617",
+ "dateTimestamp": "Sat Dec  5 12:36:51 2026",
+ "timestampMillis": "1796453511690",
  "buildSummary": {
   "hardwarePlatform": "",
   "hardwareDsa": "",
@@ -69,17 +69,17 @@
      "uuid": ""
     },
     "sources": [
-     "/home/light/MajorProject/serious-aie-fft/central-controller-element/src/main.h",
-     "/home/light/MajorProject/serious-aie-fft/central-controller-element/src/main.cpp",
-     "/home/light/MajorProject/serious-aie-fft/central-controller-element/src/range_part.h",
-     "/home/light/MajorProject/serious-aie-fft/central-controller-element/src/range_part.cpp",
-     "/home/light/MajorProject/serious-aie-fft/central-controller-element/src/doppler_part.h",
-     "/home/light/MajorProject/serious-aie-fft/central-controller-element/src/doppler_part.cpp",
-     "/home/light/MajorProject/serious-aie-fft/central-controller-element/src/angle_part.h",
-     "/home/light/MajorProject/serious-aie-fft/central-controller-element/src/angle_part.cpp",
-     "/home/light/MajorProject/serious-aie-fft/central-controller-element/src/complex-math.h",
-     "/home/light/MajorProject/serious-aie-fft/central-controller-element/src/complex-math.cpp",
-     "/home/light/MajorProject/serious-aie-fft/central-controller-element/src/hamming.h"
+     "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/main.h",
+     "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/main.cpp",
+     "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/range_part.h",
+     "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/range_part.cpp",
+     "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/doppler_part.h",
+     "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/doppler_part.cpp",
+     "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/angle_part.h",
+     "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/angle_part.cpp",
+     "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/complex-math.h",
+     "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/complex-math.cpp",
+     "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/hamming.h"
     ],
     "psSources": [],
     "cuNames": [],
@@ -95,26 +95,26 @@
 <ENTRY>
 {
  "type": "ET_SubCmdStep",
- "dateTimestamp": "Sat Nov 14 14:51:20 2026",
- "timestampMillis": "1794647180618",
+ "dateTimestamp": "Sat Dec  5 12:36:51 2026",
+ "timestampMillis": "1796453511690",
  "buildStep": {
-  "cmdId": "1d27760e-32d2-4ebd-be43-ff220ce719fe",
+  "cmdId": "0f108567-a296-43ec-a52a-57c29ba420e7",
   "name": "",
-  "logFile": "/home/light/MajorProject/serious-aie-fft/central-controller-element/central-controller-element/hls/hls.log",
+  "logFile": "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/central-controller-element/hls/hls.log",
   "commandLine": "",
   "args": [],
   "iniFiles": [],
-  "cwd": "/home/light/MajorProject/serious-aie-fft/central-controller-element"
+  "cwd": "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element"
  }
 }
 </ENTRY>
 <ENTRY>
 {
  "type": "ET_Status",
- "dateTimestamp": "Sat Nov 14 14:51:20 2026",
- "timestampMillis": "1794647180618",
+ "dateTimestamp": "Sat Dec  5 12:36:51 2026",
+ "timestampMillis": "1796453511691",
  "status": {
-  "cmdId": "1d27760e-32d2-4ebd-be43-ff220ce719fe",
+  "cmdId": "0f108567-a296-43ec-a52a-57c29ba420e7",
   "state": "CS_RUNNING"
  }
 }
@@ -122,10 +122,10 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Sat Nov 14 14:51:20 2026",
- "timestampMillis": "1794647180618",
+ "dateTimestamp": "Sat Dec  5 12:36:51 2026",
+ "timestampMillis": "1796453511691",
  "report": {
-  "path": "/home/light/MajorProject/serious-aie-fft/central-controller-element/central-controller-element/hls/hls_data.json",
+  "path": "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/central-controller-element/hls/hls_data.json",
   "name": "",
   "fileType": "JSON",
   "reportType": "HLS_SYNTHESIS",
@@ -136,10 +136,10 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Sat Nov 14 14:51:20 2026",
- "timestampMillis": "1794647180618",
+ "dateTimestamp": "Sat Dec  5 12:36:51 2026",
+ "timestampMillis": "1796453511691",
  "report": {
-  "path": "/home/light/MajorProject/serious-aie-fft/central-controller-element/central-controller-element/hls/syn/report/csynth.rpt",
+  "path": "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/central-controller-element/hls/syn/report/csynth.rpt",
   "name": "",
   "fileType": "TEXT",
   "reportType": "HLS_SYNTHESIS",
@@ -150,10 +150,10 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Sat Nov 14 14:51:20 2026",
- "timestampMillis": "1794647180618",
+ "dateTimestamp": "Sat Dec  5 12:36:51 2026",
+ "timestampMillis": "1796453511691",
  "report": {
-  "path": "/home/light/MajorProject/serious-aie-fft/central-controller-element/central-controller-element/hls/syn/report/csynth.xml",
+  "path": "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/central-controller-element/hls/syn/report/csynth.xml",
   "name": "",
   "fileType": "XML",
   "reportType": "HLS_SYNTHESIS",
@@ -164,10 +164,10 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Sat Nov 14 14:52:53 2026",
- "timestampMillis": "1794647273222",
+ "dateTimestamp": "Sat Dec  5 12:38:28 2026",
+ "timestampMillis": "1796453608935",
  "report": {
-  "path": "/home/light/MajorProject/serious-aie-fft/central-controller-element/central-controller-element/hls",
+  "path": "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/central-controller-element/hls",
   "name": "",
   "fileType": "DIR",
   "reportType": "HLS_DATAFLOW",
@@ -178,10 +178,10 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Sat Nov 14 14:52:53 2026",
- "timestampMillis": "1794647273232",
+ "dateTimestamp": "Sat Dec  5 12:38:28 2026",
+ "timestampMillis": "1796453608935",
  "report": {
-  "path": "/home/light/MajorProject/serious-aie-fft/central-controller-element/central-controller-element/hls",
+  "path": "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/central-controller-element/hls",
   "name": "",
   "fileType": "DIR",
   "reportType": "HLS_FUNCTION_CALL_GRAPH",
@@ -192,10 +192,10 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Sat Nov 14 14:52:53 2026",
- "timestampMillis": "1794647273232",
+ "dateTimestamp": "Sat Dec  5 12:38:28 2026",
+ "timestampMillis": "1796453608936",
  "report": {
-  "path": "/home/light/MajorProject/serious-aie-fft/central-controller-element/central-controller-element/hls",
+  "path": "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/central-controller-element/hls",
   "name": "",
   "fileType": "DIR",
   "reportType": "HLS_SCHEDULE",
@@ -206,10 +206,10 @@
 <ENTRY>
 {
  "type": "ET_Status",
- "dateTimestamp": "Sat Nov 14 14:52:53 2026",
- "timestampMillis": "1794647273232",
+ "dateTimestamp": "Sat Dec  5 12:38:28 2026",
+ "timestampMillis": "1796453608936",
  "status": {
-  "cmdId": "1d27760e-32d2-4ebd-be43-ff220ce719fe",
+  "cmdId": "0f108567-a296-43ec-a52a-57c29ba420e7",
   "state": "CS_PASSED"
  }
 }
@@ -217,10 +217,10 @@
 <ENTRY>
 {
  "type": "ET_Status",
- "dateTimestamp": "Sat Nov 14 14:52:53 2026",
- "timestampMillis": "1794647273506",
+ "dateTimestamp": "Sat Dec  5 12:38:29 2026",
+ "timestampMillis": "1796453609089",
  "status": {
-  "cmdId": "99e693a4-042d-4477-9510-81fb5d568f2c",
+  "cmdId": "da0c6265-210e-4c0c-9c96-5bf8496ffe96",
   "state": "CS_PASSED"
  }
 }
@@ -228,10 +228,10 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Sat Nov 14 14:52:53 2026",
- "timestampMillis": "1794647273544",
+ "dateTimestamp": "Sat Dec  5 12:38:29 2026",
+ "timestampMillis": "1796453609105",
  "report": {
-  "path": "/home/light/MajorProject/serious-aie-fft/central-controller-element/central-controller-element/reports/v++_compile_central-controller-element_guidance.html",
+  "path": "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/central-controller-element/reports/v++_compile_central-controller-element_guidance.html",
   "name": "",
   "fileType": "HTML",
   "reportType": "GLOBAL_RULECHECK_GUIDANCE",
@@ -242,10 +242,10 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Sat Nov 14 14:52:53 2026",
- "timestampMillis": "1794647273545",
+ "dateTimestamp": "Sat Dec  5 12:38:29 2026",
+ "timestampMillis": "1796453609105",
  "report": {
-  "path": "/home/light/MajorProject/serious-aie-fft/central-controller-element/central-controller-element/reports/.db/v++_compile_central-controller-element_guidance.pb3",
+  "path": "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/central-controller-element/reports/.db/v++_compile_central-controller-element_guidance.pb3",
   "name": "",
   "fileType": "BINARY_PROTOBUF",
   "reportType": "GLOBAL_RULECHECK_GUIDANCE",

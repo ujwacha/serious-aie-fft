@@ -6,7 +6,7 @@
 
 `timescale 1 ns / 1 ps 
 
-(* CORE_GENERATION_INFO="kernel_kernel,hls_ip_2026_1,{HLS_INPUT_TYPE=cxx,HLS_INPUT_FLOAT=0,HLS_INPUT_FIXED=0,HLS_INPUT_PART=xa7z030-fbg484-1I,HLS_INPUT_CLOCK=8.000000,HLS_INPUT_ARCH=dataflow,HLS_SYN_CLOCK=7.026000,HLS_SYN_LAT=-1,HLS_SYN_TPT=-1,HLS_SYN_MEM=43,HLS_SYN_DSP=0,HLS_SYN_FF=6699,HLS_SYN_LUT=10383,HLS_VERSION=2026_1}" *)
+(* CORE_GENERATION_INFO="kernel_kernel,hls_ip_2026_1,{HLS_INPUT_TYPE=cxx,HLS_INPUT_FLOAT=0,HLS_INPUT_FIXED=0,HLS_INPUT_PART=xcve2802-vsvh1760-2MP-e-S,HLS_INPUT_CLOCK=8.000000,HLS_INPUT_ARCH=dataflow,HLS_SYN_CLOCK=5.453000,HLS_SYN_LAT=-1,HLS_SYN_TPT=-1,HLS_SYN_MEM=37,HLS_SYN_DSP=0,HLS_SYN_FF=9665,HLS_SYN_LUT=40403,HLS_VERSION=2026_1}" *)
 
 (* DowngradeIPIdentifiedWarnings="yes" *)
 module kernel (
@@ -83,52 +83,28 @@ module kernel (
         out_r_00_TKEEP,
         out_r_00_TSTRB,
         out_r_00_TLAST,
-        out_r_01_TDATA,
-        out_r_01_TKEEP,
-        out_r_01_TSTRB,
-        out_r_01_TLAST,
         in_r_00_TDATA,
         in_r_00_TKEEP,
         in_r_00_TSTRB,
         in_r_00_TLAST,
-        in_r_01_TDATA,
-        in_r_01_TKEEP,
-        in_r_01_TSTRB,
-        in_r_01_TLAST,
-        out_d_02_TDATA,
-        out_d_02_TKEEP,
-        out_d_02_TSTRB,
-        out_d_02_TLAST,
-        out_d_03_TDATA,
-        out_d_03_TKEEP,
-        out_d_03_TSTRB,
-        out_d_03_TLAST,
-        in_d_02_TDATA,
-        in_d_02_TKEEP,
-        in_d_02_TSTRB,
-        in_d_02_TLAST,
-        in_d_03_TDATA,
-        in_d_03_TKEEP,
-        in_d_03_TSTRB,
-        in_d_03_TLAST,
+        out_d_01_TDATA,
+        out_d_01_TKEEP,
+        out_d_01_TSTRB,
+        out_d_01_TLAST,
+        in_d_01_TDATA,
+        in_d_01_TKEEP,
+        in_d_01_TSTRB,
+        in_d_01_TLAST,
         in_adc0_TVALID,
         in_adc0_TREADY,
         out_r_00_TVALID,
         out_r_00_TREADY,
-        out_r_01_TVALID,
-        out_r_01_TREADY,
         in_r_00_TVALID,
         in_r_00_TREADY,
-        in_r_01_TVALID,
-        in_r_01_TREADY,
-        out_d_02_TVALID,
-        out_d_02_TREADY,
-        out_d_03_TVALID,
-        out_d_03_TREADY,
-        in_d_02_TVALID,
-        in_d_02_TREADY,
-        in_d_03_TVALID,
-        in_d_03_TREADY
+        out_d_01_TVALID,
+        out_d_01_TREADY,
+        in_d_01_TVALID,
+        in_d_01_TREADY
 );
 
 parameter    C_S_AXI_CONTROL_DATA_WIDTH = 32;
@@ -136,7 +112,7 @@ parameter    C_S_AXI_CONTROL_ADDR_WIDTH = 6;
 parameter    C_S_AXI_DATA_WIDTH = 32;
 parameter    C_M_AXI_GMEM_ID_WIDTH = 1;
 parameter    C_M_AXI_GMEM_ADDR_WIDTH = 64;
-parameter    C_M_AXI_GMEM_DATA_WIDTH = 32;
+parameter    C_M_AXI_GMEM_DATA_WIDTH = 512;
 parameter    C_M_AXI_GMEM_AWUSER_WIDTH = 1;
 parameter    C_M_AXI_GMEM_ARUSER_WIDTH = 1;
 parameter    C_M_AXI_GMEM_WUSER_WIDTH = 1;
@@ -149,7 +125,7 @@ parameter    C_M_AXI_DATA_WIDTH = 32;
 
 parameter C_S_AXI_CONTROL_WSTRB_WIDTH = (32 / 8);
 parameter C_S_AXI_WSTRB_WIDTH = (32 / 8);
-parameter C_M_AXI_GMEM_WSTRB_WIDTH = (32 / 8);
+parameter C_M_AXI_GMEM_WSTRB_WIDTH = (512 / 8);
 parameter C_M_AXI_WSTRB_WIDTH = (32 / 8);
 
 input   s_axi_control_AWVALID;
@@ -225,54 +201,32 @@ output  [31:0] out_r_00_TDATA;
 output  [3:0] out_r_00_TKEEP;
 output  [3:0] out_r_00_TSTRB;
 output  [0:0] out_r_00_TLAST;
-output  [31:0] out_r_01_TDATA;
-output  [3:0] out_r_01_TKEEP;
-output  [3:0] out_r_01_TSTRB;
-output  [0:0] out_r_01_TLAST;
 input  [31:0] in_r_00_TDATA;
 input  [3:0] in_r_00_TKEEP;
 input  [3:0] in_r_00_TSTRB;
 input  [0:0] in_r_00_TLAST;
-input  [31:0] in_r_01_TDATA;
-input  [3:0] in_r_01_TKEEP;
-input  [3:0] in_r_01_TSTRB;
-input  [0:0] in_r_01_TLAST;
-output  [31:0] out_d_02_TDATA;
-output  [3:0] out_d_02_TKEEP;
-output  [3:0] out_d_02_TSTRB;
-output  [0:0] out_d_02_TLAST;
-output  [31:0] out_d_03_TDATA;
-output  [3:0] out_d_03_TKEEP;
-output  [3:0] out_d_03_TSTRB;
-output  [0:0] out_d_03_TLAST;
-input  [31:0] in_d_02_TDATA;
-input  [3:0] in_d_02_TKEEP;
-input  [3:0] in_d_02_TSTRB;
-input  [0:0] in_d_02_TLAST;
-input  [31:0] in_d_03_TDATA;
-input  [3:0] in_d_03_TKEEP;
-input  [3:0] in_d_03_TSTRB;
-input  [0:0] in_d_03_TLAST;
+output  [31:0] out_d_01_TDATA;
+output  [3:0] out_d_01_TKEEP;
+output  [3:0] out_d_01_TSTRB;
+output  [0:0] out_d_01_TLAST;
+input  [31:0] in_d_01_TDATA;
+input  [3:0] in_d_01_TKEEP;
+input  [3:0] in_d_01_TSTRB;
+input  [0:0] in_d_01_TLAST;
 input   in_adc0_TVALID;
 output   in_adc0_TREADY;
 output   out_r_00_TVALID;
 input   out_r_00_TREADY;
-output   out_r_01_TVALID;
-input   out_r_01_TREADY;
 input   in_r_00_TVALID;
 output   in_r_00_TREADY;
-input   in_r_01_TVALID;
-output   in_r_01_TREADY;
-output   out_d_02_TVALID;
-input   out_d_02_TREADY;
-output   out_d_03_TVALID;
-input   out_d_03_TREADY;
-input   in_d_02_TVALID;
-output   in_d_02_TREADY;
-input   in_d_03_TVALID;
-output   in_d_03_TREADY;
+output   out_d_01_TVALID;
+input   out_d_01_TREADY;
+input   in_d_01_TVALID;
+output   in_d_01_TREADY;
 
- reg    ap_rst_n_inv;
+(* shreg_extract = "no" *) reg    ap_rst_reg_2;
+(* shreg_extract = "no" *) reg    ap_rst_reg_1;
+(* shreg_extract = "no" *) reg    ap_rst_n_inv;
 wire   [63:0] mm;
 wire   [31:0] num_chirps;
 wire    ap_start;
@@ -283,7 +237,7 @@ wire    gmem_0_AWREADY;
 wire    gmem_0_WREADY;
 wire    gmem_0_ARREADY;
 wire    gmem_0_RVALID;
-wire   [31:0] gmem_0_RDATA;
+wire   [511:0] gmem_0_RDATA;
 wire    gmem_0_RLAST;
 wire   [0:0] gmem_0_RID;
 wire   [8:0] gmem_0_RFIFONUM;
@@ -304,11 +258,6 @@ wire    adc_forward_U0_out_r_00_TVALID;
 wire   [3:0] adc_forward_U0_out_r_00_TKEEP;
 wire   [3:0] adc_forward_U0_out_r_00_TSTRB;
 wire   [0:0] adc_forward_U0_out_r_00_TLAST;
-wire   [31:0] adc_forward_U0_out_r_01_TDATA;
-wire    adc_forward_U0_out_r_01_TVALID;
-wire   [3:0] adc_forward_U0_out_r_01_TKEEP;
-wire   [3:0] adc_forward_U0_out_r_01_TSTRB;
-wire   [0:0] adc_forward_U0_out_r_01_TLAST;
 wire    Block_entry_gmem_wr_proc_U0_ap_start;
 wire    Block_entry_gmem_wr_proc_U0_ap_done;
 wire    Block_entry_gmem_wr_proc_U0_ap_continue;
@@ -317,7 +266,6 @@ wire    Block_entry_gmem_wr_proc_U0_ap_ready;
 wire    Block_entry_gmem_wr_proc_U0_start_out;
 wire    Block_entry_gmem_wr_proc_U0_start_write;
 wire    Block_entry_gmem_wr_proc_U0_in_r_00_TREADY;
-wire    Block_entry_gmem_wr_proc_U0_in_r_01_TREADY;
 wire    Block_entry_gmem_wr_proc_U0_m_axi_gmem_0_AWVALID;
 wire   [63:0] Block_entry_gmem_wr_proc_U0_m_axi_gmem_0_AWADDR;
 wire   [0:0] Block_entry_gmem_wr_proc_U0_m_axi_gmem_0_AWID;
@@ -331,8 +279,8 @@ wire   [3:0] Block_entry_gmem_wr_proc_U0_m_axi_gmem_0_AWQOS;
 wire   [3:0] Block_entry_gmem_wr_proc_U0_m_axi_gmem_0_AWREGION;
 wire   [0:0] Block_entry_gmem_wr_proc_U0_m_axi_gmem_0_AWUSER;
 wire    Block_entry_gmem_wr_proc_U0_m_axi_gmem_0_WVALID;
-wire   [31:0] Block_entry_gmem_wr_proc_U0_m_axi_gmem_0_WDATA;
-wire   [3:0] Block_entry_gmem_wr_proc_U0_m_axi_gmem_0_WSTRB;
+wire   [511:0] Block_entry_gmem_wr_proc_U0_m_axi_gmem_0_WDATA;
+wire   [63:0] Block_entry_gmem_wr_proc_U0_m_axi_gmem_0_WSTRB;
 wire    Block_entry_gmem_wr_proc_U0_m_axi_gmem_0_WLAST;
 wire   [0:0] Block_entry_gmem_wr_proc_U0_m_axi_gmem_0_WID;
 wire   [0:0] Block_entry_gmem_wr_proc_U0_m_axi_gmem_0_WUSER;
@@ -350,18 +298,12 @@ wire   [3:0] Block_entry_gmem_wr_proc_U0_m_axi_gmem_0_ARREGION;
 wire   [0:0] Block_entry_gmem_wr_proc_U0_m_axi_gmem_0_ARUSER;
 wire    Block_entry_gmem_wr_proc_U0_m_axi_gmem_0_RREADY;
 wire    Block_entry_gmem_wr_proc_U0_m_axi_gmem_0_BREADY;
-wire   [31:0] Block_entry_gmem_wr_proc_U0_out_d_02_TDATA;
-wire    Block_entry_gmem_wr_proc_U0_out_d_02_TVALID;
-wire   [3:0] Block_entry_gmem_wr_proc_U0_out_d_02_TKEEP;
-wire   [3:0] Block_entry_gmem_wr_proc_U0_out_d_02_TSTRB;
-wire   [0:0] Block_entry_gmem_wr_proc_U0_out_d_02_TLAST;
-wire   [31:0] Block_entry_gmem_wr_proc_U0_out_d_03_TDATA;
-wire    Block_entry_gmem_wr_proc_U0_out_d_03_TVALID;
-wire   [3:0] Block_entry_gmem_wr_proc_U0_out_d_03_TKEEP;
-wire   [3:0] Block_entry_gmem_wr_proc_U0_out_d_03_TSTRB;
-wire   [0:0] Block_entry_gmem_wr_proc_U0_out_d_03_TLAST;
-wire    Block_entry_gmem_wr_proc_U0_in_d_02_TREADY;
-wire    Block_entry_gmem_wr_proc_U0_in_d_03_TREADY;
+wire   [31:0] Block_entry_gmem_wr_proc_U0_out_d_01_TDATA;
+wire    Block_entry_gmem_wr_proc_U0_out_d_01_TVALID;
+wire   [3:0] Block_entry_gmem_wr_proc_U0_out_d_01_TKEEP;
+wire   [3:0] Block_entry_gmem_wr_proc_U0_out_d_01_TSTRB;
+wire   [0:0] Block_entry_gmem_wr_proc_U0_out_d_01_TLAST;
+wire    Block_entry_gmem_wr_proc_U0_in_d_01_TREADY;
 wire   [63:0] Block_entry_gmem_wr_proc_U0_doppler_mask_stream_din;
 wire    Block_entry_gmem_wr_proc_U0_doppler_mask_stream_write;
 wire   [31:0] Block_entry_gmem_wr_proc_U0_doppler_mask_stream_num_data_valid;
@@ -391,6 +333,9 @@ wire    ap_ce_reg;
 
 // power-on initialization
 initial begin
+#0 ap_rst_reg_2 = 1'b1;
+#0 ap_rst_reg_1 = 1'b1;
+#0 ap_rst_n_inv = 1'b1;
 #0 ap_sync_reg_adc_forward_U0_ap_ready = 1'b0;
 #0 ap_sync_reg_Block_entry_gmem_wr_proc_U0_ap_ready = 1'b0;
 end
@@ -430,7 +375,7 @@ control_s_axi_U(
 
 kernel_gmem_m_axi #(
     .CONSERVATIVE( 1 ),
-    .USER_MAXREQS( 7 ),
+    .USER_MAXREQS( 73 ),
     .MAX_READ_BURST_LENGTH( 16 ),
     .MAX_WRITE_BURST_LENGTH( 16 ),
     .C_M_AXI_ID_WIDTH( C_M_AXI_GMEM_ID_WIDTH ),
@@ -447,7 +392,7 @@ kernel_gmem_m_axi #(
     .CH0_NUM_READ_OUTSTANDING( 16 ),
     .CH0_NUM_WRITE_OUTSTANDING( 16 ),
     .CH0_USER_RFIFONUM_WIDTH( 9 ),
-    .CH0_USER_DW( 32 ),
+    .CH0_USER_DW( 512 ),
     .CH0_USER_AW( 64 ),
     .NUM_READ_OUTSTANDING( 16 ),
     .NUM_WRITE_OUTSTANDING( 16 ))
@@ -540,12 +485,6 @@ kernel_adc_forward adc_forward_U0(
     .out_r_00_TKEEP(adc_forward_U0_out_r_00_TKEEP),
     .out_r_00_TSTRB(adc_forward_U0_out_r_00_TSTRB),
     .out_r_00_TLAST(adc_forward_U0_out_r_00_TLAST),
-    .out_r_01_TDATA(adc_forward_U0_out_r_01_TDATA),
-    .out_r_01_TVALID(adc_forward_U0_out_r_01_TVALID),
-    .out_r_01_TREADY(out_r_01_TREADY),
-    .out_r_01_TKEEP(adc_forward_U0_out_r_01_TKEEP),
-    .out_r_01_TSTRB(adc_forward_U0_out_r_01_TSTRB),
-    .out_r_01_TLAST(adc_forward_U0_out_r_01_TLAST),
     .num_chirps(num_chirps)
 );
 
@@ -566,12 +505,6 @@ kernel_Block_entry_gmem_wr_proc Block_entry_gmem_wr_proc_U0(
     .in_r_00_TKEEP(in_r_00_TKEEP),
     .in_r_00_TSTRB(in_r_00_TSTRB),
     .in_r_00_TLAST(in_r_00_TLAST),
-    .in_r_01_TDATA(in_r_01_TDATA),
-    .in_r_01_TVALID(in_r_01_TVALID),
-    .in_r_01_TREADY(Block_entry_gmem_wr_proc_U0_in_r_01_TREADY),
-    .in_r_01_TKEEP(in_r_01_TKEEP),
-    .in_r_01_TSTRB(in_r_01_TSTRB),
-    .in_r_01_TLAST(in_r_01_TLAST),
     .m_axi_gmem_0_AWVALID(Block_entry_gmem_wr_proc_U0_m_axi_gmem_0_AWVALID),
     .m_axi_gmem_0_AWREADY(gmem_0_AWREADY),
     .m_axi_gmem_0_AWADDR(Block_entry_gmem_wr_proc_U0_m_axi_gmem_0_AWADDR),
@@ -620,30 +553,18 @@ kernel_Block_entry_gmem_wr_proc Block_entry_gmem_wr_proc_U0(
     .m_axi_gmem_0_BUSER(gmem_0_BUSER),
     .mm(mm),
     .num_chirps(num_chirps),
-    .out_d_02_TDATA(Block_entry_gmem_wr_proc_U0_out_d_02_TDATA),
-    .out_d_02_TVALID(Block_entry_gmem_wr_proc_U0_out_d_02_TVALID),
-    .out_d_02_TREADY(out_d_02_TREADY),
-    .out_d_02_TKEEP(Block_entry_gmem_wr_proc_U0_out_d_02_TKEEP),
-    .out_d_02_TSTRB(Block_entry_gmem_wr_proc_U0_out_d_02_TSTRB),
-    .out_d_02_TLAST(Block_entry_gmem_wr_proc_U0_out_d_02_TLAST),
-    .out_d_03_TDATA(Block_entry_gmem_wr_proc_U0_out_d_03_TDATA),
-    .out_d_03_TVALID(Block_entry_gmem_wr_proc_U0_out_d_03_TVALID),
-    .out_d_03_TREADY(out_d_03_TREADY),
-    .out_d_03_TKEEP(Block_entry_gmem_wr_proc_U0_out_d_03_TKEEP),
-    .out_d_03_TSTRB(Block_entry_gmem_wr_proc_U0_out_d_03_TSTRB),
-    .out_d_03_TLAST(Block_entry_gmem_wr_proc_U0_out_d_03_TLAST),
-    .in_d_02_TDATA(in_d_02_TDATA),
-    .in_d_02_TVALID(in_d_02_TVALID),
-    .in_d_02_TREADY(Block_entry_gmem_wr_proc_U0_in_d_02_TREADY),
-    .in_d_02_TKEEP(in_d_02_TKEEP),
-    .in_d_02_TSTRB(in_d_02_TSTRB),
-    .in_d_02_TLAST(in_d_02_TLAST),
-    .in_d_03_TDATA(in_d_03_TDATA),
-    .in_d_03_TVALID(in_d_03_TVALID),
-    .in_d_03_TREADY(Block_entry_gmem_wr_proc_U0_in_d_03_TREADY),
-    .in_d_03_TKEEP(in_d_03_TKEEP),
-    .in_d_03_TSTRB(in_d_03_TSTRB),
-    .in_d_03_TLAST(in_d_03_TLAST),
+    .out_d_01_TDATA(Block_entry_gmem_wr_proc_U0_out_d_01_TDATA),
+    .out_d_01_TVALID(Block_entry_gmem_wr_proc_U0_out_d_01_TVALID),
+    .out_d_01_TREADY(out_d_01_TREADY),
+    .out_d_01_TKEEP(Block_entry_gmem_wr_proc_U0_out_d_01_TKEEP),
+    .out_d_01_TSTRB(Block_entry_gmem_wr_proc_U0_out_d_01_TSTRB),
+    .out_d_01_TLAST(Block_entry_gmem_wr_proc_U0_out_d_01_TLAST),
+    .in_d_01_TDATA(in_d_01_TDATA),
+    .in_d_01_TVALID(in_d_01_TVALID),
+    .in_d_01_TREADY(Block_entry_gmem_wr_proc_U0_in_d_01_TREADY),
+    .in_d_01_TKEEP(in_d_01_TKEEP),
+    .in_d_01_TSTRB(in_d_01_TSTRB),
+    .in_d_01_TLAST(in_d_01_TLAST),
     .doppler_mask_stream_din(Block_entry_gmem_wr_proc_U0_doppler_mask_stream_din),
     .doppler_mask_stream_full_n(doppler_mask_stream_full_n),
     .doppler_mask_stream_write(Block_entry_gmem_wr_proc_U0_doppler_mask_stream_write),
@@ -718,6 +639,18 @@ always @ (posedge ap_clk) begin
     end
 end
 
+always @ (posedge ap_clk) begin
+    ap_rst_n_inv <= ap_rst_reg_1;
+end
+
+always @ (posedge ap_clk) begin
+    ap_rst_reg_1 <= ap_rst_reg_2;
+end
+
+always @ (posedge ap_clk) begin
+    ap_rst_reg_2 <= ~ap_rst_n;
+end
+
 assign Block_entry_gmem_wr_proc_U0_ap_continue = ap_sync_done;
 
 assign Block_entry_gmem_wr_proc_U0_ap_start = ((ap_sync_reg_Block_entry_gmem_wr_proc_U0_ap_ready ^ 1'b1) & ap_start & 1'b1);
@@ -735,10 +668,6 @@ assign ap_done = ap_sync_done;
 assign ap_idle = (dummy_U0_ap_idle & adc_forward_U0_ap_idle & Block_entry_gmem_wr_proc_U0_ap_idle);
 
 assign ap_ready = ap_sync_ready;
-
-always @ (*) begin
-    ap_rst_n_inv = ~ap_rst_n;
-end
 
 assign ap_sync_Block_entry_gmem_wr_proc_U0_ap_ready = (ap_sync_reg_Block_entry_gmem_wr_proc_U0_ap_ready | Block_entry_gmem_wr_proc_U0_ap_ready);
 
@@ -768,33 +697,19 @@ assign gmem_0_RUSER = 1'd0;
 
 assign in_adc0_TREADY = adc_forward_U0_in_adc0_TREADY;
 
-assign in_d_02_TREADY = Block_entry_gmem_wr_proc_U0_in_d_02_TREADY;
-
-assign in_d_03_TREADY = Block_entry_gmem_wr_proc_U0_in_d_03_TREADY;
+assign in_d_01_TREADY = Block_entry_gmem_wr_proc_U0_in_d_01_TREADY;
 
 assign in_r_00_TREADY = Block_entry_gmem_wr_proc_U0_in_r_00_TREADY;
 
-assign in_r_01_TREADY = Block_entry_gmem_wr_proc_U0_in_r_01_TREADY;
+assign out_d_01_TDATA = Block_entry_gmem_wr_proc_U0_out_d_01_TDATA;
 
-assign out_d_02_TDATA = Block_entry_gmem_wr_proc_U0_out_d_02_TDATA;
+assign out_d_01_TKEEP = Block_entry_gmem_wr_proc_U0_out_d_01_TKEEP;
 
-assign out_d_02_TKEEP = Block_entry_gmem_wr_proc_U0_out_d_02_TKEEP;
+assign out_d_01_TLAST = Block_entry_gmem_wr_proc_U0_out_d_01_TLAST;
 
-assign out_d_02_TLAST = Block_entry_gmem_wr_proc_U0_out_d_02_TLAST;
+assign out_d_01_TSTRB = Block_entry_gmem_wr_proc_U0_out_d_01_TSTRB;
 
-assign out_d_02_TSTRB = Block_entry_gmem_wr_proc_U0_out_d_02_TSTRB;
-
-assign out_d_02_TVALID = Block_entry_gmem_wr_proc_U0_out_d_02_TVALID;
-
-assign out_d_03_TDATA = Block_entry_gmem_wr_proc_U0_out_d_03_TDATA;
-
-assign out_d_03_TKEEP = Block_entry_gmem_wr_proc_U0_out_d_03_TKEEP;
-
-assign out_d_03_TLAST = Block_entry_gmem_wr_proc_U0_out_d_03_TLAST;
-
-assign out_d_03_TSTRB = Block_entry_gmem_wr_proc_U0_out_d_03_TSTRB;
-
-assign out_d_03_TVALID = Block_entry_gmem_wr_proc_U0_out_d_03_TVALID;
+assign out_d_01_TVALID = Block_entry_gmem_wr_proc_U0_out_d_01_TVALID;
 
 assign out_r_00_TDATA = adc_forward_U0_out_r_00_TDATA;
 
@@ -806,16 +721,18 @@ assign out_r_00_TSTRB = adc_forward_U0_out_r_00_TSTRB;
 
 assign out_r_00_TVALID = adc_forward_U0_out_r_00_TVALID;
 
-assign out_r_01_TDATA = adc_forward_U0_out_r_01_TDATA;
-
-assign out_r_01_TKEEP = adc_forward_U0_out_r_01_TKEEP;
-
-assign out_r_01_TLAST = adc_forward_U0_out_r_01_TLAST;
-
-assign out_r_01_TSTRB = adc_forward_U0_out_r_01_TSTRB;
-
-assign out_r_01_TVALID = adc_forward_U0_out_r_01_TVALID;
-
 assign start_for_dummy_U0_din = 1'b1;
 
+
+reg find_df_deadlock = 0;
+// synthesis translate_off
+`include "kernel_hls_deadlock_detector.vh"
+// synthesis translate_on
+
+reg find_kernel_block = 0;
+// synthesis translate_off
+`include "kernel_hls_deadlock_kernel_monitor_top.vh"
+// synthesis translate_on
+
 endmodule //kernel
+

@@ -1,0 +1,27 @@
+[
+  {
+    "directory": "/home/utsav/major_project/repos/serious-aie-fft/adc_source",
+    "arguments": [
+      "/home/utsav/amd/2026.1/Vitis/lnx64/tools/clang-16/bin/clang++",
+      "--gcc-toolchain=/home/utsav/amd/2026.1/Vitis/tps/lnx64/gcc-8.3.0",
+      "-fhls",
+      "-hls-syn-headers-dir=/home/utsav/amd/2026.1/Vitis/common/technology/autopilot",
+      "-fhlstoplevel=adc_source",
+      "-c",
+      "/home/utsav/major_project/repos/serious-aie-fft/adc_source/src/adc_source.cpp"
+    ],
+    "file": "/home/utsav/major_project/repos/serious-aie-fft/adc_source/src/adc_source.cpp"
+  },
+  {
+    "directory": "/home/utsav/major_project/repos/serious-aie-fft/adc_source",
+    "arguments": [
+      "/home/utsav/amd/2026.1/Vitis/lnx64/tools/clang-16/bin/clang++",
+      "--gcc-toolchain=/home/utsav/amd/2026.1/Vitis/tps/lnx64/gcc-8.3.0",
+      "-fhls-tb",
+      "-hls-sim-headers-dir=/home/utsav/amd/2026.1/Vitis/include",
+      "-c",
+      "/home/utsav/major_project/repos/serious-aie-fft/adc_source/tb/test.cpp"
+    ],
+    "file": "/home/utsav/major_project/repos/serious-aie-fft/adc_source/tb/test.cpp"
+  }
+]

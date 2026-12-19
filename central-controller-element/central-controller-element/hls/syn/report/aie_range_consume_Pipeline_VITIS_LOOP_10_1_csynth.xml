@@ -6,8 +6,8 @@
 
 <UserAssignments>
 <unit>ns</unit>
-<ProductFamily>azynq</ProductFamily>
-<Part>xa7z030-fbg484-1I</Part>
+<ProductFamily>versalaiedge</ProductFamily>
+<Part>xcve2802-vsvh1760-2MP-e-S</Part>
 <TopModelName>aie_range_consume_Pipeline_VITIS_LOOP_10_1</TopModelName>
 <TargetClockPeriod>8.00</TargetClockPeriod>
 <ClockUncertainty>2.16</ClockUncertainty>
@@ -17,16 +17,16 @@
 <PipelineType>loop pipeline stp</PipelineType>
 <SummaryOfTimingAnalysis>
 <unit>ns</unit>
-<EstimatedClockPeriod>5.728</EstimatedClockPeriod>
+<EstimatedClockPeriod>3.157</EstimatedClockPeriod>
 </SummaryOfTimingAnalysis>
 <SummaryOfOverallLatency>
 <unit>clock cycles</unit>
-<Best-caseLatency>132</Best-caseLatency>
-<Average-caseLatency>132</Average-caseLatency>
-<Worst-caseLatency>132</Worst-caseLatency>
-<Best-caseRealTimeLatency>1.056 us</Best-caseRealTimeLatency>
-<Average-caseRealTimeLatency>1.056 us</Average-caseRealTimeLatency>
-<Worst-caseRealTimeLatency>1.056 us</Worst-caseRealTimeLatency>
+<Best-caseLatency>131</Best-caseLatency>
+<Average-caseLatency>131</Average-caseLatency>
+<Worst-caseLatency>131</Worst-caseLatency>
+<Best-caseRealTimeLatency>1.048 us</Best-caseRealTimeLatency>
+<Average-caseRealTimeLatency>1.048 us</Average-caseRealTimeLatency>
+<Worst-caseRealTimeLatency>1.048 us</Worst-caseRealTimeLatency>
 <Interval-min>130</Interval-min>
 <Interval-max>130</Interval-max>
 <PerformancePragma>-</PerformancePragma>
@@ -36,10 +36,10 @@
 <Slack>5.84</Slack>
 <TripCount>64</TripCount>
 <isPerfectNested>0</isPerfectNested>
-<Latency>130</Latency>
-<AbsoluteTimeLatency>1040</AbsoluteTimeLatency>
+<Latency>129</Latency>
+<AbsoluteTimeLatency>1032</AbsoluteTimeLatency>
 <PipelineII>2</PipelineII>
-<PipelineDepth>4</PipelineDepth>
+<PipelineDepth>3</PipelineDepth>
 <PerformancePragma>-</PerformancePragma>
 <InstanceList>
 </InstanceList>
@@ -48,14 +48,14 @@
 <SummaryOfViolations>
 <IssueType>-</IssueType>
 <ViolationType>-</ViolationType>
-<SourceLocation>src/range_part.cpp:8~src/range_part.cpp:110</SourceLocation>
+<SourceLocation>src/range_part.cpp:8~src/range_part.cpp:111</SourceLocation>
 <SummaryOfLoopViolations>
 <VITIS_LOOP_10_1>
 <Name>VITIS_LOOP_10_1</Name>
 <IssueType>II Violation</IssueType>
 <ViolationType>Memory Dependency</ViolationType>
 <IterationDistance>1</IterationDistance>
-<SourceLocation>src/range_part.cpp:10~src/range_part.cpp:110</SourceLocation>
+<SourceLocation>src/range_part.cpp:10~src/range_part.cpp:111</SourceLocation>
 </VITIS_LOOP_10_1>
 </SummaryOfLoopViolations>
 </SummaryOfViolations>
@@ -63,18 +63,18 @@
 
 <AreaEstimates>
 <Resources>
-<FF>100</FF>
-<LUT>309</LUT>
+<FF>123</FF>
+<LUT>297</LUT>
 <BRAM_18K>0</BRAM_18K>
 <DSP>0</DSP>
 <URAM>0</URAM>
 </Resources>
 <AvailableResources>
-<BRAM_18K>530</BRAM_18K>
-<DSP>400</DSP>
-<FF>157200</FF>
-<LUT>78600</LUT>
-<URAM>0</URAM>
+<BRAM_18K>1200</BRAM_18K>
+<DSP>1312</DSP>
+<FF>1041408</FF>
+<LUT>520704</LUT>
+<URAM>264</URAM>
 </AvailableResources>
 </AreaEstimates>
 

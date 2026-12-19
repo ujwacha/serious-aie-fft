@@ -1,7 +1,8 @@
 {
   "name": "fft_accelerator_component",
   "type": "AI_ENGINE",
-  "part": "xcvc1902-vsva2197-2MP-e-S",
+  "platform": "",
+  "part": "xcve2802-vsvh1760-2MP-e-S",
   "configuration": {
     "componentType": "AI_ENGINE",
     "aieGraphFiles": [

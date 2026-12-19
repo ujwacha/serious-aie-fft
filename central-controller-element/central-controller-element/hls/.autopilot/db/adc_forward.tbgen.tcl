@@ -15,7 +15,7 @@ set hasInterrupt 0
 set DLRegFirstOffset 0
 set DLRegItemOffset 0
 set svuvm_can_support 1
-set cdfgNum 27
+set cdfgNum 28
 set C_modelName {adc_forward}
 set C_modelType { void 0 }
 set ap_memory_interface_dict [dict create]
@@ -28,10 +28,6 @@ set C_modelArgList {
 	{ out_r_00_V_keep_V int 4 regular {axi_s 1 volatile  { out_r_00 Keep } }  }
 	{ out_r_00_V_strb_V int 4 regular {axi_s 1 volatile  { out_r_00 Strb } }  }
 	{ out_r_00_V_last_V int 1 regular {axi_s 1 volatile  { out_r_00 Last } }  }
-	{ out_r_01_V_data_V int 32 regular {axi_s 1 volatile  { out_r_01 Data } }  }
-	{ out_r_01_V_keep_V int 4 regular {axi_s 1 volatile  { out_r_01 Keep } }  }
-	{ out_r_01_V_strb_V int 4 regular {axi_s 1 volatile  { out_r_01 Strb } }  }
-	{ out_r_01_V_last_V int 1 regular {axi_s 1 volatile  { out_r_01 Last } }  }
 	{ num_chirps int 32 regular  }
 }
 set hasAXIMCache 0
@@ -46,13 +42,9 @@ set C_modelArgMapList {[
  	{ "Name" : "out_r_00_V_keep_V", "interface" : "axis", "bitwidth" : 4, "direction" : "WRITEONLY"} , 
  	{ "Name" : "out_r_00_V_strb_V", "interface" : "axis", "bitwidth" : 4, "direction" : "WRITEONLY"} , 
  	{ "Name" : "out_r_00_V_last_V", "interface" : "axis", "bitwidth" : 1, "direction" : "WRITEONLY"} , 
- 	{ "Name" : "out_r_01_V_data_V", "interface" : "axis", "bitwidth" : 32, "direction" : "WRITEONLY"} , 
- 	{ "Name" : "out_r_01_V_keep_V", "interface" : "axis", "bitwidth" : 4, "direction" : "WRITEONLY"} , 
- 	{ "Name" : "out_r_01_V_strb_V", "interface" : "axis", "bitwidth" : 4, "direction" : "WRITEONLY"} , 
- 	{ "Name" : "out_r_01_V_last_V", "interface" : "axis", "bitwidth" : 1, "direction" : "WRITEONLY"} , 
  	{ "Name" : "num_chirps", "interface" : "wire", "bitwidth" : 32, "direction" : "READONLY"} ]}
 # RTL Port declarations: 
-set portNum 26
+set portNum 20
 set portList { 
 	{ ap_clk sc_in sc_logic 1 clock -1 } 
 	{ ap_rst sc_in sc_logic 1 reset -1 active_high_sync } 
@@ -73,13 +65,7 @@ set portList {
 	{ out_r_00_TKEEP sc_out sc_lv 4 signal 5 } 
 	{ out_r_00_TSTRB sc_out sc_lv 4 signal 6 } 
 	{ out_r_00_TLAST sc_out sc_lv 1 signal 7 } 
-	{ out_r_01_TDATA sc_out sc_lv 32 signal 8 } 
-	{ out_r_01_TVALID sc_out sc_logic 1 outvld 11 } 
-	{ out_r_01_TREADY sc_in sc_logic 1 outacc 11 } 
-	{ out_r_01_TKEEP sc_out sc_lv 4 signal 9 } 
-	{ out_r_01_TSTRB sc_out sc_lv 4 signal 10 } 
-	{ out_r_01_TLAST sc_out sc_lv 1 signal 11 } 
-	{ num_chirps sc_in sc_lv 32 signal 12 } 
+	{ num_chirps sc_in sc_lv 32 signal 8 } 
 }
 set NewPortList {[ 
 	{ "name": "ap_clk", "direction": "in", "datatype": "sc_logic", "bitwidth":1, "type": "clock", "bundle":{"name": "ap_clk", "role": "default" }} , 
@@ -101,12 +87,6 @@ set NewPortList {[
  	{ "name": "out_r_00_TKEEP", "direction": "out", "datatype": "sc_lv", "bitwidth":4, "type": "signal", "bundle":{"name": "out_r_00_V_keep_V", "role": "default" }} , 
  	{ "name": "out_r_00_TSTRB", "direction": "out", "datatype": "sc_lv", "bitwidth":4, "type": "signal", "bundle":{"name": "out_r_00_V_strb_V", "role": "default" }} , 
  	{ "name": "out_r_00_TLAST", "direction": "out", "datatype": "sc_lv", "bitwidth":1, "type": "signal", "bundle":{"name": "out_r_00_V_last_V", "role": "default" }} , 
- 	{ "name": "out_r_01_TDATA", "direction": "out", "datatype": "sc_lv", "bitwidth":32, "type": "signal", "bundle":{"name": "out_r_01_V_data_V", "role": "default" }} , 
- 	{ "name": "out_r_01_TVALID", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "outvld", "bundle":{"name": "out_r_01_V_last_V", "role": "default" }} , 
- 	{ "name": "out_r_01_TREADY", "direction": "in", "datatype": "sc_logic", "bitwidth":1, "type": "outacc", "bundle":{"name": "out_r_01_V_last_V", "role": "default" }} , 
- 	{ "name": "out_r_01_TKEEP", "direction": "out", "datatype": "sc_lv", "bitwidth":4, "type": "signal", "bundle":{"name": "out_r_01_V_keep_V", "role": "default" }} , 
- 	{ "name": "out_r_01_TSTRB", "direction": "out", "datatype": "sc_lv", "bitwidth":4, "type": "signal", "bundle":{"name": "out_r_01_V_strb_V", "role": "default" }} , 
- 	{ "name": "out_r_01_TLAST", "direction": "out", "datatype": "sc_lv", "bitwidth":1, "type": "signal", "bundle":{"name": "out_r_01_V_last_V", "role": "default" }} , 
  	{ "name": "num_chirps", "direction": "in", "datatype": "sc_lv", "bitwidth":32, "type": "signal", "bundle":{"name": "num_chirps", "role": "default" }}  ]}
 
 set ArgLastReadFirstWriteLatency {
@@ -115,29 +95,21 @@ set ArgLastReadFirstWriteLatency {
 		in_adc0_V_keep_V {Type I LastRead 1 FirstWrite -1}
 		in_adc0_V_strb_V {Type I LastRead 1 FirstWrite -1}
 		in_adc0_V_last_V {Type I LastRead 1 FirstWrite -1}
-		out_r_00_V_data_V {Type O LastRead -1 FirstWrite 3}
-		out_r_00_V_keep_V {Type O LastRead -1 FirstWrite 3}
-		out_r_00_V_strb_V {Type O LastRead -1 FirstWrite 3}
-		out_r_00_V_last_V {Type O LastRead -1 FirstWrite 3}
-		out_r_01_V_data_V {Type O LastRead -1 FirstWrite 3}
-		out_r_01_V_keep_V {Type O LastRead -1 FirstWrite 3}
-		out_r_01_V_strb_V {Type O LastRead -1 FirstWrite 3}
-		out_r_01_V_last_V {Type O LastRead -1 FirstWrite 3}
+		out_r_00_V_data_V {Type O LastRead -1 FirstWrite 1}
+		out_r_00_V_keep_V {Type O LastRead -1 FirstWrite 1}
+		out_r_00_V_strb_V {Type O LastRead -1 FirstWrite 1}
+		out_r_00_V_last_V {Type O LastRead -1 FirstWrite 1}
 		num_chirps {Type I LastRead 0 FirstWrite -1}
 		hamming_window_2048_real {Type I LastRead -1 FirstWrite -1}}
-	adc_forward_Pipeline_VITIS_LOOP_58_3 {
+	adc_forward_Pipeline_VITIS_LOOP_57_3 {
 		in_adc0_V_data_V {Type I LastRead 1 FirstWrite -1}
 		in_adc0_V_keep_V {Type I LastRead 1 FirstWrite -1}
 		in_adc0_V_strb_V {Type I LastRead 1 FirstWrite -1}
 		in_adc0_V_last_V {Type I LastRead 1 FirstWrite -1}
-		out_r_00_V_data_V {Type O LastRead -1 FirstWrite 3}
-		out_r_00_V_keep_V {Type O LastRead -1 FirstWrite 3}
-		out_r_00_V_strb_V {Type O LastRead -1 FirstWrite 3}
-		out_r_00_V_last_V {Type O LastRead -1 FirstWrite 3}
-		out_r_01_V_data_V {Type O LastRead -1 FirstWrite 3}
-		out_r_01_V_keep_V {Type O LastRead -1 FirstWrite 3}
-		out_r_01_V_strb_V {Type O LastRead -1 FirstWrite 3}
-		out_r_01_V_last_V {Type O LastRead -1 FirstWrite 3}
+		out_r_00_V_data_V {Type O LastRead -1 FirstWrite 1}
+		out_r_00_V_keep_V {Type O LastRead -1 FirstWrite 1}
+		out_r_00_V_strb_V {Type O LastRead -1 FirstWrite 1}
+		out_r_00_V_last_V {Type O LastRead -1 FirstWrite 1}
 		hamming_window_2048_real {Type I LastRead -1 FirstWrite -1}}}
 
 set hasDtUnsupportedChannel 0
@@ -159,9 +131,5 @@ set Spec2ImplPortList {
 	out_r_00_V_keep_V { axis {  { out_r_00_TKEEP out_data 1 4 } } }
 	out_r_00_V_strb_V { axis {  { out_r_00_TSTRB out_data 1 4 } } }
 	out_r_00_V_last_V { axis {  { out_r_00_TVALID out_vld 1 1 }  { out_r_00_TREADY out_acc 0 1 }  { out_r_00_TLAST out_data 1 1 } } }
-	out_r_01_V_data_V { axis {  { out_r_01_TDATA out_data 1 32 } } }
-	out_r_01_V_keep_V { axis {  { out_r_01_TKEEP out_data 1 4 } } }
-	out_r_01_V_strb_V { axis {  { out_r_01_TSTRB out_data 1 4 } } }
-	out_r_01_V_last_V { axis {  { out_r_01_TVALID out_vld 1 1 }  { out_r_01_TREADY out_acc 0 1 }  { out_r_01_TLAST out_data 1 1 } } }
 	num_chirps { ap_none {  { num_chirps in_data 0 32 } } }
 }

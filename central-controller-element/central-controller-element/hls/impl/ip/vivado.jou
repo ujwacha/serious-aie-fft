@@ -1,0 +1,24 @@
+#-----------------------------------------------------------
+# Vivado v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Sat Dec  5 12:38:40 2026
+# Process ID         : 2258481
+# Current directory  : /home/utsav/major_project/repos/serious-aie-fft/central-controller-element/central-controller-element/hls/impl/ip
+# Command line       : vivado -notrace -mode batch -source run_ippack.tcl
+# Log file           : /home/utsav/major_project/repos/serious-aie-fft/central-controller-element/central-controller-element/hls/impl/ip/vivado.log
+# Journal file       : /home/utsav/major_project/repos/serious-aie-fft/central-controller-element/central-controller-element/hls/impl/ip/vivado.jou
+# Running On         : swift
+# Platform           : Ubuntu
+# Operating System   : Ubuntu 24.04.5 LTS
+# Processor Detail   : 11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz
+# CPU Frequency      : 3213.657 MHz
+# CPU Physical cores : 4
+# CPU Logical cores  : 8
+# Host memory        : 8105 MB
+# Swap memory        : 10000 MB
+# Total Virtual      : 18106 MB
+# Available Virtual  : 8320 MB
+#-----------------------------------------------------------
+source run_ippack.tcl -notrace

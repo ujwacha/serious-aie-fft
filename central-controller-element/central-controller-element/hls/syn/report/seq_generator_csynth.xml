@@ -6,8 +6,8 @@
 
 <UserAssignments>
 <unit>ns</unit>
-<ProductFamily>azynq</ProductFamily>
-<Part>xa7z030-fbg484-1I</Part>
+<ProductFamily>versalaiedge</ProductFamily>
+<Part>xcve2802-vsvh1760-2MP-e-S</Part>
 <TopModelName>seq_generator</TopModelName>
 <TargetClockPeriod>8.00</TargetClockPeriod>
 <ClockUncertainty>2.16</ClockUncertainty>
@@ -17,7 +17,7 @@
 <PipelineType>no</PipelineType>
 <SummaryOfTimingAnalysis>
 <unit>ns</unit>
-<EstimatedClockPeriod>5.177</EstimatedClockPeriod>
+<EstimatedClockPeriod>3.237</EstimatedClockPeriod>
 </SummaryOfTimingAnalysis>
 <SummaryOfOverallLatency>
 <unit>clock cycles</unit>
@@ -32,7 +32,7 @@
 <PerformancePragma>-</PerformancePragma>
 </SummaryOfOverallLatency>
 <SummaryOfLoopLatency>
-<VITIS_LOOP_28_1>
+<VITIS_LOOP_29_1>
 <Slack>5.84</Slack>
 <TripCount>undef</TripCount>
 <isPerfectNested>0</isPerfectNested>
@@ -41,25 +41,25 @@
 <IterationLatency>
 <range>
 <min>2</min>
-<max>135</max>
+<max>133</max>
 </range>
 </IterationLatency>
 <PerformancePragma>-</PerformancePragma>
 <InstanceList>
 </InstanceList>
-</VITIS_LOOP_28_1>
+</VITIS_LOOP_29_1>
 </SummaryOfLoopLatency>
 <SummaryOfViolations>
 <IssueType>-</IssueType>
 <ViolationType>-</ViolationType>
-<SourceLocation>src/doppler_part.cpp:28</SourceLocation>
+<SourceLocation>src/doppler_part.cpp:22</SourceLocation>
 <SummaryOfLoopViolations>
-<VITIS_LOOP_28_1>
-<Name>VITIS_LOOP_28_1</Name>
+<VITIS_LOOP_29_1>
+<Name>VITIS_LOOP_29_1</Name>
 <IssueType>-</IssueType>
 <ViolationType>-</ViolationType>
-<SourceLocation>src/doppler_part.cpp:28</SourceLocation>
-</VITIS_LOOP_28_1>
+<SourceLocation>src/doppler_part.cpp:29</SourceLocation>
+</VITIS_LOOP_29_1>
 </SummaryOfLoopViolations>
 </SummaryOfViolations>
 </PerformanceEstimates>
@@ -67,17 +67,17 @@
 <AreaEstimates>
 <Resources>
 <BRAM_18K>4</BRAM_18K>
-<FF>725</FF>
-<LUT>674</LUT>
+<FF>612</FF>
+<LUT>588</LUT>
 <URAM>0</URAM>
 <DSP>0</DSP>
 </Resources>
 <AvailableResources>
-<BRAM_18K>530</BRAM_18K>
-<DSP>400</DSP>
-<FF>157200</FF>
-<LUT>78600</LUT>
-<URAM>0</URAM>
+<BRAM_18K>1200</BRAM_18K>
+<DSP>1312</DSP>
+<FF>1041408</FF>
+<LUT>520704</LUT>
+<URAM>264</URAM>
 </AvailableResources>
 </AreaEstimates>
 
@@ -213,6 +213,17 @@
 <Dir>out</Dir>
 <Bits>1</Bits>
 <Attribute>control</Attribute>
+</RtlPorts>
+<RtlPorts>
+<name>num_chirps</name>
+<Object>num_chirps</Object>
+<Type>scalar</Type>
+<Scope></Scope>
+<IOProtocol>ap_none</IOProtocol>
+<IOConfig></IOConfig>
+<Dir>in</Dir>
+<Bits>32</Bits>
+<Attribute>data</Attribute>
 </RtlPorts>
 </InterfaceSummary>
 

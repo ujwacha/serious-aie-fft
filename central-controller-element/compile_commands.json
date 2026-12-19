@@ -1,79 +1,79 @@
 [
   {
-    "directory": "/home/light/MajorProject/serious-aie-fft/central-controller-element",
+    "directory": "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element",
     "arguments": [
-      "/home/light/FPGA/2026.1/Vitis/lnx64/tools/clang-16/bin/clang++",
-      "--gcc-toolchain=/home/light/FPGA/2026.1/Vitis/tps/lnx64/gcc-8.3.0",
+      "/home/utsav/amd/2026.1/Vitis/lnx64/tools/clang-16/bin/clang++",
+      "--gcc-toolchain=/home/utsav/amd/2026.1/Vitis/tps/lnx64/gcc-8.3.0",
       "-fhls",
-      "-hls-syn-headers-dir=/home/light/FPGA/2026.1/Vitis/common/technology/autopilot",
+      "-hls-syn-headers-dir=/home/utsav/amd/2026.1/Vitis/common/technology/autopilot",
       "-fhlstoplevel=kernel",
       "-c",
-      "/home/light/MajorProject/serious-aie-fft/central-controller-element/src/angle_part.cpp"
+      "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/complex-math.cpp"
     ],
-    "file": "/home/light/MajorProject/serious-aie-fft/central-controller-element/src/angle_part.cpp"
+    "file": "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/complex-math.cpp"
   },
   {
-    "directory": "/home/light/MajorProject/serious-aie-fft/central-controller-element",
+    "directory": "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element",
     "arguments": [
-      "/home/light/FPGA/2026.1/Vitis/lnx64/tools/clang-16/bin/clang++",
-      "--gcc-toolchain=/home/light/FPGA/2026.1/Vitis/tps/lnx64/gcc-8.3.0",
+      "/home/utsav/amd/2026.1/Vitis/lnx64/tools/clang-16/bin/clang++",
+      "--gcc-toolchain=/home/utsav/amd/2026.1/Vitis/tps/lnx64/gcc-8.3.0",
       "-fhls",
-      "-hls-syn-headers-dir=/home/light/FPGA/2026.1/Vitis/common/technology/autopilot",
+      "-hls-syn-headers-dir=/home/utsav/amd/2026.1/Vitis/common/technology/autopilot",
       "-fhlstoplevel=kernel",
       "-c",
-      "/home/light/MajorProject/serious-aie-fft/central-controller-element/src/range_part.cpp"
+      "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/range_part.cpp"
     ],
-    "file": "/home/light/MajorProject/serious-aie-fft/central-controller-element/src/range_part.cpp"
+    "file": "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/range_part.cpp"
   },
   {
-    "directory": "/home/light/MajorProject/serious-aie-fft/central-controller-element",
+    "directory": "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element",
     "arguments": [
-      "/home/light/FPGA/2026.1/Vitis/lnx64/tools/clang-16/bin/clang++",
-      "--gcc-toolchain=/home/light/FPGA/2026.1/Vitis/tps/lnx64/gcc-8.3.0",
+      "/home/utsav/amd/2026.1/Vitis/lnx64/tools/clang-16/bin/clang++",
+      "--gcc-toolchain=/home/utsav/amd/2026.1/Vitis/tps/lnx64/gcc-8.3.0",
       "-fhls",
-      "-hls-syn-headers-dir=/home/light/FPGA/2026.1/Vitis/common/technology/autopilot",
+      "-hls-syn-headers-dir=/home/utsav/amd/2026.1/Vitis/common/technology/autopilot",
       "-fhlstoplevel=kernel",
       "-c",
-      "/home/light/MajorProject/serious-aie-fft/central-controller-element/src/main.cpp"
+      "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/main.cpp"
     ],
-    "file": "/home/light/MajorProject/serious-aie-fft/central-controller-element/src/main.cpp"
+    "file": "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/main.cpp"
   },
   {
-    "directory": "/home/light/MajorProject/serious-aie-fft/central-controller-element",
+    "directory": "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element",
     "arguments": [
-      "/home/light/FPGA/2026.1/Vitis/lnx64/tools/clang-16/bin/clang++",
-      "--gcc-toolchain=/home/light/FPGA/2026.1/Vitis/tps/lnx64/gcc-8.3.0",
+      "/home/utsav/amd/2026.1/Vitis/lnx64/tools/clang-16/bin/clang++",
+      "--gcc-toolchain=/home/utsav/amd/2026.1/Vitis/tps/lnx64/gcc-8.3.0",
       "-fhls",
-      "-hls-syn-headers-dir=/home/light/FPGA/2026.1/Vitis/common/technology/autopilot",
+      "-hls-syn-headers-dir=/home/utsav/amd/2026.1/Vitis/common/technology/autopilot",
       "-fhlstoplevel=kernel",
       "-c",
-      "/home/light/MajorProject/serious-aie-fft/central-controller-element/src/complex-math.cpp"
+      "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/angle_part.cpp"
     ],
-    "file": "/home/light/MajorProject/serious-aie-fft/central-controller-element/src/complex-math.cpp"
+    "file": "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/angle_part.cpp"
   },
   {
-    "directory": "/home/light/MajorProject/serious-aie-fft/central-controller-element",
+    "directory": "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element",
     "arguments": [
-      "/home/light/FPGA/2026.1/Vitis/lnx64/tools/clang-16/bin/clang++",
-      "--gcc-toolchain=/home/light/FPGA/2026.1/Vitis/tps/lnx64/gcc-8.3.0",
+      "/home/utsav/amd/2026.1/Vitis/lnx64/tools/clang-16/bin/clang++",
+      "--gcc-toolchain=/home/utsav/amd/2026.1/Vitis/tps/lnx64/gcc-8.3.0",
       "-fhls",
-      "-hls-syn-headers-dir=/home/light/FPGA/2026.1/Vitis/common/technology/autopilot",
+      "-hls-syn-headers-dir=/home/utsav/amd/2026.1/Vitis/common/technology/autopilot",
       "-fhlstoplevel=kernel",
       "-c",
-      "/home/light/MajorProject/serious-aie-fft/central-controller-element/src/doppler_part.cpp"
+      "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/doppler_part.cpp"
     ],
-    "file": "/home/light/MajorProject/serious-aie-fft/central-controller-element/src/doppler_part.cpp"
+    "file": "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/doppler_part.cpp"
   },
   {
-    "directory": "/home/light/MajorProject/serious-aie-fft/central-controller-element",
+    "directory": "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element",
     "arguments": [
-      "/home/light/FPGA/2026.1/Vitis/lnx64/tools/clang-16/bin/clang++",
-      "--gcc-toolchain=/home/light/FPGA/2026.1/Vitis/tps/lnx64/gcc-8.3.0",
+      "/home/utsav/amd/2026.1/Vitis/lnx64/tools/clang-16/bin/clang++",
+      "--gcc-toolchain=/home/utsav/amd/2026.1/Vitis/tps/lnx64/gcc-8.3.0",
       "-fhls-tb",
-      "-hls-sim-headers-dir=/home/light/FPGA/2026.1/Vitis/include",
+      "-hls-sim-headers-dir=/home/utsav/amd/2026.1/Vitis/include",
       "-c",
-      "/home/light/MajorProject/serious-aie-fft/central-controller-element/tb/test.cpp"
+      "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/tb/test.cpp"
     ],
-    "file": "/home/light/MajorProject/serious-aie-fft/central-controller-element/tb/test.cpp"
+    "file": "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/tb/test.cpp"
   }
 ]

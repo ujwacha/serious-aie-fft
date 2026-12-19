@@ -1,4 +1,0 @@
-include=../..
-
-[aie]
-Xchess=main:darts.xargs=-nb

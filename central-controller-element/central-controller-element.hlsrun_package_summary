@@ -1,0 +1,166 @@
+<ENTRY>
+{
+ "thisFile": "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/central-controller-element.hlsrun_package_summary",
+ "connectId": "",
+ "serverToken": "",
+ "timestamp": "0"
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_CmdStep",
+ "dateTimestamp": "Tue Dec  8 12:11:07 2026",
+ "timestampMillis": "1796711167236",
+ "buildStep": {
+  "cmdId": "ad0f8e50-13b8-420c-9acb-759ffb2ae999",
+  "name": "vitis-run",
+  "logFile": "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/logs/central-controller-element.steps.log",
+  "commandLine": "/home/utsav/amd/2026.1/Vitis/bin/unwrapped/lnx64.o/vitis-run  --mode hls --package --config /home/utsav/major_project/repos/serious-aie-fft/central-controller-element/hls_config.cfg --work_dir . ",
+  "args": [
+   "--mode",
+   "hls",
+   "--package",
+   "--config",
+   "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/hls_config.cfg",
+   "--work_dir",
+   "."
+  ],
+  "iniFiles": [],
+  "cwd": "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Tue Dec  8 12:11:07 2026",
+ "timestampMillis": "1796711167236",
+ "status": {
+  "cmdId": "ad0f8e50-13b8-420c-9acb-759ffb2ae999",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_FlowMetaData",
+ "dateTimestamp": "Tue Dec  8 12:11:10 2026",
+ "timestampMillis": "1796711170659",
+ "buildSummary": {
+  "hardwarePlatform": "",
+  "hardwareDsa": "",
+  "platformDirectory": "",
+  "runtime": "",
+  "systemConfig": "",
+  "flow": "BF_RUN",
+  "target": "TT_HLS_XO",
+  "kernels": [
+   {
+    "base": {
+     "type": "KERNEL",
+     "name": "kernel",
+     "file": "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/kernel.xo",
+     "reports": [],
+     "uuid": ""
+    },
+    "sources": [
+     "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/main.h",
+     "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/main.cpp",
+     "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/range_part.h",
+     "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/range_part.cpp",
+     "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/doppler_part.h",
+     "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/doppler_part.cpp",
+     "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/angle_part.h",
+     "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/angle_part.cpp",
+     "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/complex-math.h",
+     "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/complex-math.cpp",
+     "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/src/hamming.h"
+    ],
+    "psSources": [],
+    "cuNames": [],
+    "type": "HLS",
+    "frequency": 0,
+    "freqUnits": ""
+   }
+  ],
+  "toolVersion": "2026.1"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "Tue Dec  8 12:11:10 2026",
+ "timestampMillis": "1796711170660",
+ "buildStep": {
+  "cmdId": "16ef5e21-b1a9-4964-b393-209a2a4eef8e",
+  "name": "",
+  "logFile": "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element/hls/hls.log",
+  "commandLine": "",
+  "args": [],
+  "iniFiles": [],
+  "cwd": "/home/utsav/major_project/repos/serious-aie-fft/central-controller-element"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Tue Dec  8 12:11:10 2026",
+ "timestampMillis": "1796711170660",
+ "status": {
+  "cmdId": "16ef5e21-b1a9-4964-b393-209a2a4eef8e",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Tue Dec  8 12:11:20 2026",
+ "timestampMillis": "1796711180688",
+ "status": {
+  "cmdId": "16ef5e21-b1a9-4964-b393-209a2a4eef8e",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Tue Dec  8 12:11:20 2026",
+ "timestampMillis": "1796711180760",
+ "status": {
+  "cmdId": "ad0f8e50-13b8-420c-9acb-759ffb2ae999",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Tue Dec  8 12:11:20 2026",
+ "timestampMillis": "1796711180761",
+ "report": {
+  "path": "",
+  "name": "",
+  "fileType": "HTML",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Tue Dec  8 12:11:20 2026",
+ "timestampMillis": "1796711180761",
+ "report": {
+  "path": "",
+  "name": "",
+  "fileType": "BINARY_PROTOBUF",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>

@@ -1,0 +1,157 @@
+<ENTRY>
+{
+ "thisFile": "/home/utsav/major_project/repos/serious-aie-fft/adc_source/adc_source/adc_source.hlsrun_package_summary",
+ "connectId": "",
+ "serverToken": "",
+ "timestamp": "0"
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_CmdStep",
+ "dateTimestamp": "Wed Dec  2 11:11:57 2026",
+ "timestampMillis": "1796189217882",
+ "buildStep": {
+  "cmdId": "ccd67cc4-f5bc-4bef-aa46-10ca0370cc0b",
+  "name": "vitis-run",
+  "logFile": "/home/utsav/major_project/repos/serious-aie-fft/adc_source/adc_source/logs/adc_source.steps.log",
+  "commandLine": "/home/utsav/amd/2026.1/Vitis/bin/unwrapped/lnx64.o/vitis-run  --mode hls --package --config /home/utsav/major_project/repos/serious-aie-fft/adc_source/hls_config.cfg --work_dir adc_source ",
+  "args": [
+   "--mode",
+   "hls",
+   "--package",
+   "--config",
+   "/home/utsav/major_project/repos/serious-aie-fft/adc_source/hls_config.cfg",
+   "--work_dir",
+   "adc_source"
+  ],
+  "iniFiles": [],
+  "cwd": "/home/utsav/major_project/repos/serious-aie-fft/adc_source"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Wed Dec  2 11:11:57 2026",
+ "timestampMillis": "1796189217882",
+ "status": {
+  "cmdId": "ccd67cc4-f5bc-4bef-aa46-10ca0370cc0b",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_FlowMetaData",
+ "dateTimestamp": "Wed Dec  2 11:12:01 2026",
+ "timestampMillis": "1796189221291",
+ "buildSummary": {
+  "hardwarePlatform": "",
+  "hardwareDsa": "",
+  "platformDirectory": "",
+  "runtime": "",
+  "systemConfig": "",
+  "flow": "BF_RUN",
+  "target": "TT_HLS_XO",
+  "kernels": [
+   {
+    "base": {
+     "type": "KERNEL",
+     "name": "adc_source",
+     "file": "/home/utsav/major_project/repos/serious-aie-fft/adc_source/adc_source/adc_source.xo",
+     "reports": [],
+     "uuid": ""
+    },
+    "sources": [
+     "/home/utsav/major_project/repos/serious-aie-fft/adc_source/src/adc_source.h",
+     "/home/utsav/major_project/repos/serious-aie-fft/adc_source/src/adc_source.cpp"
+    ],
+    "psSources": [],
+    "cuNames": [],
+    "type": "HLS",
+    "frequency": 0,
+    "freqUnits": ""
+   }
+  ],
+  "toolVersion": "2026.1"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "Wed Dec  2 11:12:01 2026",
+ "timestampMillis": "1796189221291",
+ "buildStep": {
+  "cmdId": "fcb7dc22-68e4-4e64-a50a-76fa787e2739",
+  "name": "",
+  "logFile": "/home/utsav/major_project/repos/serious-aie-fft/adc_source/adc_source/hls/hls.log",
+  "commandLine": "",
+  "args": [],
+  "iniFiles": [],
+  "cwd": "/home/utsav/major_project/repos/serious-aie-fft/adc_source"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Wed Dec  2 11:12:01 2026",
+ "timestampMillis": "1796189221291",
+ "status": {
+  "cmdId": "fcb7dc22-68e4-4e64-a50a-76fa787e2739",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Wed Dec  2 11:12:08 2026",
+ "timestampMillis": "1796189228681",
+ "status": {
+  "cmdId": "fcb7dc22-68e4-4e64-a50a-76fa787e2739",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Wed Dec  2 11:12:08 2026",
+ "timestampMillis": "1796189228748",
+ "status": {
+  "cmdId": "ccd67cc4-f5bc-4bef-aa46-10ca0370cc0b",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Dec  2 11:12:08 2026",
+ "timestampMillis": "1796189228748",
+ "report": {
+  "path": "",
+  "name": "",
+  "fileType": "HTML",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Dec  2 11:12:08 2026",
+ "timestampMillis": "1796189228749",
+ "report": {
+  "path": "",
+  "name": "",
+  "fileType": "BINARY_PROTOBUF",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>

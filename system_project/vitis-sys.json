@@ -1,0 +1,92 @@
+{
+  "modelVersion": "1.0",
+  "projectName": "system_project",
+  "platform": "base_pfm_vek280",
+  "externalComponentRefs": [
+    "central-controller-element",
+    "fft_accelerator_component",
+    "adc_source"
+  ],
+  "components": [
+    {
+      "name": "package",
+      "type": "PACKAGE",
+      "configuration": {
+        "componentType": "PACKAGE",
+        "packageConfigurations": [
+          {
+            "configId": "package.default",
+            "options": [
+              "--package.ps_elf /home/utsav/major_project/repos/serious-aie-fft/app_component/build/app_component.elf,a72-0"
+            ]
+          }
+        ],
+        "configFiles": [
+          "package/package.cfg"
+        ]
+      },
+      "useSysrootToolchain": false,
+      "templateFlow": "VITIS"
+    },
+    {
+      "name": "hw_link",
+      "type": "HW_LINKER",
+      "configuration": {
+        "componentType": "HW_LINKER",
+        "containers": [
+          {
+            "name": "binary_container_1",
+            "kernels": {
+              "kernel": "central-controller-element",
+              "adc_source": "adc_source"
+            },
+            "userXoKernels": {},
+            "aieComponents": [
+              "fft_accelerator_component"
+            ],
+            "userAieLibadfList": [],
+            "userVssList": [],
+            "cfgFiles": [
+              "hw_link/binary_container_1-link.cfg"
+            ]
+          }
+        ],
+        "vppLinkerConfigurations": [
+          {
+            "configId": "hw_link.default",
+            "options": [],
+            "containerOptions": {},
+            "buildDatafiles": []
+          }
+        ]
+      },
+      "useSysrootToolchain": false,
+      "templateFlow": "VITIS"
+    }
+  ],
+  "buildConfigurations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "supportedTargets": [
+        "HW_EMU",
+        "HW"
+      ],
+      "componentConfigMap": {
+        "package": "package.default",
+        "hw_link": "hw_link.default"
+      }
+    }
+  ],
+  "activeBuildConfigId": "default",
+  "prePackageCommand": "",
+  "postPackageCommand": "",
+  "preLinkerCommand": "",
+  "postLinkerCommand": "",
+  "hostMode": "arm",
+  "isDirty": true,
+  "applicationFlow": "EMBEDDED_ACCEL",
+  "templateFlow": "VITIS",
+  "packagingMode": "PACKAGING_MODE_EDF",
+  "buildOutputType": "UNKNOWN"
+}

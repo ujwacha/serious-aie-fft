@@ -19,9 +19,9 @@ set HasDSPModule 0
 set ResetLevelFlag 0
 set ResetStyle control
 set ResetSyncFlag 1
-set ResetRegisterFlag 0
+set ResetRegisterFlag 1
 set ResetVariableFlag 0
-set ResetRegisterNum 0
+set ResetRegisterNum 3
 set FsmEncStyle onehot
 set MaxFanout 0
 set RtlPrefix {}
@@ -40,11 +40,11 @@ set ExportMCPathFlag 0
 set SCTraceFileName mytrace
 set SCTraceFileFormat vcd
 set SCTraceOption all
-set TargetInfo xa7z030:-fbg484:-1I
+set TargetInfo xcve2802:-vsvh1760:-2MP-e-S
 set SourceFiles {sc {} c {../../src/complex-math.cpp ../../src/angle_part.cpp ../../src/doppler_part.cpp ../../src/range_part.cpp ../../src/main.cpp}}
 set SourceFlags {sc {} c {{} {} {} {} {}}}
 set DirectiveFile {}
-set TBFiles {verilog /home/light/MajorProject/serious-aie-fft/central-controller-element/tb/test.cpp bc /home/light/MajorProject/serious-aie-fft/central-controller-element/tb/test.cpp vhdl /home/light/MajorProject/serious-aie-fft/central-controller-element/tb/test.cpp sc /home/light/MajorProject/serious-aie-fft/central-controller-element/tb/test.cpp cas /home/light/MajorProject/serious-aie-fft/central-controller-element/tb/test.cpp c {}}
+set TBFiles {verilog /home/utsav/major_project/repos/serious-aie-fft/central-controller-element/tb/test.cpp bc /home/utsav/major_project/repos/serious-aie-fft/central-controller-element/tb/test.cpp vhdl /home/utsav/major_project/repos/serious-aie-fft/central-controller-element/tb/test.cpp sc /home/utsav/major_project/repos/serious-aie-fft/central-controller-element/tb/test.cpp cas /home/utsav/major_project/repos/serious-aie-fft/central-controller-element/tb/test.cpp c {}}
 set SpecLanguage C
 set TVInFiles {bc {} c {} sc {} cas {} vhdl {} verilog {}}
 set TVOutFiles {bc {} c {} sc {} cas {} vhdl {} verilog {}}
@@ -60,5 +60,5 @@ set DefaultPlatform DefaultPlatform
 set multiClockList {}
 set SCPortClockMap {}
 set intNbAccess 0
-set PlatformFiles {{DefaultPlatform {xilinx/zynq/zynq}}}
+set PlatformFiles {{DefaultPlatform {xilinx/versal/versal}}}
 set HPFPO 0

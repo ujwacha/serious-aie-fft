@@ -1,0 +1,4 @@
+Sender mygraph_tempin0 4096
+Sender mygraph_tempin1 512
+Receiver mygraph_tempout0 352
+Receiver mygraph_tempout1 512

@@ -69,8 +69,7 @@ def read_masks():
             flags.append(word.real != 0)
             flags.append(word.imag != 0)
         masks.append(flags)
-        kept = sum(flags)
-        o0 += 64 + ((kept + 1) // 2) * BLOCK
+        o0 += 64 + sum(flags) * BLOCK
     return masks
 
 

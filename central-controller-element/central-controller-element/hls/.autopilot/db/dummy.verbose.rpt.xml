@@ -1,13 +1,13 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'dummy'" level="0">
-<item name = "Date">Sat Nov 14 14:52:50 2026
+<item name = "Date">Sat Dec  5 12:38:26 2026
 </item>
 <item name = "Version">2026.1 (Build 6493734 on Jun 16 2026)</item>
 <item name = "Project">central-controller-element</item>
-<item name = "Solution">hls</item>
-<item name = "Product family">azynq</item>
-<item name = "Target device">xa7z030-fbg484-1I</item>
+<item name = "Solution">hls (Vitis Kernel Flow Target)</item>
+<item name = "Product family">versalaiedge</item>
+<item name = "Target device">xcve2802-vsvh1760-2MP-e-S</item>
 </section>
 
 <section name = "Performance Estimates" level="0">
@@ -15,7 +15,7 @@
 <section name = "" level="1">
 <item name = "Summary"><table name="" hasTotal="0">
 <keys size="4">Clock, Target, Estimated, Uncertainty</keys>
-<column name="ap_clk">8.00 ns, 5.091 ns, 2.16 ns</column>
+<column name="ap_clk">8.00 ns, 1.450 ns, 2.16 ns</column>
 </table>
 </item>
 </section>
@@ -49,13 +49,13 @@
 <item name = "Summary"><table name="" hasTotal="1">
 <keys size="6">Name, BRAM_18K, DSP, FF, LUT, URAM</keys>
 <column name="DSP">-, -, -, -, -</column>
-<column name="Expression">-, -, 0, 25, -</column>
+<column name="Expression">-, -, 0, 9, -</column>
 <column name="FIFO">-, -, -, -, -</column>
-<column name="Instance">-, -, 11, 79, -</column>
+<column name="Instance">-, -, 11, 34, -</column>
 <column name="Memory">-, -, -, -, -</column>
-<column name="Multiplexer">-, -, 0, 57, -</column>
+<column name="Multiplexer">-, -, 0, 6, -</column>
 <column name="Register">-, -, 6, -, -</column>
-<specialColumn name="Available">530, 400, 157200, 78600, 0</specialColumn>
+<specialColumn name="Available">1200, 1312, 1041408, 520704, 264</specialColumn>
 <specialColumn name="Utilization (%)">0, 0, ~0, ~0, 0</specialColumn>
 </table>
 </item>
@@ -63,7 +63,7 @@
 <section name = "" level="1">
 <item name = "Instance"><table name="" hasTotal="1">
 <keys size="7">Instance, Module, BRAM_18K, DSP, FF, LUT, URAM</keys>
-<column name="grp_dummy_Pipeline_VITIS_LOOP_15_2_fu_28">dummy_Pipeline_VITIS_LOOP_15_2, 0, 0, 11, 79, 0</column>
+<column name="grp_dummy_Pipeline_VITIS_LOOP_15_2_fu_28">dummy_Pipeline_VITIS_LOOP_15_2, 0, 0, 11, 34, 0</column>
 </table>
 </item>
 <item name = "DSP"><table name="" hasTotal="0">
@@ -80,16 +80,16 @@
 </item>
 <item name = "Expression"><table name="" hasTotal="1">
 <keys size="7">Variable Name, Operation, DSP, FF, LUT, Bitwidth P0, Bitwidth P1</keys>
-<column name="icmp_ln12_fu_38_p2">icmp, 0, 0, 23, 16, 2</column>
+<column name="icmp_ln12_fu_40_p2">icmp, 0, 0, 7, 16, 2</column>
 <column name="ap_block_state1">or, 0, 0, 2, 1, 1</column>
 </table>
 </item>
 <item name = "Multiplexer"><table name="" hasTotal="1">
 <keys size="5">Name, LUT, Input Size, Bits, Total Bits</keys>
-<column name="ap_NS_fsm">25, 5, 1, 5</column>
-<column name="ap_done">9, 2, 1, 2</column>
-<column name="doppler_mask_stream_blk_n">9, 2, 1, 2</column>
-<column name="doppler_mask_stream_read">14, 3, 1, 3</column>
+<column name="ap_NS_fsm">3, 5, 1, 5</column>
+<column name="ap_done">1, 2, 1, 2</column>
+<column name="doppler_mask_stream_blk_n">1, 2, 1, 2</column>
+<column name="doppler_mask_stream_read">1, 2, 1, 2</column>
 </table>
 </item>
 <item name = "Register"><table name="" hasTotal="1">

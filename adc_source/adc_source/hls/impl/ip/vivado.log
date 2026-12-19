@@ -1,0 +1,48 @@
+INFO: [Common 17-3922] A valid Vivado Design Suite ENTERPRISE license has been detected. Your current license is active and will expire on 19-jan-2027.
+#-----------------------------------------------------------
+# Vivado v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Wed Dec  2 11:12:03 2026
+# Process ID         : 3518999
+# Current directory  : /home/utsav/major_project/repos/serious-aie-fft/adc_source/adc_source/hls/impl/ip
+# Command line       : vivado -notrace -mode batch -source run_ippack.tcl
+# Log file           : /home/utsav/major_project/repos/serious-aie-fft/adc_source/adc_source/hls/impl/ip/vivado.log
+# Journal file       : /home/utsav/major_project/repos/serious-aie-fft/adc_source/adc_source/hls/impl/ip/vivado.jou
+# Running On         : swift
+# Platform           : Ubuntu
+# Operating System   : Ubuntu 24.04.5 LTS
+# Processor Detail   : 11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz
+# CPU Frequency      : 3907.918 MHz
+# CPU Physical cores : 4
+# CPU Logical cores  : 8
+# Host memory        : 8105 MB
+# Swap memory        : 10000 MB
+# Total Virtual      : 18106 MB
+# Available Virtual  : 11467 MB
+#-----------------------------------------------------------
+source run_ippack.tcl -notrace
+INFO: calling package_hls_ip ip_types=vitis sysgen json_file=/home/utsav/major_project/repos/serious-aie-fft/adc_source/adc_source/hls/hls_data.json outdir=/home/utsav/major_project/repos/serious-aie-fft/adc_source/adc_source/hls/impl/ip srcdir=/home/utsav/major_project/repos/serious-aie-fft/adc_source/adc_source/hls ippack_options_dict= ippack_options_dict=
+INFO: Copied 1 ipmisc file(s) to /home/utsav/major_project/repos/serious-aie-fft/adc_source/adc_source/hls/impl/ip/misc
+INFO: Copied 7 verilog file(s) to /home/utsav/major_project/repos/serious-aie-fft/adc_source/adc_source/hls/impl/ip/hdl/verilog
+INFO: Copied 5 vhdl file(s) to /home/utsav/major_project/repos/serious-aie-fft/adc_source/adc_source/hls/impl/ip/hdl/vhdl
+INFO: Copied 10 swdriver file(s) to /home/utsav/major_project/repos/serious-aie-fft/adc_source/adc_source/hls/impl/ip/drivers
+INFO: Import ports from HDL: /home/utsav/major_project/repos/serious-aie-fft/adc_source/adc_source/hls/impl/ip/hdl/vhdl/adc_source.vhd (adc_source)
+INFO: Add axi4lite interface s_axi_control
+INFO: Add clock interface ap_clk
+INFO: Add reset interface ap_rst_n
+INFO: Add interrupt interface interrupt
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/home/utsav/amd/2026.1/data/ip'.
+INFO: Add axi4stream interface out_adc
+INFO: Add axi4full interface m_axi_gmem
+INFO: Calling post_process_vitis to specialize IP
+INFO: Calling post_process_sysgen to specialize IP
+Generating sysgen info xml from json file
+INFO: Created IP /home/utsav/major_project/repos/serious-aie-fft/adc_source/adc_source/hls/impl/ip/component.xml
+Generating XO file: adc_source.xo in directory /home/utsav/major_project/repos/serious-aie-fft/adc_source/adc_source/hls/..
+Running: package_xo -xo_path /home/utsav/major_project/repos/serious-aie-fft/adc_source/adc_source/hls/../adc_source.xo -kernel_xml /home/utsav/major_project/repos/serious-aie-fft/adc_source/adc_source/hls/kernel.xml -kernel_name adc_source -ip_directory /home/utsav/major_project/repos/serious-aie-fft/adc_source/adc_source/hls/impl/ip -kernel_files {/home/utsav/major_project/repos/serious-aie-fft/adc_source/adc_source/hls/../../src/adc_source.h /home/utsav/major_project/repos/serious-aie-fft/adc_source/adc_source/hls/../../src/adc_source.cpp} -hls_directory /home/utsav/major_project/repos/serious-aie-fft/adc_source/adc_source/hls/impl/misc/hls_files -kernel_json /home/utsav/major_project/repos/serious-aie-fft/adc_source/adc_source/hls/hls_data.json
+INFO: Created IP archive /home/utsav/major_project/repos/serious-aie-fft/adc_source/adc_source/hls/impl/ip/xilinx_com_hls_adc_source_1_0.zip
+INFO: [Common 17-206] Exiting Vivado at Wed Dec  2 11:12:08 2026...

@@ -3,47 +3,40 @@
 
 <trans_list>
 
-<trans id="50" from="1" to="2">
+<trans id="47" from="1" to="2">
 <condition id="-1">
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 </trans>
 
-<trans id="51" from="2" to="3">
+<trans id="48" from="2" to="3">
 <condition id="-1">
-<or_exp><and_exp><literal name="icmp_ln93" val="0"/>
+<or_exp><and_exp><literal name="icmp_ln108" val="0"/>
 </and_exp></or_exp>
 </condition>
 </trans>
 
-<trans id="52" from="2" to="6">
-<condition id="-1">
-<or_exp><and_exp><literal name="icmp_ln93" val="1"/>
-</and_exp></or_exp>
-</condition>
-</trans>
-
-<trans id="54" from="3" to="4">
+<trans id="50" from="3" to="4">
 <condition id="-1">
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 </trans>
 
-<trans id="55" from="4" to="5">
+<trans id="51" from="4" to="5">
 <condition id="-1">
-<or_exp><and_exp><literal name="icmp_ln113" val="0"/>
+<or_exp><and_exp><literal name="icmp_ln129" val="0"/>
 </and_exp></or_exp>
 </condition>
 </trans>
 
-<trans id="58" from="4" to="2">
+<trans id="54" from="4" to="2">
 <condition id="-1">
-<or_exp><and_exp><literal name="icmp_ln113" val="1"/>
+<or_exp><and_exp><literal name="icmp_ln129" val="1"/>
 </and_exp></or_exp>
 </condition>
 </trans>
 
-<trans id="57" from="5" to="4">
+<trans id="53" from="5" to="4">
 <condition id="-1">
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
@@ -56,6 +49,21 @@
 
 <state id="1" st_id="1">
 
+<operation id="6" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="14" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="4" op_3_bw="4" op_4_bw="1" op_5_bw="1" op_6_bw="1" op_7_bw="1" op_8_bw="0">
+<![CDATA[
+entry:0 %specaxissidechannel_ln0 = specaxissidechannel void @_ssdm_op_SpecAXISSideChannel, i32 %in_d_01_V_data_V, i4 %in_d_01_V_keep_V, i4 %in_d_01_V_strb_V, i1 0, i1 %in_d_01_V_last_V, i1 0, i1 0, void @empty_13
+
+]]></Node>
+<StgValue><ssdm name="specaxissidechannel_ln0"/></StgValue>
+</operation>
+
 <operation id="7" st_id="1" stage="1" lat="1">
 <core>NULL</core>
 <MemPortIdVec></MemPortIdVec>
@@ -63,9 +71,9 @@
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="22" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="4" op_3_bw="4" op_4_bw="1" op_5_bw="1" op_6_bw="1" op_7_bw="1" op_8_bw="0">
+<Node id="15" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="4" op_3_bw="4" op_4_bw="1" op_5_bw="1" op_6_bw="1" op_7_bw="1" op_8_bw="0">
 <![CDATA[
-entry:0 %specaxissidechannel_ln0 = specaxissidechannel void @_ssdm_op_SpecAXISSideChannel, i32 %in_d_03_V_data_V, i4 %in_d_03_V_keep_V, i4 %in_d_03_V_strb_V, i1 0, i1 %in_d_03_V_last_V, i1 0, i1 0, void @empty_19
+entry:1 %specaxissidechannel_ln0 = specaxissidechannel void @_ssdm_op_SpecAXISSideChannel, i32 %out_d_01_V_data_V, i4 %out_d_01_V_keep_V, i4 %out_d_01_V_strb_V, i1 0, i1 %out_d_01_V_last_V, i1 0, i1 0, void @empty_11
 
 ]]></Node>
 <StgValue><ssdm name="specaxissidechannel_ln0"/></StgValue>
@@ -78,12 +86,12 @@ entry:0 %specaxissidechannel_ln0 = specaxissidechannel void @_ssdm_op_SpecAXISSi
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="23" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="4" op_3_bw="4" op_4_bw="1" op_5_bw="1" op_6_bw="1" op_7_bw="1" op_8_bw="0">
+<Node id="16" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="0" op_3_bw="32" op_4_bw="32" op_5_bw="0" op_6_bw="32" op_7_bw="32" op_8_bw="0" op_9_bw="0" op_10_bw="0" op_11_bw="32" op_12_bw="32" op_13_bw="32" op_14_bw="32" op_15_bw="0" op_16_bw="0" op_17_bw="32" op_18_bw="32" op_19_bw="32" op_20_bw="32">
 <![CDATA[
-entry:1 %specaxissidechannel_ln0 = specaxissidechannel void @_ssdm_op_SpecAXISSideChannel, i32 %in_d_02_V_data_V, i4 %in_d_02_V_keep_V, i4 %in_d_02_V_strb_V, i1 0, i1 %in_d_02_V_last_V, i1 0, i1 0, void @empty_31
+entry:2 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 %idx_stream, void @empty_28, i32 0, i32 0, void @empty, i32 0, i32 0, void @empty, void @empty, void @empty, i32 0, i32 0, i32 0, i32 0, void @empty, void @empty, i32 4294967295, i32 0, i32 0, i32 0
 
 ]]></Node>
-<StgValue><ssdm name="specaxissidechannel_ln0"/></StgValue>
+<StgValue><ssdm name="specinterface_ln0"/></StgValue>
 </operation>
 
 <operation id="9" st_id="1" stage="1" lat="1">
@@ -93,12 +101,12 @@ entry:1 %specaxissidechannel_ln0 = specaxissidechannel void @_ssdm_op_SpecAXISSi
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="24" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="4" op_3_bw="4" op_4_bw="1" op_5_bw="1" op_6_bw="1" op_7_bw="1" op_8_bw="0">
+<Node id="17" bw="0" op_0_bw="0" op_1_bw="512" op_2_bw="0" op_3_bw="32" op_4_bw="32" op_5_bw="0" op_6_bw="32" op_7_bw="32" op_8_bw="0" op_9_bw="0" op_10_bw="0" op_11_bw="32" op_12_bw="32" op_13_bw="32" op_14_bw="32" op_15_bw="0" op_16_bw="0" op_17_bw="32" op_18_bw="32" op_19_bw="32" op_20_bw="32">
 <![CDATA[
-entry:2 %specaxissidechannel_ln0 = specaxissidechannel void @_ssdm_op_SpecAXISSideChannel, i32 %out_d_03_V_data_V, i4 %out_d_03_V_keep_V, i4 %out_d_03_V_strb_V, i1 0, i1 %out_d_03_V_last_V, i1 0, i1 0, void @empty_12
+entry:3 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i512 %gmem, void @empty_0, i32 0, i32 0, void @empty, i32 64, i32 12582912, void @empty_39, void @empty_6, void @empty, i32 16, i32 16, i32 16, i32 16, void @empty, void @empty, i32 4294967295, i32 0, i32 0, i32 64
 
 ]]></Node>
-<StgValue><ssdm name="specaxissidechannel_ln0"/></StgValue>
+<StgValue><ssdm name="specinterface_ln0"/></StgValue>
 </operation>
 
 <operation id="10" st_id="1" stage="1" lat="1">
@@ -108,12 +116,12 @@ entry:2 %specaxissidechannel_ln0 = specaxissidechannel void @_ssdm_op_SpecAXISSi
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="25" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="4" op_3_bw="4" op_4_bw="1" op_5_bw="1" op_6_bw="1" op_7_bw="1" op_8_bw="0">
+<Node id="18" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="4" op_3_bw="4" op_4_bw="1" op_5_bw="0" op_6_bw="32" op_7_bw="32" op_8_bw="0" op_9_bw="32" op_10_bw="32" op_11_bw="0" op_12_bw="0" op_13_bw="0" op_14_bw="32" op_15_bw="32" op_16_bw="32" op_17_bw="32" op_18_bw="0" op_19_bw="0" op_20_bw="32" op_21_bw="32" op_22_bw="32" op_23_bw="32">
 <![CDATA[
-entry:3 %specaxissidechannel_ln0 = specaxissidechannel void @_ssdm_op_SpecAXISSideChannel, i32 %out_d_02_V_data_V, i4 %out_d_02_V_keep_V, i4 %out_d_02_V_strb_V, i1 0, i1 %out_d_02_V_last_V, i1 0, i1 0, void @empty_17
+entry:4 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 %out_d_01_V_data_V, i4 %out_d_01_V_keep_V, i4 %out_d_01_V_strb_V, i1 %out_d_01_V_last_V, void @empty_18, i32 0, i32 0, void @empty_8, i32 0, i32 0, void @empty, void @empty, void @empty, i32 0, i32 0, i32 0, i32 0, void @empty, void @empty, i32 4294967295, i32 0, i32 0, i32 0
 
 ]]></Node>
-<StgValue><ssdm name="specaxissidechannel_ln0"/></StgValue>
+<StgValue><ssdm name="specinterface_ln0"/></StgValue>
 </operation>
 
 <operation id="11" st_id="1" stage="1" lat="1">
@@ -123,9 +131,9 @@ entry:3 %specaxissidechannel_ln0 = specaxissidechannel void @_ssdm_op_SpecAXISSi
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="26" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="0" op_3_bw="32" op_4_bw="32" op_5_bw="0" op_6_bw="32" op_7_bw="32" op_8_bw="0" op_9_bw="0" op_10_bw="0" op_11_bw="32" op_12_bw="32" op_13_bw="32" op_14_bw="32" op_15_bw="0" op_16_bw="0" op_17_bw="32" op_18_bw="32" op_19_bw="32" op_20_bw="32">
+<Node id="19" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="4" op_3_bw="4" op_4_bw="1" op_5_bw="0" op_6_bw="32" op_7_bw="32" op_8_bw="0" op_9_bw="32" op_10_bw="32" op_11_bw="0" op_12_bw="0" op_13_bw="0" op_14_bw="32" op_15_bw="32" op_16_bw="32" op_17_bw="32" op_18_bw="0" op_19_bw="0" op_20_bw="32" op_21_bw="32" op_22_bw="32" op_23_bw="32">
 <![CDATA[
-entry:4 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 %idx_stream, void @empty_20, i32 0, i32 0, void @empty_43, i32 0, i32 0, void @empty_43, void @empty_43, void @empty_43, i32 0, i32 0, i32 0, i32 0, void @empty_43, void @empty_43, i32 4294967295, i32 0, i32 0, i32 0
+entry:5 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 %in_d_01_V_data_V, i4 %in_d_01_V_keep_V, i4 %in_d_01_V_strb_V, i1 %in_d_01_V_last_V, void @empty_18, i32 0, i32 0, void @empty_8, i32 0, i32 0, void @empty, void @empty, void @empty, i32 0, i32 0, i32 0, i32 0, void @empty, void @empty, i32 4294967295, i32 0, i32 0, i32 0
 
 ]]></Node>
 <StgValue><ssdm name="specinterface_ln0"/></StgValue>
@@ -138,9 +146,9 @@ entry:4 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 %id
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="27" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="0" op_3_bw="32" op_4_bw="32" op_5_bw="0" op_6_bw="32" op_7_bw="32" op_8_bw="0" op_9_bw="0" op_10_bw="0" op_11_bw="32" op_12_bw="32" op_13_bw="32" op_14_bw="32" op_15_bw="0" op_16_bw="0" op_17_bw="32" op_18_bw="32" op_19_bw="32" op_20_bw="32">
+<Node id="20" bw="0" op_0_bw="0" op_1_bw="64" op_2_bw="0" op_3_bw="32" op_4_bw="32" op_5_bw="0" op_6_bw="32" op_7_bw="32" op_8_bw="0" op_9_bw="0" op_10_bw="0" op_11_bw="32" op_12_bw="32" op_13_bw="32" op_14_bw="32" op_15_bw="0" op_16_bw="0" op_17_bw="32" op_18_bw="32" op_19_bw="32" op_20_bw="32">
 <![CDATA[
-entry:5 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 %gmem, void @empty_6, i32 0, i32 0, void @empty_43, i32 0, i32 201326592, void @empty_5, void @empty_4, void @empty_43, i32 16, i32 16, i32 16, i32 16, void @empty_43, void @empty_43, i32 4294967295, i32 0, i32 0, i32 4
+entry:6 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i64 %doppler_mask_stream, void @empty_28, i32 0, i32 0, void @empty, i32 0, i32 0, void @empty, void @empty, void @empty, i32 0, i32 0, i32 0, i32 0, void @empty, void @empty, i32 4294967295, i32 0, i32 0, i32 0
 
 ]]></Node>
 <StgValue><ssdm name="specinterface_ln0"/></StgValue>
@@ -153,12 +161,12 @@ entry:5 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 %gm
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="28" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="4" op_3_bw="4" op_4_bw="1" op_5_bw="0" op_6_bw="32" op_7_bw="32" op_8_bw="0" op_9_bw="32" op_10_bw="32" op_11_bw="0" op_12_bw="0" op_13_bw="0" op_14_bw="32" op_15_bw="32" op_16_bw="32" op_17_bw="32" op_18_bw="0" op_19_bw="0" op_20_bw="32" op_21_bw="32" op_22_bw="32" op_23_bw="32">
+<Node id="21" bw="64" op_0_bw="64" op_1_bw="64">
 <![CDATA[
-entry:6 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 %out_d_02_V_data_V, i4 %out_d_02_V_keep_V, i4 %out_d_02_V_strb_V, i1 %out_d_02_V_last_V, void @empty_16, i32 0, i32 0, void @empty_14, i32 0, i32 0, void @empty_43, void @empty_43, void @empty_43, i32 0, i32 0, i32 0, i32 0, void @empty_43, void @empty_43, i32 4294967295, i32 0, i32 0, i32 0
+entry:7 %mm_read = read i64 @_ssdm_op_Read.ap_auto.i64, i64 %mm
 
 ]]></Node>
-<StgValue><ssdm name="specinterface_ln0"/></StgValue>
+<StgValue><ssdm name="mm_read"/></StgValue>
 </operation>
 
 <operation id="14" st_id="1" stage="1" lat="1">
@@ -168,12 +176,13 @@ entry:6 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 %ou
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="29" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="4" op_3_bw="4" op_4_bw="1" op_5_bw="0" op_6_bw="32" op_7_bw="32" op_8_bw="0" op_9_bw="32" op_10_bw="32" op_11_bw="0" op_12_bw="0" op_13_bw="0" op_14_bw="32" op_15_bw="32" op_16_bw="32" op_17_bw="32" op_18_bw="0" op_19_bw="0" op_20_bw="32" op_21_bw="32" op_22_bw="32" op_23_bw="32">
+<Node id="22" bw="32" op_0_bw="64">
 <![CDATA[
-entry:7 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 %out_d_03_V_data_V, i4 %out_d_03_V_keep_V, i4 %out_d_03_V_strb_V, i1 %out_d_03_V_last_V, void @empty_16, i32 0, i32 0, void @empty_14, i32 0, i32 0, void @empty_43, void @empty_43, void @empty_43, i32 0, i32 0, i32 0, i32 0, void @empty_43, void @empty_43, i32 4294967295, i32 0, i32 0, i32 0
+entry:8 %window = alloca i64 1
 
 ]]></Node>
-<StgValue><ssdm name="specinterface_ln0"/></StgValue>
+<StgValue><ssdm name="window"/><MemPortTyVec>2 1 </MemPortTyVec>
+</StgValue>
 </operation>
 
 <operation id="15" st_id="1" stage="1" lat="1">
@@ -183,442 +192,443 @@ entry:7 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 %ou
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="30" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="4" op_3_bw="4" op_4_bw="1" op_5_bw="0" op_6_bw="32" op_7_bw="32" op_8_bw="0" op_9_bw="32" op_10_bw="32" op_11_bw="0" op_12_bw="0" op_13_bw="0" op_14_bw="32" op_15_bw="32" op_16_bw="32" op_17_bw="32" op_18_bw="0" op_19_bw="0" op_20_bw="32" op_21_bw="32" op_22_bw="32" op_23_bw="32">
+<Node id="23" bw="0" op_0_bw="0">
 <![CDATA[
-entry:8 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 %in_d_02_V_data_V, i4 %in_d_02_V_keep_V, i4 %in_d_02_V_strb_V, i1 %in_d_02_V_last_V, void @empty_16, i32 0, i32 0, void @empty_14, i32 0, i32 0, void @empty_43, void @empty_43, void @empty_43, i32 0, i32 0, i32 0, i32 0, void @empty_43, void @empty_43, i32 4294967295, i32 0, i32 0, i32 0
+entry:9 %br_ln106 = br void %for.cond
 
 ]]></Node>
-<StgValue><ssdm name="specinterface_ln0"/></StgValue>
-</operation>
-
-<operation id="16" st_id="1" stage="1" lat="1">
-<core>NULL</core>
-<MemPortIdVec></MemPortIdVec>
-<condition id="-1">
-<or_exp><and_exp></and_exp></or_exp>
-</condition>
-
-<Node id="31" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="4" op_3_bw="4" op_4_bw="1" op_5_bw="0" op_6_bw="32" op_7_bw="32" op_8_bw="0" op_9_bw="32" op_10_bw="32" op_11_bw="0" op_12_bw="0" op_13_bw="0" op_14_bw="32" op_15_bw="32" op_16_bw="32" op_17_bw="32" op_18_bw="0" op_19_bw="0" op_20_bw="32" op_21_bw="32" op_22_bw="32" op_23_bw="32">
-<![CDATA[
-entry:9 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 %in_d_03_V_data_V, i4 %in_d_03_V_keep_V, i4 %in_d_03_V_strb_V, i1 %in_d_03_V_last_V, void @empty_16, i32 0, i32 0, void @empty_14, i32 0, i32 0, void @empty_43, void @empty_43, void @empty_43, i32 0, i32 0, i32 0, i32 0, void @empty_43, void @empty_43, i32 4294967295, i32 0, i32 0, i32 0
-
-]]></Node>
-<StgValue><ssdm name="specinterface_ln0"/></StgValue>
-</operation>
-
-<operation id="17" st_id="1" stage="1" lat="1">
-<core>NULL</core>
-<MemPortIdVec></MemPortIdVec>
-<condition id="-1">
-<or_exp><and_exp></and_exp></or_exp>
-</condition>
-
-<Node id="32" bw="0" op_0_bw="0" op_1_bw="64" op_2_bw="0" op_3_bw="32" op_4_bw="32" op_5_bw="0" op_6_bw="32" op_7_bw="32" op_8_bw="0" op_9_bw="0" op_10_bw="0" op_11_bw="32" op_12_bw="32" op_13_bw="32" op_14_bw="32" op_15_bw="0" op_16_bw="0" op_17_bw="32" op_18_bw="32" op_19_bw="32" op_20_bw="32">
-<![CDATA[
-entry:10 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i64 %doppler_mask_stream, void @empty_20, i32 0, i32 0, void @empty_43, i32 0, i32 0, void @empty_43, void @empty_43, void @empty_43, i32 0, i32 0, i32 0, i32 0, void @empty_43, void @empty_43, i32 4294967295, i32 0, i32 0, i32 0
-
-]]></Node>
-<StgValue><ssdm name="specinterface_ln0"/></StgValue>
-</operation>
-
-<operation id="18" st_id="1" stage="1" lat="1">
-<core>NULL</core>
-<MemPortIdVec></MemPortIdVec>
-<condition id="-1">
-<or_exp><and_exp></and_exp></or_exp>
-</condition>
-
-<Node id="33" bw="64" op_0_bw="64" op_1_bw="64">
-<![CDATA[
-entry:11 %mm_read = read i64 @_ssdm_op_Read.ap_auto.i64, i64 %mm
-
-]]></Node>
-<StgValue><ssdm name="mm_read"/></StgValue>
-</operation>
-
-<operation id="19" st_id="1" stage="1" lat="1">
-<core>NULL</core>
-<MemPortIdVec></MemPortIdVec>
-<condition id="-1">
-<or_exp><and_exp></and_exp></or_exp>
-</condition>
-
-<Node id="34" bw="32" op_0_bw="64">
-<![CDATA[
-entry:12 %window = alloca i64 1
-
-]]></Node>
-<StgValue><ssdm name="window"/><MemPortTyVec>2 1 </MemPortTyVec>
-</StgValue>
-</operation>
-
-<operation id="20" st_id="1" stage="1" lat="1">
-<core>NULL</core>
-<MemPortIdVec></MemPortIdVec>
-<condition id="-1">
-<or_exp><and_exp></and_exp></or_exp>
-</condition>
-
-<Node id="35" bw="0" op_0_bw="0">
-<![CDATA[
-entry:13 %br_ln91 = br void %for.cond
-
-]]></Node>
-<StgValue><ssdm name="br_ln91"/></StgValue>
+<StgValue><ssdm name="br_ln106"/></StgValue>
 </operation>
 </state>
 
 <state id="2" st_id="2">
 
-<operation id="21" st_id="2" stage="1" lat="1">
+<operation id="16" st_id="2" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="25" bw="32">
+<![CDATA[
+for.cond:0 %muxLogicFIFOCE_to_idx_stream_read = muxlogic
+
+]]></Node>
+<StgValue><ssdm name="muxLogicFIFOCE_to_idx_stream_read"/></StgValue>
+</operation>
+
+<operation id="17" st_id="2" stage="1" lat="1">
 <core>FIFO</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="37" bw="32" op_0_bw="32" op_1_bw="32">
+<Node id="26" bw="32" op_0_bw="32" op_1_bw="32" op_2_bw="1">
 <![CDATA[
-for.cond:0 %idx_stream_read = read i32 @_ssdm_op_Read.ap_fifo.volatile.i32P0A, i32 %idx_stream
+for.cond:1 %idx_stream_read = read i32 @_ssdm_op_Read.ap_fifo.volatile.i32P0A, i32 %idx_stream
 
 ]]></Node>
 <StgValue><ssdm name="idx_stream_read"/></StgValue>
+</operation>
+
+<operation id="18" st_id="2" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="27" bw="16" op_0_bw="32">
+<![CDATA[
+for.cond:2 %a_index = trunc i32 %idx_stream_read
+
+]]></Node>
+<StgValue><ssdm name="a_index"/></StgValue>
+</operation>
+
+<operation id="19" st_id="2" stage="1" lat="1">
+<core>ICmp_EQ</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="28" bw="1" op_0_bw="16" op_1_bw="16">
+<![CDATA[
+for.cond:3 %icmp_ln108 = icmp_eq  i16 %a_index, i16 65535
+
+]]></Node>
+<StgValue><ssdm name="icmp_ln108"/></StgValue>
+</operation>
+
+<operation id="20" st_id="2" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="29" bw="0" op_0_bw="1" op_1_bw="0" op_2_bw="0">
+<![CDATA[
+for.cond:4 %br_ln108 = br i1 %icmp_ln108, void %VITIS_LOOP_112_2, void %for.end30.critedge
+
+]]></Node>
+<StgValue><ssdm name="br_ln108"/></StgValue>
+</operation>
+
+<operation id="21" st_id="2" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln108" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="33" bw="13" op_0_bw="13" op_1_bw="32" op_2_bw="32" op_3_bw="32">
+<![CDATA[
+VITIS_LOOP_112_2:2 %tmp = partselect i13 @_ssdm_op_PartSelect.i13.i32.i32.i32, i32 %idx_stream_read, i32 16, i32 28
+
+]]></Node>
+<StgValue><ssdm name="tmp"/></StgValue>
 </operation>
 
 <operation id="22" st_id="2" stage="1" lat="1">
 <core>NULL</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
-<or_exp><and_exp></and_exp></or_exp>
+<or_exp><and_exp><literal name="icmp_ln108" val="0"/>
+</and_exp></or_exp>
 </condition>
 
-<Node id="38" bw="16" op_0_bw="32">
+<Node id="34" bw="32" op_0_bw="32" op_1_bw="13" op_2_bw="3" op_3_bw="16">
 <![CDATA[
-for.cond:1 %a_index = trunc i32 %idx_stream_read
+VITIS_LOOP_112_2:3 %tmp_1 = bitconcatenate i32 @_ssdm_op_BitConcatenate.i32.i13.i3.i16, i13 %tmp, i3 0, i16 %a_index
 
 ]]></Node>
-<StgValue><ssdm name="a_index"/></StgValue>
+<StgValue><ssdm name="tmp_1"/></StgValue>
 </operation>
 
 <operation id="23" st_id="2" stage="1" lat="1">
-<core>Cmp</core>
-<MemPortIdVec></MemPortIdVec>
-<condition id="-1">
-<or_exp><and_exp></and_exp></or_exp>
-</condition>
-
-<Node id="39" bw="1" op_0_bw="16" op_1_bw="16">
-<![CDATA[
-for.cond:2 %icmp_ln93 = icmp_eq  i16 %a_index, i16 65535
-
-]]></Node>
-<StgValue><ssdm name="icmp_ln93"/></StgValue>
-</operation>
-
-<operation id="24" st_id="2" stage="1" lat="1">
 <core>NULL</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
-<or_exp><and_exp></and_exp></or_exp>
+<or_exp><and_exp><literal name="icmp_ln108" val="0"/>
+</and_exp></or_exp>
 </condition>
 
-<Node id="40" bw="0" op_0_bw="1" op_1_bw="0" op_2_bw="0">
+<Node id="35" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="32" op_3_bw="32" op_4_bw="4" op_5_bw="4" op_6_bw="1" op_7_bw="32" op_8_bw="4" op_9_bw="4" op_10_bw="1" op_11_bw="64" op_12_bw="32" op_13_bw="0">
 <![CDATA[
-for.cond:3 %br_ln93 = br i1 %icmp_ln93, void %VITIS_LOOP_97_2, void %for.end30.critedge
+VITIS_LOOP_112_2:4 %fence_ln112 = fence void @_ssdm_op_Fence, i32 %idx_stream, i32 4294967295, i32 %out_d_01_V_data_V, i4 %out_d_01_V_keep_V, i4 %out_d_01_V_strb_V, i1 %out_d_01_V_last_V, i32 %in_d_01_V_data_V, i4 %in_d_01_V_keep_V, i4 %in_d_01_V_strb_V, i1 %in_d_01_V_last_V, i64 %doppler_mask_stream, i32 0
 
 ]]></Node>
-<StgValue><ssdm name="br_ln93"/></StgValue>
+<StgValue><ssdm name="fence_ln112"/></StgValue>
+</operation>
+
+<operation id="24" st_id="2" stage="2" lat="2">
+<core></core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln108" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="36" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="32" op_3_bw="64" op_4_bw="512">
+<![CDATA[
+VITIS_LOOP_112_2:5 %call_ln112 = call void @doppler_Pipeline_VITIS_LOOP_112_2_VITIS_LOOP_118_3, i32 %tmp_1, i32 %window, i64 %mm_read, i512 %gmem
+
+]]></Node>
+<StgValue><ssdm name="call_ln112"/></StgValue>
 </operation>
 
 <operation id="25" st_id="2" stage="1" lat="1">
 <core>NULL</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
-<or_exp><and_exp><literal name="icmp_ln93" val="0"/>
+<or_exp><and_exp><literal name="icmp_ln108" val="1"/>
 </and_exp></or_exp>
 </condition>
 
-<Node id="42" bw="16" op_0_bw="16" op_1_bw="32" op_2_bw="32" op_3_bw="32">
+<Node id="55" bw="0" op_0_bw="64">
 <![CDATA[
-VITIS_LOOP_97_2:0 %a_seq = partselect i16 @_ssdm_op_PartSelect.i16.i32.i32.i32, i32 %idx_stream_read, i32 16, i32 31
+for.end30.critedge:0 %muxLogicFIFOData_to_write_ln140 = muxlogic i64 65535
 
 ]]></Node>
-<StgValue><ssdm name="a_seq"/></StgValue>
+<StgValue><ssdm name="muxLogicFIFOData_to_write_ln140"/></StgValue>
 </operation>
 
 <operation id="26" st_id="2" stage="1" lat="1">
-<core>NULL</core>
+<core>FIFO</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
-<or_exp><and_exp><literal name="icmp_ln93" val="0"/>
+<or_exp><and_exp><literal name="icmp_ln108" val="1"/>
 </and_exp></or_exp>
 </condition>
 
-<Node id="44" bw="13" op_0_bw="13" op_1_bw="32" op_2_bw="32" op_3_bw="32">
+<Node id="56" bw="0" op_0_bw="0" op_1_bw="64" op_2_bw="64">
 <![CDATA[
-VITIS_LOOP_97_2:2 %tmp = partselect i13 @_ssdm_op_PartSelect.i13.i32.i32.i32, i32 %idx_stream_read, i32 16, i32 28
+for.end30.critedge:1 %write_ln140 = write void @_ssdm_op_Write.ap_fifo.volatile.i64P0A, i64 %doppler_mask_stream, i64 65535
 
 ]]></Node>
-<StgValue><ssdm name="tmp"/></StgValue>
+<StgValue><ssdm name="write_ln140"/></StgValue>
 </operation>
 
 <operation id="27" st_id="2" stage="1" lat="1">
 <core>NULL</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
-<or_exp><and_exp><literal name="icmp_ln93" val="0"/>
+<or_exp><and_exp><literal name="icmp_ln108" val="1"/>
 </and_exp></or_exp>
 </condition>
 
-<Node id="45" bw="32" op_0_bw="32" op_1_bw="13" op_2_bw="3" op_3_bw="16">
+<Node id="57" bw="0">
 <![CDATA[
-VITIS_LOOP_97_2:3 %tmp_1 = bitconcatenate i32 @_ssdm_op_BitConcatenate.i32.i13.i3.i16, i13 %tmp, i3 0, i16 %a_index
+for.end30.critedge:2 %ret_ln141 = ret
 
 ]]></Node>
-<StgValue><ssdm name="tmp_1"/></StgValue>
-</operation>
-
-<operation id="28" st_id="2" stage="1" lat="1">
-<core>NULL</core>
-<MemPortIdVec></MemPortIdVec>
-<condition id="-1">
-<or_exp><and_exp><literal name="icmp_ln93" val="0"/>
-</and_exp></or_exp>
-</condition>
-
-<Node id="46" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="32" op_3_bw="32" op_4_bw="4" op_5_bw="4" op_6_bw="1" op_7_bw="32" op_8_bw="4" op_9_bw="4" op_10_bw="1" op_11_bw="32" op_12_bw="4" op_13_bw="4" op_14_bw="1" op_15_bw="32" op_16_bw="4" op_17_bw="4" op_18_bw="1" op_19_bw="64" op_20_bw="32" op_21_bw="0">
-<![CDATA[
-VITIS_LOOP_97_2:4 %fence_ln97 = fence void @_ssdm_op_Fence, i32 %idx_stream, i32 4294967295, i32 %out_d_02_V_data_V, i4 %out_d_02_V_keep_V, i4 %out_d_02_V_strb_V, i1 %out_d_02_V_last_V, i32 %out_d_03_V_data_V, i4 %out_d_03_V_keep_V, i4 %out_d_03_V_strb_V, i1 %out_d_03_V_last_V, i32 %in_d_02_V_data_V, i4 %in_d_02_V_keep_V, i4 %in_d_02_V_strb_V, i1 %in_d_02_V_last_V, i32 %in_d_03_V_data_V, i4 %in_d_03_V_keep_V, i4 %in_d_03_V_strb_V, i1 %in_d_03_V_last_V, i64 %doppler_mask_stream, i32 0
-
-]]></Node>
-<StgValue><ssdm name="fence_ln97"/></StgValue>
-</operation>
-
-<operation id="29" st_id="2" stage="2" lat="2">
-<core></core>
-<MemPortIdVec></MemPortIdVec>
-<condition id="-1">
-<or_exp><and_exp><literal name="icmp_ln93" val="0"/>
-</and_exp></or_exp>
-</condition>
-
-<Node id="47" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="32" op_3_bw="64" op_4_bw="32">
-<![CDATA[
-VITIS_LOOP_97_2:5 %call_ln97 = call void @doppler_Pipeline_VITIS_LOOP_97_2_VITIS_LOOP_103_3, i32 %window, i32 %tmp_1, i64 %mm_read, i32 %gmem
-
-]]></Node>
-<StgValue><ssdm name="call_ln97"/></StgValue>
+<StgValue><ssdm name="ret_ln141"/></StgValue>
 </operation>
 </state>
 
 <state id="3" st_id="3">
 
-<operation id="30" st_id="3" stage="1" lat="1">
+<operation id="28" st_id="3" stage="1" lat="1">
 <core>NULL</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="43" bw="0" op_0_bw="0" op_1_bw="0">
+<Node id="31" bw="16" op_0_bw="16" op_1_bw="32" op_2_bw="32" op_3_bw="32">
 <![CDATA[
-VITIS_LOOP_97_2:1 %specloopname_ln91 = specloopname void @_ssdm_op_SpecLoopName, void @empty_39
+VITIS_LOOP_112_2:0 %a_seq = partselect i16 @_ssdm_op_PartSelect.i16.i32.i32.i32, i32 %idx_stream_read, i32 16, i32 31
 
 ]]></Node>
-<StgValue><ssdm name="specloopname_ln91"/></StgValue>
+<StgValue><ssdm name="a_seq"/></StgValue>
 </operation>
 
-<operation id="31" st_id="3" stage="1" lat="2">
+<operation id="29" st_id="3" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="32" bw="0" op_0_bw="0" op_1_bw="0">
+<![CDATA[
+VITIS_LOOP_112_2:1 %specloopname_ln106 = specloopname void @_ssdm_op_SpecLoopName, void @empty_34
+
+]]></Node>
+<StgValue><ssdm name="specloopname_ln106"/></StgValue>
+</operation>
+
+<operation id="30" st_id="3" stage="1" lat="2">
 <core></core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="47" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="32" op_3_bw="64" op_4_bw="32">
+<Node id="36" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="32" op_3_bw="64" op_4_bw="512">
 <![CDATA[
-VITIS_LOOP_97_2:5 %call_ln97 = call void @doppler_Pipeline_VITIS_LOOP_97_2_VITIS_LOOP_103_3, i32 %window, i32 %tmp_1, i64 %mm_read, i32 %gmem
+VITIS_LOOP_112_2:5 %call_ln112 = call void @doppler_Pipeline_VITIS_LOOP_112_2_VITIS_LOOP_118_3, i32 %tmp_1, i32 %window, i64 %mm_read, i512 %gmem
 
 ]]></Node>
-<StgValue><ssdm name="call_ln97"/></StgValue>
+<StgValue><ssdm name="call_ln112"/></StgValue>
 </operation>
 
-<operation id="32" st_id="3" stage="1" lat="1">
+<operation id="31" st_id="3" stage="1" lat="1">
 <core>NULL</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="48" bw="0" op_0_bw="0">
+<Node id="37" bw="0" op_0_bw="0">
 <![CDATA[
-VITIS_LOOP_97_2:6 %br_ln113 = br void %for.inc27
+VITIS_LOOP_112_2:6 %br_ln129 = br void %for.inc27
 
 ]]></Node>
-<StgValue><ssdm name="br_ln113"/></StgValue>
+<StgValue><ssdm name="br_ln129"/></StgValue>
 </operation>
 </state>
 
 <state id="4" st_id="4">
 
-<operation id="33" st_id="4" stage="1" lat="1">
+<operation id="32" st_id="4" stage="1" lat="1">
 <core>NULL</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="50" bw="5" op_0_bw="5" op_1_bw="0" op_2_bw="5" op_3_bw="0">
+<Node id="39" bw="5" op_0_bw="5" op_1_bw="0" op_2_bw="5" op_3_bw="0">
 <![CDATA[
-for.inc27:0 %b = phi i5 %b_1, void %for.inc27.split, i5 0, void %VITIS_LOOP_97_2
+for.inc27:0 %b = phi i5 %b_1, void %for.inc27.split, i5 0, void %VITIS_LOOP_112_2
 
 ]]></Node>
 <StgValue><ssdm name="b"/></StgValue>
 </operation>
 
-<operation id="34" st_id="4" stage="1" lat="1">
-<core>Cmp</core>
-<MemPortIdVec></MemPortIdVec>
-<condition id="-1">
-<or_exp><and_exp></and_exp></or_exp>
-</condition>
-
-<Node id="51" bw="1" op_0_bw="5" op_1_bw="5">
-<![CDATA[
-for.inc27:1 %icmp_ln113 = icmp_eq  i5 %b, i5 16
-
-]]></Node>
-<StgValue><ssdm name="icmp_ln113"/></StgValue>
-</operation>
-
-<operation id="35" st_id="4" stage="1" lat="1">
+<operation id="33" st_id="4" stage="1" lat="1">
 <core>Adder</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="52" bw="5" op_0_bw="5" op_1_bw="5">
+<Node id="40" bw="5" op_0_bw="5" op_1_bw="5">
 <![CDATA[
-for.inc27:2 %b_1 = add i5 %b, i5 1
+for.inc27:1 %b_1 = add i5 %b, i5 1
 
 ]]></Node>
 <StgValue><ssdm name="b_1"/></StgValue>
+</operation>
+
+<operation id="34" st_id="4" stage="1" lat="1">
+<core>ICmp_EQ</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="41" bw="1" op_0_bw="5" op_1_bw="5">
+<![CDATA[
+for.inc27:2 %icmp_ln129 = icmp_eq  i5 %b, i5 16
+
+]]></Node>
+<StgValue><ssdm name="icmp_ln129"/></StgValue>
+</operation>
+
+<operation id="35" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="42" bw="0" op_0_bw="1" op_1_bw="0" op_2_bw="0">
+<![CDATA[
+for.inc27:3 %br_ln129 = br i1 %icmp_ln129, void %for.inc27.split, void %cleanup.cont
+
+]]></Node>
+<StgValue><ssdm name="br_ln129"/></StgValue>
 </operation>
 
 <operation id="36" st_id="4" stage="1" lat="1">
 <core>NULL</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
-<or_exp><and_exp></and_exp></or_exp>
-</condition>
-
-<Node id="53" bw="0" op_0_bw="1" op_1_bw="0" op_2_bw="0">
-<![CDATA[
-for.inc27:3 %br_ln113 = br i1 %icmp_ln113, void %for.inc27.split, void %cleanup.cont
-
-]]></Node>
-<StgValue><ssdm name="br_ln113"/></StgValue>
-</operation>
-
-<operation id="37" st_id="4" stage="1" lat="1">
-<core>NULL</core>
-<MemPortIdVec></MemPortIdVec>
-<condition id="-1">
-<or_exp><and_exp><literal name="icmp_ln113" val="0"/>
+<or_exp><and_exp><literal name="icmp_ln129" val="0"/>
 </and_exp></or_exp>
 </condition>
 
-<Node id="55" bw="4" op_0_bw="5">
+<Node id="44" bw="4" op_0_bw="5">
 <![CDATA[
-for.inc27.split:0 %trunc_ln113 = trunc i5 %b
+for.inc27.split:0 %trunc_ln129 = trunc i5 %b
 
 ]]></Node>
-<StgValue><ssdm name="trunc_ln113"/></StgValue>
+<StgValue><ssdm name="trunc_ln129"/></StgValue>
 </operation>
 
-<operation id="38" st_id="4" stage="2" lat="2">
+<operation id="37" st_id="4" stage="2" lat="2">
 <core></core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
-<or_exp><and_exp><literal name="icmp_ln113" val="0"/>
+<or_exp><and_exp><literal name="icmp_ln129" val="0"/>
 </and_exp></or_exp>
 </condition>
 
-<Node id="58" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="4" op_3_bw="32" op_4_bw="4" op_5_bw="4" op_6_bw="1" op_7_bw="32" op_8_bw="4" op_9_bw="4" op_10_bw="1" op_11_bw="15" op_12_bw="0" op_13_bw="0">
+<Node id="47" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="4" op_3_bw="32" op_4_bw="4" op_5_bw="4" op_6_bw="1" op_7_bw="15" op_8_bw="0" op_9_bw="0">
 <![CDATA[
-for.inc27.split:3 %call_ln114 = call void @doppler_forward_one, i32 %window, i4 %trunc_ln113, i32 %out_d_02_V_data_V, i4 %out_d_02_V_keep_V, i4 %out_d_02_V_strb_V, i1 %out_d_02_V_last_V, i32 %out_d_03_V_data_V, i4 %out_d_03_V_keep_V, i4 %out_d_03_V_strb_V, i1 %out_d_03_V_last_V, i15 %hamming_window_256_real
+for.inc27.split:3 %call_ln130 = call void @doppler_forward_one, i32 %window, i4 %trunc_ln129, i32 %out_d_01_V_data_V, i4 %out_d_01_V_keep_V, i4 %out_d_01_V_strb_V, i1 %out_d_01_V_last_V, i15 %hamming_window_256_real
 
 ]]></Node>
-<StgValue><ssdm name="call_ln114"/></StgValue>
+<StgValue><ssdm name="call_ln130"/></StgValue>
+</operation>
+
+<operation id="38" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln129" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="48" bw="16" op_0_bw="4">
+<![CDATA[
+for.inc27.split:4 %zext_ln132 = zext i4 %trunc_ln129
+
+]]></Node>
+<StgValue><ssdm name="zext_ln132"/></StgValue>
 </operation>
 
 <operation id="39" st_id="4" stage="1" lat="1">
-<core>NULL</core>
-<MemPortIdVec></MemPortIdVec>
-<condition id="-1">
-<or_exp><and_exp><literal name="icmp_ln113" val="0"/>
-</and_exp></or_exp>
-</condition>
-
-<Node id="59" bw="16" op_0_bw="4">
-<![CDATA[
-for.inc27.split:4 %zext_ln116 = zext i4 %trunc_ln113
-
-]]></Node>
-<StgValue><ssdm name="zext_ln116"/></StgValue>
-</operation>
-
-<operation id="40" st_id="4" stage="1" lat="1">
 <core>Adder</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
-<or_exp><and_exp><literal name="icmp_ln113" val="0"/>
+<or_exp><and_exp><literal name="icmp_ln129" val="0"/>
 </and_exp></or_exp>
 </condition>
 
-<Node id="60" bw="16" op_0_bw="16" op_1_bw="16">
+<Node id="49" bw="16" op_0_bw="16" op_1_bw="16">
 <![CDATA[
-for.inc27.split:5 %add_ln116 = add i16 %a_index, i16 %zext_ln116
+for.inc27.split:5 %add_ln132 = add i16 %a_index, i16 %zext_ln132
 
 ]]></Node>
-<StgValue><ssdm name="add_ln116"/></StgValue>
+<StgValue><ssdm name="add_ln132"/></StgValue>
 </operation>
 
-<operation id="41" st_id="4" stage="2" lat="2">
+<operation id="40" st_id="4" stage="2" lat="2">
 <core></core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
-<or_exp><and_exp><literal name="icmp_ln113" val="0"/>
+<or_exp><and_exp><literal name="icmp_ln129" val="0"/>
 </and_exp></or_exp>
 </condition>
 
-<Node id="61" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="4" op_3_bw="4" op_4_bw="1" op_5_bw="32" op_6_bw="4" op_7_bw="4" op_8_bw="1" op_9_bw="64" op_10_bw="32" op_11_bw="64" op_12_bw="16" op_13_bw="16" op_14_bw="0" op_15_bw="0">
+<Node id="50" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="4" op_3_bw="4" op_4_bw="1" op_5_bw="64" op_6_bw="512" op_7_bw="64" op_8_bw="16" op_9_bw="16" op_10_bw="0" op_11_bw="0">
 <![CDATA[
-for.inc27.split:6 %call_ln115 = call void @aie_consume_doppler, i32 %in_d_02_V_data_V, i4 %in_d_02_V_keep_V, i4 %in_d_02_V_strb_V, i1 %in_d_02_V_last_V, i32 %in_d_03_V_data_V, i4 %in_d_03_V_keep_V, i4 %in_d_03_V_strb_V, i1 %in_d_03_V_last_V, i64 %doppler_mask_stream, i32 %gmem, i64 %mm_read, i16 %a_seq, i16 %add_ln116
+for.inc27.split:6 %call_ln131 = call void @aie_consume_doppler, i32 %in_d_01_V_data_V, i4 %in_d_01_V_keep_V, i4 %in_d_01_V_strb_V, i1 %in_d_01_V_last_V, i64 %doppler_mask_stream, i512 %gmem, i64 %mm_read, i16 %a_seq, i16 %add_ln132
 
 ]]></Node>
-<StgValue><ssdm name="call_ln115"/></StgValue>
+<StgValue><ssdm name="call_ln131"/></StgValue>
 </operation>
 
-<operation id="42" st_id="4" stage="1" lat="1">
+<operation id="41" st_id="4" stage="1" lat="1">
 <core>NULL</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
-<or_exp><and_exp><literal name="icmp_ln113" val="1"/>
+<or_exp><and_exp><literal name="icmp_ln129" val="1"/>
 </and_exp></or_exp>
 </condition>
 
-<Node id="64" bw="0" op_0_bw="0">
+<Node id="53" bw="0" op_0_bw="0">
 <![CDATA[
-cleanup.cont:0 %br_ln91 = br void %for.cond
+cleanup.cont:0 %br_ln106 = br void %for.cond
 
 ]]></Node>
-<StgValue><ssdm name="br_ln91"/></StgValue>
+<StgValue><ssdm name="br_ln106"/></StgValue>
 </operation>
 </state>
 
 <state id="5" st_id="5">
+
+<operation id="42" st_id="5" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="45" bw="0" op_0_bw="0" op_1_bw="64" op_2_bw="64" op_3_bw="64">
+<![CDATA[
+for.inc27.split:1 %speclooptripcount_ln129 = speclooptripcount void @_ssdm_op_SpecLoopTripCount, i64 16, i64 16, i64 16
+
+]]></Node>
+<StgValue><ssdm name="speclooptripcount_ln129"/></StgValue>
+</operation>
 
 <operation id="43" st_id="5" stage="1" lat="1">
 <core>NULL</core>
@@ -627,27 +637,27 @@ cleanup.cont:0 %br_ln91 = br void %for.cond
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="56" bw="0" op_0_bw="0" op_1_bw="64" op_2_bw="64" op_3_bw="64">
+<Node id="46" bw="0" op_0_bw="0" op_1_bw="0">
 <![CDATA[
-for.inc27.split:1 %speclooptripcount_ln113 = speclooptripcount void @_ssdm_op_SpecLoopTripCount, i64 16, i64 16, i64 16
+for.inc27.split:2 %specloopname_ln129 = specloopname void @_ssdm_op_SpecLoopName, void @empty_33
 
 ]]></Node>
-<StgValue><ssdm name="speclooptripcount_ln113"/></StgValue>
+<StgValue><ssdm name="specloopname_ln129"/></StgValue>
 </operation>
 
-<operation id="44" st_id="5" stage="1" lat="1">
-<core>NULL</core>
+<operation id="44" st_id="5" stage="1" lat="2">
+<core></core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="57" bw="0" op_0_bw="0" op_1_bw="0">
+<Node id="47" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="4" op_3_bw="32" op_4_bw="4" op_5_bw="4" op_6_bw="1" op_7_bw="15" op_8_bw="0" op_9_bw="0">
 <![CDATA[
-for.inc27.split:2 %specloopname_ln113 = specloopname void @_ssdm_op_SpecLoopName, void @empty_38
+for.inc27.split:3 %call_ln130 = call void @doppler_forward_one, i32 %window, i4 %trunc_ln129, i32 %out_d_01_V_data_V, i4 %out_d_01_V_keep_V, i4 %out_d_01_V_strb_V, i1 %out_d_01_V_last_V, i15 %hamming_window_256_real
 
 ]]></Node>
-<StgValue><ssdm name="specloopname_ln113"/></StgValue>
+<StgValue><ssdm name="call_ln130"/></StgValue>
 </operation>
 
 <operation id="45" st_id="5" stage="1" lat="2">
@@ -657,807 +667,557 @@ for.inc27.split:2 %specloopname_ln113 = specloopname void @_ssdm_op_SpecLoopName
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="58" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="4" op_3_bw="32" op_4_bw="4" op_5_bw="4" op_6_bw="1" op_7_bw="32" op_8_bw="4" op_9_bw="4" op_10_bw="1" op_11_bw="15" op_12_bw="0" op_13_bw="0">
+<Node id="50" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="4" op_3_bw="4" op_4_bw="1" op_5_bw="64" op_6_bw="512" op_7_bw="64" op_8_bw="16" op_9_bw="16" op_10_bw="0" op_11_bw="0">
 <![CDATA[
-for.inc27.split:3 %call_ln114 = call void @doppler_forward_one, i32 %window, i4 %trunc_ln113, i32 %out_d_02_V_data_V, i4 %out_d_02_V_keep_V, i4 %out_d_02_V_strb_V, i1 %out_d_02_V_last_V, i32 %out_d_03_V_data_V, i4 %out_d_03_V_keep_V, i4 %out_d_03_V_strb_V, i1 %out_d_03_V_last_V, i15 %hamming_window_256_real
+for.inc27.split:6 %call_ln131 = call void @aie_consume_doppler, i32 %in_d_01_V_data_V, i4 %in_d_01_V_keep_V, i4 %in_d_01_V_strb_V, i1 %in_d_01_V_last_V, i64 %doppler_mask_stream, i512 %gmem, i64 %mm_read, i16 %a_seq, i16 %add_ln132
 
 ]]></Node>
-<StgValue><ssdm name="call_ln114"/></StgValue>
+<StgValue><ssdm name="call_ln131"/></StgValue>
 </operation>
 
-<operation id="46" st_id="5" stage="1" lat="2">
-<core></core>
-<MemPortIdVec></MemPortIdVec>
-<condition id="-1">
-<or_exp><and_exp></and_exp></or_exp>
-</condition>
-
-<Node id="61" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="4" op_3_bw="4" op_4_bw="1" op_5_bw="32" op_6_bw="4" op_7_bw="4" op_8_bw="1" op_9_bw="64" op_10_bw="32" op_11_bw="64" op_12_bw="16" op_13_bw="16" op_14_bw="0" op_15_bw="0">
-<![CDATA[
-for.inc27.split:6 %call_ln115 = call void @aie_consume_doppler, i32 %in_d_02_V_data_V, i4 %in_d_02_V_keep_V, i4 %in_d_02_V_strb_V, i1 %in_d_02_V_last_V, i32 %in_d_03_V_data_V, i4 %in_d_03_V_keep_V, i4 %in_d_03_V_strb_V, i1 %in_d_03_V_last_V, i64 %doppler_mask_stream, i32 %gmem, i64 %mm_read, i16 %a_seq, i16 %add_ln116
-
-]]></Node>
-<StgValue><ssdm name="call_ln115"/></StgValue>
-</operation>
-
-<operation id="47" st_id="5" stage="1" lat="1">
+<operation id="46" st_id="5" stage="1" lat="1">
 <core>NULL</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="62" bw="0" op_0_bw="0">
+<Node id="51" bw="0" op_0_bw="0">
 <![CDATA[
-for.inc27.split:7 %br_ln113 = br void %for.inc27
+for.inc27.split:7 %br_ln129 = br void %for.inc27
 
 ]]></Node>
-<StgValue><ssdm name="br_ln113"/></StgValue>
-</operation>
-</state>
-
-<state id="6" st_id="6">
-
-<operation id="48" st_id="6" stage="1" lat="1">
-<core>FIFO</core>
-<MemPortIdVec></MemPortIdVec>
-<condition id="-1">
-<or_exp><and_exp></and_exp></or_exp>
-</condition>
-
-<Node id="66" bw="0" op_0_bw="0" op_1_bw="64" op_2_bw="64">
-<![CDATA[
-for.end30.critedge:0 %write_ln124 = write void @_ssdm_op_Write.ap_fifo.volatile.i64P0A, i64 %doppler_mask_stream, i64 65535
-
-]]></Node>
-<StgValue><ssdm name="write_ln124"/></StgValue>
-</operation>
-
-<operation id="49" st_id="6" stage="1" lat="1">
-<core>NULL</core>
-<MemPortIdVec></MemPortIdVec>
-<condition id="-1">
-<or_exp><and_exp></and_exp></or_exp>
-</condition>
-
-<Node id="67" bw="0">
-<![CDATA[
-for.end30.critedge:1 %ret_ln125 = ret
-
-]]></Node>
-<StgValue><ssdm name="ret_ln125"/></StgValue>
+<StgValue><ssdm name="br_ln129"/></StgValue>
 </operation>
 </state>
 </state_list>
 
 
 <ports>
-<port id="59" name="gmem" dir="2" iftype="4">
+<port id="55" name="gmem" dir="2" iftype="4">
 <core>NULL</core><StgValue><ssdm name="gmem"/><MemPortTyVec>2 </MemPortTyVec>
 </StgValue>
 </port>
-<port id="60" name="mm" dir="0" iftype="0">
+<port id="56" name="mm" dir="0" iftype="0">
 <core>NULL</core><StgValue><ssdm name="mm"/></StgValue>
 </port>
-<port id="61" name="idx_stream" dir="0" iftype="3">
+<port id="57" name="idx_stream" dir="0" iftype="3">
 <core>FIFO</core><StgValue><ssdm name="idx_stream"/></StgValue>
 </port>
-<port id="62" name="out_d_02_V_data_V" dir="1" iftype="0">
-<core>NULL</core><StgValue><ssdm name="out_d_02_V_data_V"/></StgValue>
+<port id="58" name="out_d_01_V_data_V" dir="1" iftype="0">
+<core>NULL</core><StgValue><ssdm name="out_d_01_V_data_V"/></StgValue>
 </port>
-<port id="63" name="out_d_02_V_keep_V" dir="1" iftype="0">
-<core>NULL</core><StgValue><ssdm name="out_d_02_V_keep_V"/></StgValue>
+<port id="59" name="out_d_01_V_keep_V" dir="1" iftype="0">
+<core>NULL</core><StgValue><ssdm name="out_d_01_V_keep_V"/></StgValue>
 </port>
-<port id="64" name="out_d_02_V_strb_V" dir="1" iftype="0">
-<core>NULL</core><StgValue><ssdm name="out_d_02_V_strb_V"/></StgValue>
+<port id="60" name="out_d_01_V_strb_V" dir="1" iftype="0">
+<core>NULL</core><StgValue><ssdm name="out_d_01_V_strb_V"/></StgValue>
 </port>
-<port id="65" name="out_d_02_V_last_V" dir="1" iftype="0">
-<core>NULL</core><StgValue><ssdm name="out_d_02_V_last_V"/></StgValue>
+<port id="61" name="out_d_01_V_last_V" dir="1" iftype="0">
+<core>NULL</core><StgValue><ssdm name="out_d_01_V_last_V"/></StgValue>
 </port>
-<port id="66" name="out_d_03_V_data_V" dir="1" iftype="0">
-<core>NULL</core><StgValue><ssdm name="out_d_03_V_data_V"/></StgValue>
+<port id="62" name="in_d_01_V_data_V" dir="0" iftype="0">
+<core>NULL</core><StgValue><ssdm name="in_d_01_V_data_V"/></StgValue>
 </port>
-<port id="67" name="out_d_03_V_keep_V" dir="1" iftype="0">
-<core>NULL</core><StgValue><ssdm name="out_d_03_V_keep_V"/></StgValue>
+<port id="63" name="in_d_01_V_keep_V" dir="0" iftype="0">
+<core>NULL</core><StgValue><ssdm name="in_d_01_V_keep_V"/></StgValue>
 </port>
-<port id="68" name="out_d_03_V_strb_V" dir="1" iftype="0">
-<core>NULL</core><StgValue><ssdm name="out_d_03_V_strb_V"/></StgValue>
+<port id="64" name="in_d_01_V_strb_V" dir="0" iftype="0">
+<core>NULL</core><StgValue><ssdm name="in_d_01_V_strb_V"/></StgValue>
 </port>
-<port id="69" name="out_d_03_V_last_V" dir="1" iftype="0">
-<core>NULL</core><StgValue><ssdm name="out_d_03_V_last_V"/></StgValue>
+<port id="65" name="in_d_01_V_last_V" dir="0" iftype="0">
+<core>NULL</core><StgValue><ssdm name="in_d_01_V_last_V"/></StgValue>
 </port>
-<port id="70" name="in_d_02_V_data_V" dir="0" iftype="0">
-<core>NULL</core><StgValue><ssdm name="in_d_02_V_data_V"/></StgValue>
-</port>
-<port id="71" name="in_d_02_V_keep_V" dir="0" iftype="0">
-<core>NULL</core><StgValue><ssdm name="in_d_02_V_keep_V"/></StgValue>
-</port>
-<port id="72" name="in_d_02_V_strb_V" dir="0" iftype="0">
-<core>NULL</core><StgValue><ssdm name="in_d_02_V_strb_V"/></StgValue>
-</port>
-<port id="73" name="in_d_02_V_last_V" dir="0" iftype="0">
-<core>NULL</core><StgValue><ssdm name="in_d_02_V_last_V"/></StgValue>
-</port>
-<port id="74" name="in_d_03_V_data_V" dir="0" iftype="0">
-<core>NULL</core><StgValue><ssdm name="in_d_03_V_data_V"/></StgValue>
-</port>
-<port id="75" name="in_d_03_V_keep_V" dir="0" iftype="0">
-<core>NULL</core><StgValue><ssdm name="in_d_03_V_keep_V"/></StgValue>
-</port>
-<port id="76" name="in_d_03_V_strb_V" dir="0" iftype="0">
-<core>NULL</core><StgValue><ssdm name="in_d_03_V_strb_V"/></StgValue>
-</port>
-<port id="77" name="in_d_03_V_last_V" dir="0" iftype="0">
-<core>NULL</core><StgValue><ssdm name="in_d_03_V_last_V"/></StgValue>
-</port>
-<port id="78" name="doppler_mask_stream" dir="1" iftype="3">
+<port id="66" name="doppler_mask_stream" dir="1" iftype="3">
 <core>FIFO</core><StgValue><ssdm name="doppler_mask_stream"/></StgValue>
 </port>
-<port id="79" name="hamming_window_256_real" dir="0" iftype="1">
-<core>ROM</core><StgValue><ssdm name="hamming_window_256_real"/><MemPortTyVec>1 1 </MemPortTyVec>
+<port id="67" name="hamming_window_256_real" dir="0" iftype="1">
+<core>ROM</core><StgValue><ssdm name="hamming_window_256_real"/><MemPortTyVec>1 </MemPortTyVec>
 </StgValue>
 </port>
 </ports>
 
 
 <dataflows>
-<dataflow id="81" from="_ssdm_op_SpecAXISSideChannel" to="specaxissidechannel_ln0" fromId="80" toId="7">
+<dataflow id="69" from="_ssdm_op_SpecAXISSideChannel" to="specaxissidechannel_ln0" fromId="68" toId="6">
 </dataflow>
-<dataflow id="82" from="in_d_03_V_data_V" to="specaxissidechannel_ln0" fromId="74" toId="7">
+<dataflow id="70" from="in_d_01_V_data_V" to="specaxissidechannel_ln0" fromId="62" toId="6">
 </dataflow>
-<dataflow id="83" from="in_d_03_V_keep_V" to="specaxissidechannel_ln0" fromId="75" toId="7">
+<dataflow id="71" from="in_d_01_V_keep_V" to="specaxissidechannel_ln0" fromId="63" toId="6">
 </dataflow>
-<dataflow id="84" from="in_d_03_V_strb_V" to="specaxissidechannel_ln0" fromId="76" toId="7">
+<dataflow id="72" from="in_d_01_V_strb_V" to="specaxissidechannel_ln0" fromId="64" toId="6">
 </dataflow>
-<dataflow id="86" from="StgValue_85" to="specaxissidechannel_ln0" fromId="85" toId="7">
+<dataflow id="74" from="StgValue_73" to="specaxissidechannel_ln0" fromId="73" toId="6">
 </dataflow>
-<dataflow id="87" from="in_d_03_V_last_V" to="specaxissidechannel_ln0" fromId="77" toId="7">
+<dataflow id="75" from="in_d_01_V_last_V" to="specaxissidechannel_ln0" fromId="65" toId="6">
 </dataflow>
-<dataflow id="88" from="StgValue_85" to="specaxissidechannel_ln0" fromId="85" toId="7">
+<dataflow id="76" from="StgValue_73" to="specaxissidechannel_ln0" fromId="73" toId="6">
 </dataflow>
-<dataflow id="89" from="StgValue_85" to="specaxissidechannel_ln0" fromId="85" toId="7">
+<dataflow id="77" from="StgValue_73" to="specaxissidechannel_ln0" fromId="73" toId="6">
 </dataflow>
-<dataflow id="91" from="empty_19" to="specaxissidechannel_ln0" fromId="90" toId="7">
+<dataflow id="79" from="empty_13" to="specaxissidechannel_ln0" fromId="78" toId="6">
 </dataflow>
-<dataflow id="92" from="_ssdm_op_SpecAXISSideChannel" to="specaxissidechannel_ln0" fromId="80" toId="8">
+<dataflow id="80" from="_ssdm_op_SpecAXISSideChannel" to="specaxissidechannel_ln0" fromId="68" toId="7">
 </dataflow>
-<dataflow id="93" from="in_d_02_V_data_V" to="specaxissidechannel_ln0" fromId="70" toId="8">
+<dataflow id="81" from="out_d_01_V_data_V" to="specaxissidechannel_ln0" fromId="58" toId="7">
 </dataflow>
-<dataflow id="94" from="in_d_02_V_keep_V" to="specaxissidechannel_ln0" fromId="71" toId="8">
+<dataflow id="82" from="out_d_01_V_keep_V" to="specaxissidechannel_ln0" fromId="59" toId="7">
 </dataflow>
-<dataflow id="95" from="in_d_02_V_strb_V" to="specaxissidechannel_ln0" fromId="72" toId="8">
+<dataflow id="83" from="out_d_01_V_strb_V" to="specaxissidechannel_ln0" fromId="60" toId="7">
 </dataflow>
-<dataflow id="96" from="StgValue_85" to="specaxissidechannel_ln0" fromId="85" toId="8">
+<dataflow id="84" from="StgValue_73" to="specaxissidechannel_ln0" fromId="73" toId="7">
 </dataflow>
-<dataflow id="97" from="in_d_02_V_last_V" to="specaxissidechannel_ln0" fromId="73" toId="8">
+<dataflow id="85" from="out_d_01_V_last_V" to="specaxissidechannel_ln0" fromId="61" toId="7">
 </dataflow>
-<dataflow id="98" from="StgValue_85" to="specaxissidechannel_ln0" fromId="85" toId="8">
+<dataflow id="86" from="StgValue_73" to="specaxissidechannel_ln0" fromId="73" toId="7">
 </dataflow>
-<dataflow id="99" from="StgValue_85" to="specaxissidechannel_ln0" fromId="85" toId="8">
+<dataflow id="87" from="StgValue_73" to="specaxissidechannel_ln0" fromId="73" toId="7">
 </dataflow>
-<dataflow id="101" from="empty_31" to="specaxissidechannel_ln0" fromId="100" toId="8">
+<dataflow id="89" from="empty_11" to="specaxissidechannel_ln0" fromId="88" toId="7">
 </dataflow>
-<dataflow id="102" from="_ssdm_op_SpecAXISSideChannel" to="specaxissidechannel_ln0" fromId="80" toId="9">
+<dataflow id="91" from="_ssdm_op_SpecInterface" to="specinterface_ln0" fromId="90" toId="8">
 </dataflow>
-<dataflow id="103" from="out_d_03_V_data_V" to="specaxissidechannel_ln0" fromId="66" toId="9">
+<dataflow id="92" from="idx_stream" to="specinterface_ln0" fromId="57" toId="8">
 </dataflow>
-<dataflow id="104" from="out_d_03_V_keep_V" to="specaxissidechannel_ln0" fromId="67" toId="9">
+<dataflow id="94" from="empty_28" to="specinterface_ln0" fromId="93" toId="8">
 </dataflow>
-<dataflow id="105" from="out_d_03_V_strb_V" to="specaxissidechannel_ln0" fromId="68" toId="9">
+<dataflow id="96" from="StgValue_95" to="specinterface_ln0" fromId="95" toId="8">
 </dataflow>
-<dataflow id="106" from="StgValue_85" to="specaxissidechannel_ln0" fromId="85" toId="9">
+<dataflow id="97" from="StgValue_95" to="specinterface_ln0" fromId="95" toId="8">
 </dataflow>
-<dataflow id="107" from="out_d_03_V_last_V" to="specaxissidechannel_ln0" fromId="69" toId="9">
+<dataflow id="99" from="empty" to="specinterface_ln0" fromId="98" toId="8">
 </dataflow>
-<dataflow id="108" from="StgValue_85" to="specaxissidechannel_ln0" fromId="85" toId="9">
+<dataflow id="100" from="StgValue_95" to="specinterface_ln0" fromId="95" toId="8">
 </dataflow>
-<dataflow id="109" from="StgValue_85" to="specaxissidechannel_ln0" fromId="85" toId="9">
+<dataflow id="101" from="StgValue_95" to="specinterface_ln0" fromId="95" toId="8">
 </dataflow>
-<dataflow id="111" from="empty_12" to="specaxissidechannel_ln0" fromId="110" toId="9">
+<dataflow id="102" from="empty" to="specinterface_ln0" fromId="98" toId="8">
 </dataflow>
-<dataflow id="112" from="_ssdm_op_SpecAXISSideChannel" to="specaxissidechannel_ln0" fromId="80" toId="10">
+<dataflow id="103" from="empty" to="specinterface_ln0" fromId="98" toId="8">
 </dataflow>
-<dataflow id="113" from="out_d_02_V_data_V" to="specaxissidechannel_ln0" fromId="62" toId="10">
+<dataflow id="104" from="empty" to="specinterface_ln0" fromId="98" toId="8">
 </dataflow>
-<dataflow id="114" from="out_d_02_V_keep_V" to="specaxissidechannel_ln0" fromId="63" toId="10">
+<dataflow id="105" from="StgValue_95" to="specinterface_ln0" fromId="95" toId="8">
 </dataflow>
-<dataflow id="115" from="out_d_02_V_strb_V" to="specaxissidechannel_ln0" fromId="64" toId="10">
+<dataflow id="106" from="StgValue_95" to="specinterface_ln0" fromId="95" toId="8">
 </dataflow>
-<dataflow id="116" from="StgValue_85" to="specaxissidechannel_ln0" fromId="85" toId="10">
+<dataflow id="107" from="StgValue_95" to="specinterface_ln0" fromId="95" toId="8">
 </dataflow>
-<dataflow id="117" from="out_d_02_V_last_V" to="specaxissidechannel_ln0" fromId="65" toId="10">
+<dataflow id="108" from="StgValue_95" to="specinterface_ln0" fromId="95" toId="8">
 </dataflow>
-<dataflow id="118" from="StgValue_85" to="specaxissidechannel_ln0" fromId="85" toId="10">
+<dataflow id="109" from="empty" to="specinterface_ln0" fromId="98" toId="8">
 </dataflow>
-<dataflow id="119" from="StgValue_85" to="specaxissidechannel_ln0" fromId="85" toId="10">
+<dataflow id="110" from="empty" to="specinterface_ln0" fromId="98" toId="8">
 </dataflow>
-<dataflow id="121" from="empty_17" to="specaxissidechannel_ln0" fromId="120" toId="10">
+<dataflow id="112" from="StgValue_111" to="specinterface_ln0" fromId="111" toId="8">
 </dataflow>
-<dataflow id="123" from="_ssdm_op_SpecInterface" to="specinterface_ln0" fromId="122" toId="11">
+<dataflow id="113" from="StgValue_95" to="specinterface_ln0" fromId="95" toId="8">
 </dataflow>
-<dataflow id="124" from="idx_stream" to="specinterface_ln0" fromId="61" toId="11">
+<dataflow id="114" from="StgValue_95" to="specinterface_ln0" fromId="95" toId="8">
 </dataflow>
-<dataflow id="126" from="empty_20" to="specinterface_ln0" fromId="125" toId="11">
+<dataflow id="115" from="StgValue_95" to="specinterface_ln0" fromId="95" toId="8">
 </dataflow>
-<dataflow id="128" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="11">
+<dataflow id="116" from="_ssdm_op_SpecInterface" to="specinterface_ln0" fromId="90" toId="9">
 </dataflow>
-<dataflow id="129" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="11">
+<dataflow id="117" from="gmem" to="specinterface_ln0" fromId="55" toId="9">
 </dataflow>
-<dataflow id="131" from="empty_43" to="specinterface_ln0" fromId="130" toId="11">
+<dataflow id="119" from="empty_0" to="specinterface_ln0" fromId="118" toId="9">
 </dataflow>
-<dataflow id="132" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="11">
+<dataflow id="120" from="StgValue_95" to="specinterface_ln0" fromId="95" toId="9">
 </dataflow>
-<dataflow id="133" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="11">
+<dataflow id="121" from="StgValue_95" to="specinterface_ln0" fromId="95" toId="9">
 </dataflow>
-<dataflow id="134" from="empty_43" to="specinterface_ln0" fromId="130" toId="11">
+<dataflow id="122" from="empty" to="specinterface_ln0" fromId="98" toId="9">
 </dataflow>
-<dataflow id="135" from="empty_43" to="specinterface_ln0" fromId="130" toId="11">
+<dataflow id="124" from="StgValue_123" to="specinterface_ln0" fromId="123" toId="9">
 </dataflow>
-<dataflow id="136" from="empty_43" to="specinterface_ln0" fromId="130" toId="11">
+<dataflow id="126" from="StgValue_125" to="specinterface_ln0" fromId="125" toId="9">
 </dataflow>
-<dataflow id="137" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="11">
+<dataflow id="128" from="empty_39" to="specinterface_ln0" fromId="127" toId="9">
 </dataflow>
-<dataflow id="138" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="11">
+<dataflow id="130" from="empty_6" to="specinterface_ln0" fromId="129" toId="9">
 </dataflow>
-<dataflow id="139" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="11">
+<dataflow id="131" from="empty" to="specinterface_ln0" fromId="98" toId="9">
 </dataflow>
-<dataflow id="140" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="11">
+<dataflow id="133" from="StgValue_132" to="specinterface_ln0" fromId="132" toId="9">
 </dataflow>
-<dataflow id="141" from="empty_43" to="specinterface_ln0" fromId="130" toId="11">
+<dataflow id="134" from="StgValue_132" to="specinterface_ln0" fromId="132" toId="9">
 </dataflow>
-<dataflow id="142" from="empty_43" to="specinterface_ln0" fromId="130" toId="11">
+<dataflow id="135" from="StgValue_132" to="specinterface_ln0" fromId="132" toId="9">
 </dataflow>
-<dataflow id="144" from="StgValue_143" to="specinterface_ln0" fromId="143" toId="11">
+<dataflow id="136" from="StgValue_132" to="specinterface_ln0" fromId="132" toId="9">
 </dataflow>
-<dataflow id="145" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="11">
+<dataflow id="137" from="empty" to="specinterface_ln0" fromId="98" toId="9">
 </dataflow>
-<dataflow id="146" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="11">
+<dataflow id="138" from="empty" to="specinterface_ln0" fromId="98" toId="9">
 </dataflow>
-<dataflow id="147" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="11">
+<dataflow id="139" from="StgValue_111" to="specinterface_ln0" fromId="111" toId="9">
 </dataflow>
-<dataflow id="148" from="_ssdm_op_SpecInterface" to="specinterface_ln0" fromId="122" toId="12">
+<dataflow id="140" from="StgValue_95" to="specinterface_ln0" fromId="95" toId="9">
 </dataflow>
-<dataflow id="149" from="gmem" to="specinterface_ln0" fromId="59" toId="12">
+<dataflow id="141" from="StgValue_95" to="specinterface_ln0" fromId="95" toId="9">
 </dataflow>
-<dataflow id="151" from="empty_6" to="specinterface_ln0" fromId="150" toId="12">
+<dataflow id="142" from="StgValue_123" to="specinterface_ln0" fromId="123" toId="9">
 </dataflow>
-<dataflow id="152" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="12">
+<dataflow id="143" from="_ssdm_op_SpecInterface" to="specinterface_ln0" fromId="90" toId="10">
 </dataflow>
-<dataflow id="153" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="12">
+<dataflow id="144" from="out_d_01_V_data_V" to="specinterface_ln0" fromId="58" toId="10">
 </dataflow>
-<dataflow id="154" from="empty_43" to="specinterface_ln0" fromId="130" toId="12">
+<dataflow id="145" from="out_d_01_V_keep_V" to="specinterface_ln0" fromId="59" toId="10">
 </dataflow>
-<dataflow id="155" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="12">
+<dataflow id="146" from="out_d_01_V_strb_V" to="specinterface_ln0" fromId="60" toId="10">
 </dataflow>
-<dataflow id="157" from="StgValue_156" to="specinterface_ln0" fromId="156" toId="12">
+<dataflow id="147" from="out_d_01_V_last_V" to="specinterface_ln0" fromId="61" toId="10">
 </dataflow>
-<dataflow id="159" from="empty_5" to="specinterface_ln0" fromId="158" toId="12">
+<dataflow id="149" from="empty_18" to="specinterface_ln0" fromId="148" toId="10">
 </dataflow>
-<dataflow id="161" from="empty_4" to="specinterface_ln0" fromId="160" toId="12">
+<dataflow id="150" from="StgValue_95" to="specinterface_ln0" fromId="95" toId="10">
 </dataflow>
-<dataflow id="162" from="empty_43" to="specinterface_ln0" fromId="130" toId="12">
+<dataflow id="151" from="StgValue_95" to="specinterface_ln0" fromId="95" toId="10">
 </dataflow>
-<dataflow id="164" from="StgValue_163" to="specinterface_ln0" fromId="163" toId="12">
+<dataflow id="153" from="empty_8" to="specinterface_ln0" fromId="152" toId="10">
 </dataflow>
-<dataflow id="165" from="StgValue_163" to="specinterface_ln0" fromId="163" toId="12">
+<dataflow id="154" from="StgValue_95" to="specinterface_ln0" fromId="95" toId="10">
 </dataflow>
-<dataflow id="166" from="StgValue_163" to="specinterface_ln0" fromId="163" toId="12">
+<dataflow id="155" from="StgValue_95" to="specinterface_ln0" fromId="95" toId="10">
 </dataflow>
-<dataflow id="167" from="StgValue_163" to="specinterface_ln0" fromId="163" toId="12">
+<dataflow id="156" from="empty" to="specinterface_ln0" fromId="98" toId="10">
 </dataflow>
-<dataflow id="168" from="empty_43" to="specinterface_ln0" fromId="130" toId="12">
+<dataflow id="157" from="empty" to="specinterface_ln0" fromId="98" toId="10">
 </dataflow>
-<dataflow id="169" from="empty_43" to="specinterface_ln0" fromId="130" toId="12">
+<dataflow id="158" from="empty" to="specinterface_ln0" fromId="98" toId="10">
 </dataflow>
-<dataflow id="170" from="StgValue_143" to="specinterface_ln0" fromId="143" toId="12">
+<dataflow id="159" from="StgValue_95" to="specinterface_ln0" fromId="95" toId="10">
 </dataflow>
-<dataflow id="171" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="12">
+<dataflow id="160" from="StgValue_95" to="specinterface_ln0" fromId="95" toId="10">
 </dataflow>
-<dataflow id="172" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="12">
+<dataflow id="161" from="StgValue_95" to="specinterface_ln0" fromId="95" toId="10">
 </dataflow>
-<dataflow id="174" from="StgValue_173" to="specinterface_ln0" fromId="173" toId="12">
+<dataflow id="162" from="StgValue_95" to="specinterface_ln0" fromId="95" toId="10">
 </dataflow>
-<dataflow id="175" from="_ssdm_op_SpecInterface" to="specinterface_ln0" fromId="122" toId="13">
+<dataflow id="163" from="empty" to="specinterface_ln0" fromId="98" toId="10">
 </dataflow>
-<dataflow id="176" from="out_d_02_V_data_V" to="specinterface_ln0" fromId="62" toId="13">
+<dataflow id="164" from="empty" to="specinterface_ln0" fromId="98" toId="10">
 </dataflow>
-<dataflow id="177" from="out_d_02_V_keep_V" to="specinterface_ln0" fromId="63" toId="13">
+<dataflow id="165" from="StgValue_111" to="specinterface_ln0" fromId="111" toId="10">
 </dataflow>
-<dataflow id="178" from="out_d_02_V_strb_V" to="specinterface_ln0" fromId="64" toId="13">
+<dataflow id="166" from="StgValue_95" to="specinterface_ln0" fromId="95" toId="10">
 </dataflow>
-<dataflow id="179" from="out_d_02_V_last_V" to="specinterface_ln0" fromId="65" toId="13">
+<dataflow id="167" from="StgValue_95" to="specinterface_ln0" fromId="95" toId="10">
 </dataflow>
-<dataflow id="181" from="empty_16" to="specinterface_ln0" fromId="180" toId="13">
+<dataflow id="168" from="StgValue_95" to="specinterface_ln0" fromId="95" toId="10">
 </dataflow>
-<dataflow id="182" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="13">
+<dataflow id="169" from="_ssdm_op_SpecInterface" to="specinterface_ln0" fromId="90" toId="11">
 </dataflow>
-<dataflow id="183" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="13">
+<dataflow id="170" from="in_d_01_V_data_V" to="specinterface_ln0" fromId="62" toId="11">
 </dataflow>
-<dataflow id="185" from="empty_14" to="specinterface_ln0" fromId="184" toId="13">
+<dataflow id="171" from="in_d_01_V_keep_V" to="specinterface_ln0" fromId="63" toId="11">
 </dataflow>
-<dataflow id="186" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="13">
+<dataflow id="172" from="in_d_01_V_strb_V" to="specinterface_ln0" fromId="64" toId="11">
 </dataflow>
-<dataflow id="187" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="13">
+<dataflow id="173" from="in_d_01_V_last_V" to="specinterface_ln0" fromId="65" toId="11">
 </dataflow>
-<dataflow id="188" from="empty_43" to="specinterface_ln0" fromId="130" toId="13">
+<dataflow id="174" from="empty_18" to="specinterface_ln0" fromId="148" toId="11">
 </dataflow>
-<dataflow id="189" from="empty_43" to="specinterface_ln0" fromId="130" toId="13">
+<dataflow id="175" from="StgValue_95" to="specinterface_ln0" fromId="95" toId="11">
 </dataflow>
-<dataflow id="190" from="empty_43" to="specinterface_ln0" fromId="130" toId="13">
+<dataflow id="176" from="StgValue_95" to="specinterface_ln0" fromId="95" toId="11">
 </dataflow>
-<dataflow id="191" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="13">
+<dataflow id="177" from="empty_8" to="specinterface_ln0" fromId="152" toId="11">
 </dataflow>
-<dataflow id="192" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="13">
+<dataflow id="178" from="StgValue_95" to="specinterface_ln0" fromId="95" toId="11">
 </dataflow>
-<dataflow id="193" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="13">
+<dataflow id="179" from="StgValue_95" to="specinterface_ln0" fromId="95" toId="11">
 </dataflow>
-<dataflow id="194" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="13">
+<dataflow id="180" from="empty" to="specinterface_ln0" fromId="98" toId="11">
 </dataflow>
-<dataflow id="195" from="empty_43" to="specinterface_ln0" fromId="130" toId="13">
+<dataflow id="181" from="empty" to="specinterface_ln0" fromId="98" toId="11">
 </dataflow>
-<dataflow id="196" from="empty_43" to="specinterface_ln0" fromId="130" toId="13">
+<dataflow id="182" from="empty" to="specinterface_ln0" fromId="98" toId="11">
 </dataflow>
-<dataflow id="197" from="StgValue_143" to="specinterface_ln0" fromId="143" toId="13">
+<dataflow id="183" from="StgValue_95" to="specinterface_ln0" fromId="95" toId="11">
 </dataflow>
-<dataflow id="198" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="13">
+<dataflow id="184" from="StgValue_95" to="specinterface_ln0" fromId="95" toId="11">
 </dataflow>
-<dataflow id="199" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="13">
+<dataflow id="185" from="StgValue_95" to="specinterface_ln0" fromId="95" toId="11">
 </dataflow>
-<dataflow id="200" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="13">
+<dataflow id="186" from="StgValue_95" to="specinterface_ln0" fromId="95" toId="11">
 </dataflow>
-<dataflow id="201" from="_ssdm_op_SpecInterface" to="specinterface_ln0" fromId="122" toId="14">
+<dataflow id="187" from="empty" to="specinterface_ln0" fromId="98" toId="11">
 </dataflow>
-<dataflow id="202" from="out_d_03_V_data_V" to="specinterface_ln0" fromId="66" toId="14">
+<dataflow id="188" from="empty" to="specinterface_ln0" fromId="98" toId="11">
 </dataflow>
-<dataflow id="203" from="out_d_03_V_keep_V" to="specinterface_ln0" fromId="67" toId="14">
+<dataflow id="189" from="StgValue_111" to="specinterface_ln0" fromId="111" toId="11">
 </dataflow>
-<dataflow id="204" from="out_d_03_V_strb_V" to="specinterface_ln0" fromId="68" toId="14">
+<dataflow id="190" from="StgValue_95" to="specinterface_ln0" fromId="95" toId="11">
 </dataflow>
-<dataflow id="205" from="out_d_03_V_last_V" to="specinterface_ln0" fromId="69" toId="14">
+<dataflow id="191" from="StgValue_95" to="specinterface_ln0" fromId="95" toId="11">
 </dataflow>
-<dataflow id="206" from="empty_16" to="specinterface_ln0" fromId="180" toId="14">
+<dataflow id="192" from="StgValue_95" to="specinterface_ln0" fromId="95" toId="11">
 </dataflow>
-<dataflow id="207" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="14">
+<dataflow id="193" from="_ssdm_op_SpecInterface" to="specinterface_ln0" fromId="90" toId="12">
 </dataflow>
-<dataflow id="208" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="14">
+<dataflow id="194" from="doppler_mask_stream" to="specinterface_ln0" fromId="66" toId="12">
 </dataflow>
-<dataflow id="209" from="empty_14" to="specinterface_ln0" fromId="184" toId="14">
+<dataflow id="195" from="empty_28" to="specinterface_ln0" fromId="93" toId="12">
 </dataflow>
-<dataflow id="210" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="14">
+<dataflow id="196" from="StgValue_95" to="specinterface_ln0" fromId="95" toId="12">
 </dataflow>
-<dataflow id="211" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="14">
+<dataflow id="197" from="StgValue_95" to="specinterface_ln0" fromId="95" toId="12">
 </dataflow>
-<dataflow id="212" from="empty_43" to="specinterface_ln0" fromId="130" toId="14">
+<dataflow id="198" from="empty" to="specinterface_ln0" fromId="98" toId="12">
 </dataflow>
-<dataflow id="213" from="empty_43" to="specinterface_ln0" fromId="130" toId="14">
+<dataflow id="199" from="StgValue_95" to="specinterface_ln0" fromId="95" toId="12">
 </dataflow>
-<dataflow id="214" from="empty_43" to="specinterface_ln0" fromId="130" toId="14">
+<dataflow id="200" from="StgValue_95" to="specinterface_ln0" fromId="95" toId="12">
 </dataflow>
-<dataflow id="215" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="14">
+<dataflow id="201" from="empty" to="specinterface_ln0" fromId="98" toId="12">
 </dataflow>
-<dataflow id="216" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="14">
+<dataflow id="202" from="empty" to="specinterface_ln0" fromId="98" toId="12">
 </dataflow>
-<dataflow id="217" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="14">
+<dataflow id="203" from="empty" to="specinterface_ln0" fromId="98" toId="12">
 </dataflow>
-<dataflow id="218" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="14">
+<dataflow id="204" from="StgValue_95" to="specinterface_ln0" fromId="95" toId="12">
 </dataflow>
-<dataflow id="219" from="empty_43" to="specinterface_ln0" fromId="130" toId="14">
+<dataflow id="205" from="StgValue_95" to="specinterface_ln0" fromId="95" toId="12">
 </dataflow>
-<dataflow id="220" from="empty_43" to="specinterface_ln0" fromId="130" toId="14">
+<dataflow id="206" from="StgValue_95" to="specinterface_ln0" fromId="95" toId="12">
 </dataflow>
-<dataflow id="221" from="StgValue_143" to="specinterface_ln0" fromId="143" toId="14">
+<dataflow id="207" from="StgValue_95" to="specinterface_ln0" fromId="95" toId="12">
 </dataflow>
-<dataflow id="222" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="14">
+<dataflow id="208" from="empty" to="specinterface_ln0" fromId="98" toId="12">
 </dataflow>
-<dataflow id="223" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="14">
+<dataflow id="209" from="empty" to="specinterface_ln0" fromId="98" toId="12">
 </dataflow>
-<dataflow id="224" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="14">
+<dataflow id="210" from="StgValue_111" to="specinterface_ln0" fromId="111" toId="12">
 </dataflow>
-<dataflow id="225" from="_ssdm_op_SpecInterface" to="specinterface_ln0" fromId="122" toId="15">
+<dataflow id="211" from="StgValue_95" to="specinterface_ln0" fromId="95" toId="12">
 </dataflow>
-<dataflow id="226" from="in_d_02_V_data_V" to="specinterface_ln0" fromId="70" toId="15">
+<dataflow id="212" from="StgValue_95" to="specinterface_ln0" fromId="95" toId="12">
 </dataflow>
-<dataflow id="227" from="in_d_02_V_keep_V" to="specinterface_ln0" fromId="71" toId="15">
+<dataflow id="213" from="StgValue_95" to="specinterface_ln0" fromId="95" toId="12">
 </dataflow>
-<dataflow id="228" from="in_d_02_V_strb_V" to="specinterface_ln0" fromId="72" toId="15">
+<dataflow id="215" from="_ssdm_op_Read.ap_auto.i64" to="mm_read" fromId="214" toId="13">
 </dataflow>
-<dataflow id="229" from="in_d_02_V_last_V" to="specinterface_ln0" fromId="73" toId="15">
+<dataflow id="216" from="mm" to="mm_read" fromId="56" toId="13">
 </dataflow>
-<dataflow id="230" from="empty_16" to="specinterface_ln0" fromId="180" toId="15">
+<dataflow id="218" from="StgValue_217" to="window" fromId="217" toId="14">
 </dataflow>
-<dataflow id="231" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="15">
+<dataflow id="220" from="_ssdm_op_Read.ap_fifo.volatile.i32P0A" to="idx_stream_read" fromId="219" toId="17">
 </dataflow>
-<dataflow id="232" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="15">
+<dataflow id="221" from="idx_stream" to="idx_stream_read" fromId="57" toId="17">
 </dataflow>
-<dataflow id="233" from="empty_14" to="specinterface_ln0" fromId="184" toId="15">
+<dataflow id="222" from="idx_stream_read" to="a_index" fromId="17" toId="18">
 </dataflow>
-<dataflow id="234" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="15">
+<dataflow id="223" from="a_index" to="icmp_ln108" fromId="18" toId="19">
 </dataflow>
-<dataflow id="235" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="15">
+<dataflow id="225" from="StgValue_224" to="icmp_ln108" fromId="224" toId="19">
 </dataflow>
-<dataflow id="236" from="empty_43" to="specinterface_ln0" fromId="130" toId="15">
+<dataflow id="226" from="icmp_ln108" to="br_ln108" fromId="19" toId="20">
 </dataflow>
-<dataflow id="237" from="empty_43" to="specinterface_ln0" fromId="130" toId="15">
+<dataflow id="228" from="_ssdm_op_PartSelect.i13.i32.i32.i32" to="tmp" fromId="227" toId="21">
 </dataflow>
-<dataflow id="238" from="empty_43" to="specinterface_ln0" fromId="130" toId="15">
+<dataflow id="229" from="idx_stream_read" to="tmp" fromId="17" toId="21">
 </dataflow>
-<dataflow id="239" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="15">
+<dataflow id="230" from="StgValue_132" to="tmp" fromId="132" toId="21">
 </dataflow>
-<dataflow id="240" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="15">
+<dataflow id="232" from="StgValue_231" to="tmp" fromId="231" toId="21">
 </dataflow>
-<dataflow id="241" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="15">
+<dataflow id="234" from="_ssdm_op_BitConcatenate.i32.i13.i3.i16" to="tmp_1" fromId="233" toId="22">
 </dataflow>
-<dataflow id="242" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="15">
+<dataflow id="235" from="tmp" to="tmp_1" fromId="21" toId="22">
 </dataflow>
-<dataflow id="243" from="empty_43" to="specinterface_ln0" fromId="130" toId="15">
+<dataflow id="237" from="StgValue_236" to="tmp_1" fromId="236" toId="22">
 </dataflow>
-<dataflow id="244" from="empty_43" to="specinterface_ln0" fromId="130" toId="15">
+<dataflow id="238" from="a_index" to="tmp_1" fromId="18" toId="22">
 </dataflow>
-<dataflow id="245" from="StgValue_143" to="specinterface_ln0" fromId="143" toId="15">
+<dataflow id="240" from="_ssdm_op_Fence" to="fence_ln112" fromId="239" toId="23">
 </dataflow>
-<dataflow id="246" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="15">
+<dataflow id="241" from="idx_stream" to="fence_ln112" fromId="57" toId="23">
 </dataflow>
-<dataflow id="247" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="15">
+<dataflow id="242" from="StgValue_111" to="fence_ln112" fromId="111" toId="23">
 </dataflow>
-<dataflow id="248" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="15">
+<dataflow id="243" from="out_d_01_V_data_V" to="fence_ln112" fromId="58" toId="23">
 </dataflow>
-<dataflow id="249" from="_ssdm_op_SpecInterface" to="specinterface_ln0" fromId="122" toId="16">
+<dataflow id="244" from="out_d_01_V_keep_V" to="fence_ln112" fromId="59" toId="23">
 </dataflow>
-<dataflow id="250" from="in_d_03_V_data_V" to="specinterface_ln0" fromId="74" toId="16">
+<dataflow id="245" from="out_d_01_V_strb_V" to="fence_ln112" fromId="60" toId="23">
 </dataflow>
-<dataflow id="251" from="in_d_03_V_keep_V" to="specinterface_ln0" fromId="75" toId="16">
+<dataflow id="246" from="out_d_01_V_last_V" to="fence_ln112" fromId="61" toId="23">
 </dataflow>
-<dataflow id="252" from="in_d_03_V_strb_V" to="specinterface_ln0" fromId="76" toId="16">
+<dataflow id="247" from="in_d_01_V_data_V" to="fence_ln112" fromId="62" toId="23">
 </dataflow>
-<dataflow id="253" from="in_d_03_V_last_V" to="specinterface_ln0" fromId="77" toId="16">
+<dataflow id="248" from="in_d_01_V_keep_V" to="fence_ln112" fromId="63" toId="23">
 </dataflow>
-<dataflow id="254" from="empty_16" to="specinterface_ln0" fromId="180" toId="16">
+<dataflow id="249" from="in_d_01_V_strb_V" to="fence_ln112" fromId="64" toId="23">
 </dataflow>
-<dataflow id="255" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="16">
+<dataflow id="250" from="in_d_01_V_last_V" to="fence_ln112" fromId="65" toId="23">
 </dataflow>
-<dataflow id="256" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="16">
+<dataflow id="251" from="doppler_mask_stream" to="fence_ln112" fromId="66" toId="23">
 </dataflow>
-<dataflow id="257" from="empty_14" to="specinterface_ln0" fromId="184" toId="16">
+<dataflow id="252" from="StgValue_95" to="fence_ln112" fromId="95" toId="23">
 </dataflow>
-<dataflow id="258" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="16">
+<dataflow id="254" from="doppler_Pipeline_VITIS_LOOP_112_2_VITIS_LOOP_118_3" to="call_ln112" fromId="253" toId="24">
 </dataflow>
-<dataflow id="259" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="16">
+<dataflow id="255" from="tmp_1" to="call_ln112" fromId="22" toId="24">
 </dataflow>
-<dataflow id="260" from="empty_43" to="specinterface_ln0" fromId="130" toId="16">
+<dataflow id="256" from="window" to="call_ln112" fromId="14" toId="24">
 </dataflow>
-<dataflow id="261" from="empty_43" to="specinterface_ln0" fromId="130" toId="16">
+<dataflow id="257" from="mm_read" to="call_ln112" fromId="13" toId="24">
 </dataflow>
-<dataflow id="262" from="empty_43" to="specinterface_ln0" fromId="130" toId="16">
+<dataflow id="258" from="gmem" to="call_ln112" fromId="55" toId="24">
 </dataflow>
-<dataflow id="263" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="16">
+<dataflow id="260" from="StgValue_259" to="muxLogicFIFOData_to_write_ln140" fromId="259" toId="25">
 </dataflow>
-<dataflow id="264" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="16">
+<dataflow id="262" from="_ssdm_op_Write.ap_fifo.volatile.i64P0A" to="write_ln140" fromId="261" toId="26">
 </dataflow>
-<dataflow id="265" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="16">
+<dataflow id="263" from="doppler_mask_stream" to="write_ln140" fromId="66" toId="26">
 </dataflow>
-<dataflow id="266" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="16">
+<dataflow id="264" from="StgValue_259" to="write_ln140" fromId="259" toId="26">
 </dataflow>
-<dataflow id="267" from="empty_43" to="specinterface_ln0" fromId="130" toId="16">
+<dataflow id="266" from="_ssdm_op_PartSelect.i16.i32.i32.i32" to="a_seq" fromId="265" toId="28">
 </dataflow>
-<dataflow id="268" from="empty_43" to="specinterface_ln0" fromId="130" toId="16">
+<dataflow id="267" from="idx_stream_read" to="a_seq" fromId="17" toId="28">
 </dataflow>
-<dataflow id="269" from="StgValue_143" to="specinterface_ln0" fromId="143" toId="16">
+<dataflow id="268" from="StgValue_132" to="a_seq" fromId="132" toId="28">
 </dataflow>
-<dataflow id="270" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="16">
+<dataflow id="270" from="StgValue_269" to="a_seq" fromId="269" toId="28">
 </dataflow>
-<dataflow id="271" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="16">
+<dataflow id="272" from="_ssdm_op_SpecLoopName" to="specloopname_ln106" fromId="271" toId="29">
 </dataflow>
-<dataflow id="272" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="16">
+<dataflow id="274" from="empty_34" to="specloopname_ln106" fromId="273" toId="29">
 </dataflow>
-<dataflow id="273" from="_ssdm_op_SpecInterface" to="specinterface_ln0" fromId="122" toId="17">
+<dataflow id="275" from="doppler_Pipeline_VITIS_LOOP_112_2_VITIS_LOOP_118_3" to="call_ln112" fromId="253" toId="30">
 </dataflow>
-<dataflow id="274" from="doppler_mask_stream" to="specinterface_ln0" fromId="78" toId="17">
+<dataflow id="276" from="tmp_1" to="call_ln112" fromId="22" toId="30">
 </dataflow>
-<dataflow id="275" from="empty_20" to="specinterface_ln0" fromId="125" toId="17">
+<dataflow id="277" from="window" to="call_ln112" fromId="14" toId="30">
 </dataflow>
-<dataflow id="276" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="17">
+<dataflow id="278" from="mm_read" to="call_ln112" fromId="13" toId="30">
 </dataflow>
-<dataflow id="277" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="17">
+<dataflow id="279" from="gmem" to="call_ln112" fromId="55" toId="30">
 </dataflow>
-<dataflow id="278" from="empty_43" to="specinterface_ln0" fromId="130" toId="17">
-</dataflow>
-<dataflow id="279" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="17">
-</dataflow>
-<dataflow id="280" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="17">
-</dataflow>
-<dataflow id="281" from="empty_43" to="specinterface_ln0" fromId="130" toId="17">
-</dataflow>
-<dataflow id="282" from="empty_43" to="specinterface_ln0" fromId="130" toId="17">
-</dataflow>
-<dataflow id="283" from="empty_43" to="specinterface_ln0" fromId="130" toId="17">
-</dataflow>
-<dataflow id="284" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="17">
-</dataflow>
-<dataflow id="285" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="17">
-</dataflow>
-<dataflow id="286" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="17">
-</dataflow>
-<dataflow id="287" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="17">
-</dataflow>
-<dataflow id="288" from="empty_43" to="specinterface_ln0" fromId="130" toId="17">
-</dataflow>
-<dataflow id="289" from="empty_43" to="specinterface_ln0" fromId="130" toId="17">
-</dataflow>
-<dataflow id="290" from="StgValue_143" to="specinterface_ln0" fromId="143" toId="17">
-</dataflow>
-<dataflow id="291" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="17">
-</dataflow>
-<dataflow id="292" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="17">
-</dataflow>
-<dataflow id="293" from="StgValue_127" to="specinterface_ln0" fromId="127" toId="17">
-</dataflow>
-<dataflow id="295" from="_ssdm_op_Read.ap_auto.i64" to="mm_read" fromId="294" toId="18">
-</dataflow>
-<dataflow id="296" from="mm" to="mm_read" fromId="60" toId="18">
-</dataflow>
-<dataflow id="298" from="StgValue_297" to="window" fromId="297" toId="19">
-</dataflow>
-<dataflow id="300" from="_ssdm_op_Read.ap_fifo.volatile.i32P0A" to="idx_stream_read" fromId="299" toId="21">
-</dataflow>
-<dataflow id="301" from="idx_stream" to="idx_stream_read" fromId="61" toId="21">
-</dataflow>
-<dataflow id="302" from="idx_stream_read" to="a_index" fromId="21" toId="22">
-</dataflow>
-<dataflow id="303" from="a_index" to="icmp_ln93" fromId="22" toId="23">
-</dataflow>
-<dataflow id="305" from="StgValue_304" to="icmp_ln93" fromId="304" toId="23">
-</dataflow>
-<dataflow id="306" from="icmp_ln93" to="br_ln93" fromId="23" toId="24">
-</dataflow>
-<dataflow id="308" from="_ssdm_op_PartSelect.i16.i32.i32.i32" to="a_seq" fromId="307" toId="25">
-</dataflow>
-<dataflow id="309" from="idx_stream_read" to="a_seq" fromId="21" toId="25">
-</dataflow>
-<dataflow id="310" from="StgValue_163" to="a_seq" fromId="163" toId="25">
-</dataflow>
-<dataflow id="312" from="StgValue_311" to="a_seq" fromId="311" toId="25">
-</dataflow>
-<dataflow id="314" from="_ssdm_op_PartSelect.i13.i32.i32.i32" to="tmp" fromId="313" toId="26">
-</dataflow>
-<dataflow id="315" from="idx_stream_read" to="tmp" fromId="21" toId="26">
-</dataflow>
-<dataflow id="316" from="StgValue_163" to="tmp" fromId="163" toId="26">
-</dataflow>
-<dataflow id="318" from="StgValue_317" to="tmp" fromId="317" toId="26">
-</dataflow>
-<dataflow id="320" from="_ssdm_op_BitConcatenate.i32.i13.i3.i16" to="tmp_1" fromId="319" toId="27">
-</dataflow>
-<dataflow id="321" from="tmp" to="tmp_1" fromId="26" toId="27">
-</dataflow>
-<dataflow id="323" from="StgValue_322" to="tmp_1" fromId="322" toId="27">
-</dataflow>
-<dataflow id="324" from="a_index" to="tmp_1" fromId="22" toId="27">
-</dataflow>
-<dataflow id="326" from="_ssdm_op_Fence" to="fence_ln97" fromId="325" toId="28">
-</dataflow>
-<dataflow id="327" from="idx_stream" to="fence_ln97" fromId="61" toId="28">
-</dataflow>
-<dataflow id="328" from="StgValue_143" to="fence_ln97" fromId="143" toId="28">
-</dataflow>
-<dataflow id="329" from="out_d_02_V_data_V" to="fence_ln97" fromId="62" toId="28">
-</dataflow>
-<dataflow id="330" from="out_d_02_V_keep_V" to="fence_ln97" fromId="63" toId="28">
-</dataflow>
-<dataflow id="331" from="out_d_02_V_strb_V" to="fence_ln97" fromId="64" toId="28">
-</dataflow>
-<dataflow id="332" from="out_d_02_V_last_V" to="fence_ln97" fromId="65" toId="28">
-</dataflow>
-<dataflow id="333" from="out_d_03_V_data_V" to="fence_ln97" fromId="66" toId="28">
-</dataflow>
-<dataflow id="334" from="out_d_03_V_keep_V" to="fence_ln97" fromId="67" toId="28">
-</dataflow>
-<dataflow id="335" from="out_d_03_V_strb_V" to="fence_ln97" fromId="68" toId="28">
-</dataflow>
-<dataflow id="336" from="out_d_03_V_last_V" to="fence_ln97" fromId="69" toId="28">
-</dataflow>
-<dataflow id="337" from="in_d_02_V_data_V" to="fence_ln97" fromId="70" toId="28">
-</dataflow>
-<dataflow id="338" from="in_d_02_V_keep_V" to="fence_ln97" fromId="71" toId="28">
-</dataflow>
-<dataflow id="339" from="in_d_02_V_strb_V" to="fence_ln97" fromId="72" toId="28">
-</dataflow>
-<dataflow id="340" from="in_d_02_V_last_V" to="fence_ln97" fromId="73" toId="28">
-</dataflow>
-<dataflow id="341" from="in_d_03_V_data_V" to="fence_ln97" fromId="74" toId="28">
-</dataflow>
-<dataflow id="342" from="in_d_03_V_keep_V" to="fence_ln97" fromId="75" toId="28">
-</dataflow>
-<dataflow id="343" from="in_d_03_V_strb_V" to="fence_ln97" fromId="76" toId="28">
-</dataflow>
-<dataflow id="344" from="in_d_03_V_last_V" to="fence_ln97" fromId="77" toId="28">
-</dataflow>
-<dataflow id="345" from="doppler_mask_stream" to="fence_ln97" fromId="78" toId="28">
-</dataflow>
-<dataflow id="346" from="StgValue_127" to="fence_ln97" fromId="127" toId="28">
-</dataflow>
-<dataflow id="348" from="doppler_Pipeline_VITIS_LOOP_97_2_VITIS_LOOP_103_3" to="call_ln97" fromId="347" toId="29">
-</dataflow>
-<dataflow id="349" from="window" to="call_ln97" fromId="19" toId="29">
-</dataflow>
-<dataflow id="350" from="tmp_1" to="call_ln97" fromId="27" toId="29">
-</dataflow>
-<dataflow id="351" from="mm_read" to="call_ln97" fromId="18" toId="29">
-</dataflow>
-<dataflow id="352" from="gmem" to="call_ln97" fromId="59" toId="29">
-</dataflow>
-<dataflow id="354" from="_ssdm_op_SpecLoopName" to="specloopname_ln91" fromId="353" toId="30">
-</dataflow>
-<dataflow id="356" from="empty_39" to="specloopname_ln91" fromId="355" toId="30">
-</dataflow>
-<dataflow id="357" from="doppler_Pipeline_VITIS_LOOP_97_2_VITIS_LOOP_103_3" to="call_ln97" fromId="347" toId="31">
-</dataflow>
-<dataflow id="358" from="window" to="call_ln97" fromId="19" toId="31">
-</dataflow>
-<dataflow id="359" from="tmp_1" to="call_ln97" fromId="27" toId="31">
-</dataflow>
-<dataflow id="360" from="mm_read" to="call_ln97" fromId="18" toId="31">
-</dataflow>
-<dataflow id="361" from="gmem" to="call_ln97" fromId="59" toId="31">
-</dataflow>
-<dataflow id="362" from="b_1" to="b" fromId="35" toId="33">
+<dataflow id="280" from="b_1" to="b" fromId="33" toId="32">
 <BackEdge/>
 <condition id="-1">
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 </dataflow>
-<dataflow id="363" from="br_ln113" to="b" fromId="47" toId="33">
+<dataflow id="281" from="br_ln129" to="b" fromId="46" toId="32">
 <BackEdge/>
 </dataflow>
-<dataflow id="365" from="StgValue_364" to="b" fromId="364" toId="33">
+<dataflow id="283" from="StgValue_282" to="b" fromId="282" toId="32">
 <condition id="-1">
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 </dataflow>
-<dataflow id="366" from="br_ln113" to="b" fromId="32" toId="33">
+<dataflow id="284" from="br_ln129" to="b" fromId="31" toId="32">
 </dataflow>
-<dataflow id="367" from="b" to="icmp_ln113" fromId="33" toId="34">
+<dataflow id="285" from="b" to="b_1" fromId="32" toId="33">
 </dataflow>
-<dataflow id="369" from="StgValue_368" to="icmp_ln113" fromId="368" toId="34">
+<dataflow id="287" from="StgValue_286" to="b_1" fromId="286" toId="33">
 </dataflow>
-<dataflow id="370" from="b" to="b_1" fromId="33" toId="35">
+<dataflow id="288" from="b" to="icmp_ln129" fromId="32" toId="34">
 </dataflow>
-<dataflow id="372" from="StgValue_371" to="b_1" fromId="371" toId="35">
+<dataflow id="290" from="StgValue_289" to="icmp_ln129" fromId="289" toId="34">
 </dataflow>
-<dataflow id="373" from="icmp_ln113" to="br_ln113" fromId="34" toId="36">
+<dataflow id="291" from="icmp_ln129" to="br_ln129" fromId="34" toId="35">
 </dataflow>
-<dataflow id="374" from="b" to="trunc_ln113" fromId="33" toId="37">
+<dataflow id="292" from="b" to="trunc_ln129" fromId="32" toId="36">
 </dataflow>
-<dataflow id="376" from="doppler_forward_one" to="call_ln114" fromId="375" toId="38">
+<dataflow id="294" from="doppler_forward_one" to="call_ln130" fromId="293" toId="37">
 </dataflow>
-<dataflow id="377" from="window" to="call_ln114" fromId="19" toId="38">
+<dataflow id="295" from="window" to="call_ln130" fromId="14" toId="37">
 </dataflow>
-<dataflow id="378" from="trunc_ln113" to="call_ln114" fromId="37" toId="38">
+<dataflow id="296" from="trunc_ln129" to="call_ln130" fromId="36" toId="37">
 </dataflow>
-<dataflow id="379" from="out_d_02_V_data_V" to="call_ln114" fromId="62" toId="38">
+<dataflow id="297" from="out_d_01_V_data_V" to="call_ln130" fromId="58" toId="37">
 </dataflow>
-<dataflow id="380" from="out_d_02_V_keep_V" to="call_ln114" fromId="63" toId="38">
+<dataflow id="298" from="out_d_01_V_keep_V" to="call_ln130" fromId="59" toId="37">
 </dataflow>
-<dataflow id="381" from="out_d_02_V_strb_V" to="call_ln114" fromId="64" toId="38">
+<dataflow id="299" from="out_d_01_V_strb_V" to="call_ln130" fromId="60" toId="37">
 </dataflow>
-<dataflow id="382" from="out_d_02_V_last_V" to="call_ln114" fromId="65" toId="38">
+<dataflow id="300" from="out_d_01_V_last_V" to="call_ln130" fromId="61" toId="37">
 </dataflow>
-<dataflow id="383" from="out_d_03_V_data_V" to="call_ln114" fromId="66" toId="38">
+<dataflow id="301" from="hamming_window_256_real" to="call_ln130" fromId="67" toId="37">
 </dataflow>
-<dataflow id="384" from="out_d_03_V_keep_V" to="call_ln114" fromId="67" toId="38">
+<dataflow id="302" from="trunc_ln129" to="zext_ln132" fromId="36" toId="38">
 </dataflow>
-<dataflow id="385" from="out_d_03_V_strb_V" to="call_ln114" fromId="68" toId="38">
+<dataflow id="303" from="a_index" to="add_ln132" fromId="18" toId="39">
 </dataflow>
-<dataflow id="386" from="out_d_03_V_last_V" to="call_ln114" fromId="69" toId="38">
+<dataflow id="304" from="zext_ln132" to="add_ln132" fromId="38" toId="39">
 </dataflow>
-<dataflow id="387" from="hamming_window_256_real" to="call_ln114" fromId="79" toId="38">
+<dataflow id="306" from="aie_consume_doppler" to="call_ln131" fromId="305" toId="40">
 </dataflow>
-<dataflow id="388" from="trunc_ln113" to="zext_ln116" fromId="37" toId="39">
+<dataflow id="307" from="in_d_01_V_data_V" to="call_ln131" fromId="62" toId="40">
 </dataflow>
-<dataflow id="389" from="a_index" to="add_ln116" fromId="22" toId="40">
+<dataflow id="308" from="in_d_01_V_keep_V" to="call_ln131" fromId="63" toId="40">
 </dataflow>
-<dataflow id="390" from="zext_ln116" to="add_ln116" fromId="39" toId="40">
+<dataflow id="309" from="in_d_01_V_strb_V" to="call_ln131" fromId="64" toId="40">
 </dataflow>
-<dataflow id="392" from="aie_consume_doppler" to="call_ln115" fromId="391" toId="41">
+<dataflow id="310" from="in_d_01_V_last_V" to="call_ln131" fromId="65" toId="40">
 </dataflow>
-<dataflow id="393" from="in_d_02_V_data_V" to="call_ln115" fromId="70" toId="41">
+<dataflow id="311" from="doppler_mask_stream" to="call_ln131" fromId="66" toId="40">
 </dataflow>
-<dataflow id="394" from="in_d_02_V_keep_V" to="call_ln115" fromId="71" toId="41">
+<dataflow id="312" from="gmem" to="call_ln131" fromId="55" toId="40">
 </dataflow>
-<dataflow id="395" from="in_d_02_V_strb_V" to="call_ln115" fromId="72" toId="41">
+<dataflow id="313" from="mm_read" to="call_ln131" fromId="13" toId="40">
 </dataflow>
-<dataflow id="396" from="in_d_02_V_last_V" to="call_ln115" fromId="73" toId="41">
+<dataflow id="314" from="a_seq" to="call_ln131" fromId="28" toId="40">
 </dataflow>
-<dataflow id="397" from="in_d_03_V_data_V" to="call_ln115" fromId="74" toId="41">
+<dataflow id="315" from="add_ln132" to="call_ln131" fromId="39" toId="40">
 </dataflow>
-<dataflow id="398" from="in_d_03_V_keep_V" to="call_ln115" fromId="75" toId="41">
+<dataflow id="317" from="_ssdm_op_SpecLoopTripCount" to="speclooptripcount_ln129" fromId="316" toId="42">
 </dataflow>
-<dataflow id="399" from="in_d_03_V_strb_V" to="call_ln115" fromId="76" toId="41">
+<dataflow id="319" from="StgValue_318" to="speclooptripcount_ln129" fromId="318" toId="42">
 </dataflow>
-<dataflow id="400" from="in_d_03_V_last_V" to="call_ln115" fromId="77" toId="41">
+<dataflow id="320" from="StgValue_318" to="speclooptripcount_ln129" fromId="318" toId="42">
 </dataflow>
-<dataflow id="401" from="doppler_mask_stream" to="call_ln115" fromId="78" toId="41">
+<dataflow id="321" from="StgValue_318" to="speclooptripcount_ln129" fromId="318" toId="42">
 </dataflow>
-<dataflow id="402" from="gmem" to="call_ln115" fromId="59" toId="41">
+<dataflow id="322" from="_ssdm_op_SpecLoopName" to="specloopname_ln129" fromId="271" toId="43">
 </dataflow>
-<dataflow id="403" from="mm_read" to="call_ln115" fromId="18" toId="41">
+<dataflow id="324" from="empty_33" to="specloopname_ln129" fromId="323" toId="43">
 </dataflow>
-<dataflow id="404" from="a_seq" to="call_ln115" fromId="25" toId="41">
+<dataflow id="325" from="doppler_forward_one" to="call_ln130" fromId="293" toId="44">
 </dataflow>
-<dataflow id="405" from="add_ln116" to="call_ln115" fromId="40" toId="41">
+<dataflow id="326" from="window" to="call_ln130" fromId="14" toId="44">
 </dataflow>
-<dataflow id="407" from="_ssdm_op_SpecLoopTripCount" to="speclooptripcount_ln113" fromId="406" toId="43">
+<dataflow id="327" from="trunc_ln129" to="call_ln130" fromId="36" toId="44">
 </dataflow>
-<dataflow id="409" from="StgValue_408" to="speclooptripcount_ln113" fromId="408" toId="43">
+<dataflow id="328" from="out_d_01_V_data_V" to="call_ln130" fromId="58" toId="44">
 </dataflow>
-<dataflow id="410" from="StgValue_408" to="speclooptripcount_ln113" fromId="408" toId="43">
+<dataflow id="329" from="out_d_01_V_keep_V" to="call_ln130" fromId="59" toId="44">
 </dataflow>
-<dataflow id="411" from="StgValue_408" to="speclooptripcount_ln113" fromId="408" toId="43">
+<dataflow id="330" from="out_d_01_V_strb_V" to="call_ln130" fromId="60" toId="44">
 </dataflow>
-<dataflow id="412" from="_ssdm_op_SpecLoopName" to="specloopname_ln113" fromId="353" toId="44">
+<dataflow id="331" from="out_d_01_V_last_V" to="call_ln130" fromId="61" toId="44">
 </dataflow>
-<dataflow id="414" from="empty_38" to="specloopname_ln113" fromId="413" toId="44">
+<dataflow id="332" from="hamming_window_256_real" to="call_ln130" fromId="67" toId="44">
 </dataflow>
-<dataflow id="415" from="doppler_forward_one" to="call_ln114" fromId="375" toId="45">
+<dataflow id="333" from="aie_consume_doppler" to="call_ln131" fromId="305" toId="45">
 </dataflow>
-<dataflow id="416" from="window" to="call_ln114" fromId="19" toId="45">
+<dataflow id="334" from="in_d_01_V_data_V" to="call_ln131" fromId="62" toId="45">
 </dataflow>
-<dataflow id="417" from="trunc_ln113" to="call_ln114" fromId="37" toId="45">
+<dataflow id="335" from="in_d_01_V_keep_V" to="call_ln131" fromId="63" toId="45">
 </dataflow>
-<dataflow id="418" from="out_d_02_V_data_V" to="call_ln114" fromId="62" toId="45">
+<dataflow id="336" from="in_d_01_V_strb_V" to="call_ln131" fromId="64" toId="45">
 </dataflow>
-<dataflow id="419" from="out_d_02_V_keep_V" to="call_ln114" fromId="63" toId="45">
+<dataflow id="337" from="in_d_01_V_last_V" to="call_ln131" fromId="65" toId="45">
 </dataflow>
-<dataflow id="420" from="out_d_02_V_strb_V" to="call_ln114" fromId="64" toId="45">
+<dataflow id="338" from="doppler_mask_stream" to="call_ln131" fromId="66" toId="45">
 </dataflow>
-<dataflow id="421" from="out_d_02_V_last_V" to="call_ln114" fromId="65" toId="45">
+<dataflow id="339" from="gmem" to="call_ln131" fromId="55" toId="45">
 </dataflow>
-<dataflow id="422" from="out_d_03_V_data_V" to="call_ln114" fromId="66" toId="45">
+<dataflow id="340" from="mm_read" to="call_ln131" fromId="13" toId="45">
 </dataflow>
-<dataflow id="423" from="out_d_03_V_keep_V" to="call_ln114" fromId="67" toId="45">
+<dataflow id="341" from="a_seq" to="call_ln131" fromId="28" toId="45">
 </dataflow>
-<dataflow id="424" from="out_d_03_V_strb_V" to="call_ln114" fromId="68" toId="45">
+<dataflow id="342" from="add_ln132" to="call_ln131" fromId="39" toId="45">
 </dataflow>
-<dataflow id="425" from="out_d_03_V_last_V" to="call_ln114" fromId="69" toId="45">
+<dataflow id="343" from="icmp_ln108" to="StgValue_2" fromId="19" toId="2">
 </dataflow>
-<dataflow id="426" from="hamming_window_256_real" to="call_ln114" fromId="79" toId="45">
-</dataflow>
-<dataflow id="427" from="aie_consume_doppler" to="call_ln115" fromId="391" toId="46">
-</dataflow>
-<dataflow id="428" from="in_d_02_V_data_V" to="call_ln115" fromId="70" toId="46">
-</dataflow>
-<dataflow id="429" from="in_d_02_V_keep_V" to="call_ln115" fromId="71" toId="46">
-</dataflow>
-<dataflow id="430" from="in_d_02_V_strb_V" to="call_ln115" fromId="72" toId="46">
-</dataflow>
-<dataflow id="431" from="in_d_02_V_last_V" to="call_ln115" fromId="73" toId="46">
-</dataflow>
-<dataflow id="432" from="in_d_03_V_data_V" to="call_ln115" fromId="74" toId="46">
-</dataflow>
-<dataflow id="433" from="in_d_03_V_keep_V" to="call_ln115" fromId="75" toId="46">
-</dataflow>
-<dataflow id="434" from="in_d_03_V_strb_V" to="call_ln115" fromId="76" toId="46">
-</dataflow>
-<dataflow id="435" from="in_d_03_V_last_V" to="call_ln115" fromId="77" toId="46">
-</dataflow>
-<dataflow id="436" from="doppler_mask_stream" to="call_ln115" fromId="78" toId="46">
-</dataflow>
-<dataflow id="437" from="gmem" to="call_ln115" fromId="59" toId="46">
-</dataflow>
-<dataflow id="438" from="mm_read" to="call_ln115" fromId="18" toId="46">
-</dataflow>
-<dataflow id="439" from="a_seq" to="call_ln115" fromId="25" toId="46">
-</dataflow>
-<dataflow id="440" from="add_ln116" to="call_ln115" fromId="40" toId="46">
-</dataflow>
-<dataflow id="442" from="_ssdm_op_Write.ap_fifo.volatile.i64P0A" to="write_ln124" fromId="441" toId="48">
-</dataflow>
-<dataflow id="443" from="doppler_mask_stream" to="write_ln124" fromId="78" toId="48">
-</dataflow>
-<dataflow id="445" from="StgValue_444" to="write_ln124" fromId="444" toId="48">
-</dataflow>
-<dataflow id="446" from="icmp_ln93" to="StgValue_2" fromId="23" toId="2">
-</dataflow>
-<dataflow id="447" from="icmp_ln113" to="StgValue_4" fromId="34" toId="4">
+<dataflow id="344" from="icmp_ln129" to="StgValue_4" fromId="34" toId="4">
 </dataflow>
 </dataflows>
 

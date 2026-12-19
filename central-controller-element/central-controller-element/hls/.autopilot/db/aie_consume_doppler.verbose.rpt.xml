@@ -1,13 +1,13 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'aie_consume_doppler'" level="0">
-<item name = "Date">Sat Nov 14 14:52:50 2026
+<item name = "Date">Sat Dec  5 12:38:25 2026
 </item>
 <item name = "Version">2026.1 (Build 6493734 on Jun 16 2026)</item>
 <item name = "Project">central-controller-element</item>
-<item name = "Solution">hls</item>
-<item name = "Product family">azynq</item>
-<item name = "Target device">xa7z030-fbg484-1I</item>
+<item name = "Solution">hls (Vitis Kernel Flow Target)</item>
+<item name = "Product family">versalaiedge</item>
+<item name = "Target device">xcve2802-vsvh1760-2MP-e-S</item>
 </section>
 
 <section name = "Performance Estimates" level="0">
@@ -15,7 +15,7 @@
 <section name = "" level="1">
 <item name = "Summary"><table name="" hasTotal="0">
 <keys size="4">Clock, Target, Estimated, Uncertainty</keys>
-<column name="ap_clk">8.00 ns, 7.026 ns, 2.16 ns</column>
+<column name="ap_clk">8.00 ns, 5.453 ns, 2.16 ns</column>
 </table>
 </item>
 </section>
@@ -24,22 +24,22 @@
 <section name = "" level="1">
 <item name = "Summary"><table name="" hasTotal="0">
 <keys size="8">, min, max, min, max, min, max, Type</keys>
-<column name="">1665, 1858, 13.320 us, 14.864 us, 1665, 1858, no</column>
+<column name="">1573, 1702, 12.584 us, 13.616 us, 1573, 1702, no</column>
 </table>
 </item>
 <item name = "Detail">
 <section name = "" level="1">
 <item name = "Instance"><table name="" hasTotal="0">
 <keys size="9">Instance, Module, min, max, min, max, min, max, Type</keys>
-<column name="grp_aie_consume_doppler_Pipeline_1_fu_239">aie_consume_doppler_Pipeline_1, 66, 66, 0.528 us, 0.528 us, 0, 0, loop pipeline stp</column>
-<column name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_188_1_fu_245">aie_consume_doppler_Pipeline_VITIS_LOOP_188_1, 130, 130, 1.040 us, 1.040 us, 0, 0, loop pipeline stp</column>
-<column name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_199_2_fu_269">aie_consume_doppler_Pipeline_VITIS_LOOP_199_2, 261, 261, 2.088 us, 2.088 us, 0, 0, loop pipeline stp</column>
-<column name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_235_3_fu_277">aie_consume_doppler_Pipeline_VITIS_LOOP_235_3, 60, 60, 0.480 us, 0.480 us, 0, 0, loop pipeline stp</column>
-<column name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_245_4_fu_283">aie_consume_doppler_Pipeline_VITIS_LOOP_245_4, 520, 520, 4.160 us, 4.160 us, 0, 0, loop pipeline stp</column>
-<column name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_256_5_fu_290">aie_consume_doppler_Pipeline_VITIS_LOOP_256_5, 4, 197, 32.000 ns, 1.576 us, 4, 197, no</column>
-<column name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_296_6_fu_296">aie_consume_doppler_Pipeline_VITIS_LOOP_296_6, 273, 273, 2.184 us, 2.184 us, 0, 0, loop pipeline stp</column>
-<column name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_327_9_fu_310">aie_consume_doppler_Pipeline_VITIS_LOOP_327_9, 259, 259, 2.072 us, 2.072 us, 0, 0, loop pipeline stp</column>
-<column name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_335_10_fu_316">aie_consume_doppler_Pipeline_VITIS_LOOP_335_10, 132, 132, 1.056 us, 1.056 us, 0, 0, loop pipeline stp</column>
+<column name="grp_aie_consume_doppler_Pipeline_1_fu_313">aie_consume_doppler_Pipeline_1, 66, 66, 0.528 us, 0.528 us, 0, 0, loop pipeline stp</column>
+<column name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_206_1_fu_319">aie_consume_doppler_Pipeline_VITIS_LOOP_206_1, 258, 258, 2.064 us, 2.064 us, 0, 0, loop pipeline stp</column>
+<column name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_213_2_fu_363">aie_consume_doppler_Pipeline_VITIS_LOOP_213_2, 259, 259, 2.072 us, 2.072 us, 0, 0, loop pipeline stp</column>
+<column name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_249_3_fu_392">aie_consume_doppler_Pipeline_VITIS_LOOP_249_3, 31, 31, 0.248 us, 0.248 us, 0, 0, loop pipeline stp</column>
+<column name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_259_4_fu_398">aie_consume_doppler_Pipeline_VITIS_LOOP_259_4, 515, 515, 4.120 us, 4.120 us, 0, 0, loop pipeline stp</column>
+<column name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_270_5_fu_412">aie_consume_doppler_Pipeline_VITIS_LOOP_270_5, 3, 132, 24.000 ns, 1.056 us, 3, 132, no</column>
+<column name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_310_6_fu_418">aie_consume_doppler_Pipeline_VITIS_LOOP_310_6, 94, 94, 0.752 us, 0.752 us, 0, 0, loop pipeline stp</column>
+<column name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_341_9_fu_453">aie_consume_doppler_Pipeline_VITIS_LOOP_341_9, 258, 258, 2.064 us, 2.064 us, 0, 0, loop pipeline stp</column>
+<column name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_349_10_fu_466">aie_consume_doppler_Pipeline_VITIS_LOOP_349_10, 131, 131, 1.048 us, 1.048 us, 0, 0, loop pipeline stp</column>
 </table>
 </item>
 <item name = "Loop"><table name="" hasTotal="0">
@@ -56,31 +56,31 @@
 <item name = "Summary"><table name="" hasTotal="1">
 <keys size="6">Name, BRAM_18K, DSP, FF, LUT, URAM</keys>
 <column name="DSP">-, -, -, -, -</column>
-<column name="Expression">-, -, 0, 119, -</column>
+<column name="Expression">-, -, 0, 79, -</column>
 <column name="FIFO">-, -, -, -, -</column>
-<column name="Instance">-, 10, 1952, 2486, -</column>
-<column name="Memory">8, -, 0, 0, 0</column>
-<column name="Multiplexer">-, -, 0, 557, -</column>
-<column name="Register">-, -, 219, -, -</column>
-<specialColumn name="Available">530, 400, 157200, 78600, 0</specialColumn>
-<specialColumn name="Utilization (%)">1, 2, 1, 4, 0</specialColumn>
+<column name="Instance">-, 10, 906, 1938, -</column>
+<column name="Memory">2, -, 1056, 569, 0</column>
+<column name="Multiplexer">-, -, 0, 569, -</column>
+<column name="Register">-, -, 146, -, -</column>
+<specialColumn name="Available">1200, 1312, 1041408, 520704, 264</specialColumn>
+<specialColumn name="Utilization (%)">~0, ~0, ~0, ~0, 0</specialColumn>
 </table>
 </item>
 <item name = "Detail">
 <section name = "" level="1">
 <item name = "Instance"><table name="" hasTotal="1">
 <keys size="7">Instance, Module, BRAM_18K, DSP, FF, LUT, URAM</keys>
-<column name="grp_aie_consume_doppler_Pipeline_1_fu_239">aie_consume_doppler_Pipeline_1, 0, 0, 17, 67, 0</column>
-<column name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_188_1_fu_245">aie_consume_doppler_Pipeline_VITIS_LOOP_188_1, 0, 0, 23, 76, 0</column>
-<column name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_199_2_fu_269">aie_consume_doppler_Pipeline_VITIS_LOOP_199_2, 0, 2, 324, 318, 0</column>
-<column name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_235_3_fu_277">aie_consume_doppler_Pipeline_VITIS_LOOP_235_3, 0, 0, 137, 269, 0</column>
-<column name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_245_4_fu_283">aie_consume_doppler_Pipeline_VITIS_LOOP_245_4, 0, 4, 432, 380, 0</column>
-<column name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_256_5_fu_290">aie_consume_doppler_Pipeline_VITIS_LOOP_256_5, 0, 0, 93, 194, 0</column>
-<column name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_296_6_fu_296">aie_consume_doppler_Pipeline_VITIS_LOOP_296_6, 0, 0, 689, 1026, 0</column>
-<column name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_327_9_fu_310">aie_consume_doppler_Pipeline_VITIS_LOOP_327_9, 0, 0, 62, 77, 0</column>
-<column name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_335_10_fu_316">aie_consume_doppler_Pipeline_VITIS_LOOP_335_10, 0, 0, 77, 79, 0</column>
-<column name="mul_31ns_7ns_38_5_1_U156">mul_31ns_7ns_38_5_1, 0, 2, 47, 0, 0</column>
-<column name="mul_38ns_11ns_48_5_1_U157">mul_38ns_11ns_48_5_1, 0, 2, 51, 0, 0</column>
+<column name="grp_aie_consume_doppler_Pipeline_1_fu_313">aie_consume_doppler_Pipeline_1, 0, 0, 9, 28, 0</column>
+<column name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_206_1_fu_319">aie_consume_doppler_Pipeline_VITIS_LOOP_206_1, 0, 0, 20, 52, 0</column>
+<column name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_213_2_fu_363">aie_consume_doppler_Pipeline_VITIS_LOOP_213_2, 0, 2, 205, 343, 0</column>
+<column name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_249_3_fu_392">aie_consume_doppler_Pipeline_VITIS_LOOP_249_3, 0, 0, 102, 192, 0</column>
+<column name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_259_4_fu_398">aie_consume_doppler_Pipeline_VITIS_LOOP_259_4, 0, 4, 193, 405, 0</column>
+<column name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_270_5_fu_412">aie_consume_doppler_Pipeline_VITIS_LOOP_270_5, 0, 0, 60, 112, 0</column>
+<column name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_310_6_fu_418">aie_consume_doppler_Pipeline_VITIS_LOOP_310_6, 0, 0, 239, 616, 0</column>
+<column name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_341_9_fu_453">aie_consume_doppler_Pipeline_VITIS_LOOP_341_9, 0, 0, 21, 156, 0</column>
+<column name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_349_10_fu_466">aie_consume_doppler_Pipeline_VITIS_LOOP_349_10, 0, 0, 11, 34, 0</column>
+<column name="mul_31ns_7ns_38_5_1_U231">mul_31ns_7ns_38_5_1, 0, 2, 23, 0, 0</column>
+<column name="mul_38ns_11ns_48_5_1_U232">mul_38ns_11ns_48_5_1, 0, 2, 23, 0, 0</column>
 </table>
 </item>
 <item name = "DSP"><table name="" hasTotal="0">
@@ -90,10 +90,31 @@
 <item name = "Memory"><table name="" hasTotal="1">
 <keys size="10">Memory, Module, BRAM_18K, FF, LUT, URAM, Words, Bits, Banks, W*Bits*Banks</keys>
 <column name="dmask_U">aie_consume_doppler_dmask_RAM_AUTO_1R1W, 2, 0, 0, 0, 258, 32, 1, 8256</column>
-<column name="in_data_mag_U">aie_consume_doppler_in_data_mag_RAM_1WNR_AUTO_1R1W, 2, 0, 0, 0, 256, 32, 1, 8192</column>
-<column name="in_data_real_U">aie_consume_doppler_in_data_real_RAM_AUTO_1R1W, 1, 0, 0, 0, 256, 16, 1, 4096</column>
-<column name="in_data_imag_U">aie_consume_doppler_in_data_real_RAM_AUTO_1R1W, 1, 0, 0, 0, 256, 16, 1, 4096</column>
-<column name="histogram_U">aie_range_consume_mask_head_RAM_AUTO_1R1W, 2, 0, 0, 0, 64, 32, 1, 2048</column>
+<column name="histogram_U">aie_consume_doppler_histogram_RAM_AUTO_1R1W, 0, 32, 33, 0, 64, 32, 1, 2048</column>
+<column name="in_data_mag_U">aie_consume_doppler_in_data_mag_RAM_AUTO_1R1W, 0, 64, 33, 0, 32, 32, 1, 1024</column>
+<column name="in_data_mag_1_U">aie_consume_doppler_in_data_mag_RAM_AUTO_1R1W, 0, 64, 33, 0, 32, 32, 1, 1024</column>
+<column name="in_data_mag_2_U">aie_consume_doppler_in_data_mag_RAM_AUTO_1R1W, 0, 64, 33, 0, 32, 32, 1, 1024</column>
+<column name="in_data_mag_3_U">aie_consume_doppler_in_data_mag_RAM_AUTO_1R1W, 0, 64, 33, 0, 32, 32, 1, 1024</column>
+<column name="in_data_mag_4_U">aie_consume_doppler_in_data_mag_RAM_AUTO_1R1W, 0, 64, 33, 0, 32, 32, 1, 1024</column>
+<column name="in_data_mag_5_U">aie_consume_doppler_in_data_mag_RAM_AUTO_1R1W, 0, 64, 33, 0, 32, 32, 1, 1024</column>
+<column name="in_data_mag_6_U">aie_consume_doppler_in_data_mag_RAM_AUTO_1R1W, 0, 64, 33, 0, 32, 32, 1, 1024</column>
+<column name="in_data_mag_7_U">aie_consume_doppler_in_data_mag_RAM_AUTO_1R1W, 0, 64, 33, 0, 32, 32, 1, 1024</column>
+<column name="in_data_real_U">aie_consume_doppler_in_data_real_RAM_AUTO_1R1W, 0, 32, 17, 0, 32, 16, 1, 512</column>
+<column name="in_data_real_1_U">aie_consume_doppler_in_data_real_RAM_AUTO_1R1W, 0, 32, 17, 0, 32, 16, 1, 512</column>
+<column name="in_data_real_2_U">aie_consume_doppler_in_data_real_RAM_AUTO_1R1W, 0, 32, 17, 0, 32, 16, 1, 512</column>
+<column name="in_data_real_3_U">aie_consume_doppler_in_data_real_RAM_AUTO_1R1W, 0, 32, 17, 0, 32, 16, 1, 512</column>
+<column name="in_data_real_4_U">aie_consume_doppler_in_data_real_RAM_AUTO_1R1W, 0, 32, 17, 0, 32, 16, 1, 512</column>
+<column name="in_data_real_5_U">aie_consume_doppler_in_data_real_RAM_AUTO_1R1W, 0, 32, 17, 0, 32, 16, 1, 512</column>
+<column name="in_data_real_6_U">aie_consume_doppler_in_data_real_RAM_AUTO_1R1W, 0, 32, 17, 0, 32, 16, 1, 512</column>
+<column name="in_data_real_7_U">aie_consume_doppler_in_data_real_RAM_AUTO_1R1W, 0, 32, 17, 0, 32, 16, 1, 512</column>
+<column name="in_data_imag_U">aie_consume_doppler_in_data_real_RAM_AUTO_1R1W, 0, 32, 17, 0, 32, 16, 1, 512</column>
+<column name="in_data_imag_1_U">aie_consume_doppler_in_data_real_RAM_AUTO_1R1W, 0, 32, 17, 0, 32, 16, 1, 512</column>
+<column name="in_data_imag_2_U">aie_consume_doppler_in_data_real_RAM_AUTO_1R1W, 0, 32, 17, 0, 32, 16, 1, 512</column>
+<column name="in_data_imag_3_U">aie_consume_doppler_in_data_real_RAM_AUTO_1R1W, 0, 32, 17, 0, 32, 16, 1, 512</column>
+<column name="in_data_imag_4_U">aie_consume_doppler_in_data_real_RAM_AUTO_1R1W, 0, 32, 17, 0, 32, 16, 1, 512</column>
+<column name="in_data_imag_5_U">aie_consume_doppler_in_data_real_RAM_AUTO_1R1W, 0, 32, 17, 0, 32, 16, 1, 512</column>
+<column name="in_data_imag_6_U">aie_consume_doppler_in_data_real_RAM_AUTO_1R1W, 0, 32, 17, 0, 32, 16, 1, 512</column>
+<column name="in_data_imag_7_U">aie_consume_doppler_in_data_real_RAM_AUTO_1R1W, 0, 32, 17, 0, 32, 16, 1, 512</column>
 </table>
 </item>
 <item name = "FIFO"><table name="" hasTotal="1">
@@ -102,72 +123,147 @@
 </item>
 <item name = "Expression"><table name="" hasTotal="1">
 <keys size="7">Variable Name, Operation, DSP, FF, LUT, Bitwidth P0, Bitwidth P1</keys>
-<column name="icmp_ln226_fu_485_p2">icmp, 0, 0, 39, 32, 1</column>
-<column name="icmp_ln285_fu_552_p2">icmp, 0, 0, 13, 4, 1</column>
+<column name="icmp_ln240_fu_595_p2">icmp, 0, 0, 16, 32, 1</column>
+<column name="icmp_ln299_fu_687_p2">icmp, 0, 0, 2, 4, 1</column>
 <column name="ap_block_state2_on_subcall_done">or, 0, 0, 2, 1, 1</column>
 <column name="dmask_we0">or, 0, 0, 2, 1, 1</column>
-<column name="mean_u_fu_491_p3">select, 0, 0, 31, 1, 1</column>
-<column name="threshold_fu_568_p3">select, 0, 0, 32, 1, 2</column>
+<column name="mean_u_fu_601_p3">select, 0, 0, 28, 1, 1</column>
+<column name="threshold_fu_703_p3">select, 0, 0, 29, 1, 2</column>
 </table>
 </item>
 <item name = "Multiplexer"><table name="" hasTotal="1">
 <keys size="5">Name, LUT, Input Size, Bits, Total Bits</keys>
-<column name="ap_NS_fsm">125, 28, 1, 28</column>
-<column name="ap_phi_mux_a_phi_fu_232_p4">14, 3, 7, 21</column>
-<column name="dmask_address0">14, 3, 9, 27</column>
-<column name="dmask_address0_local">14, 3, 9, 27</column>
-<column name="dmask_ce0">14, 3, 1, 3</column>
-<column name="dmask_ce1">9, 2, 1, 2</column>
-<column name="dmask_d0">9, 2, 32, 64</column>
-<column name="dmask_d0_local">14, 3, 32, 96</column>
-<column name="dmask_we0">9, 2, 1, 2</column>
-<column name="histogram_address0">20, 4, 6, 24</column>
-<column name="histogram_ce0">20, 4, 1, 4</column>
-<column name="histogram_ce1">9, 2, 1, 2</column>
-<column name="histogram_d0">14, 3, 32, 96</column>
-<column name="histogram_we0">14, 3, 1, 3</column>
-<column name="in_d_02_TREADY">9, 2, 1, 2</column>
-<column name="in_d_03_TREADY">9, 2, 1, 2</column>
-<column name="in_data_imag_address0">20, 4, 8, 32</column>
-<column name="in_data_imag_address1">14, 3, 8, 24</column>
-<column name="in_data_imag_ce0">20, 4, 1, 4</column>
-<column name="in_data_imag_ce1">14, 3, 1, 3</column>
-<column name="in_data_imag_we0">9, 2, 1, 2</column>
-<column name="in_data_imag_we1">9, 2, 1, 2</column>
-<column name="in_data_mag_address0">25, 5, 8, 40</column>
-<column name="in_data_mag_ce0">25, 5, 1, 5</column>
-<column name="in_data_mag_ce1">9, 2, 1, 2</column>
-<column name="in_data_mag_we0">9, 2, 1, 2</column>
-<column name="in_data_real_address0">20, 4, 8, 32</column>
-<column name="in_data_real_address1">14, 3, 8, 24</column>
-<column name="in_data_real_ce0">20, 4, 1, 4</column>
-<column name="in_data_real_ce1">14, 3, 1, 3</column>
-<column name="in_data_real_we0">9, 2, 1, 2</column>
-<column name="in_data_real_we1">9, 2, 1, 2</column>
+<column name="ap_NS_fsm">11, 26, 1, 26</column>
+<column name="ap_phi_mux_a_phi_fu_306_p4">8, 3, 7, 21</column>
+<column name="dmask_address0">16, 3, 9, 27</column>
+<column name="dmask_address0_local">16, 3, 9, 27</column>
+<column name="dmask_ce0">1, 3, 1, 3</column>
+<column name="dmask_ce1">1, 2, 1, 2</column>
+<column name="dmask_d0">32, 2, 32, 64</column>
+<column name="dmask_d0_local">32, 3, 32, 96</column>
+<column name="dmask_we0">1, 2, 1, 2</column>
+<column name="histogram_address0">8, 4, 6, 24</column>
+<column name="histogram_ce0">1, 4, 1, 4</column>
+<column name="histogram_d0">32, 3, 32, 96</column>
+<column name="histogram_we0">1, 3, 1, 3</column>
+<column name="in_d_01_TREADY">1, 2, 1, 2</column>
+<column name="in_data_imag_1_address0">8, 4, 5, 20</column>
+<column name="in_data_imag_1_ce0">1, 4, 1, 4</column>
+<column name="in_data_imag_1_ce1">1, 2, 1, 2</column>
+<column name="in_data_imag_1_we0">1, 2, 1, 2</column>
+<column name="in_data_imag_2_address0">8, 4, 5, 20</column>
+<column name="in_data_imag_2_ce0">1, 4, 1, 4</column>
+<column name="in_data_imag_2_ce1">1, 2, 1, 2</column>
+<column name="in_data_imag_2_we0">1, 2, 1, 2</column>
+<column name="in_data_imag_3_address0">8, 4, 5, 20</column>
+<column name="in_data_imag_3_ce0">1, 4, 1, 4</column>
+<column name="in_data_imag_3_ce1">1, 2, 1, 2</column>
+<column name="in_data_imag_3_we0">1, 2, 1, 2</column>
+<column name="in_data_imag_4_address0">8, 4, 5, 20</column>
+<column name="in_data_imag_4_ce0">1, 4, 1, 4</column>
+<column name="in_data_imag_4_ce1">1, 2, 1, 2</column>
+<column name="in_data_imag_4_we0">1, 2, 1, 2</column>
+<column name="in_data_imag_5_address0">8, 4, 5, 20</column>
+<column name="in_data_imag_5_ce0">1, 4, 1, 4</column>
+<column name="in_data_imag_5_ce1">1, 2, 1, 2</column>
+<column name="in_data_imag_5_we0">1, 2, 1, 2</column>
+<column name="in_data_imag_6_address0">8, 4, 5, 20</column>
+<column name="in_data_imag_6_ce0">1, 4, 1, 4</column>
+<column name="in_data_imag_6_ce1">1, 2, 1, 2</column>
+<column name="in_data_imag_6_we0">1, 2, 1, 2</column>
+<column name="in_data_imag_7_address0">8, 4, 5, 20</column>
+<column name="in_data_imag_7_ce0">1, 4, 1, 4</column>
+<column name="in_data_imag_7_ce1">1, 2, 1, 2</column>
+<column name="in_data_imag_7_we0">1, 2, 1, 2</column>
+<column name="in_data_imag_address0">8, 4, 5, 20</column>
+<column name="in_data_imag_ce0">1, 4, 1, 4</column>
+<column name="in_data_imag_ce1">1, 2, 1, 2</column>
+<column name="in_data_imag_we0">1, 2, 1, 2</column>
+<column name="in_data_mag_1_address0">24, 5, 5, 25</column>
+<column name="in_data_mag_1_ce0">3, 5, 1, 5</column>
+<column name="in_data_mag_1_ce1">1, 2, 1, 2</column>
+<column name="in_data_mag_1_we0">1, 2, 1, 2</column>
+<column name="in_data_mag_2_address0">24, 5, 5, 25</column>
+<column name="in_data_mag_2_ce0">3, 5, 1, 5</column>
+<column name="in_data_mag_2_ce1">1, 2, 1, 2</column>
+<column name="in_data_mag_2_we0">1, 2, 1, 2</column>
+<column name="in_data_mag_3_address0">24, 5, 5, 25</column>
+<column name="in_data_mag_3_ce0">3, 5, 1, 5</column>
+<column name="in_data_mag_3_ce1">1, 2, 1, 2</column>
+<column name="in_data_mag_3_we0">1, 2, 1, 2</column>
+<column name="in_data_mag_4_address0">24, 5, 5, 25</column>
+<column name="in_data_mag_4_ce0">3, 5, 1, 5</column>
+<column name="in_data_mag_4_ce1">1, 2, 1, 2</column>
+<column name="in_data_mag_4_we0">1, 2, 1, 2</column>
+<column name="in_data_mag_5_address0">24, 5, 5, 25</column>
+<column name="in_data_mag_5_ce0">3, 5, 1, 5</column>
+<column name="in_data_mag_5_ce1">1, 2, 1, 2</column>
+<column name="in_data_mag_5_we0">1, 2, 1, 2</column>
+<column name="in_data_mag_6_address0">24, 5, 5, 25</column>
+<column name="in_data_mag_6_ce0">3, 5, 1, 5</column>
+<column name="in_data_mag_6_ce1">1, 2, 1, 2</column>
+<column name="in_data_mag_6_we0">1, 2, 1, 2</column>
+<column name="in_data_mag_7_address0">24, 5, 5, 25</column>
+<column name="in_data_mag_7_ce0">3, 5, 1, 5</column>
+<column name="in_data_mag_7_ce1">1, 2, 1, 2</column>
+<column name="in_data_mag_7_we0">1, 2, 1, 2</column>
+<column name="in_data_mag_address0">24, 5, 5, 25</column>
+<column name="in_data_mag_ce0">3, 5, 1, 5</column>
+<column name="in_data_mag_ce1">1, 2, 1, 2</column>
+<column name="in_data_mag_we0">1, 2, 1, 2</column>
+<column name="in_data_real_1_address0">8, 4, 5, 20</column>
+<column name="in_data_real_1_ce0">1, 4, 1, 4</column>
+<column name="in_data_real_1_ce1">1, 2, 1, 2</column>
+<column name="in_data_real_1_we0">1, 2, 1, 2</column>
+<column name="in_data_real_2_address0">8, 4, 5, 20</column>
+<column name="in_data_real_2_ce0">1, 4, 1, 4</column>
+<column name="in_data_real_2_ce1">1, 2, 1, 2</column>
+<column name="in_data_real_2_we0">1, 2, 1, 2</column>
+<column name="in_data_real_3_address0">8, 4, 5, 20</column>
+<column name="in_data_real_3_ce0">1, 4, 1, 4</column>
+<column name="in_data_real_3_ce1">1, 2, 1, 2</column>
+<column name="in_data_real_3_we0">1, 2, 1, 2</column>
+<column name="in_data_real_4_address0">8, 4, 5, 20</column>
+<column name="in_data_real_4_ce0">1, 4, 1, 4</column>
+<column name="in_data_real_4_ce1">1, 2, 1, 2</column>
+<column name="in_data_real_4_we0">1, 2, 1, 2</column>
+<column name="in_data_real_5_address0">8, 4, 5, 20</column>
+<column name="in_data_real_5_ce0">1, 4, 1, 4</column>
+<column name="in_data_real_5_ce1">1, 2, 1, 2</column>
+<column name="in_data_real_5_we0">1, 2, 1, 2</column>
+<column name="in_data_real_6_address0">8, 4, 5, 20</column>
+<column name="in_data_real_6_ce0">1, 4, 1, 4</column>
+<column name="in_data_real_6_ce1">1, 2, 1, 2</column>
+<column name="in_data_real_6_we0">1, 2, 1, 2</column>
+<column name="in_data_real_7_address0">8, 4, 5, 20</column>
+<column name="in_data_real_7_ce0">1, 4, 1, 4</column>
+<column name="in_data_real_7_ce1">1, 2, 1, 2</column>
+<column name="in_data_real_7_we0">1, 2, 1, 2</column>
+<column name="in_data_real_address0">8, 4, 5, 20</column>
+<column name="in_data_real_ce0">1, 4, 1, 4</column>
+<column name="in_data_real_ce1">1, 2, 1, 2</column>
+<column name="in_data_real_we0">1, 2, 1, 2</column>
 </table>
 </item>
 <item name = "Register"><table name="" hasTotal="1">
 <keys size="5">Name, FF, LUT, Bits, Const Bits</keys>
-<column name="a_mean_reg_665">38, 0, 38, 0</column>
-<column name="ap_CS_fsm">27, 0, 27, 0</column>
-<column name="grp_aie_consume_doppler_Pipeline_1_fu_239_ap_start_reg">1, 0, 1, 0</column>
-<column name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_188_1_fu_245_ap_start_reg">1, 0, 1, 0</column>
-<column name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_199_2_fu_269_ap_start_reg">1, 0, 1, 0</column>
-<column name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_235_3_fu_277_ap_start_reg">1, 0, 1, 0</column>
-<column name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_245_4_fu_283_ap_start_reg">1, 0, 1, 0</column>
-<column name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_256_5_fu_290_ap_start_reg">1, 0, 1, 0</column>
-<column name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_296_6_fu_296_ap_start_reg">1, 0, 1, 0</column>
-<column name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_327_9_fu_310_ap_start_reg">1, 0, 1, 0</column>
-<column name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_335_10_fu_316_ap_start_reg">1, 0, 1, 0</column>
-<column name="i_9_loc_fu_158">6, 0, 6, 0</column>
-<column name="icmp_ln285_reg_675">1, 0, 1, 0</column>
-<column name="mean_u_reg_627">31, 0, 31, 0</column>
-<column name="shl_ln2_reg_695">16, 0, 24, 8</column>
-<column name="shl_ln_reg_690">13, 0, 32, 19</column>
-<column name="targetBlock_reg_636">1, 0, 1, 0</column>
-<column name="threshold_reg_685">32, 0, 32, 0</column>
-<column name="trunc_ln6_reg_680">32, 0, 32, 0</column>
-<column name="trunc_ln74_reg_660">13, 0, 13, 0</column>
+<column name="ap_CS_fsm">25, 0, 25, 0</column>
+<column name="grp_aie_consume_doppler_Pipeline_1_fu_313_ap_start_reg">1, 0, 1, 0</column>
+<column name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_206_1_fu_319_ap_start_reg">1, 0, 1, 0</column>
+<column name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_213_2_fu_363_ap_start_reg">1, 0, 1, 0</column>
+<column name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_249_3_fu_392_ap_start_reg">1, 0, 1, 0</column>
+<column name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_259_4_fu_398_ap_start_reg">1, 0, 1, 0</column>
+<column name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_270_5_fu_412_ap_start_reg">1, 0, 1, 0</column>
+<column name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_310_6_fu_418_ap_start_reg">1, 0, 1, 0</column>
+<column name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_341_9_fu_453_ap_start_reg">1, 0, 1, 0</column>
+<column name="grp_aie_consume_doppler_Pipeline_VITIS_LOOP_349_10_fu_466_ap_start_reg">1, 0, 1, 0</column>
+<column name="i_9_loc_fu_148">6, 0, 6, 0</column>
+<column name="mean_u_reg_772">31, 0, 31, 0</column>
+<column name="shl_ln4_reg_825">16, 0, 24, 8</column>
+<column name="shl_ln_reg_820">13, 0, 32, 19</column>
+<column name="targetBlock_reg_781">1, 0, 1, 0</column>
+<column name="threshold_reg_815">32, 0, 32, 0</column>
+<column name="trunc_ln74_reg_805">13, 0, 13, 0</column>
 </table>
 </item>
 </section>
@@ -183,18 +279,12 @@
 <column name="ap_done">out, 1, ap_ctrl_hs, aie_consume_doppler, return value</column>
 <column name="ap_idle">out, 1, ap_ctrl_hs, aie_consume_doppler, return value</column>
 <column name="ap_ready">out, 1, ap_ctrl_hs, aie_consume_doppler, return value</column>
-<column name="in_d_02_TDATA">in, 32, axis, in_d_02_V_data_V, pointer</column>
-<column name="in_d_02_TVALID">in, 1, axis, in_d_02_V_last_V, pointer</column>
-<column name="in_d_02_TREADY">out, 1, axis, in_d_02_V_last_V, pointer</column>
-<column name="in_d_02_TLAST">in, 1, axis, in_d_02_V_last_V, pointer</column>
-<column name="in_d_02_TKEEP">in, 4, axis, in_d_02_V_keep_V, pointer</column>
-<column name="in_d_02_TSTRB">in, 4, axis, in_d_02_V_strb_V, pointer</column>
-<column name="in_d_03_TDATA">in, 32, axis, in_d_03_V_data_V, pointer</column>
-<column name="in_d_03_TVALID">in, 1, axis, in_d_03_V_last_V, pointer</column>
-<column name="in_d_03_TREADY">out, 1, axis, in_d_03_V_last_V, pointer</column>
-<column name="in_d_03_TLAST">in, 1, axis, in_d_03_V_last_V, pointer</column>
-<column name="in_d_03_TKEEP">in, 4, axis, in_d_03_V_keep_V, pointer</column>
-<column name="in_d_03_TSTRB">in, 4, axis, in_d_03_V_strb_V, pointer</column>
+<column name="in_d_01_TDATA">in, 32, axis, in_d_01_V_data_V, pointer</column>
+<column name="in_d_01_TVALID">in, 1, axis, in_d_01_V_last_V, pointer</column>
+<column name="in_d_01_TREADY">out, 1, axis, in_d_01_V_last_V, pointer</column>
+<column name="in_d_01_TLAST">in, 1, axis, in_d_01_V_last_V, pointer</column>
+<column name="in_d_01_TKEEP">in, 4, axis, in_d_01_V_keep_V, pointer</column>
+<column name="in_d_01_TSTRB">in, 4, axis, in_d_01_V_strb_V, pointer</column>
 <column name="doppler_mask_stream_din">out, 64, ap_fifo, doppler_mask_stream, pointer</column>
 <column name="doppler_mask_stream_full_n">in, 1, ap_fifo, doppler_mask_stream, pointer</column>
 <column name="doppler_mask_stream_write">out, 1, ap_fifo, doppler_mask_stream, pointer</column>
@@ -215,8 +305,8 @@
 <column name="m_axi_gmem_0_AWUSER">out, 1, m_axi, gmem, pointer</column>
 <column name="m_axi_gmem_0_WVALID">out, 1, m_axi, gmem, pointer</column>
 <column name="m_axi_gmem_0_WREADY">in, 1, m_axi, gmem, pointer</column>
-<column name="m_axi_gmem_0_WDATA">out, 32, m_axi, gmem, pointer</column>
-<column name="m_axi_gmem_0_WSTRB">out, 4, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_WDATA">out, 512, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_WSTRB">out, 64, m_axi, gmem, pointer</column>
 <column name="m_axi_gmem_0_WLAST">out, 1, m_axi, gmem, pointer</column>
 <column name="m_axi_gmem_0_WID">out, 1, m_axi, gmem, pointer</column>
 <column name="m_axi_gmem_0_WUSER">out, 1, m_axi, gmem, pointer</column>
@@ -235,7 +325,7 @@
 <column name="m_axi_gmem_0_ARUSER">out, 1, m_axi, gmem, pointer</column>
 <column name="m_axi_gmem_0_RVALID">in, 1, m_axi, gmem, pointer</column>
 <column name="m_axi_gmem_0_RREADY">out, 1, m_axi, gmem, pointer</column>
-<column name="m_axi_gmem_0_RDATA">in, 32, m_axi, gmem, pointer</column>
+<column name="m_axi_gmem_0_RDATA">in, 512, m_axi, gmem, pointer</column>
 <column name="m_axi_gmem_0_RLAST">in, 1, m_axi, gmem, pointer</column>
 <column name="m_axi_gmem_0_RID">in, 1, m_axi, gmem, pointer</column>
 <column name="m_axi_gmem_0_RFIFONUM">in, 9, m_axi, gmem, pointer</column>
